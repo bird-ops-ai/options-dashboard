@@ -37,6 +37,16 @@ h1 { font-weight: 600; font-size: 26px; margin: 0; letter-spacing: -0.02em; }
 .pill.on { color: #3EE0A0; border-color: #1e5a44; background: #10281e; }
 .pill.live { color: #5EE0D0; border-color: #1e5a54; background: #102422; }
 .pill.muted { color: #8A93A6; border-color: #2A3548; background: #1A2233; }
+.view-switch-wrap { margin: 0 0 var(--gap); }
+.view-switch { display: inline-flex; border: 1px solid var(--bd); border-radius: 999px; overflow: hidden; background: var(--card2); }
+.view-btn { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--mu);
+  font: 650 12px/1 system-ui, "Segoe UI", sans-serif; letter-spacing: 0.04em; padding: 8px 16px; margin: 0; cursor: pointer; }
+.view-btn + .view-btn { border-left: 1px solid var(--bd); }
+.view-btn:hover { color: var(--tx); }
+.view-btn.is-active { background: #1e2a3d; color: var(--tx); }
+.strategy-view[hidden] { display: none !important; }
+.kpis-ladder { grid-template-columns: repeat(4, 1fr); }
+.ladder-empty { margin: 0 0 var(--gap); min-height: 180px; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--gap); gap: 12px; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .logo { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; display: block; background: #0A0E17; }
@@ -149,6 +159,8 @@ tr.total td { border-bottom: 0; border-top: 1px solid #2A3548; font-weight: 650;
   html, body { overflow-x: hidden; max-width: 100%; }
   .page { width: 100%; max-width: 100%; }
   .banner { padding: 8px 14px; font-size: 11px; line-height: 1.45; }
+  .view-switch-wrap { margin-bottom: 14px; }
+  .kpis-ladder { grid-template-columns: repeat(2, 1fr); }
   .wrap { padding: 16px 14px 24px; }
   h1 { font-size: 22px; }
   .logo { width: 36px; height: 36px; border-radius: 8px; }
@@ -194,8 +206,8 @@ tr.total td { border-bottom: 0; border-top: 1px solid #2A3548; font-weight: 650;
           <img class="logo" src="apple-touch-icon.png" width="44" height="44" alt="Options Bot"/>
           <h1>Options Bot – Live Dashboard</h1>
         </div>
-        <div class="sub">America/Chicago · Friday, Dec 4, 2026 · last mark Fri 12/4, 3:32 PM CT.</div>
-        <div class="updated">Last updated Friday, Dec 4, 2026, 3:34 PM CT (end-of-day)</div>
+        <div class="sub">America/Chicago · Sunday, Dec 6, 2026 · last mark Fri 12/4, 3:32 PM CT.</div>
+        <div class="updated">Last updated Sunday, Dec 6, 2026, 3:29 PM CT (end-of-day)</div>
       </div>
       <div class="pills">
         <span class="pill live">Live book $10,758.22</span>
@@ -203,9 +215,19 @@ tr.total td { border-bottom: 0; border-top: 1px solid #2A3548; font-weight: 650;
       </div>
     </div>
 
+    <div class="view-switch-wrap">
+      <div class="view-switch" role="tablist" aria-label="Strategy view">
+        <button type="button" class="view-btn is-active" data-view="current" role="tab"
+          aria-selected="true" aria-controls="view-current" id="tab-current">Current strategy</button>
+        <button type="button" class="view-btn" data-view="ladder" role="tab"
+          aria-selected="false" aria-controls="view-ladder" id="tab-ladder">Ladder (tracking)</button>
+      </div>
+    </div>
+
+    <div id="view-current" class="strategy-view" data-view="current" role="tabpanel" aria-labelledby="tab-current">
     <div class="section-label">Live book — current state</div>
-    <div class="kpis live"><div class="card"><h3>Equity</h3><div class="v pos">$10,758.22</div><div class="s">Cash $8,968.22 · start $10,000</div></div><div class="card"><h3>Day P&amp;L</h3><div class="v neg">−$824.56</div><div class="s">−7.12% from prior close $11,582.78</div></div><div class="card"><h3>Week P&amp;L</h3><div class="v neg">−$1,043.24</div><div class="s">−8.84% vs +5% target $12,391.53 · −$818.03 vs path</div></div><div class="card"><h3>All-Time P&amp;L</h3><div class="v pos">+$758.22</div><div class="s">+7.58% since 11/16 · $10,000 start</div></div><div class="card"><h3>Drawdown from HWM</h3><div class="v neg">−21.91%</div><div class="s">HWM $13,776.64 · kill if worse than −30%</div></div><div class="card"><h3>Deployed</h3><div class="v ">14.0%</div><div class="s">$1,505.00 premium vs 40% cap</div></div><div class="card"><h3>Positions</h3><div class="v pos">2 / 4</div><div class="s">Puts 1/3 · calls 1/3</div></div><div class="card"><h3>Throttle</h3><div class="v pos">Off</div><div class="s">Below this week's +5% path</div></div></div>
-    <div class="callout "><div class="lead">Weekly-target throttle is off.</div>Weekly-target throttle is off. Equity is $10,758.22 versus this week's $12,391.53 path (−$818.03). 2 / 4 positions open (puts 1/3, calls 1/3). MSTR 12/18 72P trail is armed after a $11.50 peak (+51.3%; 25% trail $8.62, +20% floor $9.12; effective stop $9.12). PLTR 12/18 180C is not armed (peak $10.60, +42.3%) and is covered by the −35% stop at $4.84. The 60-minute opening grace keeps the −35% stop off 8:30–9:29:59 AM CT (re-arms at 9:30 AM CT); the 15-minute opening grace keeps the armed trail and floors off 8:30–8:44:59 AM CT (re-arms at 8:45 AM CT); the +50% target still fires.</div>
+    <div class="kpis live"><div class="card"><h3>Equity</h3><div class="v pos">$10,758.22</div><div class="s">Cash $8,968.22 · start $10,000</div></div><div class="card"><h3>Day P&amp;L</h3><div class="v dash">+$0.00</div><div class="s">0.00% from prior close $10,758.22</div></div><div class="card"><h3>Week P&amp;L</h3><div class="v neg">−$1,043.24</div><div class="s">−8.84% vs +5% target $12,391.53 · −$818.03 vs path</div></div><div class="card"><h3>All-Time P&amp;L</h3><div class="v pos">+$758.22</div><div class="s">+7.58% since 11/16 · $10,000 start</div></div><div class="card"><h3>Drawdown from HWM</h3><div class="v neg">−21.91%</div><div class="s">HWM $13,776.64 · kill if worse than −30%</div></div><div class="card"><h3>Deployed</h3><div class="v ">14.0%</div><div class="s">$1,505.00 premium vs 40% cap</div></div><div class="card"><h3>Positions</h3><div class="v pos">2 / 4</div><div class="s">Puts 1/3 · calls 1/3</div></div><div class="card"><h3>Throttle</h3><div class="v pos">Off</div><div class="s">Below this week's +5% path</div></div></div>
+    <div class="callout "><div class="lead">Weekly-target throttle is off.</div>Weekly-target throttle is off. Equity is $10,758.22 versus this week's $12,391.53 path (−$818.03). 2 / 4 positions open (puts 1/3, calls 1/3). MSTR 12/18 72P trail is armed after a $11.50 peak (+51.3%; 25% trail $8.62, +20% floor $9.12; effective stop $9.12). PLTR 12/18 180C is not armed (peak $10.60, +42.3%) and is covered by the −35% stop at $4.84. The 60-minute opening grace keeps the −35% stop off 8:30–9:29:59 AM CT (re-arms at 9:30 AM CT), except a drop of 40% or more exits immediately; the 15-minute opening grace keeps the armed trail and floors off 8:30–8:44:59 AM CT (re-arms at 8:45 AM CT); the +50% target still fires.</div>
 
     <div class="chart" data-chart="equity">
       <div class="chart-head">
@@ -229,8 +251,8 @@ tr.total td { border-bottom: 0; border-top: 1px solid #2A3548; font-weight: 650;
 
     <div class="card poscard">
       <h3>Open positions</h3>
-      <p class="note">Marks are the end-of-day quote mid. The −35% stop is entry × 0.65. Half is sold at +50%. The 25% trailing stop and the +20% profit-lock floor arm only after a position has been up +50%. There is no forced sale at +100%: once a position has been up +100%, the trail tightens to 15% off the peak and never sits below +100%. The effective stop is the higher of trail and floor once armed, otherwise the −35% stop. Trail and floor are shown for reference when they are not in force. A simulated sale would fill below these marks.</p>
-      <div class="table-scroll"><table class="tight positions-table"><thead><tr><th>Contract</th><th>Qty</th><th>Entry date</th><th class="c">Entry</th><th class="c">Mark</th><th class="c">Cost</th><th class="c">Value</th><th class="c">P&amp;L $</th><th class="c">P&amp;L %</th><th class="c">Peak</th><th class="c">Peak %</th><th class="c">−35% stop</th><th class="c">Trail</th><th class="c">+20% floor</th><th>Trail / lock</th><th class="c">Effective stop</th><th>DTE</th><th class="slack"></th></tr></thead><tbody><tr><td>PLTR 12/18 180C</td><td class="c">1</td><td>12/1, 8:59 AM</td><td class="r">$7.45</td><td class="r">$6.75</td><td class="r">$745.00</td><td class="r">$675.00</td><td class="r neg">−$70.00</td><td class="r neg">−9.4%</td><td class="r">$10.60</td><td class="r pos">+42.3%</td><td class="r">$4.84</td><td class="r">$7.95</td><td class="r">$8.94</td><td><span class="pill muted">Not armed</span></td><td class="r">$4.84</td><td class="c">14</td><td class="slack"></td></tr><tr><td>MSTR 12/18 72P</td><td class="c">1</td><td>12/3, 9:00 AM</td><td class="r">$7.60</td><td class="r">$11.15</td><td class="r">$760.00</td><td class="r">$1,115.00</td><td class="r pos">+$355.00</td><td class="r pos">+46.7%</td><td class="r">$11.50</td><td class="r pos">+51.3%</td><td class="r">$4.94</td><td class="r">$8.62</td><td class="r">$9.12</td><td><span class="pill on">Armed</span></td><td class="r">$9.12</td><td class="c">14</td><td class="slack"></td></tr><tr class="total"><td>Open total</td><td class="c">2</td><td></td><td class="r"></td><td class="r"></td><td class="r">$1,505.00</td><td class="r">$1,790.00</td><td class="r pos">+$285.00</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td></td><td class="r"></td><td class="c"></td><td class="slack"></td></tr></tbody></table></div>
+      <p class="note">Marks are the end-of-day quote mid. The −35% stop is entry × 0.65. During the opening grace a −40% hard cap still exits immediately. Half is sold at +50%. The 25% trailing stop and the +20% profit-lock floor arm only after a position has been up +50%. There is no forced sale at +100%: once a position has been up +100%, the trail tightens to 15% off the peak and never sits below +100%. The effective stop is the higher of trail and floor once armed, otherwise the −35% stop. Trail and floor are shown for reference when they are not in force. A simulated sale would fill below these marks.</p>
+      <div class="table-scroll"><table class="tight positions-table"><thead><tr><th>Contract</th><th>Qty</th><th>Entry date</th><th class="c">Entry</th><th class="c">Mark</th><th class="c">Cost</th><th class="c">Value</th><th class="c">P&amp;L $</th><th class="c">P&amp;L %</th><th class="c">Peak</th><th class="c">Peak %</th><th class="c">−35% stop</th><th class="c">Trail</th><th class="c">+20% floor</th><th>Trail / lock</th><th class="c">Effective stop</th><th>DTE</th><th class="slack"></th></tr></thead><tbody><tr><td>PLTR 12/18 180C</td><td class="c">1</td><td>12/1, 8:59 AM</td><td class="r">$7.45</td><td class="r">$6.75</td><td class="r">$745.00</td><td class="r">$675.00</td><td class="r neg">−$70.00</td><td class="r neg">−9.4%</td><td class="r">$10.60</td><td class="r pos">+42.3%</td><td class="r">$4.84</td><td class="r">$7.95</td><td class="r">$8.94</td><td><span class="pill muted">Not armed</span></td><td class="r">$4.84</td><td class="c">12</td><td class="slack"></td></tr><tr><td>MSTR 12/18 72P</td><td class="c">1</td><td>12/3, 9:00 AM</td><td class="r">$7.60</td><td class="r">$11.15</td><td class="r">$760.00</td><td class="r">$1,115.00</td><td class="r pos">+$355.00</td><td class="r pos">+46.7%</td><td class="r">$11.50</td><td class="r pos">+51.3%</td><td class="r">$4.94</td><td class="r">$8.62</td><td class="r">$9.12</td><td><span class="pill on">Armed</span></td><td class="r">$9.12</td><td class="c">12</td><td class="slack"></td></tr><tr class="total"><td>Open total</td><td class="c">2</td><td></td><td class="r"></td><td class="r"></td><td class="r">$1,505.00</td><td class="r">$1,790.00</td><td class="r pos">+$285.00</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td></td><td class="r"></td><td class="c"></td><td class="slack"></td></tr></tbody></table></div>
       <p class="note">Unrealized P&amp;L on the open book is +$285.00 at mid.</p>
       <div class="sig-wrap"><h3>Current signal scores</h3><p class="note">Latest composites are from the 2:00 check, recorded Fri 12/4, 2:05 PM CT. Bars are the stored −1 (bearish) to +1 (bullish) readings at the labeled weights. A put thesis holds below 50; a call thesis holds above it. Exactly 50 is held. Re-scores run at the 10:00, 12:00 and 2:00 checks.</p><div class="sig-card"><div class="sig-head"><div class="sig-name">PLTR 12/18 180C</div><div class="sig-meta">Entry 73.8 → latest 61.5 <span class="neg">(−12.3)</span> · <span class="pos">Call thesis holds above 50</span></div></div><div class="sig-bars"><div class="comp"><div class="cl">Flow /30</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:50.0%;width:38.25%;background:#3EE0A0"></span></div><div class="cv" style="color:#3EE0A0">+0.77</div></div><div class="comp"><div class="cl">Tech /25</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:50.0%;width:13.5%;background:#3EE0A0"></span></div><div class="cv" style="color:#3EE0A0">+0.27</div></div><div class="comp"><div class="cl">Mkt /15</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:25.35%;width:24.65%;background:#FF6B7A"></span></div><div class="cv" style="color:#FF6B7A">−0.49</div></div><div class="comp"><div class="cl">GEX /10</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:50.0%;width:27.5%;background:#3EE0A0"></span></div><div class="cv" style="color:#3EE0A0">+0.55</div></div><div class="comp"><div class="cl">X /10</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:50.0%;width:4.700000000000003%;background:#3EE0A0"></span></div><div class="cv" style="color:#3EE0A0">+0.09</div></div><div class="comp"><div class="cl">News /10</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:50.0%;width:0.0%;background:#8A93A6"></span></div><div class="cv" style="color:#8A93A6">0.00</div></div></div></div><div class="sig-card"><div class="sig-head"><div class="sig-name">MSTR 12/18 72P</div><div class="sig-meta">Entry 27.0 → latest 43.6 <span class="neg">(+16.6)</span> · <span class="warn">Holds below 50</span></div></div><div class="sig-bars"><div class="comp"><div class="cl">Flow /30</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:47.55%;width:2.450000000000003%;background:#FF6B7A"></span></div><div class="cv" style="color:#FF6B7A">−0.05</div></div><div class="comp"><div class="cl">Tech /25</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:26.0%;width:24.0%;background:#FF6B7A"></span></div><div class="cv" style="color:#FF6B7A">−0.48</div></div><div class="comp"><div class="cl">Mkt /15</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:25.35%;width:24.65%;background:#FF6B7A"></span></div><div class="cv" style="color:#FF6B7A">−0.49</div></div><div class="comp"><div class="cl">GEX /10</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:40.0%;width:10.0%;background:#FF6B7A"></span></div><div class="cv" style="color:#FF6B7A">−0.20</div></div><div class="comp"><div class="cl">X /10</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:50.0%;width:0.0%;background:#8A93A6"></span></div><div class="cv" style="color:#8A93A6">0.00</div></div><div class="comp"><div class="cl">News /10</div><div class="cbar"><span class="cmid"></span><span class="cfill" style="left:50.0%;width:0.0%;background:#8A93A6"></span></div><div class="cv" style="color:#8A93A6">0.00</div></div></div></div></div>
     </div>
@@ -263,11 +285,16 @@ tr.total td { border-bottom: 0; border-top: 1px solid #2A3548; font-weight: 650;
       <p class="note">Guards use official ledger equity. Daily −5% is measured from the prior close; weekly −10% from week-start equity; the kill switch is −30% from the high-water mark. The opening grace, between-check replay, and thesis-exit re-score are standing rules.</p>
       <div class="table-scroll"><table class="tight">
         <thead><tr><th>Guard</th><th>Level</th><th>Current</th><th>Status</th></tr></thead>
-        <tbody><tr><td>Daily −5% stop</td><td>$11,003.64 from prior close $11,582.78</td><td>−$824.56 day P&amp;L</td><td><span class="pill off">HIT</span></td></tr><tr><td>Weekly −10% stop</td><td>$10,621.31 from week-start $11,801.46</td><td>−$1,043.24 week P&amp;L</td><td><span class="pill on">Off</span></td></tr><tr><td>Kill switch −30% from HWM</td><td>$9,643.65 (HWM $13,776.64)</td><td>−21.91% drawdown</td><td><span class="pill on">Off</span></td></tr><tr><td>Weekly-target throttle</td><td>On when equity ≥ $12,391.53; open trades under +50% then get a breakeven stop</td><td>$10,758.22 · −$818.03 vs path</td><td><span class="pill on">Off</span></td></tr><tr><td>Opening stop grace</td><td>60 minutes, 8:30–9:29:59 AM CT; re-arms at 9:30 AM CT</td><td>−35% stop is off in this window; the +50% target still fires</td><td><span class="pill on">In force</span></td></tr><tr><td>Opening armed grace</td><td>15 minutes, 8:30–8:44:59 AM CT; re-arms at 8:45 AM CT</td><td>Armed trail (25%, or 15% above +100%) and the +20% / +100% floors are off in this window; the +50% target still fires</td><td><span class="pill on">In force</span></td></tr><tr><td>Between-check replay</td><td>Every exit run runs a replay first, on 1-minute bars</td><td>Trade prints, not bid/ask. A gap past a stop fills at the first trade after the gap, like a real stop</td><td><span class="pill on">On</span></td></tr><tr><td>Thesis exit</td><td>Puts close if the re-score goes above 50; calls close if it drops below 50</td><td>Re-scored at the 10:00, 12:00 and 2:00 checks, never in the opening window</td><td><span class="pill on">On</span></td></tr><tr><td>Position caps</td><td>4 max · 3 per direction</td><td>2 / 4 open · puts 1/3 · calls 1/3</td><td><span class="pill on">Open</span></td></tr><tr><td>Deployed premium</td><td>40% of equity = $4,303.29</td><td>$1,505.00 (14.0%); room $2,798.29</td><td><span class="pill on">Under cap</span></td></tr></tbody>
+        <tbody><tr><td>Daily −5% stop</td><td>$10,220.31 from prior close $10,758.22</td><td>+$0.00 day P&amp;L</td><td><span class="pill on">Off</span></td></tr><tr><td>Weekly −10% stop</td><td>$10,621.31 from week-start $11,801.46</td><td>−$1,043.24 week P&amp;L</td><td><span class="pill on">Off</span></td></tr><tr><td>Kill switch −30% from HWM</td><td>$9,643.65 (HWM $13,776.64)</td><td>−21.91% drawdown</td><td><span class="pill on">Off</span></td></tr><tr><td>Weekly-target throttle</td><td>On when equity ≥ $12,391.53; open trades under +50% then get a breakeven stop</td><td>$10,758.22 · −$818.03 vs path</td><td><span class="pill on">Off</span></td></tr><tr><td>Opening stop grace</td><td>60 minutes, 8:30–9:29:59 AM CT; re-arms at 9:30 AM CT</td><td>−35% stop is off in this window, except a −40% hard cap; the +50% target still fires</td><td><span class="pill on">In force</span></td></tr><tr><td>Opening armed grace</td><td>15 minutes, 8:30–8:44:59 AM CT; re-arms at 8:45 AM CT</td><td>Armed trail (25%, or 15% above +100%) and the +20% / +100% floors are off in this window; the +50% target still fires</td><td><span class="pill on">In force</span></td></tr><tr><td>Between-check replay</td><td>Every exit run runs a replay first, on 1-minute bars</td><td>Trade prints, not bid/ask. A gap past a stop fills at the first trade after the gap, like a real stop</td><td><span class="pill on">On</span></td></tr><tr><td>Thesis exit</td><td>Puts close if the re-score goes above 50; calls close if it drops below 50</td><td>Re-scored at the 10:00, 12:00 and 2:00 checks, never in the opening window</td><td><span class="pill on">On</span></td></tr><tr><td>Position caps</td><td>4 max · 3 per direction</td><td>2 / 4 open · puts 1/3 · calls 1/3</td><td><span class="pill on">Open</span></td></tr><tr><td>Deployed premium</td><td>40% of equity = $4,303.29</td><td>$1,505.00 (14.0%); room $2,798.29</td><td><span class="pill on">Under cap</span></td></tr></tbody>
       </table></div>
     </div>
+    </div>
 
-    <div class="foot">Starting at $10,000.00 on 11/16. Buys fill at mid plus 25% of the spread; marks are the latest quote mid at the end-of-day snapshot. A simulated exit would fill below mid. Official daily equity is the last snapshot of each session. This page is updated with the end-of-day report and does not show live quotes. Weight changes are not applied without approval and at least 20 finished trades. Snapshot as of Friday, Dec 4, 2026, 3:34 PM CT (end-of-day). Official end-of-day snapshot. Quotes are not live; this page is updated with the end-of-day report.</div>
+    <div id="view-ladder" class="strategy-view" data-view="ladder" role="tabpanel" aria-labelledby="tab-ladder" hidden>
+      <div class="empty-panel ladder-empty"><div class="eh">Ladder tracking starts Mon 12/7.</div><p>This view will show results for trades opened from that date on.</p></div>
+    </div>
+
+    <div class="foot">Starting at $10,000.00 on 11/16. Buys fill at mid plus 25% of the spread; marks are the latest quote mid at the end-of-day snapshot. A simulated exit would fill below mid. Official daily equity is the last snapshot of each session. This page is updated with the end-of-day report and does not show live quotes. Weight changes are not applied without approval and at least 20 finished trades. Snapshot as of Sunday, Dec 6, 2026, 3:29 PM CT (end-of-day). Official end-of-day snapshot. Quotes are not live; this page is updated with the end-of-day report.</div>
   </div>
 </div>
 <script>
@@ -661,6 +688,28 @@ tr.total td { border-bottom: 0; border-top: 1px solid #2A3548; font-weight: 650;
       });
     });
   });
+})();
+
+(function () {
+  var btns = document.querySelectorAll(".view-btn");
+  if (!btns.length) return;
+  function show(name) {
+    document.querySelectorAll(".strategy-view").forEach(function (el) {
+      var on = el.getAttribute("data-view") === name;
+      if (on) el.removeAttribute("hidden");
+      else el.setAttribute("hidden", "");
+    });
+    btns.forEach(function (b) {
+      var on = b.getAttribute("data-view") === name;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-view")); });
+  });
+  show("current");
 })();
 
 </script>
