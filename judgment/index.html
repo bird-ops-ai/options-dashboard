@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Judgment</title>
+<style>
+:root{color-scheme:dark;--bg:#0A0E17;--card:#121826;--card2:#1A2233;--bd:#2A3548;--tx:#E7ECF5;--mu:#8A93A6;--green:#3EE0A0;--red:#FF6B7A;--gold:#F0C14B;--live:#5EE0D0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:18px;margin:32px 0 12px}
+.sub{color:var(--mu);margin:0 0 6px}
+.stamp{color:var(--mu);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.card .v{font-size:22px;font-weight:600}.card .l{color:var(--mu);font-size:13px}.card .d{color:var(--mu);font-size:12px;margin-top:2px}
+.note{background:var(--card);border:1px solid var(--bd);border-left:3px solid var(--gold);border-radius:10px;padding:12px 16px;margin:12px 0}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--bd)}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--mu);font-weight:500;background:var(--card)}
+tr:last-child td{border-bottom:0}
+td.tk{font-weight:600}
+.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--mu)}
+.badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;border:1px solid var(--live);color:var(--live)}
+.badge.short{border-color:var(--gold);color:var(--gold)}
+.empty{padding:22px;color:var(--mu);text-align:center}
+.foot{color:var(--mu);font-size:13px;margin-top:8px}
+.chartbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 12px 6px;position:relative}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mu);margin:0 4px 6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+svg{width:100%;height:auto;display:block}
+#tip{position:absolute;pointer-events:none;background:var(--card2);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;font-size:12.5px;display:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Judgment</h1>
+  <p class="sub" id="sub">Discretionary portfolio</p>
+  <div class="stamp" id="stamp">Loading...</div>
+  <div class="cards" id="cards"></div>
+  <div id="banner"></div>
+
+  <h2>Equity vs SPY</h2>
+  <div class="chartbox"><div class="legend"><span><i style="background:#5EE0D0"></i>Judgment</span><span><i style="background:#F0C14B"></i>SPY (same $ start)</span></div>
+    <div id="chart"></div><div id="tip"></div></div>
+
+  <h2>Open positions</h2>
+  <div class="tw"><table id="pos"><thead></thead><tbody></tbody></table></div>
+
+  <h2>Closed trades</h2>
+  <div class="tw"><table id="cls"><thead></thead><tbody></tbody></table></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var D=null;
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ok(n){return n!=null&&isFinite(n)}
+function usd(n,d){if(!ok(n))return"n/a";d=d==null?2:d;return(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function susd(n,d){if(!ok(n))return"n/a";return(n>=0?"+":"-")+usd(Math.abs(n),d)}
+function pc(n,d,sg){if(!ok(n))return"n/a";d=d==null?1:d;if(d===1&&Math.abs(n)<1&&n!==0)d=2;return(sg&&n>0?"+":"")+n.toFixed(d)+"%"}
+function cls(n){return !ok(n)||n===0?"":(n>0?"pos":"neg")}
+function px(n){return ok(n)?(+n).toLocaleString("en-US",{maximumFractionDigits:4}):"n/a"}
+var FMT=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
+var FD=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric"});
+function dshort(iso){if(!iso)return"";var d=new Date(iso);return isNaN(d)?esc(iso):FD.format(d)}
+function dtime(iso){if(!iso)return"";var d=new Date(iso);return isNaN(d)?esc(iso):FMT.format(d).replace(",","").replace(/(\d+) (\d+:\d+)/,"$1, $2")}
+function hold(s){s=Math.max(0,Math.round(s||0));var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+"d "+h+"h":(h?h+"h "+m+"m":(m?m+"m":s+"s"))}
+function card(l,v,d,c){return '<div class="card"><div class="l">'+esc(l)+'</div><div class="v '+(c||"")+'">'+v+'</div><div class="d">'+(d||"&nbsp;")+'</div></div>'}
+
+function render(){
+  var c=D.cards;
+  $("sub").textContent="Discretionary portfolio · started with "+usd(D.start,0)+" · benchmark SPY";
+  $("stamp").textContent="Updated "+dtime(D.asOf.iso)+" CT · reloads every 5 minutes";
+  $("cards").innerHTML=
+    card("Equity",usd(c.equity),"Cash "+usd(c.cash,0))+
+    card("Day P&L",susd(c.dayPnl),pc(c.dayPct,2,true),cls(c.dayPnl))+
+    card("All-time P&L",susd(c.totalPnl),pc(c.totalPct,2,true)+" since start",cls(c.totalPnl))+
+    card("vs SPY",ok(c.vsSpy)?(c.vsSpy>0?"+":"")+c.vsSpy.toFixed(2)+" pts":"n/a",ok(c.spyPct)?"SPY "+pc(c.spyPct,2,true)+" · you "+pc(c.totalPct,2,true):"Starts at the Dec 9 open",cls(c.vsSpy))+
+    card("Win rate",ok(c.winRate)?pc(c.winRate,0):"n/a",c.closed?c.wins+" of "+c.closed+" closed":"No closed trades yet")+
+    card("Drawdown",pc(c.ddCur,2),"Worst "+pc(c.ddMax,2),c.ddCur<0?"neg":"")+
+    card("Deployed",pc(c.deployedPct,0),usd(c.deployed,0)+" · "+c.nOpen+" open");
+  $("banner").innerHTML=D.started?"":'<div class="note">The portfolio starts at the market open on '+esc(D.inceptionLabel)+'. Nothing has been traded yet.</div>';
+  drawPos();drawCls();drawChart();
+  $("foot").textContent="Fills at the quoted bid or ask when each trade is made. Day P&L is measured from the prior session's last mark. Win rate counts fully closed trades. Marks use the mid-price of the quote; options held to expiry settle at intrinsic value.";
+}
+function drawPos(){
+  var t=$("pos"),h='<tr><th>#</th><th>Position</th><th>Side</th><th>Qty</th><th>Entry</th><th>Mark</th><th>Value</th><th>P&amp;L</th><th>P&amp;L %</th><th>% equity</th><th>Opened</th></tr>';
+  t.tHead.innerHTML=h;
+  var rows=D.positions;
+  if(!rows.length){t.tBodies[0].innerHTML='<tr><td colspan="11" class="empty">No open positions.</td></tr>';return}
+  t.tBodies[0].innerHTML=rows.map(function(r){
+    return '<tr><td>'+r.id+'</td><td class="tk">'+esc(r.desc)+'</td><td><span class="badge'+(r.side==="short"?" short":"")+'">'+esc(r.label)+'</span></td><td>'+r.qty+'</td><td>'+px(r.entry)+'</td><td>'+px(r.mark)+'</td><td>'+usd(r.value)+'</td><td class="'+cls(r.pnl)+'">'+susd(r.pnl)+'</td><td class="'+cls(r.pnlPct)+'">'+pc(r.pnlPct,1,true)+'</td><td>'+pc(r.pctEquity,1)+'</td><td>'+dtime(r.opened)+'</td></tr>'}).join("");
+}
+function drawCls(){
+  var t=$("cls"),h='<tr><th>#</th><th>Position</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>P&amp;L</th><th>P&amp;L %</th><th>Held</th><th>Closed</th></tr>';
+  t.tHead.innerHTML=h;
+  var rows=D.closed;
+  if(!rows.length){t.tBodies[0].innerHTML='<tr><td colspan="10" class="empty">No closed trades yet.</td></tr>';return}
+  t.tBodies[0].innerHTML=rows.map(function(r){
+    return '<tr><td>'+r.id+(r.partial?'<span class="muted">.'+r.seq+'</span>':'')+'</td><td class="tk">'+esc(r.desc)+'</td><td><span class="badge'+(r.side==="short"?" short":"")+'">'+esc(r.label)+'</span></td><td>'+r.qty+'</td><td>'+px(r.entry)+'</td><td>'+px(r.exit)+'</td><td class="'+cls(r.pnl)+'">'+susd(r.pnl)+'</td><td class="'+cls(r.pnlPct)+'">'+pc(r.pnlPct,1,true)+'</td><td>'+hold(r.holdSeconds)+'</td><td>'+dtime(r.closed)+'</td></tr>'}).join("");
+}
+function drawChart(){
+  var H=D.history,box=$("chart");
+  if(!H||H.length<2){box.innerHTML='<div class="empty">The chart appears after the first few updates.</div>';return}
+  var W=1100,HT=340,L=62,R=14,T=12,B=34,n=H.length;
+  var ys=[];H.forEach(function(p){ys.push(p[1]);if(ok(p[2]))ys.push(p[2])});ys.push(D.start);
+  var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*0.08||hi*0.01||1;lo-=pad;hi+=pad;
+  function X(i){return L+(W-L-R)*(n===1?0:i/(n-1))}
+  function Y(v){return T+(HT-T-B)*(1-(v-lo)/(hi-lo))}
+  var s='<svg viewBox="0 0 '+W+' '+HT+'" id="svg" role="img" aria-label="Equity versus SPY">';
+  for(var g=0;g<=4;g++){var v=lo+(hi-lo)*g/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#2A3548" stroke-width="1"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" fill="#8A93A6" font-size="12">'+usd(v,0)+'</text>'}
+  var y0=Y(D.start);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y0+'" y2="'+y0+'" stroke="#8A93A6" stroke-dasharray="4 4" stroke-width="1"/>';
+  var lastDay="";H.forEach(function(p,i){var d=p[0].slice(0,10);if(d!==lastDay){lastDay=d;s+='<text x="'+X(i)+'" y="'+(HT-10)+'" fill="#8A93A6" font-size="12" text-anchor="start">'+dshort(p[0])+'</text>'}});
+  function path(k){var d="",on=false;H.forEach(function(p,i){if(!ok(p[k])){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1)+" ";on=true});return d}
+  s+='<path d="'+path(2)+'" fill="none" stroke="#F0C14B" stroke-width="2" stroke-dasharray="6 4"/>';
+  s+='<path d="'+path(1)+'" fill="none" stroke="#5EE0D0" stroke-width="2.4"/>';
+  s+='<line id="cur" x1="0" x2="0" y1="'+T+'" y2="'+(HT-B)+'" stroke="#8A93A6" stroke-width="1" style="display:none"/></svg>';
+  box.innerHTML=s;
+  var svg=$("svg"),tip=$("tip"),cur=$("cur"),wrap=box.parentNode;
+  svg.addEventListener("mousemove",function(e){
+    var r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,i=Math.round((x-L)/(W-L-R)*(n-1));
+    if(i<0||i>=n){tip.style.display="none";cur.style.display="none";return}
+    var p=H[i];cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));cur.style.display="";
+    tip.innerHTML=dtime(p[0])+"<br>Judgment "+usd(p[1])+(ok(p[2])?"<br>SPY "+usd(p[2]):"");tip.style.display="block";
+    var wr=wrap.getBoundingClientRect(),tx=e.clientX-wr.left+14;if(tx>wr.width-170)tx=e.clientX-wr.left-170;
+    tip.style.left=tx+"px";tip.style.top=(e.clientY-wr.top-10)+"px"});
+  svg.addEventListener("mouseleave",function(){tip.style.display="none";cur.style.display="none"});
+}
+function load(){
+  fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=j;render()}).catch(function(){if(!D)$("stamp").textContent="Could not load the data. Try again in a minute."});
+}
+load();setInterval(load,300000);
+})();
+</script>
+</body>
+</html>
