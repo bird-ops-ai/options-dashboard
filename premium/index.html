@@ -22,7 +22,10 @@ h2{font-size:18px;margin:32px 0 12px}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
 label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:4px}
 input,select,button{background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px}
-input[type=number]{width:130px}input.t{width:150px}
+input[type=number]{width:130px}
+.cap{min-width:230px}.cap span{color:var(--live);font-weight:600;font-size:15px}
+input[type=range]{width:230px;padding:0;accent-color:#5EE0D0;background:transparent;border:0}
+td.keep,th.keep{color:var(--live);font-weight:600}input.t{width:150px}
 button{cursor:pointer}button:hover{border-color:var(--live)}
 button.primary{background:var(--live);color:#06231f;border-color:var(--live);font-weight:600}
 .seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
@@ -52,16 +55,16 @@ ul.gaps{color:var(--mu);padding-left:20px}
 <body>
 <div class="wrap">
   <h1>Premium Selling</h1>
-  <p class="sub">Cash-secured puts and covered calls, ranked by how rich the options are, how liquid they are and whether earnings land before expiry.</p>
+  <p class="sub">Cash-secured puts and covered calls that pay the most premium while keeping the chance of being assigned or called away under your cap.</p>
   <div class="stamp" id="stamp">Loading data…</div>
   <div class="cards" id="cards"></div>
   <div class="note"><b>Why the Inverted badge.</b> When near-term implied volatility sits above the 90-day level, option prices have tended to fall over the next 5 days (rank correlation 0.27, t-stat 12 in our own testing, clearing every bar we set). Falling option prices help sellers. That test measured how implied volatility moves, not profit on sold options, so treat the badge as a tailwind, not proof of an edge.</div>
 
   <h2>Screener</h2>
   <div class="controls">
+    <label class="cap">Assignment risk cap <span id="capVal">10%</span><input type="range" id="cap" min="3" max="30" step="1" value="10"></label>
     <label>Strategy<div class="seg" id="segStrat"><button data-v="All" class="on">All</button><button data-v="CSP">Puts (CSP)</button><button data-v="CC">Calls (CC)</button></div></label>
     <label>Min annualized yield %<input type="number" id="minAnn" placeholder="e.g. 25"></label>
-    <label>Max delta<input type="number" id="maxDelta" value="0.30" step="0.01"></label>
     <label>Ticker<input class="t" id="search" placeholder="Search a ticker"></label>
     <label class="chk"><input type="checkbox" id="hideEarn"> Hide earnings before expiry</label>
     <label>View<div class="seg" id="segView"><button data-v="trade" class="on">Trade</button><button data-v="risk">Risk and volatility</button></div></label>
@@ -102,7 +105,7 @@ ul.gaps{color:var(--mu);padding-left:20px}
 <script>
 (function(){
 "use strict";
-var D=null, strat="All", view="trade", sortKey="score", sortAsc=false;
+var D=null, STR=[], strat="All", view="trade", sortKey="ann", sortAsc=false, cap=10;
 var LS="premium_trades_v1";
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function $(i){return document.getElementById(i)}
@@ -113,39 +116,71 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function num(v){v=String(v).trim();if(v==="")return null;var x=parseFloat(v);return isFinite(x)?x:null}
 
 var NM={};
+function decode(d){
+  var out=[];
+  (d.strikes||[]).forEach(function(g){
+    var t=g[0],s=g[1],n=NM[t]||{};var spot=n.spot;
+    g[3].forEach(function(r){
+      var e=d.expiries[g[2][r[0]]],mid=(r[2]+r[3])/2,base=s==="CSP"?r[1]:spot,dte=daysBetween(d,e);
+      var ret=mid/base*100;
+      var be=s==="CSP"?r[1]-mid:spot-mid;
+      out.push({t:t,s:s,expiry:e,dte:dte,strike:r[1],bid:r[2],ask:r[3],mid:mid,delta:r[4],pitm:r[5],src:r[6],oi:r[7],earnBefore:r[8]===1,score:r[9],
+        premium:mid*100,cash:base*100,ret:ret,ann:ret*365/dte,spreadPct:mid>0?(r[3]-r[2])/mid*100:null,
+        keep:(1-r[5])*100,touch:Math.min(1,2*r[5])*100,breakeven:be,beDistPct:(be-spot)/spot*100,upCap:s==="CC"?(r[1]-spot)/spot*100:null});
+    });
+  });
+  return out;
+}
+function daysBetween(d,e){
+  var a=d.asOf.tradeDate||d.asOf.builtISO.slice(0,10);
+  var x=new Date(a+"T00:00:00Z"),y=new Date(e+"T00:00:00Z");
+  return Math.max(1,Math.round((y-x)/86400000));
+}
 function load(){
   fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
     D=d;NM={};d.names.forEach(function(n){NM[n.t]=n});
+    STR=decode(d);
     head();cols();notes();render();renderLog();
   }).catch(function(e){$("stamp").textContent="Data unavailable ("+e.message+"). Try again shortly."});
 }
+function pickBest(){
+  var best={};
+  STR.forEach(function(x){
+    if(x.pitm*100>cap+1e-9)return;
+    if(x.spreadPct==null||x.spreadPct>(D.maxSpread||30)+1e-9)return;
+    var key=x.t+"|"+x.s,b=best[key];
+    if(!b||x.ann>b.ann+1e-9||(Math.abs(x.ann-b.ann)<1e-9&&x.pitm<b.pitm))best[key]=x;
+  });
+  return Object.keys(best).map(function(k){return best[k]});
+}
 function head(){
-  var a=D.asOf;
+  var a=D.asOf,picked=pickBest();
   $("stamp").textContent="Data built "+a.built+(a.quotesCT?" · latest option quote "+a.quotesCT:"")+(a.tradeDate?" · last close "+ds(a.tradeDate):"");
   var inv=D.names.filter(function(n){return n.inverted}).length;
-  var earn={};D.rows.forEach(function(r){if(r.earnBefore)earn[r.t]=1});
-  var c=[[D.stats.populated+" of "+D.stats.requested,"Names with usable quotes",D.stats.withCsp+" put ideas, "+D.stats.withCc+" call ideas"],
+  var earn={};picked.forEach(function(r){if(r.earnBefore)earn[r.t]=1});
+  var np=picked.filter(function(r){return r.s==="CSP"}).length,nc=picked.filter(function(r){return r.s==="CC"}).length;
+  var nm={};picked.forEach(function(r){nm[r.t]=1});
+  var c=[[Object.keys(nm).length+" of "+D.stats.requested,"Names with an idea at a "+cap+"% cap",np+" put ideas, "+nc+" call ideas"],
     [inv,"Term structure inverted","IV30 above IV90"],
-    [Object.keys(earn).length,"Names with earnings before expiry","flagged, not hidden"],
+    [Object.keys(earn).length,"Ideas with earnings before expiry","flagged, not hidden"],
     [a.quotesCT||"unavailable","Latest option quote","built "+a.built]];
   $("cards").innerHTML=c.map(function(x){return'<div class="card"><div class="v">'+esc(x[0])+'</div><div class="l">'+esc(x[1])+'</div><div class="d">'+esc(x[2])+'</div></div>'}).join("");
 }
 var COLS={
- trade:[["t","Ticker"],["type","Type"],["score","Score"],["spot","Spot"],["strike","Strike"],["expiry","Expiry"],["mid","Bid / mid"],["premium","Premium"],["cash","Cash needed"],["ret","Return"],["ann","Annualized"]],
- risk:[["t","Ticker"],["type","Type"],["score","Score"],["delta","Delta"],["breakeven","Breakeven"],["upCap","Upside cap"],["ivRank","IV rank"],["ivRv","IV/RV20"],["term","IV30 / IV90"],["earn","Earnings"],["spreadPct","Spread"],["oi","Open int."]]
+ trade:[["t","Ticker"],["type","Type"],["strike","Strike"],["expiry","Expiry"],["mid","Bid / mid"],["premium","Premium"],["cash","Cash needed"],["ret","Return"],["ann","Annualized"],["keep","Chance you keep it"],["pitm","Chance assigned"]],
+ risk:[["t","Ticker"],["type","Type"],["score","Score"],["touch","Chance it touches strike"],["delta","Delta"],["breakeven","Breakeven"],["upCap","Upside cap"],["ivRank","IV rank"],["ivRv","IV/RV20"],["term","IV30 / IV90"],["earn","Earnings"],["spreadPct","Spread"],["oi","Open int."]]
 };
 function val(r,k){
   var n=NM[r.t]||{};
-  switch(k){case"t":return r.t;case"type":return r.s;case"spot":return n.spot;case"ivRank":return n.ivRank;case"ivRv":return n.ivRv;
-    case"term":return n.iv30!=null&&n.iv90!=null?n.iv30/n.iv90:null;case"earn":return r.earnBefore?1:0;default:return r[k]}
+  switch(k){case"t":return r.t;case"type":return r.s;case"ivRank":return n.ivRank;case"ivRv":return n.ivRv;
+    case"term":return n.iv30!=null&&n.iv90!=null?n.iv30/n.iv90:null;case"earn":return r.earnBefore?1:0;case"touch":return r.touch;case"keep":return r.keep;case"pitm":return r.pitm;default:return r[k]}
 }
 function cell(r,k){
   var n=NM[r.t]||{};
   switch(k){
    case"t":return'<td class="tk">'+esc(r.t)+'</td>';
    case"type":return'<td>'+(r.s==="CSP"?"Put":"Call")+'</td>';
-   case"score":return'<td>'+r.score.toFixed(0)+(r.partial?"*":"")+'</td>';
-   case"spot":return'<td>'+usd(n.spot)+'</td>';
+   case"score":return'<td>'+r.score.toFixed(0)+'</td>';
    case"strike":var dist=r.s==="CSP"?pc((n.spot-r.strike)/n.spot*100)+" below":pc(r.upCap)+" above";return'<td>'+usd(r.strike,r.strike%1?2:0)+' <span class="muted">('+dist+')</span></td>';
    case"expiry":return'<td>'+ds(r.expiry)+' <span class="muted">('+r.dte+'d)</span></td>';
    case"mid":return'<td>'+usd(r.bid)+' / '+usd(r.mid)+'</td>';
@@ -153,7 +188,10 @@ function cell(r,k){
    case"cash":return'<td>'+usd(r.cash,0)+'</td>';
    case"ret":return'<td>'+pc(r.ret,2)+'</td>';
    case"ann":return'<td>'+pc(r.ann,0)+'</td>';
-   case"delta":return'<td>'+r.delta.toFixed(2)+' <span class="muted">(~'+Math.round(r.delta*100)+'% ITM)</span></td>';
+   case"keep":return'<td class="keep">'+Math.round(r.keep)+'%</td>';
+   case"pitm":return'<td>'+(r.pitm*100).toFixed(1)+'%'+(r.src===1?'<span class="muted" title="estimated from delta">*</span>':'')+'</td>';
+   case"touch":return'<td>about '+Math.round(r.touch)+'%</td>';
+   case"delta":return'<td>'+(r.delta!=null?r.delta.toFixed(2):"unavailable")+'</td>';
    case"breakeven":return'<td>'+usd(r.breakeven)+' <span class="muted">('+pc(r.beDistPct)+')</span></td>';
    case"upCap":return'<td>'+(r.s==="CC"?pc(r.upCap):"n/a")+'</td>';
    case"ivRank":return'<td>'+(n.ivRank!=null?n.ivRank.toFixed(0):"unavailable")+'</td>';
@@ -167,11 +205,10 @@ function cell(r,k){
   return"<td></td>";
 }
 function rows(){
-  var ma=num($("minAnn").value),md=num($("maxDelta").value),q=$("search").value.trim().toUpperCase(),he=$("hideEarn").checked;
-  var r=D.rows.filter(function(x){
+  var ma=num($("minAnn").value),q=$("search").value.trim().toUpperCase(),he=$("hideEarn").checked;
+  var r=pickBest().filter(function(x){
     if(strat!=="All"&&x.s!==strat)return false;
     if(ma!=null&&x.ann<ma)return false;
-    if(md!=null&&x.delta>md)return false;
     if(he&&x.earnBefore)return false;
     if(q&&x.t.indexOf(q)<0)return false;
     return true});
@@ -181,33 +218,41 @@ function rows(){
   return r;
 }
 function render(){
+  if(!D)return;
+  $("capVal").textContent=cap+"%";
   var cs=COLS[view];
-  $("tbl").tHead.innerHTML="<tr>"+cs.map(function(c){return'<th data-k="'+c[0]+'" class="'+(c[0]===sortKey?"s"+(sortAsc?" asc":""):"")+'">'+c[1]+"</th>"}).join("")+"</tr>";
-  var r=rows();
-  $("tbl").tBodies[0].innerHTML=r.map(function(x){return"<tr>"+cs.map(function(c){return cell(x,c[0])}).join("")+"</tr>"}).join("");
-  $("count").textContent=r.length+" of "+D.rows.length+" ideas. One suggested trade per name and strategy, about "+D.params.dteTarget+" days out ("+D.params.dteMin+" to "+D.params.dteMax+" DTE) near "+D.params.deltaTarget.toFixed(2)+" delta. Premium uses the mid price, so check the live bid and ask before you sell. A star on a score means an input was unavailable. Click a column heading to sort.";
+  $("tbl").tHead.innerHTML="<tr>"+cs.map(function(c){return'<th data-k="'+c[0]+'" class="'+(c[0]==="keep"?"keep ":"")+(c[0]===sortKey?"s"+(sortAsc?" asc":""):"")+'">'+c[1]+"</th>"}).join("")+"</tr>";
+  var r=rows(),all=pickBest();
+  $("tbl").tBodies[0].innerHTML=r.length?r.map(function(x){return"<tr>"+cs.map(function(c){return cell(x,c[0])}).join("")+"</tr>"}).join(""):'<tr><td colspan="'+cs.length+'" class="muted" style="text-align:left">No strike fits this cap and these filters.</td></tr>';
+  var proxy=r.filter(function(x){return x.src===1}).length;
+  $("count").textContent="Showing "+r.length+" of "+all.length+" ideas (one per name and strategy) whose chance of assignment or being called away is at most "+cap+"%. Each is the highest-yielding strike under that cap, across expiries "+D.params.dteMin+" to "+D.params.dteMax+" days out, with a bid and a spread of at most "+(D.maxSpread||30)+"%. Premium uses the mid price. "+(proxy?proxy+" row"+(proxy===1?"":"s")+" marked * use delta as a stand-in for the chance of assignment. ":"")+"Click a column heading to sort.";
+  head();
 }
 function cols(){
   var w=D.params.weights;
   var items=[
-   ["Score","0 to 100 for how attractive the setup looks to a seller: IV rank "+w.ivRank+" points, IV vs realized "+w.ivRv+", no earnings before expiry "+w.earn+", tight spread "+w.spread+", open interest "+w.oi+", inverted term structure "+w.inv+". It ranks ideas; it is not a forecast."],
-   ["Strike, expiry","The strike closest to 0.25 delta (within 0.20 to 0.30) on an expiry "+D.params.dteMin+" to "+D.params.dteMax+" days out. The bracket shows how far it is from the stock price."],
+   ["Assignment risk cap","Your ceiling on the chance of being assigned (puts) or having shares called away (calls). For each name and strategy, the page picks the strike with the highest annualized yield whose chance is at or below this cap. Lower cap: less premium, fewer assignments. Default 10%."],
+   ["Chance you keep it","The chance the option expires worthless and you keep the premium: 1 minus the chance of finishing in the money. It does not count early assignment, which is uncommon for out-of-the-money options but possible, especially before a dividend."],
+   ["Chance assigned","The chance the stock finishes past your strike at expiry. It is estimated from the contract's own implied volatility (the standard N(d2) formula, with no interest rate or dividend adjustment). Where that volatility is missing, delta is used instead and the value is marked *."],
+   ["Chance it touches strike","A rough guide to the chance the stock reaches your strike at any point before expiry, about twice the chance of finishing in the money. A touch is not an assignment; assignment depends on where the stock is at expiry."],
+   ["Strike, expiry","The strike and expiry chosen by the cap. The bracket shows how far the strike is from the current stock price."],
    ["Bid / mid, premium","Bid is what a buyer pays now; mid is halfway between bid and ask. Premium is the mid times 100 shares, the cash you receive per contract before fees."],
    ["Cash needed","Puts: strike times 100, held as cash in case you are assigned. Calls: the cost of 100 shares at the current price, which you must already own."],
    ["Return, annualized","Premium divided by cash needed, then scaled to a year by days to expiry. Simple annualizing, no compounding, and it assumes the same trade could be repeated."],
-   ["Delta, ITM","Delta is how fast the option's price moves with the stock. Roughly, 0.25 means about a 25% chance of finishing in the money, which is a rough guide only."],
+   ["Score","0 to 100 for how attractive the setup looks to a seller, apart from yield: IV rank "+w.ivRank+" points, IV vs realized "+w.ivRv+", no earnings before expiry "+w.earn+", tight spread "+w.spread+", open interest "+w.oi+", inverted term structure "+w.inv+". It is a secondary check; the list is ranked by annualized yield."],
+   ["Delta","How fast the option's price moves with the stock. It is close to, but not the same as, the chance of finishing in the money."],
    ["Breakeven","Puts: strike minus premium, below which you lose money on the shares. Calls: stock price minus premium. The bracket is the distance from the current price."],
    ["Upside cap","Covered calls only: how far the stock can rise from the current price before the shares are called away at the strike. Beyond that, you give up the gains."],
    ["IV rank","Where today's implied volatility sits in its past-year range, from 0 (lowest) to 100 (highest). High means options are pricey versus their own history."],
    ["IV/RV20","30-day implied volatility divided by the stock's realized volatility over the last 20 trading days. Above 1 means the options price in more movement than the stock has delivered lately."],
    ["IV30 / IV90","Implied volatility 30 days out and 90 days out. Normally the later one is higher. When IV30 is above IV90 the badge reads Inverted."],
-   ["Earnings","Whether the next earnings report falls before expiry. Earnings can gap a stock through your strike, so those ideas are flagged and score lower."],
+   ["Earnings","Whether the next earnings report falls before expiry. Earnings can gap a stock through your strike, so those ideas are flagged."],
    ["Spread, open int.","Spread is the gap between bid and ask as a share of the mid; smaller is easier to trade at a fair price. Open interest is how many contracts already exist at that strike."]];
   $("cols").innerHTML=items.map(function(i){return"<dt>"+esc(i[0])+"</dt><dd>"+esc(i[1])+"</dd>"}).join("");
 }
 function notes(){
   var l=["Prices, volatility, quotes, deltas and earnings dates are collected automatically. The last stock close is "+ds(D.asOf.tradeDate)+"; option quotes are the latest snapshot shown at the top, so confirm the live bid and ask before trading.",
-    "Large, liquid optionable names plus IREN, CIFR, GLXY and BTDR. Quotes with a spread above 30% are skipped because the mid is not reliable."];
+    "Large, liquid optionable names plus IREN, CIFR, GLXY and BTDR. Quotes with a spread above "+(D.maxSpread||30)+"% and strikes with no bid are left out because the mid is not reliable. The probabilities are model estimates, not guarantees."];
   D.gaps.forEach(function(g){l.push(g.t+": "+g.what)});
   $("notes").innerHTML=l.map(function(x){return"<li>"+esc(x)+"</li>"}).join("");
 }
@@ -250,11 +295,12 @@ function addTrade(){
 function validTrade(t){return t&&typeof t.ticker==="string"&&(t.type==="CSP"||t.type==="CC")&&isFinite(t.strike)&&typeof t.expiry==="string"&&isFinite(t.premium)&&isFinite(t.contracts)&&["Open","Closed","Expired","Assigned"].indexOf(t.status)>=0}
 function init(){
   document.querySelectorAll("#segStrat button").forEach(function(b){b.onclick=function(){strat=b.dataset.v;document.querySelectorAll("#segStrat button").forEach(function(x){x.classList.toggle("on",x===b)});render()}});
-  document.querySelectorAll("#segView button").forEach(function(b){b.onclick=function(){view=b.dataset.v;sortKey="score";sortAsc=false;document.querySelectorAll("#segView button").forEach(function(x){x.classList.toggle("on",x===b)});render()}});
-  ["minAnn","maxDelta","search"].forEach(function(i){$(i).oninput=render});$("hideEarn").onchange=render;
-  $("reset").onclick=function(){strat="All";sortKey="score";sortAsc=false;$("minAnn").value="";$("maxDelta").value="0.30";$("search").value="";$("hideEarn").checked=false;
+  document.querySelectorAll("#segView button").forEach(function(b){b.onclick=function(){view=b.dataset.v;sortKey="ann";sortAsc=false;document.querySelectorAll("#segView button").forEach(function(x){x.classList.toggle("on",x===b)});render()}});
+  ["minAnn","search"].forEach(function(i){$(i).oninput=render});$("hideEarn").onchange=render;
+  $("reset").onclick=function(){strat="All";sortKey="ann";cap=10;$("cap").value=10;sortAsc=false;$("minAnn").value="";$("search").value="";$("hideEarn").checked=false;
     document.querySelectorAll("#segStrat button").forEach(function(x){x.classList.toggle("on",x.dataset.v==="All")});render()};
-  $("tbl").tHead.onclick=function(e){var th=e.target.closest("th");if(!th)return;var k=th.dataset.k;if(k===sortKey)sortAsc=!sortAsc;else{sortKey=k;sortAsc=(k==="t"||k==="type"||k==="delta"||k==="spreadPct")}render()};
+  $("cap").oninput=function(){cap=+this.value;render()};
+  $("tbl").tHead.onclick=function(e){var th=e.target.closest("th");if(!th)return;var k=th.dataset.k;if(k===sortKey)sortAsc=!sortAsc;else{sortKey=k;sortAsc=(k==="t"||k==="type"||k==="delta"||k==="spreadPct"||k==="pitm"||k==="touch")}render()};
   $("fAdd").onclick=addTrade;
   $("logTbl").onclick=function(e){var b=e.target.closest("button[data-del]");if(!b)return;var a=mine();a.splice(+b.dataset.del,1);saveMine(a);renderLog()};
   $("logTbl").onchange=function(e){var s=e.target.closest("select.stSel");if(!s)return;var a=mine(),t=a[+s.dataset.i];if(!t)return;
