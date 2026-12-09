@@ -140,6 +140,11 @@ tr.total td { border-bottom: 0; border-top: 1px solid #2A3548; font-weight: 650;
 .sig-notes { font-size: 11px; color: var(--mu); margin-top: 6px; }
 .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: stretch; margin-bottom: var(--gap); }
 .heatcard, .tradecard, .riskcard { margin: 0; }
+/* Risk-guard tables (both views): on phones the shared mobile rule gives every .table-scroll table a
+   min-width of 860px, so this table ran off the right edge. iOS Safari also boosts the font of text in
+   table cells inside a table wider than the screen, which made the Current column render huge.
+   Let this table fit the card, wrap at spaces only, and keep the author's font size. */
+.riskcard table, .riskcard th, .riskcard td { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .heatcard, .tradecard { display: flex; flex-direction: column; min-height: 0; }
 .tradecard { height: 0; min-height: 100%; overflow: hidden; }
 .closed-list { flex: 1; min-height: 0; overflow-y: auto;
@@ -196,6 +201,16 @@ tr.total td { border-bottom: 0; border-top: 1px solid #2A3548; font-weight: 650;
   .empty-panel { min-height: 140px; padding: 20px 14px; }
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
   .table-scroll table { min-width: 860px; }
+  .riskcard .table-scroll { overflow-x: visible; }
+  .riskcard .table-scroll table { min-width: 0; width: 100%; table-layout: fixed; }
+  .riskcard { padding-left: 8px; padding-right: 8px; }
+  .riskcard th, .riskcard td { padding-left: 3px; padding-right: 3px; white-space: normal;
+    overflow-wrap: normal; word-break: normal; vertical-align: top; }
+  .riskcard th:nth-child(1), .riskcard td:nth-child(1) { width: 19%; }
+  .riskcard th:nth-child(2), .riskcard td:nth-child(2) { width: 26%; }
+  .riskcard th:nth-child(3), .riskcard td:nth-child(3) { width: 27%; }
+  .riskcard th:nth-child(4), .riskcard td:nth-child(4) { width: 28%; }
+  .riskcard .pill { padding: 3px 5px; letter-spacing: 0.02em; white-space: normal; text-align: center; }
   .foot { font-size: 12px; line-height: 1.55; }
 }
 @media (max-width: 600px) {
