@@ -112,6 +112,11 @@ td.l,th.l{text-align:left}
 .nh .mu{font-weight:400;letter-spacing:0;text-transform:none}
 .ncard{border:1px solid var(--line);padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
 .ncard.hot{border-color:var(--red)}
+.ntake{border:1px solid var(--line);border-left:3px solid var(--mu);padding:8px 10px;margin:8px 0 2px;font-size:11.5px;line-height:1.6;overflow-wrap:anywhere}
+.ntake.bullish{border-left-color:var(--lime)}.ntake.bearish{border-left-color:var(--red)}.ntake.mixed{border-left-color:var(--amber)}
+.ntake .tp{display:inline-block;padding:0 6px;border:1px solid currentColor;font-size:10.5px;line-height:16px;letter-spacing:.06em;margin-right:7px;vertical-align:1px}
+.ntake .tp.bullish{color:var(--lime)}.ntake .tp.bearish{color:var(--red)}.ntake .tp.mixed{color:var(--amber)}.ntake .tp.unavailable{color:var(--mu)}
+.ntake .tt{color:var(--ink)}
 .nreg{border:1px solid var(--lime);padding:9px 12px;margin:0 0 4px;line-height:1.6;overflow-wrap:anywhere}
 .nreg b{color:var(--lime);font-weight:700}
 .ntbl{width:100%;table-layout:fixed;white-space:normal;font-size:11.5px;border-collapse:collapse}
@@ -569,27 +574,33 @@ load();setInterval(load,300000);
     if(r.unit==="count")return chg?sgn(v/1000,0,"k"):num(v/1000,0)+"k";
     return chg?sgn(v,2):num(v,2);
   }
+  function take(k){
+    var T=N.macro&&N.macro.takeaways&&N.macro.takeaways[k];
+    if(!T||!T.text)return "";
+    var st=["bullish","mixed","bearish"].indexOf(T.stance)>=0?T.stance:"unavailable";
+    return '<div class="ntake '+st+'"><span class="tp '+st+'">'+esc(T.label||st.toUpperCase())+'</span><span class="tt">'+esc(T.text)+'</span></div>';
+  }
   function pctb(p){if(p==null)return "n/a";return p>=90?'<span class="nbadge hi">'+p+'</span>':p<=10?'<span class="nbadge lo">'+p+'</span>':String(p)}
   function tMacro(){
     var M=N.macro||{};if(!M.available)return '<div class="nempty">Macro data unavailable right now.</div>';
     var o='';
     if(M.regime_line)o+='<div class="nreg"><b>Regime</b> '+esc(M.regime_line)+'</div>';
     o+='<div class="nh">Rates &amp; Credit <span class="mu">· FRED · %ile = 1y</span></div><table class="ntbl"><tr><th>Series</th><th>Last</th><th>1m</th><th>3m</th><th>%ile</th></tr>'+
-      (M.rates||[]).map(function(r){return '<tr><td>'+esc(RL[r.id]||r.label)+'<div class="mu" style="font-size:10.5px">'+esc(r.date?dlab(r.date):"")+'</div></td><td>'+rv(r,r.value,0)+'</td><td class="'+cc(r.chg_1m)+'" style="color:inherit">'+rv(r,r.chg_1m,1)+'</td><td>'+rv(r,r.chg_3m,1)+'</td><td>'+pctb(r.pctile_1y)+'</td></tr>'}).join("")+'</table>';
+      (M.rates||[]).map(function(r){return '<tr><td>'+esc(RL[r.id]||r.label)+'<div class="mu" style="font-size:10.5px">'+esc(r.date?dlab(r.date):"")+'</div></td><td>'+rv(r,r.value,0)+'</td><td class="'+cc(r.chg_1m)+'" style="color:inherit">'+rv(r,r.chg_1m,1)+'</td><td>'+rv(r,r.chg_3m,1)+'</td><td>'+pctb(r.pctile_1y)+'</td></tr>'}).join("")+'</table>'+take("rates_credit");
     var Q=M.liquidity||{};
     if(Q.available){
       var base=Q.walcl_busd||0,t=Q.tga_busd||0,rr=Q.rrp_busd||0,nt=Q.net_busd||0,den=base>0?base:(nt+t+rr)||1;
       o+='<div class="nh">Net Fed Liquidity <span class="mu">· '+esc(Q.as_of?dlab(Q.as_of):"")+' · Fed assets &minus; TGA &minus; ON RRP</span></div><div class="ncard"><div class="nbig">$'+num(Q.net_tusd,3)+'T</div>'+
         '<div class="nkv"><div><span>4w chg</span><b class="'+cc(Q.chg_4w_busd)+'">'+sgn(Q.chg_4w_busd,0,"B")+'</b></div><div><span>13w chg</span><b class="'+cc(Q.chg_13w_busd)+'">'+sgn(Q.chg_13w_busd,0,"B")+'</b></div><div><span>Signal</span><b class="'+(Q.chg_4w_busd>0?"pos":"neg")+'">'+(Q.chg_4w_busd>0?"tailwind":"headwind")+'</b></div></div>'+
         '<div class="nbar"><i style="width:'+(100*nt/den).toFixed(1)+'%;background:var(--lime)"></i><i style="width:'+(100*t/den).toFixed(1)+'%;background:var(--amber)"></i><i style="width:'+Math.max(100*rr/den,rr>0?.5:0).toFixed(1)+'%;background:var(--blue)"></i></div>'+
-        '<div class="nleg"><span><i style="background:var(--lime)"></i>Net <b>$'+num(nt,0)+'B</b></span><span><i style="background:var(--amber)"></i>TGA <b>$'+num(t,0)+'B</b></span><span><i style="background:var(--blue)"></i>ON RRP <b>$'+num(rr,1)+'B</b></span><span>Fed assets <b>$'+num(base,0)+'B</b></span></div></div>';
+        '<div class="nleg"><span><i style="background:var(--lime)"></i>Net <b>$'+num(nt,0)+'B</b></span><span><i style="background:var(--amber)"></i>TGA <b>$'+num(t,0)+'B</b></span><span><i style="background:var(--blue)"></i>ON RRP <b>$'+num(rr,1)+'B</b></span><span>Fed assets <b>$'+num(base,0)+'B</b></span></div></div>'+take("liquidity");
     }
     var P=M.positioning||{},ms=P.markets||[];
     if(ms.length){
       o+='<div class="nh">Futures Positioning <span class="mu">· CFTC COT · '+esc(P.report_date?dlab(P.report_date):"")+' · 52w %ile</span></div><table class="ntbl"><tr><th>Contract / group</th><th>Net</th><th>Wk chg</th><th>52w</th></tr>'+
       ms.map(function(mk){return '<tr><td colspan="4" style="text-align:left;padding-top:10px"><b>'+esc(mk.label)+'</b></td></tr>'+mk.groups.map(function(g){
         var bd=g.pctile_52w==null?"n/a":g.pctile_52w>=90?'<span class="nbadge hi">'+g.pctile_52w+' HI</span>':g.pctile_52w<=10?'<span class="nbadge lo">'+g.pctile_52w+' LO</span>':g.pctile_52w;
-        return '<tr class="grp"><td>'+esc(g.label)+'</td><td>'+sgn(g.net,0)+'</td><td class="'+cc(g.wow_change)+'">'+sgn(g.wow_change,0)+'</td><td>'+bd+'</td></tr>'}).join("")}).join("")+'</table><div class="nnote">'+(P.extremes?P.extremes+' group'+(P.extremes>1?'s':'')+' at a 52-week extreme (&ge;90 or &le;10).':'No 52-week extremes this week.')+'</div>';
+        return '<tr class="grp"><td>'+esc(g.label)+'</td><td>'+sgn(g.net,0)+'</td><td class="'+cc(g.wow_change)+'">'+sgn(g.wow_change,0)+'</td><td>'+bd+'</td></tr>'}).join("")}).join("")+'</table><div class="nnote">'+(P.extremes?P.extremes+' group'+(P.extremes>1?'s':'')+' at a 52-week extreme (&ge;90 or &le;10).':'No 52-week extremes this week.')+'</div>'+take("positioning");
     }
     return o;
   }
