@@ -245,7 +245,10 @@ function render(){
   $("chips").innerHTML=S.scen.regimes.map(function(r){return '<button data-r="'+r.key+'" class="'+(r.key===REG?"on":"")+'">'+esc(r.label)+'</button>'}).join("");
   drawBands();drawEquity();
   function scell(k){var r=sc[k];return '<div><div class="mu">'+esc(r.label)+'</div><div class="big '+cls(r.return_pct)+'">'+sg(r.return_pct,2,"%")+'</div><div class="mu">'+usd(r.equity)+'</div></div>'}
-  $("score").innerHTML=scell("mix")+scell("shares_only")+scell("spy");
+  var spPts=ok(sc.mix.return_pct)&&ok(sc.spy.return_pct)?sc.mix.return_pct-sc.spy.return_pct:null;
+  var spUsd=ok(sc.mix.equity)&&ok(sc.spy.equity)?sc.mix.equity-sc.spy.equity:null;
+  var vsCard='<div><div class="mu">vs SPY</div><div class="big '+cls(spPts)+'">'+sg(spPts,2," pts")+'</div><div class="mu">'+(ok(spUsd)?(spUsd>=0?"+":"−")+usd(Math.abs(spUsd)):"—")+' · SPY '+sg(sc.spy.return_pct,2,"%")+'</div></div>';
+  $("score").innerHTML=scell("mix")+scell("shares_only")+vsCard;
   var sa=S.sinceActivation;
   $("since").innerHTML=sa?("Since activation "+esc(sa.date)+": mix "+sg(sa.mix_pct,2,"%")+SEP+"shares-only "+sg(sa.shares_only_pct,2,"%")+SEP+"SPY "+sg(sa.spy_pct,2,"%")):("Activation baseline is pinned at the first mark on "+esc(S.activation)+".");
   var h='<tr><th class="l">Name</th><th>Qty</th><th>Entry</th><th>Mark</th><th>Value</th><th>% eq</th><th>P&amp;L</th><th>P&amp;L %</th><th>Close stop</th><th>Distance</th><th>Last official close</th></tr>';
