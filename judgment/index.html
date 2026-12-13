@@ -153,14 +153,26 @@ td.l,th.l{text-align:left}
 .nev small{display:block;color:var(--mu);font-size:11px}
 .nnote{color:var(--mu);font-size:11px;margin-top:10px;overflow-wrap:anywhere}
 .nempty{color:var(--mu);padding:14px 0}
+.wrow{border:1px solid var(--line);padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
+.wrow.ready{border-color:var(--lime)}
+.wrow .nhead .px{font-size:13px;font-weight:700}
+.wrow .nhead .px small{color:var(--mu);font-weight:400;font-size:11px;margin-left:6px}
+.wrow .wr{margin:6px 0 0;font-size:12px;line-height:1.55}
+.wk{display:block;margin-top:7px;padding:6px 8px;border-left:3px solid var(--dim);font-size:11.5px;line-height:1.5}
+.wk span{display:block;color:var(--mu);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em}
+.wk.go{border-left-color:var(--lime)}.wk.dead{border-left-color:var(--red)}
+.wrm{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;align-items:start}
+.wrm:last-child{border-bottom:0}
+.wrm .d{color:var(--mu)}
+.wrm small{display:block;color:var(--mu);font-size:11px}
 @media (max-width:720px){.nbg{padding:0}.nmodal{max-width:none;height:100dvh;max-height:100dvh;border:0}.nbody{padding:12px 12px 28px}}
-@media (max-width:480px){.topr{width:100%;gap:8px}.topr .hbtns{flex:1 1 100%}.topr #stamp{flex:1 1 100%;order:3}.nkv{grid-template-columns:1fr 1fr 1fr}.nev{grid-template-columns:64px 1fr auto;gap:2px 8px}.nfl{grid-template-columns:50px 50px 1fr;gap:4px 6px}.nmodal .modal-h .esc{display:none}}
+@media (max-width:480px){.topr{width:100%;gap:8px}.topr .hbtns{flex:1 1 100%}.topr #stamp{flex:1 1 100%;order:3}.nkv{grid-template-columns:1fr 1fr 1fr}.nev{grid-template-columns:64px 1fr auto;gap:2px 8px}.nfl{grid-template-columns:50px 50px 1fr;gap:4px 6px}.nmodal .modal-h .esc{display:none}.wrm{grid-template-columns:64px 1fr;gap:2px 8px}}
 @media (max-width:720px){.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}.tog button{padding:6px 10px;font-size:11.5px}.bar{gap:8px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">CONVEX <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><div class="hbtns"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><button class="helpbtn newsbtn" id="newsbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>News</button></div><div class="mu" id="stamp">loading...</div></div></div>
+  <div class="top"><div class="brand">CONVEX <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><div class="hbtns"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><button class="helpbtn newsbtn" id="newsbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>News</button><button class="helpbtn newsbtn off" id="watchbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Watchlist</button></div><div class="mu" id="stamp">loading...</div></div></div>
   <div id="tel"></div>
   <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY <span class="mu" id="eqsub">· since the Dec 9 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
   <div class="bar"><div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
@@ -184,6 +196,15 @@ td.l,th.l{text-align:left}
     </div>
     <div class="ntabs" id="ntabs" role="tablist"><button type="button" role="tab" data-t="macro" class="on">Macro</button><button type="button" role="tab" data-t="filings">Filings</button><button type="button" role="tab" data-t="heads">Headlines</button><button type="button" role="tab" data-t="cats">Catalysts</button></div>
     <div class="nbody" id="nbody" role="tabpanel"><div class="nempty">loading...</div></div>
+  </div>
+</div>
+<div class="modal-bg nbg" id="watch" role="dialog" aria-modal="true" aria-labelledby="watchttl">
+  <div class="modal nmodal">
+    <div class="modal-h">
+      <div class="ttl" id="watchttl">Watchlist <span class="mu">// Next Share Candidates</span><span class="sub" id="watchsub">loading...</span></div>
+      <button class="modal-x" id="watchclose" type="button" aria-label="Close watchlist"><span class="esc">Esc </span>&times;</button>
+    </div>
+    <div class="nbody" id="wbody" role="document"><div class="nempty">loading...</div></div>
   </div>
 </div>
 <div class="modal-bg" id="guide" role="dialog" aria-modal="true" aria-labelledby="guidettl">
@@ -248,7 +269,11 @@ td.l,th.l{text-align:left}
         <p>The <b>News</b> button next to How to Read opens a market brief with four tabs: <b>Macro</b> (credit, real yields, net Fed liquidity and futures positioning; green/red tags mark 52-week extremes), <b>Filings</b> (SEC filings, insider buys vs. scheduled sales and latest revenue / net income growth for each holding), <b>Headlines</b> (public news per holding plus the broad market) and <b>Catalysts</b> (upcoming FOMC, CPI, jobs report and earnings dates). The dot on the <b>News</b> button turns <b style="color:#ff4d5a">red</b> when new information has been added since you last opened it, and goes back to green once you open it. It is informational context only, never a trade signal.</p>
       </div>
       <div class="gsec">
-        <h3>10. Closed Positions, Locked Parameters &amp; Refresh</h3>
+        <h3>10. Watchlist Button</h3>
+        <p>The <b>Watchlist</b> button next to News shows the share names Convex might buy next. <b>On deck</b> lists each candidate with its price, a one-line reason, the <b>buy trigger</b> and the <b>dead level</b>. Names already held are never repeated here, and the LEAPS Gate Monitor stays on the main page. Candidates are chip and AI leaders; the trigger is the standing add rule: the name has to hold up better than SPY on the market&rsquo;s down days, and SPY has to hold a higher low first. The dead level is a daily close one dollar under the name&rsquo;s 5-session low. <b>Recently removed</b> keeps names that left the list in the last 14 days with the reason (bought, closed under the dead level, or taken off). The dot turns <b style="color:#ff4d5a">red</b> only when a name is added or removed, not when prices move. Informational only, never a trade signal.</p>
+      </div>
+      <div class="gsec">
+        <h3>11. Closed Positions, Locked Parameters &amp; Refresh</h3>
         <p><b>Closed Positions</b> logs every realized exit with entry/exit price, realized P&amp;L, and hold duration. <b>Locked Parameters</b> lists the active strategy rules. The dashboard refreshes automatically every <b>30 minutes</b> on weekdays (8:00 AM&ndash;3:30 PM CT) plus immediately after any trade, and your browser polls for new marks every 5 minutes.</p>
       </div>
     </div>
@@ -674,6 +699,75 @@ load();setInterval(load,300000);
   m.addEventListener("click",function(e){if(e.target===m)close()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))close()});
   tabs.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;TAB=t.getAttribute("data-t");paint()});
+  load(true);setInterval(function(){load(true)},600000);
+})();
+
+(function(){
+  var m=$("watch"),b=$("watchbtn"),x=$("watchclose"),body=$("wbody"),sub=$("watchsub");
+  var W=null,LOADED=0,BUSY=false,FAILED=false,SEEN_MEM=null;
+  var SEEN_KEY="convex_watch_seen_hash";
+  function seenHash(){if(SEEN_MEM)return SEEN_MEM;try{return localStorage.getItem(SEEN_KEY)}catch(e){return null}}
+  function markSeen(){
+    if(!W||!W.content_hash)return;
+    SEEN_MEM=W.content_hash;
+    try{localStorage.setItem(SEEN_KEY,W.content_hash)}catch(e){}
+    b.classList.remove("new");b.removeAttribute("data-new");
+  }
+  function unread(){
+    if(!W||!W.content_hash)return;
+    if(m.classList.contains("open")){markSeen();return}
+    var isNew=seenHash()!==W.content_hash;
+    b.classList.toggle("new",isNew);
+    if(isNew)b.setAttribute("data-new","1");else b.removeAttribute("data-new");
+  }
+  function wnum(v,d){return v==null||isNaN(v)?"n/a":(+v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+  function wsg(v,d,suf){if(v==null||isNaN(v))return "n/a";return (v>0?"+":v<0?"\u2212":"")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})+(suf||"")}
+  function wdate(iso){var a=String(iso||"").split("-"),mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return a.length<3?"":mn[+a[1]-1]+" "+(+a[2])}
+  function badge(r){
+    return r.status==="ready"?'<span class="nbadge hi">READY</span>':r.status==="waiting"?'<span class="nbadge am">LEADER &middot; WAITING</span>':'<span class="nbadge">NOT LEADING</span>';
+  }
+  function paint(){
+    if(!W){body.innerHTML=FAILED?'<div class="nempty">Could not load the watchlist. Try again in a minute.</div>':'<div class="nempty">loading...</div>';return}
+    if(W.ok===false){body.innerHTML='<div class="nempty">The watchlist is unavailable right now.</div>';return}
+    var o='<div class="nh">On Deck <span class="mu">&middot; share candidates &middot; held names are not repeated</span></div>';
+    var held=(W.held||[]);
+    if(W.spy)o+='<div class="nreg"><b>Market test</b> SPY closed '+wnum(W.spy.close,2)+'; its recent low is '+wnum(W.spy.low,2)+' ('+esc(wdate(W.spy.low_date))+'). '+(W.spy.higher_low?'A higher low has formed, so the index test is <b>met</b>.':'No higher low yet, so the index test is <b>not met</b>.')+'</div>';
+    if(!(W.on_deck||[]).length)o+='<div class="nempty">No candidates qualify right now.</div>';
+    o+=(W.on_deck||[]).map(function(r){
+      return '<div class="wrow'+(r.status==="ready"?' ready':'')+'"><div class="nhead"><span class="tk">'+esc(r.ticker)+' <span class="mu" style="font-weight:400;font-size:11.5px">'+esc(r.name||"")+'</span></span>'+badge(r)+'</div>'+
+        '<div class="nhead" style="margin-top:3px"><span class="px">$'+wnum(r.price,2)+'<small>'+(r.day_pct!=null?wsg(r.day_pct,2,"% day")+' &middot; ':'')+esc(r.price_label||"")+(r.stale?' &middot; stale':'')+'</small></span></div>'+
+        '<div class="wr">'+esc(r.reason||"")+'</div>'+
+        '<div class="wk'+(r.trigger&&r.trigger.met?' go':'')+'"><span>Buy trigger</span>'+esc(r.trigger?r.trigger.text:"n/a")+'</div>'+
+        '<div class="wk dead"><span>Dead if</span>'+esc(r.invalidation?r.invalidation.text:"n/a")+(r.invalidation&&r.invalidation.set?' <span style="display:inline;text-transform:none;letter-spacing:0">(set '+esc(wdate(r.invalidation.set))+')</span>':'')+'</div>'+
+        (r.listed_because?'<div class="mu" style="font-size:11px;margin-top:6px">'+esc(r.listed_because)+' &middot; on deck since '+esc(wdate(r.added))+'</div>':'')+'</div>';
+    }).join("");
+    o+='<div class="nh">Recently Removed <span class="mu">&middot; last 14 days</span></div>';
+    var rm=W.removed||[];
+    o+=rm.length?rm.map(function(e){return '<div class="wrm"><span class="d">'+esc(wdate(e.removed_date))+'</span><span><b>'+esc(e.ticker)+'</b><small>'+esc(e.reason||"")+'</small></span></div>'}).join(""):'<div class="nempty" style="padding:6px 0">Nothing has been removed in the last 14 days.</div>';
+    var R=W.rules||{};
+    o+='<div class="nnote">'+[R.universe,R.trigger,R.dead,R.gap].filter(Boolean).map(esc).join("<br>")+(held.length?'<br>Already held: '+held.map(esc).join(", ")+'.':'')+'</div>';
+    if((W.notes||[]).length)o+='<div class="nnote">'+W.notes.map(esc).join("<br>")+'</div>';
+    o+='<div class="nnote">Informational only; not a trade signal.</div>';
+    try{body.innerHTML=o}catch(e){body.innerHTML='<div class="nempty">This section could not be shown.</div>'}
+    body.scrollTop=0;
+  }
+  function stamp(){
+    if(!W){sub.textContent=FAILED?"unavailable":"loading...";return}
+    var age=W.generated_iso?(Date.now()-new Date(W.generated_iso).getTime())/3600000:null;
+    sub.textContent=(W.generated_ct?"as of "+W.generated_ct:"")+(W.as_of?" \u00b7 prices from the "+wdate(W.as_of)+" close":"")+(age!=null&&age>3?" \u00b7 stale":"");
+    b.classList.toggle("off",!W||(age!=null&&age>3&&!b.classList.contains("new")));
+  }
+  function load(force){
+    if(BUSY||(!force&&W&&Date.now()-LOADED<300000))return;
+    BUSY=true;
+    fetch("watchlist.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){W=j;LOADED=Date.now();FAILED=false}).catch(function(){FAILED=true}).then(function(){BUSY=false;stamp();unread();if(m.classList.contains("open"))paint()});
+  }
+  function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus();paint();stamp();markSeen();load(false)}
+  function close(){m.classList.remove("open");document.body.style.overflow="";b.focus()}
+  b.addEventListener("click",open);
+  x.addEventListener("click",close);
+  m.addEventListener("click",function(e){if(e.target===m)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))close()});
   load(true);setInterval(function(){load(true)},600000);
 })();
 })();
