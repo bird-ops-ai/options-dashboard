@@ -71,6 +71,7 @@ td.l,th.l{text-align:left}
   <div class="sec"><h2>LEAPS Sleeve <span class="mu">· open long calls / puts</span></h2><div class="tw"><table id="leaps"></table></div></div>
   <div class="sec"><h2>LEAPS Gate Monitor <span class="mu">· latest result per contract</span></h2><div class="tw"><table id="gates"></table></div></div>
   <div class="sec"><h2>Drawdown Breaker</h2><div class="grid3" id="dd"></div><div id="flags" style="margin-top:8px"></div></div>
+  <div class="sec"><h2 id="clsh">Closed Positions</h2><div class="tw" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty" style="display:none">No closed positions yet — realized trades appear here automatically.</div></div>
   <div class="sec"><h2>Locked Parameters</h2><div class="strip" id="params"></div></div>
   <div class="foot" id="foot"></div>
 </div>
@@ -257,6 +258,23 @@ function render(){
     '<div><div class="mu">\u221212% \u00B7 freeze new LEAPS</div><div class="big" style="color:'+(b.freeze?RED:INK)+'">'+usd(b.freeze_level)+'</div><div class="mu">'+usd(c.equity-b.freeze_level)+' of room</div></div>'+
     '<div><div class="mu">\u221220% \u00B7 close all LEAPS calls</div><div class="big" style="color:'+(b.close_calls?RED:INK)+'">'+usd(b.close_calls_level)+'</div><div class="mu">'+usd(c.equity-b.close_calls_level)+' of room</div></div>';
   $("flags").innerHTML=S.flags.length?S.flags.map(function(f){return '<div class="flag"><span class="tag '+(f.level==="STOP"?"fail":f.level==="ACTION"?"pending":"")+'">'+esc(f.level)+'</span> '+esc(f.msg)+'</div>'}).join(""):'<div class="flag mu"><span class="lime">\u25CF</span> No stop, roll, trim or breaker flags.</div>';
+  (function(){
+    var C=D.closed||[],h2=$("clsh"),tw=$("clswrap"),em=$("clsempty");
+    if(!C.length){h2.textContent="Closed Positions";tw.style.display="none";em.style.display="";return}
+    tw.style.display="";em.style.display="none";
+    var tot=0,fin={},order=[];
+    C.forEach(function(r){tot+=r.pnl||0;if(!fin[r.id]){fin[r.id]={pnl:0,done:false};order.push(r.id)}fin[r.id].pnl+=r.pnl||0;if(!r.partial)fin[r.id].done=true});
+    var doneIds=order.filter(function(id){return fin[id].done}),wins=doneIds.filter(function(id){return fin[id].pnl>0}).length;
+    h2.innerHTML='Closed Positions <span class="mu">\u00B7 '+C.length+' close'+(C.length===1?"":"s")+' \u00B7 '+doneIds.length+' fully closed'+
+      (doneIds.length?' \u00B7 win rate '+(100*wins/doneIds.length).toFixed(0)+'% ('+wins+'/'+doneIds.length+')':'')+
+      ' \u00B7 realized <span class="'+cls(tot)+'">'+sg(tot,2)+'</span></span>';
+    function sleeve(r){if(r.kind==="option"||r.sleeve==="leaps"){var pt=r.optType||(/\bput\b/i.test(r.label||"")?"put":"call");return (r.sleeve==="leaps"?"LEAPS ":"")+(pt==="put"?"Put":"Call")}return "Core Shares"}
+    function holdTxt(sec){sec=Math.max(0,Math.round(sec||0));var d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600);return d?d+"d "+h+"h":(h?h+"h "+Math.floor(sec%3600/60)+"m":Math.floor(sec/60)+"m")}
+    var h='<tr><th class="l">Symbol / Instrument</th><th class="l">Sleeve</th><th>Qty</th><th>Entry \u2192 Exit</th><th>Realized P&amp;L</th><th>P&amp;L %</th><th>Hold</th><th>Closed</th></tr>';
+    $("cls").innerHTML=h+C.map(function(r){
+      var q=(+r.qty),qs=(q%1===0?q.toFixed(0):q.toFixed(3));
+      return '<tr><td>'+esc(r.desc)+(r.partial?' <span class="mu">partial</span>':'')+'</td><td class="l">'+sleeve(r)+'</td><td>'+qs+'</td><td>'+(+r.entry).toFixed(2)+' \u2192 '+(+r.exit).toFixed(2)+'</td><td class="'+cls(r.pnl)+'">'+sg(r.pnl,2)+'</td><td class="'+cls(r.pnlPct)+'">'+sg(r.pnlPct,2,"%")+'</td><td>'+holdTxt(r.holdSeconds)+'</td><td>'+esc(dtime(r.closed))+'</td></tr>'}).join("");
+  })();
   $("params").innerHTML=S.params.map(function(p){return '<div><span>'+esc(p[0])+'</span>'+esc(p[1])+'</div>'}).join("");
   $("foot").textContent="Fills at the quoted bid or ask; marks at the quote mid. LEAPS positions may be fractional contracts for sizing; the whole-contract cost is shown beside each one. The shares-only twin replays the same share trades without any LEAPS. Scenario payoffs are a model, not a forecast. Stops are tested on the official regular-session close. Compliance exclusions apply.";
 }
