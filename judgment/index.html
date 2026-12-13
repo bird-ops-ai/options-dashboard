@@ -89,12 +89,71 @@ td.l,th.l{text-align:left}
 .gsec ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:12.5px}
 .gsec li{margin:3px 0}
 .gsec b{color:var(--ink)}
+.hbtns{display:flex;align-items:center;gap:8px}
+.newsbtn .nd{display:inline-block;width:6px;height:6px;background:var(--lime);margin:0 6px 1px 0;vertical-align:middle}
+.newsbtn.off .nd{background:var(--mu)}
+.nbg{padding:18px}
+.nmodal{max-width:860px;height:92vh;max-height:92vh}
+.nmodal .modal-h{padding:12px 14px}
+.nmodal .modal-h .ttl{min-width:0}
+.nmodal .modal-h .sub{display:block;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mu)}
+.ntabs{display:flex;border-bottom:1px solid var(--line);flex:0 0 auto;background:#000}
+.ntabs button{flex:1 1 0;min-width:0;background:#000;color:var(--mu);border:0;border-right:1px solid var(--line);font:inherit;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:9px 2px;cursor:pointer;white-space:nowrap}
+.ntabs button:last-child{border-right:0}
+.ntabs button.on{color:#000;background:var(--ink)}
+.ntabs button:focus-visible{outline:1px solid var(--lime);outline-offset:-2px}
+.ntabs .c{color:inherit;opacity:.65;margin-left:3px}
+.nbody{padding:14px 14px 28px;overflow-y:auto;overflow-x:hidden;flex:1 1 auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.nbody *{min-width:0}
+.nh{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 8px}
+.nh:first-child{margin-top:0}
+.nh .mu{font-weight:400;letter-spacing:0;text-transform:none}
+.ncard{border:1px solid var(--line);padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
+.ncard.hot{border-color:var(--red)}
+.nreg{border:1px solid var(--lime);padding:9px 12px;margin:0 0 4px;line-height:1.6;overflow-wrap:anywhere}
+.nreg b{color:var(--lime);font-weight:700}
+.ntbl{width:100%;table-layout:fixed;white-space:normal;font-size:11.5px;border-collapse:collapse}
+.ntbl th,.ntbl td{padding:6px 4px;overflow-wrap:anywhere;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.ntbl th:first-child,.ntbl td:first-child{text-align:left;width:34%}
+.ntbl th{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.ntbl .grp td:first-child{color:var(--mu)}
+.nbadge{display:inline-block;padding:0 5px;border:1px solid currentColor;font-size:10.5px;line-height:16px;white-space:nowrap}
+.nbadge.hi{color:var(--lime)}.nbadge.lo{color:var(--red)}.nbadge.am{color:var(--amber)}
+.nbig{font-size:20px;font-weight:700;line-height:1.3}
+.nbar{display:flex;height:10px;border:1px solid var(--dim);margin:8px 0 6px}
+.nbar i{display:block;height:100%}
+.nleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--mu)}
+.nleg b{color:var(--ink);font-weight:400}
+.nleg i{display:inline-block;width:8px;height:8px;margin-right:5px}
+.nkv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin:8px 0}
+.nkv>div{padding:7px 8px;border-right:1px solid var(--line);font-size:11.5px;overflow-wrap:anywhere}
+.nkv>div:last-child{border-right:0}
+.nkv span{display:block;color:var(--mu);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em}
+.nhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.nhead .tk{font-size:14px;font-weight:700;letter-spacing:.04em}
+.nfl{display:grid;grid-template-columns:62px 52px 1fr;gap:6px 8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11.5px;align-items:start}
+.nfl:last-child{border-bottom:0}
+.nfl a,.nhl a,.nev a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:2px}
+.nfl a:hover,.nhl a:hover,.nfl a:focus-visible,.nhl a:focus-visible{color:var(--lime);text-decoration-color:var(--lime);outline:none}
+.nfl .f{color:var(--mu);white-space:nowrap}
+.nhl{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.nhl:last-child{border-bottom:0}
+.nhl .m{display:block;color:var(--mu);font-size:11px;margin-top:2px}
+.nev{display:grid;grid-template-columns:78px 1fr auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;align-items:start}
+.nev:last-child{border-bottom:0}
+.nev .d{color:var(--mu)}
+.nev .cd{white-space:nowrap;text-align:right}
+.nev small{display:block;color:var(--mu);font-size:11px}
+.nnote{color:var(--mu);font-size:11px;margin-top:10px;overflow-wrap:anywhere}
+.nempty{color:var(--mu);padding:14px 0}
+@media (max-width:720px){.nbg{padding:0}.nmodal{max-width:none;height:100dvh;max-height:100dvh;border:0}.nbody{padding:12px 12px 28px}}
+@media (max-width:480px){.topr{width:100%;gap:8px}.topr .hbtns{flex:1 1 100%}.topr #stamp{flex:1 1 100%;order:3}.nkv{grid-template-columns:1fr 1fr 1fr}.nev{grid-template-columns:64px 1fr auto;gap:2px 8px}.nfl{grid-template-columns:50px 50px 1fr;gap:4px 6px}.nmodal .modal-h .esc{display:none}}
 @media (max-width:720px){.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}.tog button{padding:6px 10px;font-size:11.5px}.bar{gap:8px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">CONVEX <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><div class="mu" id="stamp">loading...</div></div></div>
+  <div class="top"><div class="brand">CONVEX <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><div class="hbtns"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><button class="helpbtn newsbtn" id="newsbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>News</button></div><div class="mu" id="stamp">loading...</div></div></div>
   <div id="tel"></div>
   <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY <span class="mu" id="eqsub">· since the Dec 9 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
   <div class="bar"><div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
@@ -109,6 +168,16 @@ td.l,th.l{text-align:left}
   <div class="sec"><h2 id="clsh">Closed Positions</h2><div class="tw" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty" style="display:none">No closed positions yet — realized trades appear here automatically.</div></div>
   <div class="sec"><h2>Locked Parameters</h2><div class="strip" id="params"></div></div>
   <div class="foot" id="foot"></div>
+</div>
+<div class="modal-bg nbg" id="news" role="dialog" aria-modal="true" aria-labelledby="newsttl">
+  <div class="modal nmodal">
+    <div class="modal-h">
+      <div class="ttl" id="newsttl">News <span class="mu">// Convex Brief</span><span class="sub" id="newssub">loading...</span></div>
+      <button class="modal-x" id="newsclose" type="button" aria-label="Close news"><span class="esc">Esc </span>&times;</button>
+    </div>
+    <div class="ntabs" id="ntabs" role="tablist"><button type="button" role="tab" data-t="macro" class="on">Macro</button><button type="button" role="tab" data-t="filings">Filings</button><button type="button" role="tab" data-t="heads">Headlines</button><button type="button" role="tab" data-t="cats">Catalysts</button></div>
+    <div class="nbody" id="nbody" role="tabpanel"><div class="nempty">loading...</div></div>
+  </div>
 </div>
 <div class="modal-bg" id="guide" role="dialog" aria-modal="true" aria-labelledby="guidettl">
   <div class="modal">
@@ -168,7 +237,11 @@ td.l,th.l{text-align:left}
         <p>Automatic portfolio-level guardrails measured from the account high-water mark: <b>&minus;12%</b> freezes all new LEAPS entries; <b>&minus;20%</b> closes all open LEAPS calls and raises an alert. Any active stop, roll, trim, or breaker flags appear directly below the cards.</p>
       </div>
       <div class="gsec">
-        <h3>9. Closed Positions, Locked Parameters &amp; Refresh</h3>
+        <h3>9. News Button</h3>
+        <p>The <b>News</b> button next to How to Read opens a market brief with four tabs: <b>Macro</b> (credit, real yields, net Fed liquidity and futures positioning; green/red tags mark 52-week extremes), <b>Filings</b> (SEC filings, insider buys vs. scheduled sales and latest revenue / net income growth for each holding), <b>Headlines</b> (public news per holding plus the broad market) and <b>Catalysts</b> (upcoming FOMC, CPI, jobs report and earnings dates). It is informational context only, never a trade signal.</p>
+      </div>
+      <div class="gsec">
+        <h3>10. Closed Positions, Locked Parameters &amp; Refresh</h3>
         <p><b>Closed Positions</b> logs every realized exit with entry/exit price, realized P&amp;L, and hold duration. <b>Locked Parameters</b> lists the active strategy rules. The dashboard refreshes automatically every <b>30 minutes</b> on weekdays (8:00 AM&ndash;3:30 PM CT) plus immediately after any trade, and your browser polls for new marks every 5 minutes.</p>
       </div>
     </div>
@@ -458,6 +531,123 @@ function load(){fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(functio
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&g.classList.contains("open"))close()});
 })();
 load();setInterval(load,300000);
+(function(){
+  var m=$("news"),b=$("newsbtn"),x=$("newsclose"),body=$("nbody"),tabs=$("ntabs"),sub=$("newssub");
+  var N=null,TAB="macro",LOADED=0,BUSY=false,FAILED=false;
+  function chiDay(){var p=chiParts(Date.now());return Date.UTC(p.y,p.mo-1,p.d)}
+  function dayDiff(iso){var a=iso.split("-");return Math.round((Date.UTC(+a[0],+a[1]-1,+a[2])-chiDay())/86400000)}
+  function dlab(iso){var a=iso.split("-"),mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return mn[+a[1]-1]+" "+(+a[2])}
+  function dlabY(iso){var a=iso.split("-");return dlab(iso)+", "+a[0]}
+  function su(u){return /^https?:\/\//i.test(u||"")?u:null}
+  function lnk(u,t){var s=su(u);return s?'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>':t}
+  function num(v,d){return v==null||isNaN(v)?"n/a":(+v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+  function sgn(v,d,suf){if(v==null||isNaN(v))return "n/a";return (v>0?"+":v<0?"\u2212":"")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})+(suf||"")}
+  function cc(v){return v==null||v===0?"":v>0?"pos":"neg"}
+  function money(v){if(v==null)return "n/a";var a=Math.abs(v),s=v<0?"\u2212":"";if(a>=1e9)return s+"$"+(a/1e9).toFixed(2)+"B";if(a>=1e6)return s+"$"+(a/1e6).toFixed(1)+"M";if(a>=1e3)return s+"$"+(a/1e3).toFixed(0)+"K";return s+"$"+a.toFixed(0)}
+  function shares(v){var a=Math.abs(v||0);return a>=1e6?(a/1e6).toFixed(2)+"M":a>=1e3?(a/1e3).toFixed(1)+"K":String(Math.round(a))}
+  var RL={BAMLH0A0HYM2:"HY credit spread",DFII10:"10Y real yield",DGS10:"10Y nominal",T10Y2Y:"10Y\u20132Y curve",ICSA:"Jobless claims",STLFSI4:"StL stress idx"};
+  function rv(r,v,chg){
+    if(v==null)return "n/a";
+    if(r.unit==="pct")return chg?sgn(v*100,0,"bp"):num(v,2)+"%";
+    if(r.unit==="count")return chg?sgn(v/1000,0,"k"):num(v/1000,0)+"k";
+    return chg?sgn(v,2):num(v,2);
+  }
+  function pctb(p){if(p==null)return "n/a";return p>=90?'<span class="nbadge hi">'+p+'</span>':p<=10?'<span class="nbadge lo">'+p+'</span>':String(p)}
+  function tMacro(){
+    var M=N.macro||{};if(!M.available)return '<div class="nempty">Macro data unavailable right now.</div>';
+    var o='';
+    if(M.regime_line)o+='<div class="nreg"><b>Regime</b> '+esc(M.regime_line)+'</div>';
+    o+='<div class="nh">Rates &amp; Credit <span class="mu">· FRED · %ile = 1y</span></div><table class="ntbl"><tr><th>Series</th><th>Last</th><th>1m</th><th>3m</th><th>%ile</th></tr>'+
+      (M.rates||[]).map(function(r){return '<tr><td>'+esc(RL[r.id]||r.label)+'<div class="mu" style="font-size:10.5px">'+esc(r.date?dlab(r.date):"")+'</div></td><td>'+rv(r,r.value,0)+'</td><td class="'+cc(r.chg_1m)+'" style="color:inherit">'+rv(r,r.chg_1m,1)+'</td><td>'+rv(r,r.chg_3m,1)+'</td><td>'+pctb(r.pctile_1y)+'</td></tr>'}).join("")+'</table>';
+    var Q=M.liquidity||{};
+    if(Q.available){
+      var base=Q.walcl_busd||0,t=Q.tga_busd||0,rr=Q.rrp_busd||0,nt=Q.net_busd||0,den=base>0?base:(nt+t+rr)||1;
+      o+='<div class="nh">Net Fed Liquidity <span class="mu">· '+esc(Q.as_of?dlab(Q.as_of):"")+' · Fed assets &minus; TGA &minus; ON RRP</span></div><div class="ncard"><div class="nbig">$'+num(Q.net_tusd,3)+'T</div>'+
+        '<div class="nkv"><div><span>4w chg</span><b class="'+cc(Q.chg_4w_busd)+'">'+sgn(Q.chg_4w_busd,0,"B")+'</b></div><div><span>13w chg</span><b class="'+cc(Q.chg_13w_busd)+'">'+sgn(Q.chg_13w_busd,0,"B")+'</b></div><div><span>Signal</span><b class="'+(Q.chg_4w_busd>0?"pos":"neg")+'">'+(Q.chg_4w_busd>0?"tailwind":"headwind")+'</b></div></div>'+
+        '<div class="nbar"><i style="width:'+(100*nt/den).toFixed(1)+'%;background:var(--lime)"></i><i style="width:'+(100*t/den).toFixed(1)+'%;background:var(--amber)"></i><i style="width:'+Math.max(100*rr/den,rr>0?.5:0).toFixed(1)+'%;background:var(--blue)"></i></div>'+
+        '<div class="nleg"><span><i style="background:var(--lime)"></i>Net <b>$'+num(nt,0)+'B</b></span><span><i style="background:var(--amber)"></i>TGA <b>$'+num(t,0)+'B</b></span><span><i style="background:var(--blue)"></i>ON RRP <b>$'+num(rr,1)+'B</b></span><span>Fed assets <b>$'+num(base,0)+'B</b></span></div></div>';
+    }
+    var P=M.positioning||{},ms=P.markets||[];
+    if(ms.length){
+      o+='<div class="nh">Futures Positioning <span class="mu">· CFTC COT · '+esc(P.report_date?dlab(P.report_date):"")+' · 52w %ile</span></div><table class="ntbl"><tr><th>Contract / group</th><th>Net</th><th>Wk chg</th><th>52w</th></tr>'+
+      ms.map(function(mk){return '<tr><td colspan="4" style="text-align:left;padding-top:10px"><b>'+esc(mk.label)+'</b></td></tr>'+mk.groups.map(function(g){
+        var bd=g.pctile_52w==null?"n/a":g.pctile_52w>=90?'<span class="nbadge hi">'+g.pctile_52w+' HI</span>':g.pctile_52w<=10?'<span class="nbadge lo">'+g.pctile_52w+' LO</span>':g.pctile_52w;
+        return '<tr class="grp"><td>'+esc(g.label)+'</td><td>'+sgn(g.net,0)+'</td><td class="'+cc(g.wow_change)+'">'+sgn(g.wow_change,0)+'</td><td>'+bd+'</td></tr>'}).join("")}).join("")+'</table><div class="nnote">'+(P.extremes?P.extremes+' group'+(P.extremes>1?'s':'')+' at a 52-week extreme (&ge;90 or &le;10).':'No 52-week extremes this week.')+'</div>';
+    }
+    return o;
+  }
+  function tFilings(){
+    var F=N.filings||{},hs=F.holdings||[];if(!hs.length)return '<div class="nempty">No open holdings.</div>';
+    return hs.map(function(h){
+      if(h.kind!=="stock")return '<div class="ncard"><div class="nhead"><span class="tk">'+esc(h.ticker)+'</span><span class="nbadge">'+(h.kind==="etf"?"ETF":"N/A")+'</span></div><div class="mu" style="margin-top:4px">'+esc(h.note||"No SEC filing data")+'</div></div>';
+      var f4=h.form4||{},fin=h.financials||{};
+      var o='<div class="ncard'+(h.dilution_flag?' hot':'')+'"><div class="nhead"><span class="tk">'+esc(h.ticker)+' <span class="mu" style="font-weight:400;font-size:11.5px">'+esc(h.company||"")+'</span></span>'+(h.dilution_flag?'<span class="nbadge lo">DILUTION / SHELF</span>':'<span class="nbadge hi">NO DILUTION FLAGS</span>')+'</div>';
+      var fl=[];["revenue","net_income"].forEach(function(k){var v=fin[k];if(v)fl.push('<div><span>'+esc(v.label)+(v.fp?' '+esc(v.fp):'')+'</span><b>'+money(v.value)+'</b> <b class="'+cc(v.yoy_pct)+'">'+sgn(v.yoy_pct,1,"% YoY")+'</b></div>')});
+      if(fl.length)o+='<div class="nkv" style="grid-template-columns:repeat('+fl.length+',1fr)">'+fl.join("")+'</div>';
+      if(f4.available){
+        o+='<div class="nh" style="margin:10px 0 4px">Insider Form 4 <span class="mu">· last '+(h.days||90)+'d · '+(f4.filings||0)+' filings</span></div><div class="nkv">'+
+          '<div><span>Open-mkt buys</span><b class="'+(f4.buys.count?'pos':'')+'">'+f4.buys.count+'</b> <span style="display:inline">'+(f4.buys.count?money(f4.buys.value):"")+'</span></div>'+
+          '<div><span>Discretionary sells</span><b class="'+(f4.sells_discretionary.count?'neg':'')+'">'+f4.sells_discretionary.count+'</b> <span style="display:inline">'+(f4.sells_discretionary.count?money(f4.sells_discretionary.value):"")+'</span></div>'+
+          '<div><span>10b5-1 plan sells</span><b>'+f4.sells_10b5_1.count+'</b> <span style="display:inline">'+(f4.sells_10b5_1.count?money(f4.sells_10b5_1.value):"")+'</span></div></div>'+
+          (f4.cluster_buy?'<div class="pos">Cluster buying: 2+ insiders bought on the open market.</div>':'');
+      }
+      if((h.dilution||[]).length)o+='<div class="nh" style="margin:10px 0 4px;color:var(--red)">Dilution / shelf filings</div>'+h.dilution.map(function(d){return '<div class="nfl"><span class="mu">'+esc(dlab(d.date))+'</span><span class="f">'+esc(d.form)+'</span><span>'+lnk(d.url,esc(d.desc)+" \u2197")+'</span></div>'}).join("");
+      o+='<div class="nh" style="margin:10px 0 4px">Recent filings <span class="mu">· SEC EDGAR</span></div>'+((h.filings||[]).length?h.filings.map(function(f){return '<div class="nfl"><span class="mu">'+esc(dlab(f.date))+'</span><span class="f">'+esc(f.form)+'</span><span>'+lnk(f.url,esc(f.desc)+" \u2197")+'</span></div>'}).join(""):'<div class="mu">None in the window.</div>');
+      return o+'</div>';
+    }).join("");
+  }
+  function tHeads(){
+    var H=N.headlines||{},gs=(H.groups||[]);
+    if(!gs.some(function(g){return g.items&&g.items.length}))return '<div class="nempty">No headlines available right now.</div>';
+    return gs.map(function(g){
+      if(!g.items||!g.items.length)return '<div class="nh">'+esc(g.label)+' <span class="mu">· no fresh headlines</span></div>';
+      return '<div class="nh">'+esc(g.label)+'</div>'+g.items.map(function(i){return '<div class="nhl">'+lnk(i.url,esc(i.title))+'<span class="m">'+esc(i.source||"")+(i.source?" \u00b7 ":"")+esc(i.published_ct)+'</span></div>'}).join("");
+    }).join("")+'<div class="nnote">Public headlines via Google News RSS; informational only.</div>';
+  }
+  function tCats(){
+    var C=N.catalysts||{},ev=(C.events||[]).filter(function(e){return dayDiff(e.date)>=0});
+    var o='';
+    if(!ev.length)o+='<div class="nempty">No scheduled catalysts found in the window.</div>';
+    else o+=ev.map(function(e){var d=dayDiff(e.date),cd=d===0?"today":d===1?"tomorrow":"in "+d+"d";
+      var tag=e.kind==="EARN"?'<span class="nbadge am">EARN</span> ':e.kind==="FOMC"?'<span class="nbadge hi">FOMC</span> ':'<span class="nbadge">'+esc(e.kind)+'</span> ';
+      return '<div class="nev"><span class="d">'+esc(dlab(e.date))+'</span><span>'+tag+esc(e.label)+'<small>'+esc(e.detail||"")+(e.time?" \u00b7 "+esc(e.time):"")+' \u00b7 '+esc(e.source||"")+'</small></span><span class="cd '+(d<=3?"amber":"mu")+'">'+cd+'</span></div>'}).join("");
+    if((C.notes||[]).length)o+='<div class="nnote">'+C.notes.map(esc).join("<br>")+'</div>';
+    return o;
+  }
+  function counts(){
+    var t=N&&N.catalysts&&N.catalysts.events?N.catalysts.events.filter(function(e){return dayDiff(e.date)>=0}).length:0;
+    var h=N&&N.headlines&&N.headlines.groups?N.headlines.groups.reduce(function(a,g){return a+(g.items||[]).length},0):0;
+    var f=N&&N.filings&&N.filings.holdings?N.filings.holdings.length:0;
+    var map={filings:f,heads:h,cats:t};
+    [].forEach.call(tabs.children,function(bn){var k=bn.getAttribute("data-t"),c=bn.querySelector(".c");if(map[k]==null)return;if(!c){c=document.createElement("span");c.className="c";bn.appendChild(c)}c.textContent=map[k]});
+  }
+  function paint(){
+    [].forEach.call(tabs.children,function(bn){var on=bn.getAttribute("data-t")===TAB;bn.className=on?"on":"";bn.setAttribute("aria-selected",on?"true":"false")});
+    if(!N){body.innerHTML=FAILED?'<div class="nempty">Could not load the news brief. Try again in a minute.</div>':'<div class="nempty">loading...</div>';return}
+    var f={macro:tMacro,filings:tFilings,heads:tHeads,cats:tCats}[TAB];
+    try{body.innerHTML=f()}catch(e){body.innerHTML='<div class="nempty">This section could not be shown.</div>'}
+    body.scrollTop=0;
+  }
+  function stamp(){
+    if(!N){sub.textContent=FAILED?"unavailable":"loading...";return}
+    var age=N.generated_iso?(Date.now()-new Date(N.generated_iso).getTime())/3600000:null;
+    sub.textContent=(N.generated_ct?"as of "+N.generated_ct:"")+(age!=null&&age>3?" \u00b7 stale":"");
+    b.classList.toggle("off",age!=null&&age>3);
+  }
+  function load(force){
+    if(BUSY||(!force&&N&&Date.now()-LOADED<300000))return;
+    BUSY=true;
+    fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){N=j;LOADED=Date.now();FAILED=false}).catch(function(){FAILED=true}).then(function(){BUSY=false;stamp();counts();if(m.classList.contains("open"))paint()});
+  }
+  function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus();paint();stamp();load(false)}
+  function close(){m.classList.remove("open");document.body.style.overflow="";b.focus()}
+  b.addEventListener("click",open);
+  x.addEventListener("click",close);
+  m.addEventListener("click",function(e){if(e.target===m)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))close()});
+  tabs.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;TAB=t.getAttribute("data-t");paint()});
+  load(true);setInterval(function(){load(true)},600000);
+})();
 })();
 </script>
 </body>
