@@ -82,7 +82,7 @@ td.l,th.l{text-align:left}
 .gsec ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:12.5px}
 .gsec li{margin:3px 0}
 .gsec b{color:var(--ink)}
-@media (max-width:720px){.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:720px){.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}.tog button{padding:6px 10px;font-size:11.5px}.bar{gap:8px}}
 </style>
 </head>
 <body>
@@ -212,16 +212,34 @@ function dtime(iso){var d=new Date(iso);return isNaN(d)?"":FMT.format(d)}
 function tel(head,tail){return '<div class="tel"><div class="h"><span class="dot">\u25CF</span> '+head+'</div><div class="t"><span class="mu">\u2514</span> '+tail+'</div></div>'}
 var SEP=' <span class="mu">\u00B7</span> ';
 
+function wrapReadout(str,maxCh){
+  var parts=String(str||"").split(" \u00B7 "),lines=[],cur="";
+  parts.forEach(function(p){
+    if(!cur){cur=p}
+    else if((cur+" \u00B7 "+p).length<=maxCh){cur+=" \u00B7 "+p}
+    else{lines.push(cur);cur=p}
+  });
+  if(cur)lines.push(cur);
+  return lines;
+}
+function clampTextX(cx,text,cw,pad,W){
+  var hw=(String(text).length*cw)/2;
+  if(cx+hw>W-pad)return {x:W-pad,a:"end"};
+  if(cx-hw<pad)return {x:pad,a:"start"};
+  return {x:cx,a:"middle"};
+}
 function bandsSVG(bands,W){
   var pad=6,pitch=8,bh=6,narrow=W<640,y=0,o=[];
+  var maxCh=Math.max(26,Math.floor((W-pad*2)/6.8));
   bands.forEach(function(b){
     var n=b.vals.length,slot=(W-pad*2)/Math.max(n,1),bw=Math.min(slot*0.62,56);
-    var hh=narrow?52:26,y0=y+hh+18+b.up*pitch,pb=y0+b.dn*pitch+(b.dn>0?18:0);
+    var rlines=narrow?wrapReadout(b.readout,maxCh):[b.readout];
+    var hh=narrow?(34+rlines.length*15):26,y0=y+hh+18+b.up*pitch,pb=y0+b.dn*pitch+(b.dn>0?18:0);
     o.push('<rect x="'+pad+'" y="'+(y+2)+'" width="10" height="10" fill="'+b.color+'"/>');
     if(narrow){
       o.push('<text x="'+(pad+18)+'" y="'+(y+11)+'" font-size="13" font-weight="700" fill="'+INK+'">'+esc(b.title)+'</text>');
-      o.push('<text x="'+pad+'" y="'+(y+30)+'" font-size="11" fill="'+MU+'">'+esc(b.sub)+'</text>');
-      o.push('<text x="'+pad+'" y="'+(y+45)+'" font-size="11" fill="'+INK+'">'+esc(b.readout)+'</text>');
+      o.push('<text x="'+pad+'" y="'+(y+28)+'" font-size="11" fill="'+MU+'">'+esc(b.sub)+'</text>');
+      rlines.forEach(function(ln,li){o.push('<text x="'+pad+'" y="'+(y+43+li*15)+'" font-size="11" fill="'+INK+'">'+esc(ln)+'</text>')});
     }else{
       o.push('<text x="'+(pad+18)+'" y="'+(y+11)+'" font-size="13"><tspan fill="'+INK+'" font-weight="700">'+esc(b.title)+'</tspan><tspan fill="'+MU+'"> \u00B7 '+esc(b.sub)+'</tspan></text>');
       o.push('<text x="'+(W-pad)+'" y="'+(y+11)+'" font-size="11" fill="'+INK+'" text-anchor="end">'+esc(b.readout)+'</text>');
@@ -236,8 +254,8 @@ function bandsSVG(bands,W){
         o.push('<rect x="'+x.toFixed(1)+'" y="'+ry+'" width="'+bw.toFixed(1)+'" height="'+bh+'" fill="'+b.color+'" opacity="'+(ramp*op).toFixed(2)+'"/>');
       }
       var lab=b.vl[i];
-      if(lab){var ly=v>=0?y0-k*pitch-3:y0+2+k*pitch+11;o.push('<text x="'+cx+'" y="'+ly+'" font-size="11" fill="'+INK+'" text-anchor="middle">'+esc(lab)+'</text>')}
-      (b.xl[i]||[]).forEach(function(ln,li){if(ln)o.push('<text x="'+cx+'" y="'+(pb+16+li*13)+'" font-size="10.5" fill="'+(li===0?INK:MU)+'" text-anchor="middle">'+esc(ln)+'</text>')});
+      if(lab){var ly=v>=0?y0-k*pitch-3:y0+2+k*pitch+11,p1=clampTextX(cx,lab,6.8,pad,W);o.push('<text x="'+p1.x.toFixed(1)+'" y="'+ly+'" font-size="11" fill="'+INK+'" text-anchor="'+p1.a+'">'+esc(lab)+'</text>')}
+      (b.xl[i]||[]).forEach(function(ln,li){if(ln){var p2=clampTextX(cx,ln,6.5,pad,W);o.push('<text x="'+p2.x.toFixed(1)+'" y="'+(pb+16+li*13)+'" font-size="10.5" fill="'+(li===0?INK:MU)+'" text-anchor="'+p2.a+'">'+esc(ln)+'</text>')}});
     });
     var ml=1;b.xl.forEach(function(l){ml=Math.max(ml,(l||[]).filter(function(s){return s}).length)});
     y=pb+16+ml*13+20;
