@@ -153,6 +153,16 @@ td.l,th.l{text-align:left}
 .nev small{display:block;color:var(--mu);font-size:11px}
 .nnote{color:var(--mu);font-size:11px;margin-top:10px;overflow-wrap:anywhere}
 .nempty{color:var(--mu);padding:14px 0}
+.dl{border-top:1px solid var(--dim)}
+.dlr{display:grid;grid-template-columns:128px 64px minmax(90px,150px) 1fr;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;align-items:start}
+.dlr .dt{color:var(--mu);white-space:nowrap}
+.dlr .tk{font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.dlr .tk small{display:block;color:var(--mu);font-weight:400;font-size:11px;letter-spacing:0}
+.dlr .rs{line-height:1.55;overflow-wrap:anywhere}
+.dlr .tag{font-size:10.5px;line-height:16px}
+.dlr .tag.BUY{color:var(--lime)}.dlr .tag.SELL,.dlr .tag.STOP{color:var(--red)}.dlr .tag.TRIM{color:var(--amber)}.dlr .tag.PASS,.dlr .tag.HOLD,.dlr .tag.EXPIRED{color:var(--mu)}
+.dlmore{background:#000;color:var(--ink);border:1px solid var(--dim);font:inherit;font-size:11.5px;padding:4px 10px;cursor:pointer;margin-top:10px}
+.dlmore:hover,.dlmore:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
 .wrow{border:1px solid var(--line);padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
 .wrow.ready{border-color:var(--lime)}
 .wrow .nhead .px{font-size:13px;font-weight:700}
@@ -166,7 +176,7 @@ td.l,th.l{text-align:left}
 .wrm .d{color:var(--mu)}
 .wrm small{display:block;color:var(--mu);font-size:11px}
 @media (max-width:720px){.nbg{padding:0}.nmodal{max-width:none;height:100dvh;max-height:100dvh;border:0}.nbody{padding:12px 12px 28px}}
-@media (max-width:480px){.topr{width:100%;gap:8px}.topr .hbtns{flex:1 1 100%}.topr #stamp{flex:1 1 100%;order:3}.nkv{grid-template-columns:1fr 1fr 1fr}.nev{grid-template-columns:64px 1fr auto;gap:2px 8px}.nfl{grid-template-columns:50px 50px 1fr;gap:4px 6px}.nmodal .modal-h .esc{display:none}.wrm{grid-template-columns:64px 1fr;gap:2px 8px}}
+@media (max-width:480px){.topr{width:100%;gap:8px}.topr .hbtns{flex:1 1 100%}.topr #stamp{flex:1 1 100%;order:3}.nkv{grid-template-columns:1fr 1fr 1fr}.nev{grid-template-columns:64px 1fr auto;gap:2px 8px}.nfl{grid-template-columns:50px 50px 1fr;gap:4px 6px}.nmodal .modal-h .esc{display:none}.wrm{grid-template-columns:64px 1fr;gap:2px 8px}.dlr{grid-template-columns:1fr auto;gap:3px 8px}.dlr .rs{grid-column:1 / -1}}
 @media (max-width:720px){.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}.tog button{padding:6px 10px;font-size:11.5px}.bar{gap:8px}}
 </style>
 </head>
@@ -185,6 +195,7 @@ td.l,th.l{text-align:left}
   <div class="sec"><h2>LEAPS Gate Monitor <span class="mu">· latest result per contract</span></h2><div class="tw"><table id="gates"></table></div></div>
   <div class="sec"><h2>Drawdown Breaker</h2><div class="grid3" id="dd"></div><div id="flags" style="margin-top:8px"></div></div>
   <div class="sec"><h2 id="clsh">Closed Positions</h2><div class="tw" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty" style="display:none">No closed positions yet — realized trades appear here automatically.</div></div>
+  <div class="sec" id="dlsec"><h2 id="dlh">Decision Log <span class="mu">&middot; buys, sells and deliberate passes, newest first</span></h2><div class="dl" id="dllist"></div><button class="dlmore" id="dlmore" type="button" style="display:none"></button><div class="flag mu" id="dlempty" style="display:none">No decisions logged yet.</div><div class="foot" style="margin-top:8px">A record of what Convex did and why. It is for visibility only and never decides a trade.</div></div>
   <div class="sec"><h2>Locked Parameters</h2><div class="strip" id="params"></div></div>
   <div class="foot" id="foot"></div>
 </div>
@@ -273,7 +284,11 @@ td.l,th.l{text-align:left}
         <p>The <b>Watchlist</b> button next to News shows the share names Convex might buy next. <b>On deck</b> lists each candidate with its price, a one-line reason, the <b>buy trigger</b> and the <b>dead level</b>. Names already held are never repeated here, and the LEAPS Gate Monitor stays on the main page. Candidates are chip and AI leaders; the trigger is the standing add rule: the name has to hold up better than SPY on the market&rsquo;s down days, and SPY has to hold a higher low first. The dead level is a daily close one dollar under the name&rsquo;s 5-session low. <b>Recently removed</b> keeps names that left the list in the last 14 days with the reason (bought, closed under the dead level, or taken off). The dot turns <b style="color:#ff4d5a">red</b> only when a name is added or removed, not when prices move. Informational only, never a trade signal.</p>
       </div>
       <div class="gsec">
-        <h3>11. Closed Positions, Locked Parameters &amp; Refresh</h3>
+        <h3>11. Decision Log</h3>
+        <p>The <b>Decision Log</b> lists every <b>buy</b>, <b>sell</b>, <b>trim</b> or <b>stop</b>, and every deliberate <b>pass</b> (a decision not to buy or add), newest first. Each row shows the date and time (CT), the action, the ticker or contract with quantity and fill price when there was a fill, and a one-line reason taken from the note written at the time. If no reason was recorded it says <b>no note recorded</b>. It is a record for visibility only and never decides a trade.</p>
+      </div>
+      <div class="gsec">
+        <h3>12. Closed Positions, Locked Parameters &amp; Refresh</h3>
         <p><b>Closed Positions</b> logs every realized exit with entry/exit price, realized P&amp;L, and hold duration. <b>Locked Parameters</b> lists the active strategy rules. The dashboard refreshes automatically every <b>30 minutes</b> on weekdays (8:00 AM&ndash;3:30 PM CT) plus immediately after any trade, and your browser polls for new marks every 5 minutes.</p>
       </div>
     </div>
@@ -545,6 +560,7 @@ function render(){
       return '<tr><td>'+esc(r.desc)+(r.partial?' <span class="mu">partial</span>':'')+'</td><td class="l">'+sleeve(r)+'</td><td>'+qs+'</td><td>'+(+r.entry).toFixed(2)+' \u2192 '+(+r.exit).toFixed(2)+'</td><td class="'+cls(r.pnl)+'">'+sg(r.pnl,2)+'</td><td class="'+cls(r.pnlPct)+'">'+sg(r.pnlPct,2,"%")+'</td><td>'+holdTxt(r.holdSeconds)+'</td><td>'+esc(dtime(r.closed))+'</td></tr>'}).join("");
   })();
   $("params").innerHTML=S.params.map(function(p){return '<div><span>'+esc(p[0])+'</span>'+esc(p[1])+'</div>'}).join("");
+  if(window.renderDecisions)window.renderDecisions();
   $("foot").textContent="Fills at the quoted bid or ask; marks at the quote mid. LEAPS positions may be fractional contracts for sizing; the whole-contract cost is shown beside each one. The shares-only twin replays the same share trades without any LEAPS. Scenario payoffs are a model, not a forecast. Stops are tested on the official regular-session close. Compliance exclusions apply.";
 }
 $("viewtog").addEventListener("click",function(e){var v=e.target.getAttribute("data-v");if(!v)return;VIEW=v;[].forEach.call($("viewtog").children,function(b){b.className=b.getAttribute("data-v")===v?"on":""});if(D)render()});
@@ -770,6 +786,29 @@ load();setInterval(load,300000);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))close()});
   load(true);setInterval(function(){load(true)},600000);
 })();
+})();
+
+(function(){
+  var box=$("dllist"),more=$("dlmore"),emp=$("dlempty"),all=false,SHOW=12;
+  if(!box)return;
+  function qp(e){
+    if(e.qty==null)return "";
+    var u=e.unit==="ct"?" ct":e.unit==="sh"?" sh":"";
+    return (+e.qty).toLocaleString("en-US",{maximumFractionDigits:4})+u+(e.price!=null?" @ "+(+e.price).toFixed(2):"");
+  }
+  window.renderDecisions=function(){
+    var D0=(D&&D.decisions)||null,E=D0&&D0.entries?D0.entries:[];
+    if(!E.length){box.innerHTML="";more.style.display="none";emp.style.display="";return}
+    emp.style.display="none";
+    var list=all?E:E.slice(0,SHOW);
+    box.innerHTML=list.map(function(e){
+      var a=String(e.action||"").toUpperCase(),q=qp(e);
+      return '<div class="dlr"><span class="dt">'+esc(e.when||"")+'</span><span><span class="tag '+esc(a)+'">'+esc(a)+'</span></span>'+
+        '<span class="tk">'+esc(e.ticker||"\u2014")+(q?'<small>'+esc(q)+'</small>':'')+'</span><span class="rs">'+esc(e.reason||"no note recorded")+'</span></div>';
+    }).join("");
+    if(E.length>SHOW){more.style.display="";more.textContent=all?"Show fewer":"Show all "+E.length+" decisions"}else more.style.display="none";
+  };
+  more.addEventListener("click",function(){all=!all;window.renderDecisions()});
 })();
 </script>
 </body>
