@@ -92,6 +92,8 @@ td.l,th.l{text-align:left}
 .hbtns{display:flex;align-items:center;gap:8px}
 .newsbtn .nd{display:inline-block;width:6px;height:6px;background:var(--lime);margin:0 6px 1px 0;vertical-align:middle}
 .newsbtn.off .nd{background:var(--mu)}
+.newsbtn.new .nd{background:#ff4d5a;box-shadow:0 0 0 2px rgba(255,77,90,.22),0 0 7px rgba(255,77,90,.85)}
+.newsbtn.new .nd.new{background:#ff4d5a}
 .nbg{padding:18px}
 .nmodal{max-width:860px;height:92vh;max-height:92vh}
 .nmodal .modal-h{padding:12px 14px}
@@ -238,7 +240,7 @@ td.l,th.l{text-align:left}
       </div>
       <div class="gsec">
         <h3>9. News Button</h3>
-        <p>The <b>News</b> button next to How to Read opens a market brief with four tabs: <b>Macro</b> (credit, real yields, net Fed liquidity and futures positioning; green/red tags mark 52-week extremes), <b>Filings</b> (SEC filings, insider buys vs. scheduled sales and latest revenue / net income growth for each holding), <b>Headlines</b> (public news per holding plus the broad market) and <b>Catalysts</b> (upcoming FOMC, CPI, jobs report and earnings dates). It is informational context only, never a trade signal.</p>
+        <p>The <b>News</b> button next to How to Read opens a market brief with four tabs: <b>Macro</b> (credit, real yields, net Fed liquidity and futures positioning; green/red tags mark 52-week extremes), <b>Filings</b> (SEC filings, insider buys vs. scheduled sales and latest revenue / net income growth for each holding), <b>Headlines</b> (public news per holding plus the broad market) and <b>Catalysts</b> (upcoming FOMC, CPI, jobs report and earnings dates). The dot on the <b>News</b> button turns <b style="color:#ff4d5a">red</b> when new information has been added since you last opened it, and goes back to green once you open it. It is informational context only, never a trade signal.</p>
       </div>
       <div class="gsec">
         <h3>10. Closed Positions, Locked Parameters &amp; Refresh</h3>
@@ -533,7 +535,22 @@ function load(){fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(functio
 load();setInterval(load,300000);
 (function(){
   var m=$("news"),b=$("newsbtn"),x=$("newsclose"),body=$("nbody"),tabs=$("ntabs"),sub=$("newssub");
-  var N=null,TAB="macro",LOADED=0,BUSY=false,FAILED=false;
+  var N=null,TAB="macro",LOADED=0,BUSY=false,FAILED=false,SEEN_MEM=null;
+  var SEEN_KEY="convex_news_seen_hash";
+  function seenHash(){if(SEEN_MEM)return SEEN_MEM;try{return localStorage.getItem(SEEN_KEY)}catch(e){return null}}
+  function markSeen(){
+    if(!N||!N.content_hash)return;
+    SEEN_MEM=N.content_hash;
+    try{localStorage.setItem(SEEN_KEY,N.content_hash)}catch(e){}
+    b.classList.remove("new");b.removeAttribute("data-new");
+  }
+  function unread(){
+    if(!N||!N.content_hash)return;
+    if(m.classList.contains("open")){markSeen();return}
+    var isNew=seenHash()!==N.content_hash;
+    b.classList.toggle("new",isNew);
+    if(isNew)b.setAttribute("data-new","1");else b.removeAttribute("data-new");
+  }
   function chiDay(){var p=chiParts(Date.now());return Date.UTC(p.y,p.mo-1,p.d)}
   function dayDiff(iso){var a=iso.split("-");return Math.round((Date.UTC(+a[0],+a[1]-1,+a[2])-chiDay())/86400000)}
   function dlab(iso){var a=iso.split("-"),mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return mn[+a[1]-1]+" "+(+a[2])}
@@ -632,14 +649,14 @@ load();setInterval(load,300000);
     if(!N){sub.textContent=FAILED?"unavailable":"loading...";return}
     var age=N.generated_iso?(Date.now()-new Date(N.generated_iso).getTime())/3600000:null;
     sub.textContent=(N.generated_ct?"as of "+N.generated_ct:"")+(age!=null&&age>3?" \u00b7 stale":"");
-    b.classList.toggle("off",age!=null&&age>3);
+    b.classList.toggle("off",age!=null&&age>3&&!b.classList.contains("new"));
   }
   function load(force){
     if(BUSY||(!force&&N&&Date.now()-LOADED<300000))return;
     BUSY=true;
-    fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){N=j;LOADED=Date.now();FAILED=false}).catch(function(){FAILED=true}).then(function(){BUSY=false;stamp();counts();if(m.classList.contains("open"))paint()});
+    fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){N=j;LOADED=Date.now();FAILED=false}).catch(function(){FAILED=true}).then(function(){BUSY=false;stamp();counts();unread();if(m.classList.contains("open"))paint()});
   }
-  function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus();paint();stamp();load(false)}
+  function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus();paint();stamp();markSeen();load(false)}
   function close(){m.classList.remove("open");document.body.style.overflow="";b.focus()}
   b.addEventListener("click",open);
   x.addEventListener("click",close);
