@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<title>Judgment · 75/25 Core + LEAPS</title>
+<title>Convex · 75/25 Core + LEAPS</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Convex">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:dark;--bg:#000000;--ink:#F2F2F2;--mu:#8E8E8E;--dim:#2A2A2A;--line:#1C1C1C;--lime:#84E100;--red:#E6455D;--blue:#4DA6FF;--amber:#FFB547}
 *{box-sizing:border-box}
@@ -87,7 +94,7 @@ td.l,th.l{text-align:left}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">JUDGMENT <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><div class="mu" id="stamp">loading...</div></div></div>
+  <div class="top"><div class="brand">CONVEX <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><div class="mu" id="stamp">loading...</div></div></div>
   <div id="tel"></div>
   <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY <span class="mu" id="eqsub">· since the Dec 9 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
   <div class="bar"><div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
@@ -106,7 +113,7 @@ td.l,th.l{text-align:left}
 <div class="modal-bg" id="guide" role="dialog" aria-modal="true" aria-labelledby="guidettl">
   <div class="modal">
     <div class="modal-h">
-      <div class="ttl" id="guidettl">How to Read <span class="mu">// Judgment 75/25 Dashboard</span></div>
+      <div class="ttl" id="guidettl">How to Read <span class="mu">// Convex 75/25 Dashboard</span></div>
       <button class="modal-x" id="guideclose" type="button">Close (Esc)</button>
     </div>
     <div class="modal-b">
@@ -379,7 +386,7 @@ function render(){
   $("stamp").textContent="updated "+dtime(D.asOf.iso)+" CT";
   var live=S.live?'<span class="lime">LIVE</span>':'<span class="amber">ACTIVATES '+esc(S.activation)+'</span>';
   var t="";
-  t+=tel("JUDGMENT \u00B7 75/25 Core + LEAPS \u00B7 "+live+SEP+"Equity "+usd(c.equity)+SEP+'<span class="'+cls(c.totalPct)+'">'+sg(c.totalPct,2,"%")+"</span> vs SPY "+'<span class="'+cls(c.spyPct)+'">'+sg(c.spyPct,2,"%")+"</span>",
+  t+=tel("CONVEX \u00B7 75/25 Core + LEAPS \u00B7 "+live+SEP+"Equity "+usd(c.equity)+SEP+'<span class="'+cls(c.totalPct)+'">'+sg(c.totalPct,2,"%")+"</span> vs SPY "+'<span class="'+cls(c.spyPct)+'">'+sg(c.spyPct,2,"%")+"</span>",
     '<span class="'+cls(c.vsSpy)+'">'+sg(c.vsSpy,2," pts")+"</span> vs SPY since the Dec 9 open"+SEP+"Day "+'<span class="'+cls(c.dayPnl)+'">'+sg(c.dayPnl,2)+"</span>"+SEP+"Net effective exposure "+al.net_effective_x.toFixed(2)+"x"+SEP+"gross "+al.gross_effective_x.toFixed(2)+"x");
   t+=tel("Allocation"+SEP+'<span class="lime">Core '+al.core_pct.toFixed(1)+"%</span>"+SEP+'<span class="red">LEAPS '+(al.leaps_pct||0).toFixed(1)+"%</span>"+SEP+'<span class="blue">Cash '+al.cash_pct.toFixed(1)+"%</span>",
     "Target 75 / 25"+SEP+"sleeve band 20\u201330%: "+esc(al.band)+SEP+"M4 vol gate fail-closed");
