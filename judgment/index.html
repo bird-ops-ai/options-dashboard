@@ -23,6 +23,14 @@ body{margin:0;color:var(--ink);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,
 .sec{margin-top:30px}
 .sec h2{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;color:var(--ink)}
 .sec h2 .mu{font-weight:400;letter-spacing:0;text-transform:none}
+.sech{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.sech h2{margin:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
+.bar .tog{margin:0}
+.tf{display:flex;gap:0;border:1px solid var(--dim);width:max-content;max-width:100%}
+.tf button{background:#000;color:var(--mu);border:0;border-right:1px solid var(--dim);font:inherit;font-size:11.5px;padding:4px 10px;cursor:pointer}
+.tf button:last-child{border-right:0}
+.tf button.on{color:#000;background:var(--ink)}
 .tog{display:flex;gap:0;flex-wrap:wrap;margin:16px 0 10px;border:1px solid var(--dim);width:max-content;max-width:100%}
 .tog button{background:#000;color:var(--mu);border:0;border-right:1px solid var(--dim);font:inherit;padding:7px 14px;cursor:pointer}
 .tog button:last-child{border-right:0}
@@ -81,8 +89,8 @@ td.l,th.l{text-align:left}
 <div class="wrap">
   <div class="top"><div class="brand">JUDGMENT <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><div class="mu" id="stamp">loading...</div></div></div>
   <div id="tel"></div>
-  <div class="sec" style="margin-top:18px" id="eqsec"><h2>Account Value vs SPY <span class="mu">· since the Dec 9 open</span></h2><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
-  <div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div>
+  <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY <span class="mu" id="eqsub">· since the Dec 9 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
+  <div class="bar"><div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
   <div class="chips" id="chips" style="display:none"></div>
   <div class="panel"><div id="bands"></div></div>
 
@@ -162,7 +170,34 @@ td.l,th.l{text-align:left}
 <script>
 (function(){
 "use strict";
-var D=null,VIEW="book",REG="current";
+var D=null,VIEW="book",REG="current",EQTF="all",BKTF="all";
+var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since the Dec 9 open"};
+var FCHI=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"});
+function chiParts(ts){
+  var ps=FCHI.formatToParts(new Date(ts)),m={};
+  ps.forEach(function(p){m[p.type]=p.value});
+  var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[m.weekday]||0;
+  return {y:+m.year,mo:+m.month,d:+m.day,wd:wd,key:m.year+"-"+m.month+"-"+m.day};
+}
+function tfCutoffKey(lastTs,tf){
+  if(tf==="all")return null;
+  var p=chiParts(lastTs);
+  if(tf==="ytd")return p.y+"-01-01";
+  if(tf==="mtd")return p.y+"-"+String(p.mo).padStart(2,"0")+"-01";
+  var back=(p.wd+6)%7;
+  var dt=new Date(Date.UTC(p.y,p.mo-1,p.d-back));
+  return dt.getUTCFullYear()+"-"+String(dt.getUTCMonth()+1).padStart(2,"0")+"-"+String(dt.getUTCDate()).padStart(2,"0");
+}
+function sliceByTf(arr,getTs,tf){
+  if(!arr.length||tf==="all")return {items:arr.slice(),prev:null};
+  var cut=tfCutoffKey(getTs(arr[arr.length-1]),tf),items=[],prev=null;
+  for(var i=0;i<arr.length;i++){
+    var k=chiParts(getTs(arr[i])).key;
+    if(k<cut)prev=arr[i]; else items.push(arr[i]);
+  }
+  if(!items.length)return {items:arr.slice(-2),prev:null};
+  return {items:items,prev:prev};
+}
 var LIME="#84E100",RED="#E6455D",BLUE="#4DA6FF",INK="#F2F2F2",MU="#8E8E8E",DIM="#2A2A2A";
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -214,8 +249,10 @@ function niceUnit(maxv,blocks){if(!(maxv>0))return 1;var u=maxv/blocks,p=Math.po
 function dayLabels(series){var last="";return series.map(function(p,i){var d=FD.format(new Date(p[0]));if(i===series.length-1)return[FT.format(new Date(p[0]))];if(d!==last){last=d;return[d]}return[""]})}
 
 function bookBands(){
-  var S=D.strategy,se=S.series,al=S.alloc,c=D.cards;
-  var dep=se.map(function(p){return p[1]}),spr=se.map(function(p){return p[2]});
+  var S=D.strategy,al=S.alloc,c=D.cards;
+  var sl=sliceByTf(S.series||[],function(p){return p[0]},BKTF),se=sl.items;
+  var baseSpr=(BKTF!=="all"&&sl.prev&&ok(sl.prev[2]))?sl.prev[2]:0;
+  var dep=se.map(function(p){return p[1]}),spr=se.map(function(p){return ok(p[2])?(p[2]-baseSpr):null});
   var u1=niceUnit(Math.max.apply(null,dep.concat([1])),14);
   var smax=Math.max.apply(null,spr.filter(ok).map(Math.abs).concat([0.25])),u3=niceUnit(smax,10);
   var xl=dayLabels(se);
@@ -255,12 +292,22 @@ function eqData(){
   return out;
 }
 function drawEquity(){
-  var box=$("eqchart"),P=eqData();
-  if(P.length<2){box.innerHTML='<div class="mu" style="padding:30px 0;text-align:center">The chart appears after the first few updates.</div>';return}
+  var box=$("eqchart"),allP=eqData();
+  $("eqsub").textContent="\u00B7 "+TFLAB[EQTF];
+  var sl=sliceByTf(allP,function(p){return p.ts},EQTF);
+  var rawP=sl.prev?[sl.prev].concat(sl.items):sl.items;
+  if(rawP.length<2){rawP=allP.slice(-2)}
+  if(rawP.length<2){box.innerHTML='<div class="mu" style="padding:30px 0;text-align:center">The chart appears after the first few updates.</div>';return}
+  var baseEq=(EQTF==="all")?D.start:rawP[0].eq;
+  var baseSpy=null;for(var bi=0;bi<rawP.length;bi++){if(ok(rawP[bi].spy)){baseSpy=rawP[bi].spy;break}}
+  var P=rawP.map(function(p){
+    var spyNorm=(EQTF==="all")?p.spy:(ok(p.spy)&&ok(baseSpy)&&baseSpy>0?baseEq*(p.spy/baseSpy):null);
+    return {ts:p.ts,t:p.t,eq:p.eq,spy:spyNorm,twin:p.twin};
+  });
   var W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),narrow=W<640;
-  var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?8:16,TP=14,BT=28,start=D.start;
+  var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?8:16,TP=14,BT=28,start=baseEq;
   var hasTwin=P.some(function(p){return Math.abs(p.twin-p.eq)>0.5});
-  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);ys.push(p.twin)});
+  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(hasTwin)ys.push(p.twin)});
   var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pd=Math.max((hi-lo)*0.12,start*0.002);lo-=pd;hi+=pd;
   var t0=P[0].t,t1=P[P.length-1].t,span=(t1-t0)||1;
   function X(i){return LF+(W-LF-RT)*(P[i].t-t0)/span}
@@ -298,10 +345,12 @@ function drawEquity(){
   svg.addEventListener("mousemove",mv);svg.addEventListener("mouseleave",lv);
   svg.addEventListener("touchstart",function(e){if(e.touches[0])mv(e.touches[0])},{passive:true});
   svg.addEventListener("touchmove",function(e){if(e.touches[0])mv(e.touches[0])},{passive:true});
-  var c=D.cards,last2=P[P.length-1],spd=ok(last2.spy)?last2.eq-last2.spy:null;
-  $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Account '+usd(last2.eq)+' ('+sg(c.totalPct,2,"%")+')</span>'
-    +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(last2.spy)+' ('+sg(c.spyPct,2,"%")+')</span>'
-    +SEP+'<span class="'+cls(spd)+'">Spread '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(c.vsSpy,2," pts")+')</span>'
+  var last2=P[P.length-1],spd=ok(last2.spy)?last2.eq-last2.spy:null;
+  var eqPct=100*(last2.eq/start-1),spyPct=ok(last2.spy)?100*(last2.spy/start-1):null;
+  var vsPts=ok(spyPct)?(eqPct-spyPct):null;
+  $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Account '+usd(last2.eq)+' ('+sg(eqPct,2,"%")+')</span>'
+    +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(last2.spy)+' ('+sg(spyPct,2,"%")+')</span>'
+    +SEP+'<span class="'+cls(spd)+'">Spread '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(vsPts,2," pts")+')</span>'
     +(hasTwin?SEP+'<span class="mu"><i class="sw" style="background:'+MU+';height:1px;border-top:1px dashed '+MU+'"></i>Shares-Only Twin '+usd(last2.twin)+'</span>':'');
 }
 
@@ -325,7 +374,7 @@ function render(){
   t+=tel("LEAPS Sleeve"+SEP+(S.leaps.length?S.leaps.length+" open":"0 open")+SEP+"P&L "+sg(S.leapsPnl,2),gl);
   if(VIEW==="scen"){var r=regime();t+=tel("Scenario"+SEP+esc(r.label),esc(D.strategy.scen.note)+SEP+"\u221220% \u2192 "+sg(r.tot[0],1,"%")+SEP+"+20% \u2192 "+sg(r.tot[r.tot.length-1],1,"%"))}
   $("tel").innerHTML=t;
-  $("chips").style.display=VIEW==="scen"?"flex":"none";
+  $("chips").style.display=VIEW==="scen"?"flex":"none";$("bktf").style.display=VIEW==="book"?"flex":"none";
   $("chips").innerHTML=S.scen.regimes.map(function(r){return '<button data-r="'+r.key+'" class="'+(r.key===REG?"on":"")+'">'+esc(r.label)+'</button>'}).join("");
   drawBands();drawEquity();
   function scell(k){var r=sc[k];return '<div><div class="mu">'+esc(r.label)+'</div><div class="big '+cls(r.return_pct)+'">'+sg(r.return_pct,2,"%")+'</div><div class="mu">'+usd(r.equity)+'</div></div>'}
@@ -370,6 +419,8 @@ function render(){
 }
 $("viewtog").addEventListener("click",function(e){var v=e.target.getAttribute("data-v");if(!v)return;VIEW=v;[].forEach.call($("viewtog").children,function(b){b.className=b.getAttribute("data-v")===v?"on":""});if(D)render()});
 $("chips").addEventListener("click",function(e){var r=e.target.getAttribute("data-r");if(!r)return;REG=r;if(D)render()});
+$("eqtf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;EQTF=tf;[].forEach.call($("eqtf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawEquity()});
+$("bktf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;BKTF=tf;[].forEach.call($("bktf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawBands()});
 var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(D){drawBands();drawEquity()}},120)});
 function load(){fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=j;if(D.strategy)render();else $("stamp").textContent="strategy data not available yet"}).catch(function(){if(!D)$("stamp").textContent="could not load the data; try again in a minute"})}
 (function(){
