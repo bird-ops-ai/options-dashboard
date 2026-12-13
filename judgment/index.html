@@ -54,12 +54,32 @@ td.l,th.l{text-align:left}
 .strip span{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 .flag{padding:6px 0;border-bottom:1px solid var(--line)}
 .foot{color:var(--mu);font-size:11.5px;margin-top:26px;line-height:1.6}
+.topr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.helpbtn{background:#000;color:var(--ink);border:1px solid var(--dim);font:inherit;font-size:12px;padding:4px 10px;cursor:pointer;letter-spacing:.02em}
+.helpbtn:hover,.helpbtn:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.84);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:#000;border:1px solid var(--dim);max-width:780px;width:100%;max-height:86vh;display:flex;flex-direction:column}
+.modal-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.modal-h .ttl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.modal-x{background:#000;color:var(--mu);border:1px solid var(--dim);font:inherit;font-size:12px;padding:3px 9px;cursor:pointer}
+.modal-x:hover,.modal-x:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
+.modal-b{padding:16px 18px 22px;overflow-y:auto;line-height:1.6}
+.gsec{padding:11px 0;border-bottom:1px solid var(--line)}
+.gsec:first-child{padding-top:0}
+.gsec:last-child{border-bottom:0;padding-bottom:0}
+.gsec h3{margin:0 0 5px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.gsec p{margin:0 0 6px;color:var(--ink);font-size:12.5px}
+.gsec p:last-child{margin-bottom:0}
+.gsec ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:12.5px}
+.gsec li{margin:3px 0}
+.gsec b{color:var(--ink)}
 @media (max-width:720px){.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">JUDGMENT <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="mu" id="stamp">loading...</div></div>
+  <div class="top"><div class="brand">JUDGMENT <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><div class="mu" id="stamp">loading...</div></div></div>
   <div id="tel"></div>
   <div class="sec" style="margin-top:18px" id="eqsec"><h2>Account Value vs SPY <span class="mu">· since the Dec 9 open</span></h2><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
   <div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div>
@@ -74,6 +94,70 @@ td.l,th.l{text-align:left}
   <div class="sec"><h2 id="clsh">Closed Positions</h2><div class="tw" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty" style="display:none">No closed positions yet — realized trades appear here automatically.</div></div>
   <div class="sec"><h2>Locked Parameters</h2><div class="strip" id="params"></div></div>
   <div class="foot" id="foot"></div>
+</div>
+<div class="modal-bg" id="guide" role="dialog" aria-modal="true" aria-labelledby="guidettl">
+  <div class="modal">
+    <div class="modal-h">
+      <div class="ttl" id="guidettl">How to Read <span class="mu">// Judgment 75/25 Dashboard</span></div>
+      <button class="modal-x" id="guideclose" type="button">Close (Esc)</button>
+    </div>
+    <div class="modal-b">
+      <div class="gsec">
+        <h3>1. Top Telemetry Strip</h3>
+        <p>Live pulse of the account at a glance: strategy status (<b>LIVE</b> or scheduled activation date), total equity, return vs SPY since the Dec 9 open, Day P&amp;L, and effective exposure.</p>
+        <ul>
+          <li><b>Allocation:</b> Target is <b>75% Core Shares / 25% LEAPS</b> (acceptable LEAPS band 20&ndash;30%). Uninvested sleeve capital stays in cash.</li>
+          <li><b>Effective Exposure:</b> Shares plus LEAPS delta-notional divided by equity. Gross effective exposure is capped at <b>1.75x</b>.</li>
+          <li><b>Drawdown &amp; Sleeves:</b> Current distance from the high-water mark, active core close stops, and the latest LEAPS gate statuses.</li>
+        </ul>
+      </div>
+      <div class="gsec">
+        <h3>2. Account Value vs SPY</h3>
+        <p>Tracks your account equity (<span class="lime">lime line</span>) against an identical $10,000 invested in SPY (<span class="blue">blue line</span>) from the Dec 9 open. Hover or tap anywhere on the chart for exact dollar and percentage-point spreads at that mark.</p>
+      </div>
+      <div class="gsec">
+        <h3>3. Current Book &amp; Scenario Payoffs</h3>
+        <p>Segmented vertical block bars show weight and return at a glance (each band header gives the exact value of 1 block):</p>
+        <ul>
+          <li><b>Current Book:</b> <span class="lime">Core Shares</span> weight, <span class="red">LEAPS Sleeve</span> weight, and <span class="blue">Cash &amp; Benchmark</span> spread vs SPY.</li>
+          <li><b>Scenario Payoffs:</b> Toggle to stress-test the book from <b>&minus;20% to +20%</b> underlying moves across volatility regimes (current IV, vol crush, vol spike) so you can see how the LEAPS convexity shifts upside and downside.</li>
+        </ul>
+      </div>
+      <div class="gsec">
+        <h3>4. Scoreboard</h3>
+        <ul>
+          <li><b>75/25 Mix:</b> Total return and current equity since the $10,000 start.</li>
+          <li><b>vs SPY:</b> Outperformance or underperformance in percentage points and dollars, with SPY's own return listed underneath.</li>
+          <li><b>Win Rate:</b> Percentage of fully closed trades that finished profitable (<span class="lime">green</span> above 50%, <span class="red">red</span> below 50%, neutral at 50% or before the first close).</li>
+        </ul>
+      </div>
+      <div class="gsec">
+        <h3>5. Active Core Book</h3>
+        <p>Open equity positions in the 75% core sleeve with entry price, live mid mark, portfolio weight, unrealized P&amp;L, and distance to each name's <b>official-close stop</b>. Stops are tested only on the regular-session official close &mdash; intraday wicks do not trigger exits.</p>
+      </div>
+      <div class="gsec">
+        <h3>6. LEAPS Sleeve</h3>
+        <p>Open long calls and long puts in the 25% sleeve (no spreads). Contracts target <b>120&ndash;210 DTE</b> and <b>0.70&ndash;0.80 |delta|</b>, with a <b>60-DTE roll/exit</b> rule and a 12.5% max equity cap per name (max 3 names). Fractional quantities are used for sizing on the $10k account; the right-most column shows what 1 whole contract costs relative to the cap.</p>
+      </div>
+      <div class="gsec">
+        <h3>7. LEAPS Gate Monitor</h3>
+        <p>Every LEAPS candidate must pass <b>all</b> filters before entry; otherwise the sleeve stays in cash:</p>
+        <ul>
+          <li><span class="tag pass">PASS</span> Meets every rule: DTE 120&ndash;210, |delta| 0.70&ndash;0.80, bid-ask spread &le; 5% of mid, open interest &ge; 100, and the <b>M4 Vol Gate</b> (contract IV &divide; prior-close IV30 &le; 1.0294). Put entries also pass a VIX spike guard.</li>
+          <li><span class="tag pending">PENDING</span> Waiting on fresh prior-close IV30 (must be &le; 5 calendar days old; fails closed if missing or stale).</li>
+          <li><span class="tag fail">FAIL</span> Rejected by one or more rules; exact reasons are listed on the right.</li>
+        </ul>
+      </div>
+      <div class="gsec">
+        <h3>8. Drawdown Breaker</h3>
+        <p>Automatic portfolio-level guardrails measured from the account high-water mark: <b>&minus;12%</b> freezes all new LEAPS entries; <b>&minus;20%</b> closes all open LEAPS calls and raises an alert. Any active stop, roll, trim, or breaker flags appear directly below the cards.</p>
+      </div>
+      <div class="gsec">
+        <h3>9. Closed Positions, Locked Parameters &amp; Refresh</h3>
+        <p><b>Closed Positions</b> logs every realized exit with entry/exit price, realized P&amp;L, and hold duration. <b>Locked Parameters</b> lists the active strategy rules. The dashboard refreshes automatically every <b>30 minutes</b> on weekdays (8:00 AM&ndash;3:30 PM CT) plus immediately after any trade, and your browser polls for new marks every 5 minutes.</p>
+      </div>
+    </div>
+  </div>
 </div>
 <script>
 (function(){
@@ -288,6 +372,15 @@ $("viewtog").addEventListener("click",function(e){var v=e.target.getAttribute("d
 $("chips").addEventListener("click",function(e){var r=e.target.getAttribute("data-r");if(!r)return;REG=r;if(D)render()});
 var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(D){drawBands();drawEquity()}},120)});
 function load(){fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=j;if(D.strategy)render();else $("stamp").textContent="strategy data not available yet"}).catch(function(){if(!D)$("stamp").textContent="could not load the data; try again in a minute"})}
+(function(){
+  var g=$("guide"),b=$("guidebtn"),x=$("guideclose");
+  function open(){g.classList.add("open");x.focus()}
+  function close(){g.classList.remove("open");b.focus()}
+  b.addEventListener("click",open);
+  x.addEventListener("click",close);
+  g.addEventListener("click",function(e){if(e.target===g)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&g.classList.contains("open"))close()});
+})();
 load();setInterval(load,300000);
 })();
 </script>
