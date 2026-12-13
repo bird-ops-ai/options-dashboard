@@ -248,9 +248,12 @@ function render(){
   var spPts=ok(sc.mix.return_pct)&&ok(sc.spy.return_pct)?sc.mix.return_pct-sc.spy.return_pct:null;
   var spUsd=ok(sc.mix.equity)&&ok(sc.spy.equity)?sc.mix.equity-sc.spy.equity:null;
   var vsCard='<div><div class="mu">vs SPY</div><div class="big '+cls(spPts)+'">'+sg(spPts,2," pts")+'</div><div class="mu">'+(ok(spUsd)?(spUsd>=0?"+":"−")+usd(Math.abs(spUsd)):"—")+' · SPY '+sg(sc.spy.return_pct,2,"%")+'</div></div>';
-  $("score").innerHTML=scell("mix")+scell("shares_only")+vsCard;
+  var wr=c.winRate,wc=c.closed||0,ww=c.wins||0,wl=Math.max(0,wc-ww);
+  var wcls=(wc>0&&ok(wr))?(wr>50?"pos":wr<50?"neg":"mu"):"mu";
+  var winCard='<div><div class="mu">Win Rate</div><div class="big '+wcls+'">'+(wc>0&&ok(wr)?wr.toFixed(1)+"%":"—")+'</div><div class="mu">'+(wc>0?(ww+'W · '+wl+'L · '+wc+' closed'):'0 closed trades')+'</div></div>';
+  $("score").innerHTML=scell("mix")+vsCard+winCard;
   var sa=S.sinceActivation;
-  $("since").innerHTML=sa?("Since activation "+esc(sa.date)+": mix "+sg(sa.mix_pct,2,"%")+SEP+"shares-only "+sg(sa.shares_only_pct,2,"%")+SEP+"SPY "+sg(sa.spy_pct,2,"%")):("Activation baseline is pinned at the first mark on "+esc(S.activation)+".");
+  $("since").innerHTML=sa?("Since activation "+esc(sa.date)+": mix "+sg(sa.mix_pct,2,"%")+SEP+"SPY "+sg(sa.spy_pct,2,"%")):("Activation baseline is pinned at the first mark on "+esc(S.activation)+".");
   var h='<tr><th class="l">Name</th><th>Qty</th><th>Entry</th><th>Mark</th><th>Value</th><th>% eq</th><th>P&amp;L</th><th>P&amp;L %</th><th>Close stop</th><th>Distance</th><th>Last official close</th></tr>';
   $("core").innerHTML=h+(S.core.length?S.core.map(function(r){return '<tr><td>'+esc(r.sym)+'</td><td>'+r.qty+'</td><td>'+r.entry.toFixed(2)+'</td><td>'+r.mark.toFixed(2)+'</td><td>'+usd(r.value)+'</td><td>'+r.pct.toFixed(1)+'%</td><td class="'+cls(r.pnl)+'">'+sg(r.pnl,2)+'</td><td class="'+cls(r.pnlPct)+'">'+sg(r.pnlPct,2,"%")+'</td><td>'+(ok(r.stop)?r.stopDir+" "+r.stop.toFixed(2):"\u2014")+'</td><td>'+(ok(r.stopDist)?sg(r.stopDist,1,"%"):"\u2014")+'</td><td>'+(ok(r.close)?r.close.toFixed(2)+' <span class="mu">'+esc(r.closeDate)+'</span>':'<span class="mu">pending first mark</span>')+'</td></tr>'}).join(""):'<tr><td colspan="11" class="mu">No core positions.</td></tr>');
   h='<tr><th class="l">Contract</th><th>Qty</th><th>DTE</th><th>Entry</th><th>Mark</th><th>Value</th><th>P&amp;L</th><th>Delta</th><th>Delta-notional</th><th>Underlying stop</th><th class="l">1 whole contract</th></tr>';
