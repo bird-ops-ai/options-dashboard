@@ -255,7 +255,7 @@ td.l,th.l{text-align:left}
   <div class="sec"><h2>LEAPS Gate Monitor <span class="mu">· latest result per contract</span></h2><div class="tw"><table id="gates"></table></div></div>
   <div class="sec"><h2>Drawdown Breaker</h2><div class="grid3" id="dd"></div><div id="flags" style="margin-top:8px"></div></div>
   <div class="sec"><h2 id="clsh">Closed Positions</h2><div class="tw" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty" style="display:none">No closed positions yet — realized trades appear here automatically.</div></div>
-  <div class="sec" id="dlsec"><h2 id="dlh">Decision Log <span class="mu">&middot; buys, sells and deliberate passes, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><button class="dlmore" id="dlmore" type="button" style="display:none"></button><div class="flag mu" id="dlempty" style="display:none">No decisions logged yet.</div><div class="foot" style="margin-top:8px">A record of what Convex did and why. It is for visibility only and never decides a trade.</div></div>
+  <div class="sec" id="dlsec"><h2 id="dlh">Decision Log <span class="mu">&middot; buys, sells and deliberate passes, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><button class="dlmore" id="dlmore" type="button" style="display:none"></button><div class="flag mu" id="dlempty" style="display:none">No decisions logged yet.</div><div class="nnote" id="dlcap" style="display:none"></div><div class="foot" style="margin-top:8px">A record of what Convex did and why. It is for visibility only and never decides a trade.</div></div>
   <div class="sec"><h2>Locked Parameters</h2><div class="strip" id="params"></div></div>
   <div class="foot" id="foot"></div>
 </div>
@@ -912,7 +912,7 @@ load();setInterval(load,300000);
 })();
 
 (function(){
-  var box=$("dllist"),more=$("dlmore"),emp=$("dlempty"),all=false,SHOW=12;
+  var box=$("dllist"),more=$("dlmore"),emp=$("dlempty"),cap=$("dlcap"),all=false,SHOW=12,CAPN=100;
   if(!box)return;
   function qp(e){
     if(e.qty==null)return "";
@@ -920,7 +920,8 @@ load();setInterval(load,300000);
     return (+e.qty).toLocaleString("en-US",{maximumFractionDigits:4})+u+(e.price!=null?" @ "+(+e.price).toFixed(2):"");
   }
   window.renderDecisions=function(){
-    var D0=(D&&D.decisions)||null,E=D0&&D0.entries?D0.entries:[];
+    var D0=(D&&D.decisions)||null,E=D0&&D0.entries?D0.entries.slice(0,CAPN):[];
+    if(cap){var isC=!!(D0&&(D0.capped||((D0.entries||[]).length>CAPN)));cap.style.display=isC?"":"none";cap.textContent=isC?"Showing the newest "+CAPN+" decisions.":""}
     if(!E.length){box.innerHTML="";more.style.display="none";emp.style.display="";return}
     emp.style.display="none";
     var list=all?E:E.slice(0,SHOW);
@@ -929,7 +930,7 @@ load();setInterval(load,300000);
       return '<div class="dlr"><span class="dt">'+esc(e.when||"")+'</span><span><span class="tag '+esc(a)+'">'+esc(a)+'</span></span>'+
         '<span class="tk">'+esc(e.ticker||"\u2014")+(q?'<small>'+esc(q)+'</small>':'')+'</span><span class="rs">'+esc(e.reason||"no note recorded")+'</span></div>';
     }).join("");
-    if(E.length>SHOW){more.style.display="";more.textContent=all?"Show fewer":"Show all "+E.length+" decisions"}else more.style.display="none";
+    if(E.length>SHOW){more.style.display="";more.textContent=all?"Show fewer":"Show all "+E.length+(D0&&D0.capped?" newest":"")+" decisions"}else more.style.display="none";
   };
   more.addEventListener("click",function(){all=!all;window.renderDecisions()});
   var wrap=$("dlbox"),mq=window.matchMedia?window.matchMedia("(max-width:640px)"):null;
