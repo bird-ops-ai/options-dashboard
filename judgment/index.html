@@ -163,6 +163,15 @@ td.l,th.l{text-align:left}
 .dlr .tag.BUY{color:var(--lime)}.dlr .tag.SELL,.dlr .tag.STOP{color:var(--red)}.dlr .tag.TRIM{color:var(--amber)}.dlr .tag.PASS,.dlr .tag.HOLD,.dlr .tag.EXPIRED{color:var(--mu)}
 .dlmore{background:#000;color:var(--ink);border:1px solid var(--dim);font:inherit;font-size:11.5px;padding:4px 10px;cursor:pointer;margin-top:10px}
 .dlmore:hover,.dlmore:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.dlbox{position:relative}
+@media (max-width:640px){
+.dlbox.dlscroll .dl{max-height:var(--dlh,330px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#444 #000;padding-right:6px}
+.dlbox.dlscroll .dl::-webkit-scrollbar{width:4px}
+.dlbox.dlscroll .dl::-webkit-scrollbar-thumb{background:#444}
+.dlbox.dlscroll .dl::-webkit-scrollbar-track{background:#000}
+.dlbox.dlscroll:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 92%);transition:opacity .2s}
+.dlbox.dlscroll.atend:after,.dlbox.dlscroll.nofade:after{opacity:0}
+}
 .wrow{border:1px solid var(--line);padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
 .wrow.ready{border-color:var(--lime)}
 .wrow .nhead .px{font-size:13px;font-weight:700}
@@ -246,7 +255,7 @@ td.l,th.l{text-align:left}
   <div class="sec"><h2>LEAPS Gate Monitor <span class="mu">· latest result per contract</span></h2><div class="tw"><table id="gates"></table></div></div>
   <div class="sec"><h2>Drawdown Breaker</h2><div class="grid3" id="dd"></div><div id="flags" style="margin-top:8px"></div></div>
   <div class="sec"><h2 id="clsh">Closed Positions</h2><div class="tw" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty" style="display:none">No closed positions yet — realized trades appear here automatically.</div></div>
-  <div class="sec" id="dlsec"><h2 id="dlh">Decision Log <span class="mu">&middot; buys, sells and deliberate passes, newest first</span></h2><div class="dl" id="dllist"></div><button class="dlmore" id="dlmore" type="button" style="display:none"></button><div class="flag mu" id="dlempty" style="display:none">No decisions logged yet.</div><div class="foot" style="margin-top:8px">A record of what Convex did and why. It is for visibility only and never decides a trade.</div></div>
+  <div class="sec" id="dlsec"><h2 id="dlh">Decision Log <span class="mu">&middot; buys, sells and deliberate passes, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><button class="dlmore" id="dlmore" type="button" style="display:none"></button><div class="flag mu" id="dlempty" style="display:none">No decisions logged yet.</div><div class="foot" style="margin-top:8px">A record of what Convex did and why. It is for visibility only and never decides a trade.</div></div>
   <div class="sec"><h2>Locked Parameters</h2><div class="strip" id="params"></div></div>
   <div class="foot" id="foot"></div>
 </div>
@@ -923,6 +932,27 @@ load();setInterval(load,300000);
     if(E.length>SHOW){more.style.display="";more.textContent=all?"Show fewer":"Show all "+E.length+" decisions"}else more.style.display="none";
   };
   more.addEventListener("click",function(){all=!all;window.renderDecisions()});
+  var wrap=$("dlbox"),mq=window.matchMedia?window.matchMedia("(max-width:640px)"):null;
+  function fade(){
+    if(!wrap)return;
+    var end=box.scrollTop+box.clientHeight>=box.scrollHeight-3;
+    wrap.classList.toggle("atend",end);
+    wrap.classList.toggle("nofade",box.scrollHeight<=box.clientHeight+2);
+  }
+  function fitPhone(){
+    if(!wrap)return;
+    var on=mq?mq.matches:window.innerWidth<=640,rows=box.querySelectorAll(".dlr");
+    if(!on||rows.length<=3){wrap.classList.remove("dlscroll");wrap.style.removeProperty("--dlh");fade();return}
+    var h=0;for(var i=0;i<3;i++)h+=rows[i].offsetHeight;
+    wrap.style.setProperty("--dlh",h+"px");
+    wrap.classList.add("dlscroll");
+    fade();
+  }
+  box.addEventListener("scroll",fade,{passive:true});
+  window.addEventListener("resize",function(){fitPhone()});
+  var _rd=window.renderDecisions;
+  window.renderDecisions=function(){_rd();fitPhone()};
+  fitPhone();
 (function(){
   var m=$("mkt"),b=$("mktbtn"),x=$("mktclose"),body=$("mbody"),sub=$("mktsub"),tabs=$("mtabs"),tk=$("mtk"),rg=$("mreg"),rgl=$("mreglab"),lv=$("mlive");
   if(!m||!tk)return;
