@@ -359,9 +359,9 @@ td.l,th.l{text-align:left}
       </div>
       <div class="gsec">
         <h3>12. Market Strip &amp; Market Button</h3>
-        <p>The slim line under the header shows <b>SPY, QQQ, IWM, the VIX, the 10-year Treasury yield, the dollar index (DXY), WTI oil and gold</b> with each one&rsquo;s daily change (the 10-year change is in basis points). During market hours (8:30 AM&ndash;3:00 PM CT on weekdays) your browser refreshes these quotes about <b>every 60 seconds</b> while the page is open and the tag reads <b class="lime">LIVE</b>; outside those hours it shows the last values the dashboard saved, with an &ldquo;as of&rdquo; time (tap the label to see it). <b class="amber">STALE</b> means a source failed and the last good values are being shown.</p>
+        <p>The slim line under the header shows <b>SPY, QQQ, IWM, the VIX, the 10-year Treasury yield, the dollar index (DXY), WTI oil and gold</b> with each one&rsquo;s daily change (the 10-year change is in basis points). Your browser refreshes these quotes about <b>every 60 seconds</b> while the page is open and visible, on weekdays from <b>3:00 AM to 7:00 PM CT</b>. The small tag beside the regime label shows the session: <b class="lime">PRE</b> (pre-market, 3:00&ndash;8:30 AM CT), <b class="lime">LIVE</b> (regular session, 8:30 AM&ndash;3:00 PM CT) or <b class="lime">POST</b> (after-hours, 3:00&ndash;7:00 PM CT). In PRE and POST, SPY, QQQ and IWM use their pre-market or after-hours price, and only when that price is dated today and matches the session; otherwise the last saved value stays. Their changes are measured against the prior regular close. The VIX, 10-year yield, dollar, oil and gold keep their own latest quotes. <b>OVERNIGHT</b> (weeknights 7:00 PM&ndash;3:00 AM CT, and Sunday from 7:00 PM CT) and <b>CLOSED</b> (Friday 7:00 PM CT through Sunday evening, and weekends) mean no live polling: the strip shows the last values the dashboard saved, with an &ldquo;as of&rdquo; time (tap the label to see it). <b class="amber">STALE</b> means a source failed and the last good values are being shown.</p>
         <p>The <b>Market</b> button opens four tabs: <b>Overview</b>, <b>Breadth</b> (share of S&amp;P 500 members above their 50-day and 200-day averages, computed from each member&rsquo;s daily closes, plus new 52-week closing highs vs. lows), <b>Sectors</b> (the 11 SPDR sector funds&rsquo; 1-week and 1-month return minus SPY&rsquo;s; green = beating SPY) and <b>Sentiment</b> (VIX vs. VIX3M term structure, the equity put/call ratio from the last close, market-wide net options premium and SPY dealer gamma with its flip level). Breadth, sectors and sentiment refresh with the dashboard every 30 minutes on weekdays.</p>
-        <p><b>Live positions.</b> While the strip reads <b class="lime">LIVE</b>, the same once-a-minute quote request also refreshes your <b>Core Shares</b> (mark, weight, P&amp;L, distance to stop), the headline lines (equity, Day P&amp;L, return vs SPY, exposure, drawdown room), the Account Value vs SPY chart (a live last point and legend), and the Current Book bars. Everything is recomputed in your browser from the published figures plus the live share prices, so it is display-only: stops still fire only on the official close, and nothing here writes to the dashboard data or the ledger. <b>LEAPS</b> stay on the 30-minute mark (tag reads 30-MIN) because option prices are not in the live feed. The tags beside Account Value, Core Book and LEAPS read LIVE or 30-MIN. If the live feed fails, the page quietly keeps the last published figures.</p>
+        <p><b>Live positions.</b> While the strip reads <b class="lime">LIVE</b>, <b class="lime">PRE</b> or <b class="lime">POST</b>, the same once-a-minute quote request also refreshes your <b>Core Shares</b> (mark, weight, P&amp;L, distance to stop), the headline lines (equity, Day P&amp;L, return vs SPY, exposure, drawdown room), the Account Value vs SPY chart (a live last point and legend), and the Current Book bars. In PRE and POST the share prices are the pre-market or after-hours prices, used only when dated today, and Day P&amp;L is measured against the prior regular close. Everything is recomputed in your browser from the published figures plus the live share prices, so it is display-only: stops still fire only on the official close, and nothing here writes to the dashboard data or the ledger. <b>LEAPS</b> stay on the 30-minute mark (tag reads 30-MIN) because option prices are not in the live feed. The tags beside Account Value and Core Book read PRE, LIVE or POST while live, 30-MIN when a live quote is unavailable during those sessions, and OVERNIGHT or CLOSED outside them. If the live feed fails, the page quietly keeps the last published figures.</p>
         <p><b>Regime label (advisory only).</b> Eight inputs each score +1, 0 or &minus;1: % of members above the 50-day (&ge;60% = +1, &le;40% = &minus;1); % above the 200-day (same cut-offs); new highs vs. lows (highs at least 2&times; lows and 10+ more = +1, the mirror = &minus;1); offense minus defense (XLK/XLY/XLC average 1-month return vs. SPY minus XLP/XLU/XLV, &ge;+1 pt = +1, &le;&minus;1 pt = &minus;1); VIX &divide; VIX3M (&le;0.95 = +1, &ge;1.00 = &minus;1); equity put/call (&le;0.60 = +1, &ge;0.80 = &minus;1); net options premium (&ge;+$100M = +1, &le;&minus;$100M = &minus;1); dealer gamma (positive = +1, negative = &minus;1). A total of <b>+3 or more</b> reads <b class="lime">RISK-ON</b>, <b>&minus;3 or less</b> reads <b class="red">RISK-OFF</b>, anything else (or fewer than 4 inputs available) reads <b class="amber">NEUTRAL</b>. The scorecard sits at the bottom of the Overview tab. It is a display summary only: it never gates, sizes or triggers a trade.</p>
       </div>
       <div class="gsec">
@@ -374,7 +374,7 @@ td.l,th.l{text-align:left}
 <script>
 (function(){
 "use strict";
-var D=null,D0=null,LQ={},LQAT=0,VIEW="book",REG="current",EQTF="all",BKTF="all";
+var D=null,D0=null,LQ={},LQAT=0,LQSESS="REG",LQDAY="",VIEW="book",REG="current",EQTF="all",BKTF="all";
 var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since the Dec 9 open"};
 var FCHI=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"});
 function chiParts(ts){
@@ -646,13 +646,37 @@ $("eqtf").addEventListener("click",function(e){var tf=e.target.getAttribute("dat
 $("bktf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;BKTF=tf;[].forEach.call($("bktf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawBands()});
 var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(D){drawBands();drawEquity()}},120)});
 /*LIVEPOS-START*/
-function liveFresh(){return LQAT&&Date.now()-LQAT<180000}
+var FSES=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+function sessNow(d){
+  var p={};FSES.formatToParts(d||new Date()).forEach(function(q){p[q.type]=q.value});
+  var wd=p.weekday,mins=(+p.hour%24)*60+(+p.minute);
+  if(wd==="Sat")return "CLOSED";
+  if(wd==="Sun")return mins>=19*60?"OVERNIGHT":"CLOSED";
+  if(wd==="Fri"&&mins>=19*60)return "CLOSED";
+  if(mins<180)return "OVERNIGHT";
+  if(mins<510)return "PRE";
+  if(mins<900)return "REG";
+  if(mins<1140)return "POST";
+  return "OVERNIGHT";
+}
+function sessPollable(x){return x==="PRE"||x==="REG"||x==="POST"}
+function liveFresh(){return LQAT&&Date.now()-LQAT<180000&&sessPollable(sessNow())&&sessPollable(LQSESS)}
+function extUsable(q,sess,today){
+  /* extended-hours price is usable only in PRE/POST, only when it is dated today and matches the session */
+  if(!q||!q.ext||!(q.ext.last>0)||(sess!=="PRE"&&sess!=="POST"))return false;
+  if(q.ext.date!==today)return false;
+  var t=String(q.ext.type||"").toUpperCase();
+  if(sess==="PRE"&&t.indexOf("PRE")<0)return false;
+  if(sess==="POST"&&t.indexOf("POST")<0&&t.indexOf("AFTER")<0)return false;
+  return true;
+}
 function derive(d0){
   if(!d0||!d0.strategy||!liveFresh())return d0;
   var d=JSON.parse(JSON.stringify(d0)),S=d.strategy,c=d.cards,al=S.alloc,sc=S.score,bk=S.breakers,st=d.start;
   var eq0=c.equity,core0=al.core_mv,dv=0,coreMv=0,got=0;
   S.core.forEach(function(r){
     var q=LQ[r.sym];
+    if(q&&(LQSESS==="PRE"||LQSESS==="POST")){q=extUsable(q,LQSESS,LQDAY)?{last:q.ext.last}:null}
     if(q&&ok(q.last)&&q.last>0&&r.value>0){var nv=r.qty*q.last;dv+=nv-r.value;r.mark=q.last;r.value=nv;r.pnl=nv-r.qty*r.entry;
       if(r.entry)r.pnlPct=100*(q.last/r.entry-1);if(ok(r.stop))r.stopDist=100*(r.stop/q.last-1);r.live=true;got++}
     coreMv+=r.value});
@@ -683,9 +707,10 @@ function derive(d0){
   return d;
 }
 function tagUpdate(){
-  var on=!!(D&&D.live);
-  [].forEach.call(document.querySelectorAll(".lvtag[data-live]"),function(e){e.className="lvtag"+(on?" live":"");e.textContent=on?"LIVE":"30-MIN"});
-  if(on)$("stamp").textContent="live "+dtime(new Date(D.liveAt).toISOString())+" CT \u00b7 published "+dtime(D.asOf.iso);
+  var on=!!(D&&D.live),sn=sessNow();
+  var txt=on?(LQSESS==="PRE"?"PRE":LQSESS==="POST"?"POST":"LIVE"):(sn==="OVERNIGHT"||sn==="CLOSED")?sn:"30-MIN";
+  [].forEach.call(document.querySelectorAll(".lvtag[data-live]"),function(e){e.className="lvtag"+(on?" live":"");e.textContent=txt;e.title=on&&(LQSESS==="PRE"||LQSESS==="POST")?"Extended-hours prices; changes are vs the prior regular close":""});
+  if(on)$("stamp").textContent=(LQSESS==="PRE"?"pre-market ":LQSESS==="POST"?"after-hours ":"live ")+dtime(new Date(D.liveAt).toISOString())+" CT \u00b7 published "+dtime(D.asOf.iso);
 }
 function applyLive(){
   if(!D0||!D0.strategy)return;
@@ -958,33 +983,42 @@ load();setInterval(load,300000);
   var m=$("mkt"),b=$("mktbtn"),x=$("mktclose"),body=$("mbody"),sub=$("mktsub"),tabs=$("mtabs"),tk=$("mtk"),rg=$("mreg"),rgl=$("mreglab"),lv=$("mlive");
   if(!m||!tk)return;
   var M=null,LIVE=LQ,TAB="overview",BUSY=false,FAILED=false,POLL=null;
-  var QURL="https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=0&output=json&events=0&symbols=";
+  var QURL="https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=0&symbols=";
   var FCT=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false});
   var FHM=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",hour12:true});
   function n(v){if(v==null)return null;var s=String(v).replace(/[,%+]/g,"").trim();if(s.toUpperCase()==="UNCH")return 0;var f=parseFloat(s);return isFinite(f)?f:null}
-  function inHours(){var p={};FCT.formatToParts(new Date()).forEach(function(q){p[q.type]=q.value});if(p.weekday==="Sat"||p.weekday==="Sun")return false;var mins=(+p.hour%24)*60+(+p.minute);return mins>=510&&mins<=905}
+  function inHours(){return sessPollable(sessNow())}
+  var FDAY=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"});
   function sgnTxt(v,d,suf){return (v>0?"+":v<0?"\u2212":"")+Math.abs(v).toFixed(d)+(suf||"")}
   function fv(i,v){if(v==null)return "n/a";if(i.kind==="bp")return v.toFixed(3)+"%";if(i.key==="GOLD")return v.toLocaleString("en-US",{maximumFractionDigits:0});return v.toFixed(2)}
   function fc(i,c){if(c==null)return '<span class="mu">n/a</span>';var cl=c>0?"pos":c<0?"neg":"mu";return '<span class="'+cl+'">'+(i.kind==="bp"?sgnTxt(c,0,"bp"):sgnTxt(c,2,"%"))+'</span>'}
   function dlab(iso){var a=String(iso||"").split("-"),mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return a.length<3?"":mn[+a[1]-1]+" "+(+a[2])}
   function money(v){if(v==null)return "n/a";var a=Math.abs(v),s=v<0?"\u2212$":"+$";return a>=1e9?s+(a/1e9).toFixed(2)+"B":a>=1e6?s+Math.round(a/1e6)+"M":s+Math.round(a/1e3)+"K"}
-  function liveOn(){return LQAT&&Date.now()-LQAT<180000}
+  function liveOn(){return LQAT&&Date.now()-LQAT<180000&&sessPollable(sessNow())&&sessPollable(LQSESS)}
   function stampTxt(){
-    if(liveOn())return "live quotes \u00b7 updated "+FHM.format(new Date(LQAT))+" CT";
+    if(liveOn())return (LQSESS==="PRE"?"pre-market quotes":LQSESS==="POST"?"after-hours quotes":"live quotes")+" \u00b7 updated "+FHM.format(new Date(LQAT))+" CT"+((LQSESS==="PRE"||LQSESS==="POST")?" \u00b7 changes vs the prior regular close":"");
     if(!M)return "loading...";
     return "as of "+(M.strip.as_of_ct||M.generated_ct||"")+(M.session==="open"?"":" \u00b7 equities from the "+dlab(M.last_close)+" close")+(M.strip.stale?" \u00b7 stale":"");
   }
   function renderStrip(){
     if(!M){if(FAILED)tk.innerHTML='<span class="q mu">market data unavailable right now</span>';return}
     var items=(M.strip&&M.strip.items)||[];
+    var extS=liveOn()&&(LQSESS==="PRE"||LQSESS==="POST");
     tk.innerHTML=items.map(function(i){var L=LIVE[i.feed],v=i.last,c=i.chg;
-      if(L&&liveOn()){v=L.last;c=i.kind==="bp"?(L.chg!=null?Math.round(L.chg*100):null):L.pct}
+      if(L&&liveOn()){
+        if(extS&&L.stock){if(extUsable(L,LQSESS,LQDAY)){v=L.ext.last;c=L.ext.pct}/* else keep the published value */}
+        else{v=L.last;c=i.kind==="bp"?(L.chg!=null?Math.round(L.chg*100):null):L.pct}}
       return '<span class="q"><span class="s">'+esc(i.label)+'</span><span class="v">'+fv(i,v)+'</span>'+fc(i,c)+'</span>'}).join("");
     var R=M.regime||{},lab=R.label||"NEUTRAL";
     rg.className="mreg"+(lab==="RISK-ON"?" on":lab==="RISK-OFF"?" off":"");
     rgl.textContent=lab;
-    var st=liveOn()?"live":(M.strip&&M.strip.stale)?"stale":"close";
-    lv.className="lv "+st;lv.textContent=st==="live"?"LIVE":st==="stale"?"STALE":(M.session==="open"?"30-MIN":"CLOSE");
+    var sn=sessNow(),st;
+    if(liveOn())st=LQSESS==="PRE"?"pre":LQSESS==="POST"?"post":"live";
+    else if(sn==="OVERNIGHT"||sn==="CLOSED")st=sn.toLowerCase();
+    else st=(M.strip&&M.strip.stale)?"stale":"idle";
+    lv.className="lv "+(st==="live"||st==="pre"||st==="post"?"live":st==="stale"?"stale":"");
+    lv.textContent={live:"LIVE",pre:"PRE",post:"POST",overnight:"OVERNIGHT",closed:"CLOSED",stale:"STALE",idle:"30-MIN"}[st];
+    lv.title=(st==="pre"||st==="post")?"Extended-hours prices; changes are vs the prior regular close":"";
     rg.title="Market regime (advisory only) \u00b7 score "+(R.score>0?"+":"")+R.score+" of "+R.available+" inputs \u00b7 "+stampTxt();
     sub.textContent=stampTxt();
   }
@@ -1051,8 +1085,11 @@ load();setInterval(load,300000);
     if(!feeds.length)return;
     fetch(QURL+encodeURIComponent(feeds.join("|")),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
       var rows=((j||{}).FormattedQuoteResult||{}).FormattedQuote||[];if(!rows.length)return;if(!rows.length&&rows.symbol)rows=[rows];
-      var got=0;rows.forEach(function(q){var l=n(q.last);if(q.symbol&&l!=null){LIVE[q.symbol]={last:l,chg:n(q.change),pct:n(q.change_pct)};got++}});
-      if(got>=5){LQAT=Date.now();renderStrip();applyLive()}
+      var got=0,sn=sessNow(),today=FDAY.format(new Date());
+      rows.forEach(function(q){var l=n(q.last);if(q.symbol&&l!=null){var e=q.ExtendedMktQuote,stock=(q.type==="STOCK")||!!e;
+        LIVE[q.symbol]={last:l,chg:n(q.change),pct:n(q.change_pct),stock:stock,
+          ext:e?{last:n(e.last),chg:n(e.change),pct:n(e.change_pct),type:e.type,date:String(e.last_time||"").slice(0,10)}:null};got++}});
+      if(got>=5){LQAT=Date.now();LQSESS=sn;LQDAY=today;renderStrip();applyLive()}
     }).catch(function(){});
   }
   function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus();paint()}
@@ -1067,7 +1104,7 @@ load();setInterval(load,300000);
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){poll()}});
   setTimeout(function(){load();setTimeout(poll,1500)},0);
   setInterval(load,300000);
-  POLL=setInterval(function(){poll();if(LQAT&&!liveOn()){renderStrip();if(D&&D.live)applyLive()}},60000);
+  POLL=setInterval(function(){poll();renderStrip();if(D&&D.live&&!liveFresh())applyLive();tagUpdate()},60000);
 })();
 })();
 })();
