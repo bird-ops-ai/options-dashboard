@@ -437,6 +437,8 @@ function bandsSVG(bands,W){
   var maxCh=Math.max(26,Math.floor((W-pad*2)/6.8));
   bands.forEach(function(b){
     var n=b.vals.length,slot=(W-pad*2)/Math.max(n,1),bw=Math.min(slot*0.62,56);
+    var DS=b.xt?daySlotX(b.xt,pad,W-pad*2,"bar"):null,cxa=[],bwa=[];
+    for(var ii=0;ii<n;ii++){cxa.push(DS?DS[ii]:pad+slot*ii+slot/2);bwa.push(DS?Math.min(DS.dayW/Math.max(1,countDay(b.xt,ii))*0.62,slot*0.62*3,56):bw)}
     var rlines=narrow?wrapReadout(b.readout,maxCh):[b.readout];
     var hh=narrow?(34+rlines.length*15):26,y0=y+hh+18+b.up*pitch,pb=y0+b.dn*pitch+(b.dn>0?18:0);
     o.push('<rect x="'+pad+'" y="'+(y+2)+'" width="10" height="10" fill="'+b.color+'"/>');
@@ -450,7 +452,7 @@ function bandsSVG(bands,W){
     }
     if(b.dn>0)o.push('<rect x="'+pad+'" y="'+y0+'" width="'+(W-pad*2)+'" height="1" fill="'+DIM+'"/>');
     b.vals.forEach(function(v,i){
-      var cx=pad+slot*i+slot/2,x=cx-bw/2,op=b.dim?b.dim[i]:1;
+      var cx=cxa[i],bw=bwa[i],x=cx-bw/2,op=b.dim?b.dim[i]:1;
       var k=ok(v)?Math.min(Math.round(Math.abs(v)/b.unit),v>=0?b.up:b.dn):0;
       if(k===0)o.push('<rect x="'+x+'" y="'+(y0-1)+'" width="'+bw+'" height="2" fill="'+b.color+'" opacity="'+(0.5*op)+'"/>');
       for(var j=0;j<k;j++){
@@ -462,7 +464,7 @@ function bandsSVG(bands,W){
       if(!b.xt)(b.xl[i]||[]).forEach(function(ln,li){if(ln){var p2=clampTextX(cx,ln,6.5,pad,W);o.push('<text x="'+p2.x.toFixed(1)+'" y="'+(pb+16+li*13)+'" font-size="10.5" fill="'+(li===0?INK:MU)+'" text-anchor="'+p2.a+'">'+esc(ln)+'</text>')}});
     });
     if(b.xt){
-      axisTicks(b.xt,function(i){return n>1?pad+slot*i+slot/2:pad+(W-pad*2)/2},W,narrow).forEach(function(t){
+      axisTicks(b.xt,function(i){return DS?DS[i]:(n>1?pad+slot*i+slot/2:pad+(W-pad*2)/2)},W,narrow).forEach(function(t){
         o.push('<text x="'+t.x.toFixed(1)+'" y="'+(pb+16)+'" font-size="10.5" fill="'+INK+'" text-anchor="'+t.a+'">'+esc(t.t)+'</text>')})}
     var ml=1;if(b.xt)ml=1;else b.xl.forEach(function(l){ml=Math.max(ml,(l||[]).filter(function(s){return s}).length)});
     y=pb+16+ml*13+20;
@@ -471,6 +473,21 @@ function bandsSVG(bands,W){
   return '<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="Segmented block bands: core shares, LEAPS sleeve, cash and benchmark">'+o.join("")+'</svg>';
 }
 function niceUnit(maxv,blocks){if(!(maxv>0))return 1;var u=maxv/blocks,p=Math.pow(10,Math.floor(Math.log(u)/Math.LN10)),m=u/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+function countDay(keys,i){var d=FD.format(new Date(keys[i])),c=0;keys.forEach(function(k){if(FD.format(new Date(k))===d)c++});return c}
+/* equal-width trading-day slots: returns the x of every point (a day's marks spread evenly inside its slot),
+   or null when all points fall on one day (caller keeps plain even spacing, labelled with times) */
+function daySlotX(keys,L,Wd,mode){
+  var n=keys.length;if(!n)return null;
+  var g=[],gd={},cnt=[];
+  keys.forEach(function(k,i){var d=FD.format(new Date(k));if(gd[d]==null){gd[d]=cnt.length;cnt.push(0)}g.push(gd[d]);cnt[gd[d]]++});
+  var D=cnt.length;if(D<=1)return null;
+  var slot=Wd/D,seen=[],out=[];
+  for(var i=0;i<n;i++){var q=g[i],j=seen[q]||0;seen[q]=j+1;var m=cnt[q],x0=L+q*slot;
+    if(mode==="bar")out.push(x0+slot*(j+0.5)/m);
+    else out.push(m>1?x0+slot*(j+0.5)/m:x0+slot/2)}
+  out.dayW=slot;out.days=D;
+  return out;
+}
 /* x-axis ticks: one label per trading day (dates) or evenly spaced times within a single day; thinned to fit, never overlapping */
 function axisTicks(keys,xs,W,narrow){
   var n=keys.length;if(!n)return[];
@@ -489,7 +506,8 @@ function axisTicks(keys,xs,W,narrow){
     var maxD=Math.max(2,Math.min(maxN,Math.floor((W-12)/(wide("12/09")+gap))+1));
     if(T.length>maxD){var pick=[];for(k=0;k<maxD;k++){j=Math.round(k*(T.length-1)/(maxD-1));if(!pick.length||pick[pick.length-1]!==T[j])pick.push(T[j])}T=pick}
   }
-  T.forEach(function(t,q){t.a=(T.length>1&&q===0)?"start":(T.length>1&&q===T.length-1)?"end":"middle";
+  var multiDay=groups.length>1;
+  T.forEach(function(t,q){t.a=multiDay?"middle":((T.length>1&&q===0)?"start":(T.length>1&&q===T.length-1)?"end":"middle");
     var w=wide(t.t);if(t.a==="start"){t.l=t.x;t.r=t.x+w}else if(t.a==="end"){t.l=t.x-w;t.r=t.x}else{t.l=t.x-w/2;t.r=t.x+w/2}});
   // drop interior labels that would touch a neighbour, keeping the first and last
   var changed=true;
@@ -562,7 +580,8 @@ function drawEquity(){
   var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(hasTwin)ys.push(p.twin)});
   var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pd=Math.max((hi-lo)*0.12,start*0.002);lo-=pd;hi+=pd;
   var t0=P[0].t,t1=P[P.length-1].t,span=(t1-t0)||1;
-  function X(i){return P.length>1?LF+(W-LF-RT)*i/(P.length-1):LF+(W-LF-RT)/2}
+  var DX=daySlotX(P.map(function(p){return p.ts}),LF,W-LF-RT,"line");
+  function X(i){return DX?DX[i]:(P.length>1?LF+(W-LF-RT)*i/(P.length-1):LF+(W-LF-RT)/2)}
   function Y(v){return TP+(HT-TP-BT)*(1-(v-lo)/(hi-lo))}
   var o=[],n=(hi-lo)/start>0.12?6:5,raw=(hi-lo)/n,mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),mm=raw/mag;
   var step=(mm<=1?1:mm<=2?2:mm<=2.5?2.5:mm<=5?5:10)*mag,v0=Math.ceil(lo/step)*step;
