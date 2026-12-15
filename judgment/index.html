@@ -516,11 +516,19 @@ function axisTicks(keys,xs,W,narrow){
   if(T.length===2&&T[1].l-T[0].r<gap)T=[T[1]];
   return T;
 }
+/* multi-day views: one point per trading day (that day's last mark; today = latest mark, live included).
+   single-day views keep every intraday mark */
+function lastPerDay(arr,getTs){
+  var days={},nd=0;
+  arr.forEach(function(p){var k=chiParts(getTs(p)).key;if(!days[k]){days[k]=1;nd++}});
+  if(nd<=1)return arr.slice();
+  return arr.filter(function(p,i){return i===arr.length-1||chiParts(getTs(arr[i+1])).key!==chiParts(getTs(p)).key});
+}
 function dayLabels(series){var last="";return series.map(function(p,i){var d=FD.format(new Date(p[0]));if(i===series.length-1)return[FT.format(new Date(p[0]))];if(d!==last){last=d;return[d]}return[""]})}
 
 function bookBands(){
   var S=D.strategy,al=S.alloc,c=D.cards;
-  var sl=sliceByTf(S.series||[],function(p){return p[0]},BKTF),se=sl.items;
+  var sl=sliceByTf(S.series||[],function(p){return p[0]},BKTF),se=lastPerDay(sl.items,function(p){return p[0]});
   var baseSpr=(BKTF!=="all"&&sl.prev&&ok(sl.prev[2]))?sl.prev[2]:0;
   var dep=se.map(function(p){return p[1]}),spr=se.map(function(p){return ok(p[2])?(p[2]-baseSpr):null});
   var u1=niceUnit(Math.max.apply(null,dep.concat([1])),14);
@@ -567,6 +575,8 @@ function drawEquity(){
   var sl=sliceByTf(allP,function(p){return p.ts},EQTF);
   var rawP=sl.prev?[sl.prev].concat(sl.items):sl.items;
   if(rawP.length<2){rawP=allP.slice(-2)}
+  rawP=lastPerDay(rawP,function(p){return p.ts});
+  if(rawP.length<2){rawP=lastPerDay(allP.slice(-2),function(p){return p.ts});if(rawP.length<2&&allP.length>=2)rawP=allP.slice(-2)}
   if(rawP.length<2){box.innerHTML='<div class="mu" style="padding:30px 0;text-align:center">The chart appears after the first few updates.</div>';return}
   var baseEq=(EQTF==="all")?D.start:rawP[0].eq;
   var baseSpy=null;for(var bi=0;bi<rawP.length;bi++){if(ok(rawP[bi].spy)){baseSpy=rawP[bi].spy;break}}
