@@ -530,6 +530,12 @@ var BUCKET_ENDS=[10*60+8,11*60+45,13*60+23,24*60];
 /* block charts: up to 4 bars per trading day (session windows ending 10:08, 11:45, 13:23 and the close, CT).
    each bar = last mark in its window; an empty window carries the latest earlier value forward.
    past days always show 4 bars; today shows only the windows reached so far. */
+/* UTC offset of a timestamp in Chicago time, e.g. "-06:00" (works for "Z" and offset timestamps alike) */
+function chiOffset(ts){
+  var d=new Date(ts),loc=new Date(d.toLocaleString("en-US",{timeZone:"America/Chicago"})),utc=new Date(d.toLocaleString("en-US",{timeZone:"UTC"}));
+  var m=Math.round((loc-utc)/60000),sg=m<0?"-":"+";m=Math.abs(m);
+  return sg+String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+}
 function bucketDays(items,prev){
   if(!items.length)return [];
   var days=[],idx={};
@@ -543,7 +549,7 @@ function bucketDays(items,prev){
       var src=inb.length?inb[inb.length-1]:carry;
       if(!src)src=ps[0];
       var e=BUCKET_ENDS[b],hh=e>=24*60?15:Math.floor(e/60),mi=e>=24*60?0:e%60;
-      var ts=chiParts(ps[0][0]).key+"T"+String(hh).padStart(2,"0")+":"+String(mi).padStart(2,"0")+":00"+ps[0][0].slice(-6);
+      var ts=chiParts(ps[0][0]).key+"T"+String(hh).padStart(2,"0")+":"+String(mi).padStart(2,"0")+":00"+chiOffset(ps[0][0]);
       out.push([ts,src[1],src[2],src[3],src[4]]);
     }
     carry=ps[ps.length-1];
@@ -768,6 +774,7 @@ function derive(d0){
   if(S.core.length&&!got)return d0;
   var eq=eq0+dv;
   var spy0=d0.liveBase&&d0.liveBase.spy0,sq=LQ.SPY,spyPct=c.spyPct,spyEq=sc.spy.equity;
+  if(sq&&(LQSESS==="PRE"||LQSESS==="POST")){sq=(sq.ext&&extUsable(sq,LQSESS,LQDAY))?{last:sq.ext.last}:null}
   if(ok(spy0)&&spy0>0&&sq&&ok(sq.last)&&sq.last>0){spyPct=100*(sq.last/spy0-1);spyEq=st*(1+spyPct/100)}
   var totPct=100*(eq/st-1);
   c.equity=eq;c.totalPnl=eq-st;c.totalPct=totPct;c.spyPct=spyPct;c.vsSpy=ok(spyPct)?totPct-spyPct:c.vsSpy;
