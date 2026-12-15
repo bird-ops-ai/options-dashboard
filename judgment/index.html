@@ -459,15 +459,45 @@ function bandsSVG(bands,W){
       }
       var lab=b.vl[i];
       if(lab){var ly=v>=0?y0-k*pitch-3:y0+2+k*pitch+11,p1=clampTextX(cx,lab,6.8,pad,W);o.push('<text x="'+p1.x.toFixed(1)+'" y="'+ly+'" font-size="11" fill="'+INK+'" text-anchor="'+p1.a+'">'+esc(lab)+'</text>')}
-      (b.xl[i]||[]).forEach(function(ln,li){if(ln){var p2=clampTextX(cx,ln,6.5,pad,W);o.push('<text x="'+p2.x.toFixed(1)+'" y="'+(pb+16+li*13)+'" font-size="10.5" fill="'+(li===0?INK:MU)+'" text-anchor="'+p2.a+'">'+esc(ln)+'</text>')}});
+      if(!b.xt)(b.xl[i]||[]).forEach(function(ln,li){if(ln){var p2=clampTextX(cx,ln,6.5,pad,W);o.push('<text x="'+p2.x.toFixed(1)+'" y="'+(pb+16+li*13)+'" font-size="10.5" fill="'+(li===0?INK:MU)+'" text-anchor="'+p2.a+'">'+esc(ln)+'</text>')}});
     });
-    var ml=1;b.xl.forEach(function(l){ml=Math.max(ml,(l||[]).filter(function(s){return s}).length)});
+    if(b.xt){
+      axisTicks(b.xt,function(i){return n>1?pad+slot*i+slot/2:pad+(W-pad*2)/2},W,narrow).forEach(function(t){
+        o.push('<text x="'+t.x.toFixed(1)+'" y="'+(pb+16)+'" font-size="10.5" fill="'+INK+'" text-anchor="'+t.a+'">'+esc(t.t)+'</text>')})}
+    var ml=1;if(b.xt)ml=1;else b.xl.forEach(function(l){ml=Math.max(ml,(l||[]).filter(function(s){return s}).length)});
     y=pb+16+ml*13+20;
   });
   var H=Math.ceil(y);
   return '<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="Segmented block bands: core shares, LEAPS sleeve, cash and benchmark">'+o.join("")+'</svg>';
 }
 function niceUnit(maxv,blocks){if(!(maxv>0))return 1;var u=maxv/blocks,p=Math.pow(10,Math.floor(Math.log(u)/Math.LN10)),m=u/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+/* x-axis ticks: one label per trading day (dates) or evenly spaced times within a single day; thinned to fit, never overlapping */
+function axisTicks(keys,xs,W,narrow){
+  var n=keys.length;if(!n)return[];
+  var groups=[],gd={};
+  keys.forEach(function(k,i){var d=FD.format(new Date(k));if(gd[d]==null){gd[d]=groups.length;groups.push({d:d,a:i,b:i})}else groups[gd[d]].b=i});
+  var gap=narrow?12:18,maxN=narrow?5:10;
+  function wide(t){return String(t).length*6.6}
+  var T=[],q;
+  if(n===1){T=[{x:xs(0),t:FT.format(new Date(keys[0]))}]}
+  else if(groups.length<=1){
+    var count=Math.max(2,Math.min(narrow?5:9,Math.floor((W-12)/(wide("00:00")+gap))+1,n)),idx=[];
+    for(var k=0;k<count;k++){var j=Math.round(k*(n-1)/(count-1));if(!idx.length||idx[idx.length-1]!==j)idx.push(j)}
+    T=idx.map(function(i){return {x:xs(i),t:FT.format(new Date(keys[i]))}});
+  }else{
+    T=groups.map(function(g){var m=(g.a+g.b)/2,lo=Math.floor(m),hi=Math.ceil(m);return {x:(xs(lo)+xs(hi))/2,t:g.d}});
+    var maxD=Math.max(2,Math.min(maxN,Math.floor((W-12)/(wide("12/09")+gap))+1));
+    if(T.length>maxD){var pick=[];for(k=0;k<maxD;k++){j=Math.round(k*(T.length-1)/(maxD-1));if(!pick.length||pick[pick.length-1]!==T[j])pick.push(T[j])}T=pick}
+  }
+  T.forEach(function(t,q){t.a=(T.length>1&&q===0)?"start":(T.length>1&&q===T.length-1)?"end":"middle";
+    var w=wide(t.t);if(t.a==="start"){t.l=t.x;t.r=t.x+w}else if(t.a==="end"){t.l=t.x-w;t.r=t.x}else{t.l=t.x-w/2;t.r=t.x+w/2}});
+  // drop interior labels that would touch a neighbour, keeping the first and last
+  var changed=true;
+  while(changed&&T.length>2){changed=false;
+    for(q=1;q<T.length-1;q++){if(T[q].l-T[q-1].r<gap||T[q+1].l-T[q].r<gap){T.splice(q,1);changed=true;break}}}
+  if(T.length===2&&T[1].l-T[0].r<gap)T=[T[1]];
+  return T;
+}
 function dayLabels(series){var last="";return series.map(function(p,i){var d=FD.format(new Date(p[0]));if(i===series.length-1)return[FT.format(new Date(p[0]))];if(d!==last){last=d;return[d]}return[""]})}
 
 function bookBands(){
@@ -485,11 +515,11 @@ function bookBands(){
   var sp=se.length?se[se.length-1][2]:null;
   return [
     {color:LIME,title:"Core Shares",sub:"deployed equity & trajectory",readout:usd(al.core_mv,0)+" deployed \u00B7 "+al.core_pct.toFixed(1)+"% of equity \u00B7 target 75% \u00B7 1 block = "+usd(u1,0),
-     vals:dep,unit:u1,up:14,dn:0,xl:xl,vl:dep.map(function(v,i){return i===dep.length-1?usd(v,0):""})},
+     vals:dep,unit:u1,up:14,dn:0,xl:xl,xt:se.map(function(p){return p[0]}),vl:dep.map(function(v,i){return i===dep.length-1?usd(v,0):""})},
     {color:RED,title:"LEAPS Sleeve",sub:"M4-gated exposure per $ of premium",readout:(al.leaps_pct||0).toFixed(1)+"% of 25% sleeve deployed \u00B7 "+(S.leaps.length?S.leaps.length+" held":"gate candidates")+" \u00B7 1 block = 0.5x",
      vals:items.map(function(t){return t.v||0}),unit:0.5,up:8,dn:0,xl:items.map(function(t){return t.x}),vl:items.map(function(t){return ok(t.v)&&t.v?t.v.toFixed(1)+"x":""}),dim:items.map(function(t){return t.d})},
     {color:BLUE,title:"Cash & Benchmark",sub:"reserve cash & spread vs SPY",readout:sg(sp,2," pts")+" vs SPY \u00B7 cash "+usd(al.cash)+" ("+al.cash_pct.toFixed(1)+"%) \u00B7 1 block = "+u3+" pt",
-     vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""})}
+     vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,xt:se.map(function(p){return p[0]}),vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""})}
   ];
 }
 function regime(){var R=D.strategy.scen.regimes;for(var i=0;i<R.length;i++)if(R[i].key===REG)return R[i];return R[0]}
@@ -532,14 +562,14 @@ function drawEquity(){
   var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(hasTwin)ys.push(p.twin)});
   var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pd=Math.max((hi-lo)*0.12,start*0.002);lo-=pd;hi+=pd;
   var t0=P[0].t,t1=P[P.length-1].t,span=(t1-t0)||1;
-  function X(i){return LF+(W-LF-RT)*(P[i].t-t0)/span}
+  function X(i){return P.length>1?LF+(W-LF-RT)*i/(P.length-1):LF+(W-LF-RT)/2}
   function Y(v){return TP+(HT-TP-BT)*(1-(v-lo)/(hi-lo))}
   var o=[],n=(hi-lo)/start>0.12?6:5,raw=(hi-lo)/n,mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),mm=raw/mag;
   var step=(mm<=1?1:mm<=2?2:mm<=2.5?2.5:mm<=5?5:10)*mag,v0=Math.ceil(lo/step)*step;
   for(var v=v0;v<=hi;v+=step){o.push('<text x="'+(LF-8)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="'+MU+'" text-anchor="end">'+usd(v,0)+'</text>')}
   var yb=Y(start);o.push('<line x1="'+LF+'" x2="'+(W-RT)+'" y1="'+yb.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="'+DIM+'" stroke-width="1"/>');
-  var last="";P.forEach(function(p,i){var d=FD.format(new Date(p.ts));if(d!==last){last=d;
-    o.push('<text x="'+X(i).toFixed(1)+'" y="'+(HT-8)+'" font-size="11" fill="'+MU+'" text-anchor="'+(i===0?"start":"middle")+'">'+d+'</text>')}});
+  axisTicks(P.map(function(p){return p.ts}),X,W-LF-RT,narrow).forEach(function(t){
+    o.push('<text x="'+t.x.toFixed(1)+'" y="'+(HT-8)+'" font-size="11" fill="'+MU+'" text-anchor="'+t.a+'">'+t.t+'</text>')});
   function path(k){var d="",on=false;P.forEach(function(p,i){if(!ok(p[k])){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1)+" ";on=true});return d}
   if(hasTwin)o.push('<path d="'+path("twin")+'" fill="none" stroke="'+MU+'" stroke-width="1.3" stroke-dasharray="4 4"/>');
   o.push('<path d="'+path("spy")+'" fill="none" stroke="'+BLUE+'" stroke-width="1.8"/>');
