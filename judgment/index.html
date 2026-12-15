@@ -464,7 +464,7 @@ function bandsSVG(bands,W){
       if(!b.xt)(b.xl[i]||[]).forEach(function(ln,li){if(ln){var p2=clampTextX(cx,ln,6.5,pad,W);o.push('<text x="'+p2.x.toFixed(1)+'" y="'+(pb+16+li*13)+'" font-size="10.5" fill="'+(li===0?INK:MU)+'" text-anchor="'+p2.a+'">'+esc(ln)+'</text>')}});
     });
     if(b.xt){
-      axisTicks(b.xt,function(i){return DS?DS[i]:(n>1?pad+slot*i+slot/2:pad+(W-pad*2)/2)},W,narrow).forEach(function(t){
+      axisTicks(b.xt,function(i){return DS?DS[i]:(n>1?pad+slot*i+slot/2:pad+(W-pad*2)/2)},W,narrow,BKTF,"bar").forEach(function(t){
         o.push('<text x="'+t.x.toFixed(1)+'" y="'+(pb+16)+'" font-size="10.5" fill="'+INK+'" text-anchor="'+t.a+'">'+esc(t.t)+'</text>')})}
     var ml=1;if(b.xt)ml=1;else b.xl.forEach(function(l){ml=Math.max(ml,(l||[]).filter(function(s){return s}).length)});
     y=pb+16+ml*13+20;
@@ -477,6 +477,24 @@ function maxDay(keys){var c={},mx=0;keys.forEach(function(k){var d=FD.format(new
 function countDay(keys,i){var d=FD.format(new Date(keys[i])),c=0;keys.forEach(function(k){if(FD.format(new Date(k))===d)c++});return c}
 /* equal-width trading-day slots: returns the x of every point (a day's marks spread evenly inside its slot),
    or null when all points fall on one day (caller keeps plain even spacing, labelled with times) */
+
+function keyFromDayNumber(n){var d=new Date(n*86400000);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+/* Insert Saturday/Sunday (and any other missing calendar day) between trading days.
+   Values stay at the prior close, so the weekend is a flat stretch. */
+function insertClosedDays(arr,getTs,cloneAt){
+  if(!arr||arr.length<2)return arr?arr.slice():[];
+  var out=[arr[0]];
+  for(var i=1;i<arr.length;i++){
+    var prev=arr[i-1],a=dayNumber(getTs(prev)),b=dayNumber(getTs(arr[i]));
+    for(var d=a+1;d<b;d++){
+      var key=keyFromDayNumber(d),off=chiOffset(getTs(prev));
+      out.push(cloneAt(prev,key+"T08:30:00"+off));
+      out.push(cloneAt(prev,key+"T15:00:00"+off));
+    }
+    out.push(arr[i]);
+  }
+  return out;
+}
 function daySlotX(keys,L,Wd,mode){
   var n=keys.length;if(!n)return null;
   var g=[],gd={},cnt=[];
@@ -490,10 +508,37 @@ function daySlotX(keys,L,Wd,mode){
   return out;
 }
 /* x-axis ticks: one label per trading day (dates) or evenly spaced times within a single day; thinned to fit, never overlapping */
-function axisTicks(keys,xs,W,narrow){
+function dayNumber(ts){var p=chiParts(ts);return Math.round(Date.UTC(p.y,p.mo-1,p.d)/86400000)}
+/* pick labels so consecutive listed dates are the same number of calendar days apart,
+   and so the labels stay evenly spaced on the axis (equal steps in trading days).
+   Prefers the most labels, then the widest span, then the smallest day step. */
+function uniformDayPick(groups,maxD){
+  var n=groups.length,ord=groups.map(function(g){return g.n}),best=null;
+  for(var s=1;s<n;s++){
+    for(var st=0;st<s;st++){
+      var all=[];for(var i=st;i<n;i+=s)all.push(i);
+      for(var a=0;a<all.length;a++){
+        for(var b=a+1;b<all.length;b++){
+          var idx=all.slice(a,b+1);
+          if(idx.length>maxD)continue;
+          var step=ord[idx[1]]-ord[idx[0]],ok=true;
+          for(var k=2;k<idx.length;k++)if(ord[idx[k]]-ord[idx[k-1]]!==step){ok=false;break}
+          if(!ok)continue;
+          var span=idx[idx.length-1]-idx[0];
+          if(!best||idx.length>best.idx.length||(idx.length===best.idx.length&&span>best.span)||(idx.length===best.idx.length&&span===best.span&&step<best.step))best={idx:idx,span:span,step:step};
+        }
+      }
+    }
+  }
+  if(!best)best={idx:[0,n-1]};
+  return best.idx;
+}
+/* x-axis ticks: one label per trading day (dates) or evenly spaced times within a single day; thinned to fit, never overlapping.
+   On month to date, year to date and all, the listed dates are kept a constant number of days apart. */
+function axisTicks(keys,xs,W,narrow,tf,mode){
   var n=keys.length;if(!n)return[];
   var groups=[],gd={};
-  keys.forEach(function(k,i){var d=FD.format(new Date(k));if(gd[d]==null){gd[d]=groups.length;groups.push({d:d,a:i,b:i})}else groups[gd[d]].b=i});
+  keys.forEach(function(k,i){var d=FD.format(new Date(k));if(gd[d]==null){gd[d]=groups.length;groups.push({d:d,a:i,b:i,n:dayNumber(k)})}else groups[gd[d]].b=i});
   var gap=narrow?12:18,maxN=narrow?5:10;
   function wide(t){return String(t).length*6.6}
   var T=[],q;
@@ -503,17 +548,41 @@ function axisTicks(keys,xs,W,narrow){
     for(var k=0;k<count;k++){var j=Math.round(k*(n-1)/(count-1));if(!idx.length||idx[idx.length-1]!==j)idx.push(j)}
     T=idx.map(function(i){return {x:xs(i),t:FT.format(new Date(keys[i]))}});
   }else{
-    T=groups.map(function(g){var m=(g.a+g.b)/2,lo=Math.floor(m),hi=Math.ceil(m);return {x:(xs(lo)+xs(hi))/2,t:g.d}});
+    var cnt=groups.map(function(g){return g.b-g.a+1}),mx=Math.max.apply(null,cnt);
+    var mids=groups.map(function(g){return (xs(g.a)+xs(g.b))/2});
+    var centers=mids.slice();
+    if(mode==="bar"&&mx>1){
+      var full=-1;groups.forEach(function(g,gi){if(full<0&&cnt[gi]===mx)full=gi});
+      var slot=0;
+      if(full>=0){
+        var other=-1;groups.forEach(function(g,gi){if(other<0&&gi!==full&&cnt[gi]===mx)other=gi});
+        if(other>=0)slot=Math.abs(mids[other]-mids[full])/Math.abs(other-full);
+        else if(cnt[full]>1)slot=(xs(groups[full].b)-xs(groups[full].a))/(cnt[full]-1)*mx;
+      }
+      if(full>=0&&slot>0)centers=groups.map(function(g,gi){return cnt[gi]===mx?mids[gi]:mids[full]+(gi-full)*slot});
+    }
+    T=groups.map(function(g,gi){return {x:centers[gi],t:g.d}});
     var maxD=Math.max(2,Math.min(maxN,Math.floor((W-12)/(wide("12/09")+gap))+1));
-    if(T.length>maxD){var pick=[];for(k=0;k<maxD;k++){j=Math.round(k*(T.length-1)/(maxD-1));if(!pick.length||pick[pick.length-1]!==T[j])pick.push(T[j])}T=pick}
+    if(T.length>maxD){
+      T=uniformDayPick(groups,maxD).map(function(gi){return {x:centers[gi],t:groups[gi].d}});
+    }
   }
   var multiDay=groups.length>1;
   T.forEach(function(t,q){t.a=multiDay?"middle":((T.length>1&&q===0)?"start":(T.length>1&&q===T.length-1)?"end":"middle");
     var w=wide(t.t);if(t.a==="start"){t.l=t.x;t.r=t.x+w}else if(t.a==="end"){t.l=t.x-w;t.r=t.x}else{t.l=t.x-w/2;t.r=t.x+w/2}});
-  // drop interior labels that would touch a neighbour, keeping the first and last
-  var changed=true;
-  while(changed&&T.length>2){changed=false;
-    for(q=1;q<T.length-1;q++){if(T[q].l-T[q-1].r<gap||T[q+1].l-T[q].r<gap){T.splice(q,1);changed=true;break}}}
+  // if labels would touch, keep a constant day step instead of dropping one date
+  function bounds(t){var w=wide(t.t);return {l:t.x-w/2,r:t.x+w/2}}
+  function fits(list){for(var i=1;i<list.length;i++){if(bounds(list[i]).l-bounds(list[i-1]).r<gap)return false}return true}
+  if(multiDay&&groups.length>1&&!fits(T)){
+    var chosen=null;
+    for(var md=Math.min(maxN,groups.length);md>=2&&!chosen;md--){
+      var cand=uniformDayPick(groups,md).map(function(gi){return {x:centers[gi],t:groups[gi].d,a:"middle"}});
+      if(cand.length>=2&&fits(cand))chosen=cand;
+    }
+    if(chosen)T=chosen;
+  }
+  T.forEach(function(t,q){t.a=multiDay?"middle":((T.length>1&&q===0)?"start":(T.length>1&&q===T.length-1)?"end":"middle");
+    var w=wide(t.t);if(t.a==="start"){t.l=t.x;t.r=t.x+w}else if(t.a==="end"){t.l=t.x-w;t.r=t.x}else{t.l=t.x-w/2;t.r=t.x+w/2}});
   if(T.length===2&&T[1].l-T[0].r<gap)T=[T[1]];
   return T;
 }
@@ -561,7 +630,13 @@ function dayLabels(series){var last="";return series.map(function(p,i){var d=FD.
 
 function bookBands(){
   var S=D.strategy,al=S.alloc,c=D.cards;
-  var sl=sliceByTf(S.series||[],function(p){return p[0]},BKTF),se=bucketDays(sl.items,sl.prev);
+  var sl=sliceByTf(S.series||[],function(p){return p[0]},BKTF);
+  var barItems=sl.items.slice();
+  if(sl.prev&&barItems.length&&dayNumber(sl.prev[0])<dayNumber(barItems[0][0])){
+    barItems=[sl.prev].concat(barItems);
+  }
+  barItems=insertClosedDays(barItems,function(p){return p[0]},function(p,ts){var c=p.slice();c[0]=ts;return c});
+  var se=bucketDays(barItems,sl.prev);
   var BW0=Math.max(300,Math.floor($("bands").getBoundingClientRect().width||1000));
   if(se.length>1&&(BW0-12)/se.length*0.66<6)se=lastPerDay(sl.items,function(p){return p[0]});
   var baseSpr=(BKTF!=="all"&&sl.prev&&ok(sl.prev[2]))?sl.prev[2]:0;
@@ -617,6 +692,7 @@ function drawEquity(){
     var spyNorm=(EQTF==="all")?p.spy:(ok(p.spy)&&ok(baseSpy)&&baseSpy>0?baseEq*(p.spy/baseSpy):null);
     return {ts:p.ts,t:p.t,eq:p.eq,spy:spyNorm,twin:p.twin};
   });
+  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,t:new Date(ts).getTime(),eq:p.eq,spy:p.spy,twin:p.twin}});
   var W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),narrow=W<640;
   var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?8:16,TP=14,BT=28,start=baseEq;
   var hasTwin=P.some(function(p){return Math.abs(p.twin-p.eq)>0.5});
@@ -630,7 +706,7 @@ function drawEquity(){
   var step=(mm<=1?1:mm<=2?2:mm<=2.5?2.5:mm<=5?5:10)*mag,v0=Math.ceil(lo/step)*step;
   for(var v=v0;v<=hi;v+=step){o.push('<text x="'+(LF-8)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="'+MU+'" text-anchor="end">'+usd(v,0)+'</text>')}
   var yb=Y(start);o.push('<line x1="'+LF+'" x2="'+(W-RT)+'" y1="'+yb.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="'+DIM+'" stroke-width="1"/>');
-  axisTicks(P.map(function(p){return p.ts}),X,W-LF-RT,narrow).forEach(function(t){
+  axisTicks(P.map(function(p){return p.ts}),X,W-LF-RT,narrow,EQTF,"line").forEach(function(t){
     o.push('<text x="'+t.x.toFixed(1)+'" y="'+(HT-8)+'" font-size="11" fill="'+MU+'" text-anchor="'+t.a+'">'+t.t+'</text>')});
   function path(k){var d="",on=false;P.forEach(function(p,i){if(!ok(p[k])){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1)+" ";on=true});return d}
   if(hasTwin)o.push('<path d="'+path("twin")+'" fill="none" stroke="'+MU+'" stroke-width="1.3" stroke-dasharray="4 4"/>');
