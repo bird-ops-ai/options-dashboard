@@ -438,7 +438,7 @@ function bandsSVG(bands,W){
   bands.forEach(function(b){
     var n=b.vals.length,slot=(W-pad*2)/Math.max(n,1),bw=Math.min(slot*0.62,56);
     var DS=b.xt?daySlotX(b.xt,pad,W-pad*2,"bar"):null,cxa=[],bwa=[];
-    for(var ii=0;ii<n;ii++){cxa.push(DS?DS[ii]:pad+slot*ii+slot/2);bwa.push(DS?DS.dayW/Math.max(1,countDay(b.xt,ii))*0.66:(b.xt?slot*0.5:bw))}
+    for(var ii=0;ii<n;ii++){cxa.push(DS?DS[ii]:pad+slot*ii+slot/2);bwa.push(DS?DS.dayW/Math.max(1,countDay(b.xt,ii),maxDay(b.xt))*0.66:(b.xt?slot*0.5:bw))}
     var rlines=narrow?wrapReadout(b.readout,maxCh):[b.readout];
     var hh=narrow?(34+rlines.length*15):26,y0=y+hh+18+b.up*pitch,pb=y0+b.dn*pitch+(b.dn>0?18:0);
     o.push('<rect x="'+pad+'" y="'+(y+2)+'" width="10" height="10" fill="'+b.color+'"/>');
@@ -473,6 +473,7 @@ function bandsSVG(bands,W){
   return '<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="Segmented block bands: core shares, LEAPS sleeve, cash and benchmark">'+o.join("")+'</svg>';
 }
 function niceUnit(maxv,blocks){if(!(maxv>0))return 1;var u=maxv/blocks,p=Math.pow(10,Math.floor(Math.log(u)/Math.LN10)),m=u/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+function maxDay(keys){var c={},mx=0;keys.forEach(function(k){var d=FD.format(new Date(k));c[d]=(c[d]||0)+1;if(c[d]>mx)mx=c[d]});return mx}
 function countDay(keys,i){var d=FD.format(new Date(keys[i])),c=0;keys.forEach(function(k){if(FD.format(new Date(k))===d)c++});return c}
 /* equal-width trading-day slots: returns the x of every point (a day's marks spread evenly inside its slot),
    or null when all points fall on one day (caller keeps plain even spacing, labelled with times) */
@@ -481,9 +482,9 @@ function daySlotX(keys,L,Wd,mode){
   var g=[],gd={},cnt=[];
   keys.forEach(function(k,i){var d=FD.format(new Date(k));if(gd[d]==null){gd[d]=cnt.length;cnt.push(0)}g.push(gd[d]);cnt[gd[d]]++});
   var D=cnt.length;if(D<=1)return null;
-  var slot=Wd/D,seen=[],out=[];
+  var slot=Wd/D,seen=[],out=[],mx=Math.max.apply(null,cnt);
   for(var i=0;i<n;i++){var q=g[i],j=seen[q]||0;seen[q]=j+1;var m=cnt[q],x0=L+q*slot;
-    if(mode==="bar")out.push(x0+slot*(j+0.5)/m);
+    if(mode==="bar")out.push(x0+slot*(j+0.5)/Math.max(mx,m));/* partial days keep the full-day bar width and sit in their own windows */
     else out.push(m>1?x0+slot*j/(m-1):x0+slot/2)}
   out.dayW=slot;out.days=D;
   return out;
