@@ -330,7 +330,7 @@ td.l,th.l{text-align:left}
       </div>
       <div class="gsec">
         <h3>6. LEAPS Sleeve</h3>
-        <p>Open long calls and long puts in the 25% sleeve (no spreads). Contracts target <b>120&ndash;210 DTE</b> and <b>0.70&ndash;0.80 |delta|</b>, with a <b>60-DTE roll/exit</b> rule and a 12.5% max equity cap per name (max 3 names). Fractional quantities are used for sizing on the $10k account; the right-most column shows what 1 whole contract costs relative to the cap.</p>
+        <p>Open long calls and long puts in the 25% sleeve (no spreads). Contracts target <b>120&ndash;210 DTE</b> and <b>0.70&ndash;0.80 |delta|</b>, with a <b>60-DTE roll/exit</b> rule and a 12.5% max equity cap per name (max 3 names). LEAPS are sized in whole contracts only; a contract fails the gate if 1 whole contract does not fit the 12.5% cap, sleeve room and cash. The right-most column shows what 1 whole contract costs.</p>
       </div>
       <div class="gsec">
         <h3>7. LEAPS Gate Monitor</h3>
@@ -820,7 +820,7 @@ function render(){
   })();
   $("params").innerHTML=S.params.map(function(p){return '<div><span>'+esc(p[0])+'</span>'+esc(p[1])+'</div>'}).join("");
   if(window.renderDecisions)window.renderDecisions();
-  $("foot").textContent="Fills at the quoted bid or ask; marks at the quote mid. LEAPS positions may be fractional contracts for sizing; the whole-contract cost is shown beside each one. The shares-only twin replays the same share trades without any LEAPS. Scenario payoffs are a model, not a forecast. Stops are tested on the official regular-session close. Compliance exclusions apply.";
+  $("foot").textContent="Fills at the quoted bid or ask; marks at the quote mid. LEAPS are sized in whole contracts only; the whole-contract cost is shown beside each one. The shares-only twin replays the same share trades without any LEAPS. Scenario payoffs are a model, not a forecast. Stops are tested on the official regular-session close. Compliance exclusions apply.";
 }
 $("viewtog").addEventListener("click",function(e){var v=e.target.getAttribute("data-v");if(!v)return;VIEW=v;[].forEach.call($("viewtog").children,function(b){b.className=b.getAttribute("data-v")===v?"on":""});if(D)render()});
 $("chips").addEventListener("click",function(e){var r=e.target.getAttribute("data-r");if(!r)return;REG=r;if(D)render()});
