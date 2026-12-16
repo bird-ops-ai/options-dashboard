@@ -300,7 +300,7 @@ td.l,th.l{text-align:left}
     <div class="modal-b">
       <div class="gsec">
         <h3>1. Top Telemetry Strip</h3>
-        <p>Live pulse of the account at a glance: strategy status (<b>LIVE</b> or scheduled activation date), total equity, return vs SPY since the Dec 9 open, Day P&amp;L, and effective exposure.</p>
+        <p>Live pulse of the account at a glance: strategy status (<b>LIVE</b> or scheduled activation date), total equity, return vs SPY and vs QQQ since the Dec 9 open, Day P&amp;L, and effective exposure.</p>
         <ul>
           <li><b>Allocation:</b> Target is <b>75% Core Shares / 25% LEAPS</b> (acceptable LEAPS band 20&ndash;30%). Uninvested sleeve capital stays in cash.</li>
           <li><b>Effective Exposure:</b> Shares plus LEAPS delta-notional divided by equity. Gross effective exposure is capped at <b>1.75x</b>.</li>
@@ -308,14 +308,14 @@ td.l,th.l{text-align:left}
         </ul>
       </div>
       <div class="gsec">
-        <h3>2. Account Value vs SPY</h3>
-        <p>Tracks your account equity (<span class="lime">lime line</span>) against an identical $10,000 invested in SPY (<span class="blue">blue line</span>) from the Dec 9 open. Hover or tap anywhere on the chart for exact dollar and percentage-point spreads at that mark.</p>
+        <h3>2. Account Value vs SPY &amp; QQQ</h3>
+        <p>Tracks your account equity (<span class="lime">lime line</span>) against an identical $10,000 invested in SPY (<span class="blue">light blue line</span>) and in QQQ (<span style="color:#1F5FD1">darker blue line</span>) from the Dec 9 open. Hover or tap anywhere on the chart for exact dollar and percentage-point spreads at that mark.</p>
       </div>
       <div class="gsec">
         <h3>3. Current Book &amp; Scenario Payoffs</h3>
         <p>Segmented vertical block bars show weight and return at a glance (each band header gives the exact value of 1 block):</p>
         <ul>
-          <li><b>Current Book:</b> <span class="lime">Core Shares</span> weight, <span class="red">LEAPS Sleeve</span> weight, and <span class="blue">Cash &amp; Benchmark</span> spread vs SPY.</li>
+          <li><b>Current Book:</b> <span class="lime">Core Shares</span> weight, <span class="red">LEAPS Sleeve</span> weight, and <span class="blue">Cash &amp; Benchmark</span> spread vs SPY (light blue blocks) with the spread vs QQQ overlaid (<span style="color:#1F5FD1">darker blue</span>).</li>
           <li><b>Scenario Payoffs:</b> Toggle to stress-test the book from <b>&minus;20% to +20%</b> underlying moves across volatility regimes (current IV, vol crush, vol spike) so you can see how the LEAPS convexity shifts upside and downside.</li>
         </ul>
       </div>
@@ -324,6 +324,7 @@ td.l,th.l{text-align:left}
         <ul>
           <li><b>75/25 Mix:</b> Total return and current equity since the $10,000 start.</li>
           <li><b>vs SPY:</b> Outperformance or underperformance in percentage points and dollars, with SPY's own return listed underneath.</li>
+          <li><b>vs QQQ:</b> The same comparison against QQQ, shown right next to vs SPY. Both benchmarks start from the same $10,000 at the Dec 9 open.</li>
           <li><b>Win Rate:</b> Percentage of fully closed trades that finished profitable (<span class="lime">green</span> above 50%, <span class="red">red</span> below 50%, neutral at 50% or before the first close).</li>
         </ul>
       </div>
@@ -419,6 +420,14 @@ function dtime(iso){var d=new Date(iso);return isNaN(d)?"":FMT.format(d)}
 function tel(head,tail){return '<div class="tel"><div class="h"><span class="dot">\u25CF</span> '+head+'</div><div class="t"><span class="mu">\u2514</span> '+tail+'</div></div>'}
 var SEP=' <span class="mu">\u00B7</span> ';
 
+function wrapWords(str,maxCh){
+  var words=String(str||"").split(" "),lines=[],cur="";
+  words.forEach(function(w){
+    if(!cur)cur=w; else if((cur+" "+w).length<=maxCh)cur+=" "+w; else{lines.push(cur);cur=w}
+  });
+  if(cur)lines.push(cur);
+  return lines.length?lines:[""];
+}
 function wrapReadout(str,maxCh){
   var parts=String(str||"").split(" \u00B7 "),lines=[],cur="";
   parts.forEach(function(p){
@@ -443,16 +452,25 @@ function bandsSVG(bands,W){
     var DS=b.xt?daySlotX(b.xt,pad,W-pad*2,"bar"):null,cxa=[],bwa=[];
     for(var ii=0;ii<n;ii++){cxa.push(DS?DS[ii]:pad+slot*ii+slot/2);bwa.push(DS?DS.dayW/Math.max(1,countDay(b.xt,ii),maxDay(b.xt))*0.66:(b.xt?slot*0.5:bw))}
     var rlines=narrow?wrapReadout(b.readout,maxCh):[b.readout];
-    var hh=narrow?(34+rlines.length*15):26,y0=y+hh+18+b.up*pitch,pb=y0+b.dn*pitch+(b.dn>0?18:0);
+    var slines=narrow?wrapWords(b.sub,Math.max(20,Math.floor((W-pad*2)/6.7))):[b.sub];
+    var subExtra=narrow?(slines.length-1)*15:0;
+    var stacked=false,rl2=[b.readout];
+    if(!narrow){
+      var lw=(pad+18)+String(b.title).length*8.3+(b.sub?3+String(b.sub).length*7.2:0);
+      var rw=(W-pad)-String(b.readout).length*7.0;
+      if(lw+14>rw){stacked=true;rl2=wrapReadout(b.readout,maxCh)}
+    }
+    var hh=narrow?(34+subExtra+rlines.length*15):(stacked?26+rl2.length*15:26),y0=y+hh+18+b.up*pitch,pb=y0+b.dn*pitch+(b.dn>0?18:0);
     o.push('<rect x="'+pad+'" y="'+(y+2)+'" width="10" height="10" fill="'+b.color+'"/>');
     if(b.ov)o.push('<rect x="'+(pad+2.5)+'" y="'+(y+2)+'" width="5" height="10" fill="'+b.ov.color+'"/>');
     if(narrow){
       o.push('<text x="'+(pad+18)+'" y="'+(y+11)+'" font-size="13" font-weight="700" fill="'+INK+'">'+esc(b.title)+'</text>');
-      o.push('<text x="'+pad+'" y="'+(y+28)+'" font-size="11" fill="'+MU+'">'+esc(b.sub)+'</text>');
-      rlines.forEach(function(ln,li){o.push('<text x="'+pad+'" y="'+(y+43+li*15)+'" font-size="11" fill="'+INK+'">'+esc(ln)+'</text>')});
+      slines.forEach(function(ln,li){o.push('<text x="'+pad+'" y="'+(y+28+li*15)+'" font-size="11" fill="'+MU+'">'+esc(ln)+'</text>')});
+      rlines.forEach(function(ln,li){o.push('<text x="'+pad+'" y="'+(y+43+subExtra+li*15)+'" font-size="11" fill="'+INK+'">'+esc(ln)+'</text>')});
     }else{
       o.push('<text x="'+(pad+18)+'" y="'+(y+11)+'" font-size="13"><tspan fill="'+INK+'" font-weight="700">'+esc(b.title)+'</tspan><tspan fill="'+MU+'"> \u00B7 '+esc(b.sub)+'</tspan></text>');
-      o.push('<text x="'+(W-pad)+'" y="'+(y+11)+'" font-size="11" fill="'+INK+'" text-anchor="end">'+esc(b.readout)+'</text>');
+      if(stacked)rl2.forEach(function(ln,li){o.push('<text x="'+pad+'" y="'+(y+28+li*15)+'" font-size="11" fill="'+INK+'">'+esc(ln)+'</text>')});
+      else o.push('<text x="'+(W-pad)+'" y="'+(y+11)+'" font-size="11" fill="'+INK+'" text-anchor="end">'+esc(b.readout)+'</text>');
     }
     if(b.dn>0)o.push('<rect x="'+pad+'" y="'+y0+'" width="'+(W-pad*2)+'" height="1" fill="'+DIM+'"/>');
     b.vals.forEach(function(v,i){
@@ -762,7 +780,8 @@ function drawEquity(){
     tip.innerHTML=esc(dtime(p.ts))+' CT<br><span class="lime">Account '+usd(p.eq)+' ('+sg(100*(p.eq/start-1),2,"%")+')</span>'
       +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+sg(100*(p.spy/start-1),2,"%")+')</span>':'')
       +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+sg(100*(p.qqq/start-1),2,"%")+')</span>':'')
-      +(ok(sp)?'<br>Spread '+(sp<0?'\u2212':'+')+usd(Math.abs(sp))+' ('+sg(spt,2," pts")+')':'')
+      +(ok(sp)?'<br>Spread vs SPY '+(sp<0?'\u2212':'+')+usd(Math.abs(sp))+' ('+sg(spt,2," pts")+')':'')
+      +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">Spread vs QQQ '+((p.eq-p.qqq)<0?'\u2212':'+')+usd(Math.abs(p.eq-p.qqq))+' ('+sg(100*(p.eq-p.qqq)/start,2," pts")+')</span>':'')
       +(hasTwin?'<br><span class="mu">Shares-Only Twin '+usd(p.twin)+'</span>':'');
     tip.style.display="block";
     var bw=box.getBoundingClientRect().width,px=X(best)*r.width/W,tw=tip.offsetWidth;
@@ -773,12 +792,14 @@ function drawEquity(){
   svg.addEventListener("touchstart",function(e){if(e.touches[0])mv(e.touches[0])},{passive:true});
   svg.addEventListener("touchmove",function(e){if(e.touches[0])mv(e.touches[0])},{passive:true});
   var last2=P[P.length-1],spd=ok(last2.spy)?last2.eq-last2.spy:null;
+  var qspd=ok(last2.qqq)?last2.eq-last2.qqq:null,qspt=ok(last2.qqq)?100*(last2.eq-last2.qqq)/start:null;
   var eqPct=100*(last2.eq/start-1),spyPct=ok(last2.spy)?100*(last2.spy/start-1):null;
   var vsPts=ok(spyPct)?(eqPct-spyPct):null;
   $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Account '+usd(last2.eq)+' ('+sg(eqPct,2,"%")+')</span>'
     +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(last2.spy)+' ('+sg(spyPct,2,"%")+')</span>'
     +(ok(last2.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(last2.qqq)+' ('+sg(100*(last2.qqq/start-1),2,"%")+')</span>':'')
-    +SEP+'<span class="'+cls(spd)+'">Spread '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(vsPts,2," pts")+')</span>'
+    +SEP+'<span class="'+cls(spd)+'">Spread vs SPY '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(vsPts,2," pts")+')</span>'
+    +(ok(qspd)?SEP+'<span style="color:'+QBLUE+'">Spread vs QQQ '+(qspd<0?'\u2212':'+')+usd(Math.abs(qspd))+' ('+sg(qspt,2," pts")+')</span>':'')
     +(hasTwin?SEP+'<span class="mu"><i class="sw" style="background:'+MU+';height:1px;border-top:1px dashed '+MU+'"></i>Shares-Only Twin '+usd(last2.twin)+'</span>':'');
 }
 
