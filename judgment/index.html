@@ -660,7 +660,7 @@ function bookBands(){
   var xl=dayLabels(se);
   var items=[];
   S.leaps.forEach(function(l){var lev=(l.delta&&l.mark&&l.underlying)?Math.abs(l.delta)/(l.mark/l.underlying):null;items.push({v:lev,x:[l.desc.split(" ")[0],(l.type==="put"?"put":"call")+" "+l.dte+"d","held"],d:1})});
-  S.gates.slice(0,Math.max(0,8-items.length)).forEach(function(g){items.push({v:g.lev,x:[g.sym,(g.strike||"")+(g.type==="put"?"P":"C"),g.status],d:g.status==="pass"?1:(g.status==="pending"?0.75:0.4)})});
+  var gateCands=S.leaps.length?S.gates:S.gates.filter(function(g){return g.status==="pass"});gateCands.slice(0,Math.max(0,8-items.length)).forEach(function(g){items.push({v:g.lev,x:[g.sym,(g.strike||"")+(g.type==="put"?"P":"C"),g.status],d:g.status==="pass"?1:(g.status==="pending"?0.75:0.4)})});
   if(!items.length)items.push({v:0,x:["none"],d:0.5});
   var sp=se.length?se[se.length-1][2]:null;
   return [
