@@ -64,6 +64,8 @@ td.l,th.l{text-align:left}
 .grid3>div{padding:12px 14px;border-right:1px solid var(--line)}
 .grid3>div:last-child{border-right:0}
 .big{font-size:20px;font-weight:700;margin:2px 0}
+.grid4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:720px){.grid4{grid-template-columns:1fr 1fr}.grid4>div{border-bottom:1px solid var(--line)}.grid4>div:nth-child(odd){border-right:1px solid var(--line)}}
 .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));border-top:1px solid var(--dim)}
 .strip div{padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
 .strip span{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
@@ -187,6 +189,7 @@ td.l,th.l{text-align:left}
 @media (max-width:720px){.nbg{padding:0}.nmodal{max-width:none;height:100dvh;max-height:100dvh;border:0}.nbody{padding:12px 12px 28px}}
 @media (max-width:480px){.topr{width:100%;gap:8px}.topr .hbtns{flex:1 1 100%}.topr #stamp{flex:1 1 100%;order:3}.nkv{grid-template-columns:1fr 1fr 1fr}.nev{grid-template-columns:64px 1fr auto;gap:2px 8px}.nfl{grid-template-columns:50px 50px 1fr;gap:4px 6px}.nmodal .modal-h .esc{display:none}.wrm{grid-template-columns:64px 1fr;gap:2px 8px}.dlr{grid-template-columns:1fr auto;gap:3px 8px}.dlr .rs{grid-column:1 / -1}}
 @media (max-width:720px){.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}.tog button{padding:6px 10px;font-size:11.5px}.bar{gap:8px}}
+@media (max-width:720px){#score.grid4{grid-template-columns:1fr 1fr}#score.grid4>div{border-bottom:1px solid var(--line);border-right:0}#score.grid4>div:nth-child(2){border-right:1px solid var(--line)}#score.grid4>div:nth-child(1),#score.grid4>div:nth-child(4){grid-column:1 / -1}}
 
 .mbar{display:flex;align-items:center;gap:0;border-top:1px solid var(--dim);border-bottom:1px solid var(--line);margin:0 0 14px;font-size:11.5px;line-height:1.4;min-height:32px}
 .mreg{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 0;border-right:1px solid var(--line);white-space:nowrap;cursor:pointer}
@@ -244,7 +247,7 @@ td.l,th.l{text-align:left}
   <div class="top"><div class="brand">CONVEX <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><div class="hbtns"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><button class="helpbtn newsbtn" id="newsbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>News</button><button class="helpbtn newsbtn off" id="watchbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Watchlist</button><button class="helpbtn newsbtn off" id="mktbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Market</button></div><div class="mu" id="stamp">loading...</div></div></div>
   <div class="mbar" id="mbar"><div class="mreg" id="mreg" role="button" tabindex="0" title="Market regime (advisory only)"><i class="sq"></i><b id="mreglab">MARKET</b><span class="adv">advisory</span><span class="lv" id="mlive"></span></div><div class="mtk" id="mtk"><span class="q mu">loading market data...</span></div></div>
   <div id="tel"></div>
-  <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY <span class="lvtag" data-live="1">30-MIN</span> <span class="mu" id="eqsub">· since the Dec 9 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
+  <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY &amp; QQQ <span class="lvtag" data-live="1">30-MIN</span> <span class="mu" id="eqsub">· since the Dec 9 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
   <div class="bar"><div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
   <div class="chips" id="chips" style="display:none"></div>
   <div class="panel"><div id="bands"></div></div>
@@ -402,7 +405,7 @@ function sliceByTf(arr,getTs,tf){
   if(!items.length)return {items:arr.slice(-2),prev:null};
   return {items:items,prev:prev};
 }
-var LIME="#84E100",RED="#E6455D",BLUE="#4DA6FF",INK="#F2F2F2",MU="#8E8E8E",DIM="#2A2A2A";
+var LIME="#84E100",RED="#E6455D",BLUE="#4DA6FF",QBLUE="#1F5FD1",INK="#F2F2F2",MU="#8E8E8E",DIM="#2A2A2A";
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function ok(n){return n!=null&&isFinite(n)}
@@ -442,6 +445,7 @@ function bandsSVG(bands,W){
     var rlines=narrow?wrapReadout(b.readout,maxCh):[b.readout];
     var hh=narrow?(34+rlines.length*15):26,y0=y+hh+18+b.up*pitch,pb=y0+b.dn*pitch+(b.dn>0?18:0);
     o.push('<rect x="'+pad+'" y="'+(y+2)+'" width="10" height="10" fill="'+b.color+'"/>');
+    if(b.ov)o.push('<rect x="'+(pad+2.5)+'" y="'+(y+2)+'" width="5" height="10" fill="'+b.ov.color+'"/>');
     if(narrow){
       o.push('<text x="'+(pad+18)+'" y="'+(y+11)+'" font-size="13" font-weight="700" fill="'+INK+'">'+esc(b.title)+'</text>');
       o.push('<text x="'+pad+'" y="'+(y+28)+'" font-size="11" fill="'+MU+'">'+esc(b.sub)+'</text>');
@@ -458,6 +462,17 @@ function bandsSVG(bands,W){
       for(var j=0;j<k;j++){
         var ramp=k>1?0.4+0.6*(j/(k-1)):1,ry=v>=0?y0-(j+1)*pitch+2:y0+2+j*pitch;
         o.push('<rect x="'+x.toFixed(1)+'" y="'+ry+'" width="'+bw.toFixed(1)+'" height="'+bh+'" fill="'+b.color+'" opacity="'+(ramp*op).toFixed(2)+'"/>');
+      }
+      if(b.ov){
+        var ov=b.ov.vals[i],ow=bw*0.5,ox=cx-ow/2;
+        if(ok(ov)){
+          var ko=Math.min(Math.round(Math.abs(ov)/b.unit),ov>=0?b.up:b.dn);
+          if(ko===0)o.push('<rect x="'+ox.toFixed(1)+'" y="'+(y0-1)+'" width="'+ow.toFixed(1)+'" height="2" fill="'+b.ov.color+'"/>');
+          for(var jo=0;jo<ko;jo++){
+            var rampo=ko>1?0.55+0.45*(jo/(ko-1)):1,ryo=ov>=0?y0-(jo+1)*pitch+2:y0+2+jo*pitch;
+            o.push('<rect class="qqqov" x="'+ox.toFixed(1)+'" y="'+ryo+'" width="'+ow.toFixed(1)+'" height="'+bh+'" fill="'+b.ov.color+'" opacity="'+rampo.toFixed(2)+'" stroke="#000" stroke-width="0.6"/>');
+          }
+        }
       }
       var lab=b.vl[i];
       if(lab){var ly=v>=0?y0-k*pitch-3:y0+2+k*pitch+11,p1=clampTextX(cx,lab,6.8,pad,W);o.push('<text x="'+p1.x.toFixed(1)+'" y="'+ly+'" font-size="11" fill="'+INK+'" text-anchor="'+p1.a+'">'+esc(lab)+'</text>')}
@@ -634,7 +649,7 @@ function bucketDays(items,prev){
       if(!src)src=ps[0];
       var e=BUCKET_ENDS[b],hh=e>=24*60?15:Math.floor(e/60),mi=e>=24*60?0:e%60;
       var ts=chiParts(ps[0][0]).key+"T"+String(hh).padStart(2,"0")+":"+String(mi).padStart(2,"0")+":00"+chiOffset(ps[0][0]);
-      out.push([ts,src[1],src[2],src[3],src[4]]);
+      out.push([ts,src[1],src[2],src[3],src[4],src[5]]);
     }
     carry=ps[ps.length-1];
   });
@@ -654,22 +669,25 @@ function bookBands(){
   var BW0=Math.max(300,Math.floor($("bands").getBoundingClientRect().width||1000));
   if(se.length>1&&(BW0-12)/se.length*0.66<6)se=lastPerDay(barItems,function(p){return p[0]}); /* keep weekend slots */
   var baseSpr=(BKTF!=="all"&&sl.prev&&ok(sl.prev[2]))?sl.prev[2]:0;
+  var baseQ=(BKTF!=="all"&&sl.prev&&ok(sl.prev[5]))?sl.prev[5]:0;
   var dep=se.map(function(p){return p[1]}),spr=se.map(function(p){return ok(p[2])?(p[2]-baseSpr):null});
+  var qspr=se.map(function(p){return ok(p[5])?(p[5]-baseQ):null});
   var u1=niceUnit(Math.max.apply(null,dep.concat([1])),14);
-  var smax=Math.max.apply(null,spr.filter(ok).map(Math.abs).concat([0.25])),u3=niceUnit(smax,10);
+  var smax=Math.max.apply(null,spr.concat(qspr).filter(ok).map(Math.abs).concat([0.25])),u3=niceUnit(smax,10);
   var xl=dayLabels(se);
   var items=[];
   S.leaps.forEach(function(l){var lev=(l.delta&&l.mark&&l.underlying)?Math.abs(l.delta)/(l.mark/l.underlying):null;items.push({v:lev,x:[l.desc.split(" ")[0],(l.type==="put"?"put":"call")+" "+l.dte+"d","held"],d:1})});
   var gateCands=S.leaps.length?S.gates:S.gates.filter(function(g){return g.status==="pass"});gateCands.slice(0,Math.max(0,8-items.length)).forEach(function(g){items.push({v:g.lev,x:[g.sym,(g.strike||"")+(g.type==="put"?"P":"C"),g.status],d:g.status==="pass"?1:(g.status==="pending"?0.75:0.4)})});
   if(!items.length)items.push({v:0,x:["none"],d:0.5});
   var sp=se.length?se[se.length-1][2]:null;
+  var qp=se.length&&ok(se[se.length-1][5])?se[se.length-1][5]-baseQ:null;
   return [
     {color:LIME,title:"Core Shares",sub:"deployed equity & trajectory",readout:usd(al.core_mv,0)+" deployed \u00B7 "+al.core_pct.toFixed(1)+"% of equity \u00B7 target 75% \u00B7 1 block = "+usd(u1,0),
      vals:dep,unit:u1,up:14,dn:0,xl:xl,xt:se.map(function(p){return p[0]}),vl:dep.map(function(v,i){return i===dep.length-1?usd(v,0):""})},
     {color:RED,title:"LEAPS Sleeve",sub:"M4-gated exposure per $ of premium",readout:(al.leaps_pct||0).toFixed(1)+"% of 25% sleeve deployed \u00B7 "+(S.leaps.length?S.leaps.length+" held":"gate candidates")+" \u00B7 1 block = 0.5x",
      vals:items.map(function(t){return t.v||0}),unit:0.5,up:8,dn:0,xl:items.map(function(t){return t.x}),vl:items.map(function(t){return ok(t.v)&&t.v?t.v.toFixed(1)+"x":""}),dim:items.map(function(t){return t.d})},
-    {color:BLUE,title:"Cash & Benchmark",sub:"reserve cash & spread vs SPY",readout:sg(sp,2," pts")+" vs SPY \u00B7 cash "+usd(al.cash)+" ("+al.cash_pct.toFixed(1)+"%) \u00B7 1 block = "+u3+" pt",
-     vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,xt:se.map(function(p){return p[0]}),vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""})}
+    {color:BLUE,title:"Cash & Benchmark",sub:"reserve cash & spread vs SPY (light) and vs QQQ (dark)",readout:sg(sp,2," pts")+" vs SPY \u00B7 "+sg(qp,2," pts")+" vs QQQ \u00B7 cash "+usd(al.cash)+" ("+al.cash_pct.toFixed(1)+"%) \u00B7 1 block = "+u3+" pt",
+     vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,xt:se.map(function(p){return p[0]}),vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""}),ov:{color:QBLUE,vals:qspr}}
   ];
 }
 function regime(){var R=D.strategy.scen.regimes;for(var i=0;i<R.length;i++)if(R[i].key===REG)return R[i];return R[0]}
@@ -690,7 +708,7 @@ var eqc={};
 function eqData(){
   var H=(D.history||[]).slice(),ser=D.strategy.series||[],out=[];
   for(var i=0;i<H.length;i++){var tw=null;for(var j=0;j<ser.length;j++){if(ser[j][0]===H[i][0]){tw=ser[j][3];break}}
-    out.push({ts:H[i][0],t:new Date(H[i][0]).getTime(),eq:H[i][1],spy:ok(H[i][2])?H[i][2]:null,twin:ok(tw)?tw:H[i][1]})}
+    out.push({ts:H[i][0],t:new Date(H[i][0]).getTime(),eq:H[i][1],spy:ok(H[i][2])?H[i][2]:null,qqq:ok(H[i][3])?H[i][3]:null,twin:ok(tw)?tw:H[i][1]})}
   return out;
 }
 function drawEquity(){
@@ -702,15 +720,17 @@ function drawEquity(){
   if(rawP.length<2){box.innerHTML='<div class="mu" style="padding:30px 0;text-align:center">The chart appears after the first few updates.</div>';return}
   var baseEq=(EQTF==="all")?D.start:rawP[0].eq;
   var baseSpy=null;for(var bi=0;bi<rawP.length;bi++){if(ok(rawP[bi].spy)){baseSpy=rawP[bi].spy;break}}
+  var baseQqq=null;for(var bq=0;bq<rawP.length;bq++){if(ok(rawP[bq].qqq)){baseQqq=rawP[bq].qqq;break}}
   var P=rawP.map(function(p){
     var spyNorm=(EQTF==="all")?p.spy:(ok(p.spy)&&ok(baseSpy)&&baseSpy>0?baseEq*(p.spy/baseSpy):null);
-    return {ts:p.ts,t:p.t,eq:p.eq,spy:spyNorm,twin:p.twin};
+    var qqqNorm=(EQTF==="all")?p.qqq:(ok(p.qqq)&&ok(baseQqq)&&baseQqq>0?baseEq*(p.qqq/baseQqq):null);
+    return {ts:p.ts,t:p.t,eq:p.eq,spy:spyNorm,qqq:qqqNorm,twin:p.twin};
   });
-  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,t:new Date(ts).getTime(),eq:p.eq,spy:p.spy,twin:p.twin}});
+  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,t:new Date(ts).getTime(),eq:p.eq,spy:p.spy,qqq:p.qqq,twin:p.twin}});
   var W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),narrow=W<640;
   var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?8:16,TP=14,BT=28,start=baseEq;
   var hasTwin=P.some(function(p){return Math.abs(p.twin-p.eq)>0.5});
-  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(hasTwin)ys.push(p.twin)});
+  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(ok(p.qqq))ys.push(p.qqq);if(hasTwin)ys.push(p.twin)});
   var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pd=Math.max((hi-lo)*0.12,start*0.002);lo-=pd;hi+=pd;
   var t0=P[0].t,t1=P[P.length-1].t,span=(t1-t0)||1;
   var DX=daySlotX(P.map(function(p){return p.ts}),LF,W-LF-RT,"line");
@@ -725,10 +745,12 @@ function drawEquity(){
   function path(k){var d="",on=false;P.forEach(function(p,i){if(!ok(p[k])){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1)+" ";on=true});return d}
   if(hasTwin)o.push('<path d="'+path("twin")+'" fill="none" stroke="'+MU+'" stroke-width="1.3" stroke-dasharray="4 4"/>');
   o.push('<path d="'+path("spy")+'" fill="none" stroke="'+BLUE+'" stroke-width="1.8"/>');
+  o.push('<path class="qqqline" d="'+path("qqq")+'" fill="none" stroke="'+QBLUE+'" stroke-width="1.8"/>');
   o.push('<path d="'+path("eq")+'" fill="none" stroke="'+LIME+'" stroke-width="2.2"/>');
   var L=P[P.length-1];
   o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.eq).toFixed(1)+'" r="3" fill="'+LIME+'"/>');
   if(ok(L.spy))o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.spy).toFixed(1)+'" r="3" fill="'+BLUE+'"/>');
+  if(ok(L.qqq))o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.qqq).toFixed(1)+'" r="3" fill="'+QBLUE+'"/>');
   o.push('<line id="eqcur" x1="0" x2="0" y1="'+TP+'" y2="'+(HT-BT)+'" stroke="#555" stroke-width="1" style="display:none"/>');
   box.innerHTML='<svg viewBox="0 0 '+W+' '+HT+'" height="'+HT+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="Account value versus SPY equivalent since the Dec 9 start">'+o.join("")+'</svg><div id="eqtip"></div>';
   var svg=box.querySelector("svg"),tip=$("eqtip"),cur=$("eqcur");
@@ -739,6 +761,7 @@ function drawEquity(){
     cur.setAttribute("x1",X(best));cur.setAttribute("x2",X(best));cur.style.display="";
     tip.innerHTML=esc(dtime(p.ts))+' CT<br><span class="lime">Account '+usd(p.eq)+' ('+sg(100*(p.eq/start-1),2,"%")+')</span>'
       +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+sg(100*(p.spy/start-1),2,"%")+')</span>':'')
+      +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+sg(100*(p.qqq/start-1),2,"%")+')</span>':'')
       +(ok(sp)?'<br>Spread '+(sp<0?'\u2212':'+')+usd(Math.abs(sp))+' ('+sg(spt,2," pts")+')':'')
       +(hasTwin?'<br><span class="mu">Shares-Only Twin '+usd(p.twin)+'</span>':'');
     tip.style.display="block";
@@ -754,6 +777,7 @@ function drawEquity(){
   var vsPts=ok(spyPct)?(eqPct-spyPct):null;
   $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Account '+usd(last2.eq)+' ('+sg(eqPct,2,"%")+')</span>'
     +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(last2.spy)+' ('+sg(spyPct,2,"%")+')</span>'
+    +(ok(last2.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(last2.qqq)+' ('+sg(100*(last2.qqq/start-1),2,"%")+')</span>':'')
     +SEP+'<span class="'+cls(spd)+'">Spread '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(vsPts,2," pts")+')</span>'
     +(hasTwin?SEP+'<span class="mu"><i class="sw" style="background:'+MU+';height:1px;border-top:1px dashed '+MU+'"></i>Shares-Only Twin '+usd(last2.twin)+'</span>':'');
 }
@@ -762,11 +786,13 @@ function drawBands(){var W=Math.max(300,Math.floor($("bands").getBoundingClientR
 
 function render(){
   var S=D.strategy,c=D.cards,al=S.alloc,b=S.breakers,sc=S.score;
+  var qqTop=(sc&&sc.qqq)||{},qqPctTop=ok(qqTop.return_pct)?qqTop.return_pct:(ok(c.qqqPct)?c.qqqPct:null);
+  var vsQqqTop=ok(qqPctTop)&&ok(c.totalPct)?c.totalPct-qqPctTop:(ok(c.vsQqq)?c.vsQqq:null);
   $("stamp").textContent="updated "+dtime(D.asOf.iso)+" CT";
   var live=S.live?'<span class="lime">LIVE</span>':'<span class="amber">ACTIVATES '+esc(S.activation)+'</span>';
   var t="";
-  t+=tel("CONVEX \u00B7 75/25 Core + LEAPS \u00B7 "+live+SEP+"Equity "+usd(c.equity)+SEP+'<span class="'+cls(c.totalPct)+'">'+sg(c.totalPct,2,"%")+"</span> vs SPY "+'<span class="'+cls(c.spyPct)+'">'+sg(c.spyPct,2,"%")+"</span>",
-    '<span class="'+cls(c.vsSpy)+'">'+sg(c.vsSpy,2," pts")+"</span> vs SPY since the Dec 9 open"+SEP+"Day "+'<span class="'+cls(c.dayPnl)+'">'+sg(c.dayPnl,2)+"</span>"+SEP+"Net effective exposure "+al.net_effective_x.toFixed(2)+"x"+SEP+"gross "+al.gross_effective_x.toFixed(2)+"x");
+  t+=tel("CONVEX \u00B7 75/25 Core + LEAPS \u00B7 "+live+SEP+"Equity "+usd(c.equity)+SEP+'<span class="'+cls(c.totalPct)+'">'+sg(c.totalPct,2,"%")+"</span> vs SPY "+'<span class="'+cls(c.spyPct)+'">'+sg(c.spyPct,2,"%")+"</span>"+(ok(qqPctTop)?' vs QQQ <span class="'+cls(qqPctTop)+'">'+sg(qqPctTop,2,"%")+'</span>':''),
+    '<span class="'+cls(c.vsSpy)+'">'+sg(c.vsSpy,2," pts")+"</span> vs SPY"+(ok(vsQqqTop)?" \u00B7 <span class=\""+cls(vsQqqTop)+"\">"+sg(vsQqqTop,2," pts")+"</span> vs QQQ":"")+" since the Dec 9 open"+SEP+"Day "+'<span class="'+cls(c.dayPnl)+'">'+sg(c.dayPnl,2)+"</span>"+SEP+"Net effective exposure "+al.net_effective_x.toFixed(2)+"x"+SEP+"gross "+al.gross_effective_x.toFixed(2)+"x");
   t+=tel("Allocation"+SEP+'<span class="lime">Core '+al.core_pct.toFixed(1)+"%</span>"+SEP+'<span class="red">LEAPS '+(al.leaps_pct||0).toFixed(1)+"%</span>"+SEP+'<span class="blue">Cash '+al.cash_pct.toFixed(1)+"%</span>",
     "Target 75 / 25"+SEP+"sleeve band 20\u201330%: "+esc(al.band)+SEP+"M4 vol gate fail-closed");
   t+=tel("Drawdown "+sg(b.current_pct,2,"%")+" from the "+usd(b.hwm)+" high"+SEP+"breaker "+(b.state==="ARMED"?'<span class="lime">ARMED</span>':'<span class="red">'+esc(b.state)+"</span>"),
@@ -784,11 +810,14 @@ function render(){
   function scell(k){var r=sc[k];return '<div><div class="mu">'+esc(r.label)+'</div><div class="big '+cls(r.return_pct)+'">'+sg(r.return_pct,2,"%")+'</div><div class="mu">'+usd(r.equity)+'</div></div>'}
   var spPts=ok(sc.mix.return_pct)&&ok(sc.spy.return_pct)?sc.mix.return_pct-sc.spy.return_pct:null;
   var spUsd=ok(sc.mix.equity)&&ok(sc.spy.equity)?sc.mix.equity-sc.spy.equity:null;
+  var qqq=sc.qqq||{},qqPts=ok(sc.mix.return_pct)&&ok(qqq.return_pct)?sc.mix.return_pct-qqq.return_pct:null;
+  var qqUsd=ok(sc.mix.equity)&&ok(qqq.equity)?sc.mix.equity-qqq.equity:null;
+  var vqCard='<div><div class="mu">vs QQQ</div><div class="big '+cls(qqPts)+'">'+sg(qqPts,2," pts")+'</div><div class="mu">'+(ok(qqUsd)?(qqUsd>=0?"+":"−")+usd(Math.abs(qqUsd)):"—")+' \u00B7 QQQ '+sg(qqq.return_pct,2,"%")+'</div></div>';
   var vsCard='<div><div class="mu">vs SPY</div><div class="big '+cls(spPts)+'">'+sg(spPts,2," pts")+'</div><div class="mu">'+(ok(spUsd)?(spUsd>=0?"+":"−")+usd(Math.abs(spUsd)):"—")+' · SPY '+sg(sc.spy.return_pct,2,"%")+'</div></div>';
   var wr=c.winRate,wc=c.closed||0,ww=c.wins||0,wl=Math.max(0,wc-ww);
   var wcls=(wc>0&&ok(wr))?(wr>50?"pos":wr<50?"neg":"mu"):"mu";
   var winCard='<div><div class="mu">Win Rate</div><div class="big '+wcls+'">'+(wc>0&&ok(wr)?wr.toFixed(1)+"%":"—")+'</div><div class="mu">'+(wc>0?(ww+'W · '+wl+'L · '+wc+' closed'):'0 closed trades')+'</div></div>';
-  $("score").innerHTML=scell("mix")+vsCard+winCard;
+  $("score").innerHTML=scell("mix")+vsCard+vqCard+winCard;$("score").classList.add("grid4");
   var sa=S.sinceActivation;
   $("since").innerHTML=sa?("Since activation "+esc(sa.date)+": mix "+sg(sa.mix_pct,2,"%")+SEP+"SPY "+sg(sa.spy_pct,2,"%")):("Activation baseline is pinned at the first mark on "+esc(S.activation)+".");
   var h='<tr><th class="l">Name</th><th>Qty</th><th>Entry</th><th>Mark</th><th>Value</th><th>% eq</th><th>P&amp;L</th><th>P&amp;L %</th><th>Close stop</th><th>Distance</th><th>Last official close</th></tr>';
@@ -881,10 +910,14 @@ function derive(d0){
   sc.mix.equity=eq;sc.mix.return_pct=totPct;
   sc.shares_only.equity=sc.shares_only.equity+dv;sc.shares_only.return_pct=100*(sc.shares_only.equity/st-1);
   if(ok(spyPct)){sc.spy.equity=spyEq;sc.spy.return_pct=spyPct}
+  var qqq0=d0.liveBase&&d0.liveBase.qqq0,qq=LQ.QQQ,qqqPct=null,qqqEq=null;
+  if(qq&&(LQSESS==="PRE"||LQSESS==="POST")){qq=(qq.ext&&extUsable(qq,LQSESS,LQDAY))?{last:qq.ext.last}:null}
+  if(ok(qqq0)&&qqq0>0&&qq&&ok(qq.last)&&qq.last>0){qqqPct=100*(qq.last/qqq0-1);qqqEq=st*(1+qqqPct/100)}
+  if(sc.qqq&&ok(qqqPct)){sc.qqq.equity=qqqEq;sc.qqq.return_pct=qqqPct}
   var ts=new Date(LQAT).toISOString(),lastTs=(S.series.length?S.series[S.series.length-1][0]:null);
   if(!lastTs||new Date(ts)>new Date(lastTs)){
-    S.series.push([ts,coreMv,ok(c.vsSpy)?c.vsSpy:null,sc.shares_only.equity,al.leaps_mv||0]);
-    d.history.push([ts,eq,ok(spyEq)?spyEq:null]);
+    S.series.push([ts,coreMv,ok(c.vsSpy)?c.vsSpy:null,sc.shares_only.equity,al.leaps_mv||0,ok(qqqPct)?totPct-qqqPct:null]);
+    d.history.push([ts,eq,ok(spyEq)?spyEq:null,ok(qqqEq)?qqqEq:null]);
   }
   d.live=true;d.liveAt=LQAT;
   return d;
