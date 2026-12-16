@@ -1139,6 +1139,7 @@ load();setInterval(load,300000);
       return '<div class="wrow'+(r.status==="ready"?' ready':'')+'"><div class="nhead"><span class="tk">'+esc(r.ticker)+' <span class="mu" style="font-weight:400;font-size:11.5px">'+esc(r.name||"")+'</span></span>'+badge(r)+'</div>'+
         '<div class="nhead" style="margin-top:3px"><span class="px">$'+wnum(r.price,2)+'<small>'+(r.day_pct!=null?wsg(r.day_pct,2,"% day")+' &middot; ':'')+esc(r.price_label||"")+(r.stale?' &middot; stale':'')+'</small></span></div>'+
         '<div class="wr">'+esc(r.reason||"")+'</div>'+
+        (r.strength?'<div class="wr mu" style="font-size:11.5px">Strength rank #'+esc(r.strength.rank)+' of '+esc(r.strength.of)+' &middot; score '+wnum(r.strength.score,1)+' of 100'+(r.strength.rs_3m!=null?' &middot; '+wsg(r.strength.rs_3m,1,' pts')+' vs SPY over 3 months':'')+'</div>':'')+
         '<div class="wk'+(r.trigger&&r.trigger.met?' go':'')+'"><span>Buy trigger</span>'+esc(r.trigger?r.trigger.text:"n/a")+'</div>'+
         '<div class="wk dead"><span>Dead if</span>'+esc(r.invalidation?r.invalidation.text:"n/a")+(r.invalidation&&r.invalidation.set?' <span style="display:inline;text-transform:none;letter-spacing:0">(set '+esc(wdate(r.invalidation.set))+')</span>':'')+'</div>'+
         (r.listed_because?'<div class="mu" style="font-size:11px;margin-top:6px">'+esc(r.listed_because)+' &middot; on deck since '+esc(wdate(r.added))+'</div>':'')+'</div>';
@@ -1147,7 +1148,7 @@ load();setInterval(load,300000);
     var rm=W.removed||[];
     o+=rm.length?rm.map(function(e){return '<div class="wrm"><span class="d">'+esc(wdate(e.removed_date))+'</span><span><b>'+esc(e.ticker)+'</b><small>'+esc(e.reason||"")+'</small></span></div>'}).join(""):'<div class="nempty" style="padding:6px 0">Nothing has been removed in the last 14 days.</div>';
     var R=W.rules||{};
-    o+='<div class="nnote">'+[R.universe,R.trigger,R.dead,R.gap].filter(Boolean).map(esc).join("<br>")+(held.length?'<br>Already held: '+held.map(esc).join(", ")+'.':'')+'</div>';
+    o+='<div class="nnote">'+[R.universe,R.trigger,R.dead,R.gap,R.strength].filter(Boolean).map(esc).join("<br>")+(held.length?'<br>Already held: '+held.map(esc).join(", ")+'.':'')+'</div>';
     if((W.notes||[]).length)o+='<div class="nnote">'+W.notes.map(esc).join("<br>")+'</div>';
     o+='<div class="nnote">Informational only; not a trade signal.</div>';
     try{body.innerHTML=o}catch(e){body.innerHTML='<div class="nempty">This section could not be shown.</div>'}
