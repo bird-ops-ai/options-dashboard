@@ -465,7 +465,8 @@ function bandsSVG(bands,W){
     });
     if(b.xt){
       axisTicks(b.xt,function(i){return DS?DS[i]:(n>1?pad+slot*i+slot/2:pad+(W-pad*2)/2)},W,narrow,BKTF,"bar").forEach(function(t){
-        o.push('<text x="'+t.x.toFixed(1)+'" y="'+(pb+16)+'" font-size="10.5" fill="'+INK+'" text-anchor="'+t.a+'">'+esc(t.t)+'</text>')})}
+        var pl=clampTextX(t.x,t.t,6.6,0,W);
+        o.push('<text x="'+pl.x.toFixed(1)+'" y="'+(pb+16)+'" font-size="10.5" fill="'+INK+'" text-anchor="'+pl.a+'">'+esc(t.t)+'</text>')})}
     var ml=1;if(b.xt)ml=1;else b.xl.forEach(function(l){ml=Math.max(ml,(l||[]).filter(function(s){return s}).length)});
     y=pb+16+ml*13+20;
   });
@@ -513,25 +514,36 @@ function dayNumber(ts){var p=chiParts(ts);return Math.round(Date.UTC(p.y,p.mo-1,
    and so the labels stay evenly spaced on the axis (equal steps in trading days).
    Prefers the most labels, then the widest span, then the smallest day step. */
 function uniformDayPick(groups,maxD){
-  var n=groups.length,ord=groups.map(function(g){return g.n}),best=null;
-  for(var s=1;s<n;s++){
-    for(var st=0;st<s;st++){
-      var all=[];for(var i=st;i<n;i+=s)all.push(i);
-      for(var a=0;a<all.length;a++){
-        for(var b=a+1;b<all.length;b++){
-          var idx=all.slice(a,b+1);
-          if(idx.length>maxD)continue;
-          var step=ord[idx[1]]-ord[idx[0]],ok=true;
-          for(var k=2;k<idx.length;k++)if(ord[idx[k]]-ord[idx[k-1]]!==step){ok=false;break}
-          if(!ok)continue;
-          var span=idx[idx.length-1]-idx[0];
-          var end=(idx[idx.length-1]===n-1?1:0)+(idx[0]===0?1:0);
-          if(!best||end>best.end||(end===best.end&&idx.length>best.idx.length)||(end===best.end&&idx.length===best.idx.length&&span>best.span)||(end===best.end&&idx.length===best.idx.length&&span===best.span&&step<best.step))best={idx:idx,span:span,step:step,end:end};
-        }
-      }
-    }
+  var n=groups.length;
+  if(n<=2){var all=[];for(var i=0;i<n;i++)all.push(i);return all}
+  var exact=null;
+  for(var step=1;step<n;step++){
+    if((n-1)%step)continue;
+    var idx=[];for(var i=0;i<n;i+=step)idx.push(i);
+    if(idx.length<2||idx.length>maxD)continue;
+    if(!exact||idx.length>exact.length)exact=idx;
   }
-  if(!best)best={idx:[0,n-1]};
+  if(exact&&exact.length>=3)return exact;
+  if(exact&&exact.length===n)return exact;
+  var best=null;
+  for(var k=Math.min(maxD,n);k>=3;k--){
+    var snap=[],dup=false;
+    for(var j=0;j<k;j++){
+      var v=Math.round(j*(n-1)/(k-1));
+      if(snap.length&&v===snap[snap.length-1])dup=true;
+      snap.push(v);
+    }
+    if(dup)continue;
+    snap[0]=0;snap[snap.length-1]=n-1;
+    var gaps=[],sum=0;
+    for(var g=1;g<snap.length;g++){var gap=snap[g]-snap[g-1];gaps.push(gap);sum+=gap}
+    var mean=sum/gaps.length,vr=0;
+    for(var q=0;q<gaps.length;q++)vr+=(gaps[q]-mean)*(gaps[q]-mean);
+    vr/=gaps.length;
+    if(!best||vr<best.vr-1e-9||(Math.abs(vr-best.vr)<1e-9&&snap.length>best.idx.length))best={idx:snap,vr:vr};
+  }
+  if(best)return best.idx;
+    if(!best)best={idx:[0,n-1]};
   return best.idx;
 }
 /* x-axis ticks: one label per trading day (dates) or evenly spaced times within a single day; thinned to fit, never overlapping.
@@ -640,7 +652,7 @@ function bookBands(){
   barItems=insertClosedDays(barItems,function(p){return p[0]},function(p,ts){var c=p.slice();c[0]=ts;return c});
   var se=bucketDays(barItems,sl.prev);
   var BW0=Math.max(300,Math.floor($("bands").getBoundingClientRect().width||1000));
-  if(se.length>1&&(BW0-12)/se.length*0.66<6)se=lastPerDay(sl.items,function(p){return p[0]});
+  if(se.length>1&&(BW0-12)/se.length*0.66<6)se=lastPerDay(barItems,function(p){return p[0]}); /* keep weekend slots */
   var baseSpr=(BKTF!=="all"&&sl.prev&&ok(sl.prev[2]))?sl.prev[2]:0;
   var dep=se.map(function(p){return p[1]}),spr=se.map(function(p){return ok(p[2])?(p[2]-baseSpr):null});
   var u1=niceUnit(Math.max.apply(null,dep.concat([1])),14);
