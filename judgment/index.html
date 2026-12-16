@@ -781,7 +781,7 @@ function drawEquity(){
       +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+sg(100*(p.spy/start-1),2,"%")+')</span>':'')
       +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+sg(100*(p.qqq/start-1),2,"%")+')</span>':'')
       +(ok(sp)?'<br>Spread vs SPY '+(sp<0?'\u2212':'+')+usd(Math.abs(sp))+' ('+sg(spt,2," pts")+')':'')
-      +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">Spread vs QQQ '+((p.eq-p.qqq)<0?'\u2212':'+')+usd(Math.abs(p.eq-p.qqq))+' ('+sg(100*(p.eq-p.qqq)/start,2," pts")+')</span>':'')
+      +(ok(p.qqq)?'<br><span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+((p.eq-p.qqq)<0?'\u2212':'+')+usd(Math.abs(p.eq-p.qqq))+' ('+sg(100*(p.eq-p.qqq)/start,2," pts")+')</span>':'')
       +(hasTwin?'<br><span class="mu">Shares-Only Twin '+usd(p.twin)+'</span>':'');
     tip.style.display="block";
     var bw=box.getBoundingClientRect().width,px=X(best)*r.width/W,tw=tip.offsetWidth;
@@ -798,8 +798,8 @@ function drawEquity(){
   $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Account '+usd(last2.eq)+' ('+sg(eqPct,2,"%")+')</span>'
     +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(last2.spy)+' ('+sg(spyPct,2,"%")+')</span>'
     +(ok(last2.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(last2.qqq)+' ('+sg(100*(last2.qqq/start-1),2,"%")+')</span>':'')
-    +SEP+'<span class="'+cls(spd)+'">Spread vs SPY '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(vsPts,2," pts")+')</span>'
-    +(ok(qspd)?SEP+'<span style="color:'+QBLUE+'">Spread vs QQQ '+(qspd<0?'\u2212':'+')+usd(Math.abs(qspd))+' ('+sg(qspt,2," pts")+')</span>':'')
+    +SEP+'<span class="'+cls(spd)+'" style="white-space:nowrap">Spread vs SPY '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(vsPts,2," pts")+')</span>'
+    +(ok(qspd)?SEP+'<span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+(qspd<0?'\u2212':'+')+usd(Math.abs(qspd))+' ('+sg(qspt,2," pts")+')</span>':'')
     +(hasTwin?SEP+'<span class="mu"><i class="sw" style="background:'+MU+';height:1px;border-top:1px dashed '+MU+'"></i>Shares-Only Twin '+usd(last2.twin)+'</span>':'');
 }
 
