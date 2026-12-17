@@ -279,11 +279,11 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
   <div class="sec"><h2>Scoreboard <span class="mu">&middot; same $10,000 start &middot; simulated from the Fri Jan 2 open</span></h2><div class="grid3 grid4" id="score"></div><div class="mu" id="since" style="margin-top:6px"></div></div>
   <div class="sec"><h2>Active Core Book <span class="lvtag">PREVIEW</span> <span class="mu">&middot; shares sleeve &middot; S100 Blend top 8 &middot; held by weekly rank, no stops or targets</span></h2><div class="tw"><table id="core"></table></div><div class="mu" id="corefoot" style="margin-top:6px;font-size:11.5px"></div></div>
   <div class="sec"><h2>Calls Sleeve <span class="mu">&middot; medium-dated calls from the Liquid Calls Blend top 8</span></h2><div class="tw"><table id="calls"></table></div><div class="flag mu" id="callsnote" style="margin-top:8px"></div></div>
-  <div class="sec"><h2>Calls Gate Monitor <span class="mu">&middot; Liquid Calls Blend top 8 &middot; latest ranking, Dec 16 close</span></h2><div class="tw"><table id="gates"></table></div><div class="mu" id="gatefoot" style="margin-top:6px;font-size:11.5px"></div></div>
+  <div class="sec"><h2>Calls Gate Monitor <span class="mu">&middot; Liquid Calls Blend top 8 &middot; last weekly call check, Mon Dec 14 close</span></h2><div class="tw"><table id="gates"></table></div><div class="mu" id="gatefoot" style="margin-top:6px;font-size:11.5px"></div></div>
   <div class="sec"><h2>Drawdown &amp; SPY Regime <span class="mu">&middot; current / max drawdown and the SPY Stage 4 hedge</span></h2><div class="grid3 grid4" id="dd"></div><div class="panel" style="margin-top:10px"><div id="ddcurve"></div></div><div id="flags" style="margin-top:8px"></div></div>
   <div class="sec"><h2 id="clsh">Closed Positions <span class="mu" id="clssub"></span></h2><div class="tw clscroll" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty">No closed positions yet &mdash; realized share rotations and call exits will appear here automatically.</div></div>
   <div class="sec" id="dlsec"><h2 id="dlh">Rebalance &amp; Call Log <span class="mu">&middot; mechanical weekly rebalances, call checks and call exits, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><div class="foot" style="margin-top:8px">Written automatically from Blend's runs. Every entry follows the rules; nothing here is discretionary.</div></div>
-  <div class="foot" id="foot">Replay notes: FY26 year to date, start Fri Jan 2, 2026 at the open with $10,000; end Thu Dec 17, 2026 at the official close (3:00 PM CT). Rankings use the point-in-time quarterly S100 and Liquid Calls lists and the saved daily Blend scores (60% Strength + 40% Options). On the Fri Jan 2 close, 3 of the Liquid Calls top 8 (ALB, TGT, XOM) have no saved call evaluation, so they could not be checked that day. Share trades include 5 bps per side and a 0.5% cash buffer. Dec 17 closing prices come from the public daily price history.</div>
+  <div class="foot" id="foot">Replay notes: FY26 year to date, start Fri Jan 2, 2026 at the open with $10,000; end Thu Dec 17, 2026 at the official close (3:00 PM CT). This replay uses the true point-in-time S&amp;P 500 + Nasdaq-100 pool, so each stock counts only while it was actually in one of those indexes, and the 7-day earnings filter: at each weekly rebalance, a stock with earnings 0 to 7 days away is not bought or kept, and the next eligible name in Blend rank order takes its slot. In this replay the filter skipped 23 top-8 picks across 15 weekly rebalances. Rankings use the point-in-time quarterly S100 and Liquid Calls lists and the saved daily Blend scores (60% Strength + 40% Options). Share trades include 5 bps per side. Dec 17 closing prices come from the public daily price history.</div>
 </div>
 <div class="modal-bg nbg" id="news" role="dialog" aria-modal="true" aria-labelledby="newsttl">
   <div class="modal nmodal">
@@ -324,7 +324,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
     <div class="modal-b">
       <div class="gsec">
         <h3>Preview</h3>
-        <p>This is a <b>preview simulation</b> of Blend Variant D for FY26 year to date. The book starts at the <b>Friday Jan 2 open</b> with $10,000 and runs through the <b>Thursday Dec 17</b> official close, using actual daily prices, the point-in-time quarterly S100 and Liquid Calls lists, and the saved daily Blend scores. The first allocation happens at the Jan 2 open; after that the book rebalances at the first session of each week, which is normally Monday. Live Blend starts <b>Monday Dec 21</b>.</p>
+        <p>This is a <b>preview simulation</b> of Blend Variant D for FY26 year to date. The book starts at the <b>Friday Jan 2 open</b> with $10,000 and runs through the <b>Thursday Dec 17</b> official close, using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved daily Blend scores, with the 7-day earnings filter on. The first allocation happens at the Jan 2 open; after that the book rebalances at the first session of each week, which is normally Monday. Live Blend starts <b>Monday Dec 21</b>.</p>
       </div>
       <div class="gsec">
         <h3>1. Top Telemetry Strip</h3>
@@ -334,7 +334,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
           <li><b>Allocation:</b> the share of equity in <span class="lime">shares</span>, <span class="red">calls</span> and <span class="blue">cash</span>. Under <b>Variant D</b> the target with no calls open is 99.5% shares and a 0.5% cash buffer, because money meant for calls stays invested in the top-8 shares.</li>
           <li><b>SPY regime:</b> SPY's Weinstein stage, whether the Stage 4 hedge is ON or OFF, and the current drawdown. The detail line compares SPY's close with its 150-day average and says whether that average is flat or rising, or falling.</li>
           <li><b>Shares sleeve:</b> each holding with its share count, dollar value and weight.</li>
-          <li><b>Calls sleeve:</b> how many calls are open and their P&amp;L, plus the calls opened and closed during the FY26 replay, and the call freeze in effect since Oct 12.</li>
+          <li><b>Calls sleeve:</b> how many calls are open and their P&amp;L, plus the calls opened and closed during the FY26 replay, and the call freeze in effect since Oct 7.</li>
         </ul>
       </div>
       <div class="gsec">
@@ -377,7 +377,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       </div>
       <div class="gsec">
         <h3>6. Calls Sleeve</h3>
-        <p>Long <b>medium-dated calls</b> bought from the Liquid Calls Blend top 8. The table shows ticker, contract, Liquid Calls rank, peak gain, ladder floor, days held, value and P&amp;L. At the Dec 17 mark it is empty: <b>0 open calls</b>. During the FY26 replay five calls opened and closed: LUV, FCX, VZ and APA were sold on the profit ladder, and SMCI was stopped out on Oct 14. Since Oct 12 new calls have been frozen because the account drawdown is at or below &minus;12%.</p>
+        <p>Long <b>medium-dated calls</b> bought from the Liquid Calls Blend top 8. The table shows ticker, contract, Liquid Calls rank, peak gain, ladder floor, days held, value and P&amp;L. At the Dec 17 mark it is empty: <b>0 open calls</b>. During the FY26 replay four calls opened and closed: LUV, FCX, VZ and APA were all sold on the profit ladder. Since Oct 7 new calls have been frozen because the account drawdown is at or below &minus;12%.</p>
         <ul>
           <li><b>Size:</b> whole contracts only. One call can use at most <b>12.5% of equity</b> ($1,250 on $10,000), all calls together at most 30%, and at most <b>3 names</b> at once.</li>
           <li><b>Trailing profit ladder:</b> the floor follows the call's <b>peak gain</b> (highest bid versus the entry ask). Below +15% peak there is no floor. A +15% peak locks in <b>+5%</b>, and each further <b>+20%</b> of peak gain raises the floor by <b>20 points</b> (+35% peak locks +25%, and so on). If the bid falls back to the floor, the call is sold.</li>
@@ -386,12 +386,12 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       </div>
       <div class="gsec">
         <h3>7. Calls Gate Monitor</h3>
-        <p>Shows the <b>Liquid Calls Blend top 8</b> checked in rank order (fill-down) at the latest saved ranking, the Dec 16 close. The replay's own weekly call checks are in the Rebalance &amp; Call Log. A call opens only if it passes <b>every</b> check:</p>
+        <p>Shows the <b>Liquid Calls Blend top 8</b> checked in rank order (fill-down) at the last weekly call check in the replay, the Mon Dec 14 close. The replay's own weekly call checks are in the Rebalance &amp; Call Log. A call opens only if it passes <b>every</b> check:</p>
         <ul>
           <li><b>Contract:</b> a standard monthly expiration about <b>120&ndash;210 days</b> out, <b>delta 0.70&ndash;0.80</b>, bid-ask spread no more than <b>5% of mid</b>, and open interest of at least <b>100</b>.</li>
           <li><b>M4 fair-value check:</b> the contract's implied volatility compared with a delta-matched baseline must be <b>1.03 or less</b>, so Blend does not buy calls that are priced richly. The column shows PASS or FAIL with the fair M4 value.</li>
           <li><b>IV / Delta check:</b> shows the contract's implied volatility and delta, or why no contract qualified (no contract IV quoted, liquidity, or delta outside 0.70&ndash;0.80).</li>
-          <li><b>Cost vs 12.5% cap:</b> one contract costs <b>100 &times; ask + $0.03</b>. If that is more than 12.5% of equity, the call is skipped for size. On Dec 16 the cap was $1,247.72, and the three names with a qualifying contract (PANW, SPCX, V) each cost more than that.</li>
+          <li><b>Cost vs 12.5% cap:</b> one contract costs <b>100 &times; ask + $0.03</b>. If that is more than 12.5% of equity, the call is skipped for size. On Dec 14 the cap was about $1,982, and every name with a qualifying contract cost more than that.</li>
           <li><b>Final verdict:</b> opened, or skipped with the first rule that failed.</li>
         </ul>
       </div>
@@ -476,10 +476,10 @@ function renderTel(){
     "SPY "+st.close.toFixed(2)+" vs 150-day MA "+st.ma150.toFixed(2)+" (as of "+mon(st.asof)+" close)"+SEP+"150-day MA "+(st.ma150_flat_or_rising?"flat or rising":"falling")+SEP+"hedge turns ON only in Stage 4");
   var cb=D.holdings.map(function(h){return h.t+" "+h.shares.toFixed(2)+" sh "+usd(h.value)+" ("+(100*h.value/T.eq).toFixed(1)+"%)"}).join(SEP);
   t+=tel("Shares Sleeve \u00B7 S100 Blend top 8"+SEP+cb,"Held by weekly Blend rank; no stops or targets"+SEP+"ranks and scores from the "+esc(D.rankSource));
-  t+=tel("Calls Sleeve"+SEP+"0 open"+SEP+"P&L "+sg(0,2),"5 calls traded in the FY26 replay: 4 closed on the profit ladder, SMCI stopped out Wed Oct 14"+SEP+"realized call P&L "+sg(D.closedStats.callPnl,2)+SEP+"new calls frozen since Mon Oct 12 (drawdown at or below \u221212%)");
+  t+=tel("Calls Sleeve"+SEP+"0 open"+SEP+"P&L "+sg(0,2),"4 calls traded in the FY26 replay: all 4 closed on the profit ladder"+SEP+"realized call P&L "+sg(D.closedStats.callPnl,2)+SEP+"new calls frozen since Wed Oct 7 (drawdown at or below \u221212%)");
   $("tel").innerHTML=t;
   $("stamp").textContent="marks: "+D.generated;
-  $("pvnote").innerHTML='<b>Preview simulation.</b> Blend Variant D replayed from the <b>Fri Jan 2 open</b> with $10,000 through the <b>Thu Dec 17</b> official close, '+esc(D.generated.replace(' close',''))+', using actual daily prices, the point-in-time quarterly S100 and Liquid Calls lists, and the saved Blend scores for each day. Initial allocation at the Jan 2 open, then weekly rebalances at the first session of each week (Mondays). Live Blend starts <b>Mon Dec 21</b>.';
+  $("pvnote").innerHTML='<b>Preview simulation.</b> Blend Variant D replayed from the <b>Fri Jan 2 open</b> with $10,000 through the <b>Thu Dec 17</b> official close, '+esc(D.generated.replace(' close',''))+', using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved Blend scores for each day, with the <b>7-day earnings filter</b> on (a stock with earnings within 7 days is not bought or kept at the weekly rebalance). Initial allocation at the Jan 2 open, then weekly rebalances at the first session of each week (Mondays). Live Blend starts <b>Mon Dec 21</b>.';
 }
 
 function tfCutoffKey(lastTs,tf){
@@ -1050,9 +1050,9 @@ function renderTables(){
     s_foot='<tfoot><tr class="tot"><td colspan="6">Total</td><td>'+usd(tv)+'</td><td>'+(100*tv/T.eq).toFixed(2)+'%</td><td class="'+cls(tp)+'">'+sg(tp,2)+'</td><td class="'+cls(tp)+'">'+sg(100*tp/tc,2,"%")+'</td><td>'+avg("blend").toFixed(1)+'</td><td>'+avg("strength").toFixed(1)+'</td><td>'+avg("options").toFixed(1)+'</td></tr></tfoot>';
   })();
   $("core").innerHTML=$("core").innerHTML+s_foot;
-  $("corefoot").textContent="Rank and Blend / Strength / Options scores are from the Mon Dec 14 weekly rebalance, the ranking that set this book. Entry price = actual opening price on the day the name entered the book (Opened column shows the date); P&L uses the remaining cost basis after later rebalances and trims. Mark = Thu Dec 17 close ("+D.generated+"). Replay lists are the point-in-time quarterly S100 and Liquid Calls lists; the Watchlist and Calls Gate Monitor show the latest Dec 16 close live ranking.";
+  $("corefoot").textContent="Rank and Blend / Strength / Options scores are from the Mon Dec 14 weekly rebalance, the ranking that set this book. Entry price = actual opening price on the day the name entered the book (Opened column shows the date); P&L uses the remaining cost basis after later rebalances and trims. Mark = Thu Dec 17 close ("+D.generated+"). Replay lists are the point-in-time quarterly S100 and Liquid Calls lists; the Watchlist shows the Dec 16 close ranking, and the Calls Gate Monitor shows the last weekly call check (Mon Dec 14 close).";
   h='<tr><th class="l">Ticker</th><th class="l">Contract</th><th>Liquid Calls Rank</th><th>Peak Gain</th><th>Ladder Floor</th><th>Days Held</th><th>Value</th><th>P&amp;L</th></tr>';
-  $("calls").innerHTML=h+'<tr><td colspan="8" class="mu">0 open calls at the Dec 17 close. Five calls opened and closed during the FY26 replay: LUV, FCX, VZ and APA were sold on the profit ladder, and SMCI (Oct 5 to Oct 14) was stopped out; new calls have been frozen since Oct 12 because the account drawdown is at or below \u221212%.</td></tr>';
+  $("calls").innerHTML=h+'<tr><td colspan="8" class="mu">0 open calls at the Dec 17 close. Four calls opened and closed during the FY26 replay: LUV, FCX, VZ and APA were all sold on the profit ladder; new calls have been frozen since Oct 7 because the account drawdown is at or below \u221212%.</td></tr>';
   $("callsnote").innerHTML='<span class="lime">\u25CF</span> Calls open only at a weekly rebalance close, from the Liquid Calls Blend top 8 in order, after the contract, fair-value and size checks in the Calls Gate Monitor below. With no calls open, that money stays in the top-8 shares (Variant D).';
   h='<tr><th>Liquid Calls Rank</th><th class="l">Ticker</th><th>Blend</th><th>Strength</th><th>Options</th><th class="l">Contract</th><th>Bid / Ask</th><th class="l">Contract / M4 fair value</th><th class="l">IV / Delta check</th><th>1 contract cost</th><th>vs cap</th><th class="l">Final verdict</th></tr>';
   $("gates").innerHTML=h+D.evals.map(function(e){
@@ -1073,7 +1073,7 @@ function renderTables(){
       else {m4='<span class="mu">not reached</span>';ivd=esc(e.status);verdict="FAIL \u00B7 "+esc(e.status)}
     }
     return '<tr><td>#'+e.rank+'</td><td class="l">'+esc(e.t)+'</td><td>'+e.blend.toFixed(1)+'</td><td>'+e.strength.toFixed(1)+'</td><td>'+e.options.toFixed(1)+'</td><td class="l">'+esc(c||"\u2014")+'</td><td>'+(e.occ?e.bid.toFixed(2)+" / "+e.ask.toFixed(2):"\u2014")+'</td><td class="l">'+m4+'</td><td class="l">'+ivd+'</td><td>'+cost+'</td><td>'+vs+'</td><td class="l"><span class="tag '+vc+'">'+verdict+'</span></td></tr>'}).join("");
-  $("gatefoot").textContent="From the latest saved ranking (Dec 16 close). 1 contract cost = 100 \u00D7 closing ask + $0.03. Cap = 12.5% of that equity ("+usd(D.dryEquity16)+") = "+usd(D.cap16)+". Fair M4 = contract IV relative to its delta-matched baseline.";
+  $("gatefoot").textContent="From the last weekly call check in the replay (Mon Dec 14 close); new calls were frozen then, so nothing was bought. 1 contract cost = 100 \u00D7 closing ask + $0.03. Cap = 12.5% of that equity ("+usd(D.dryEquity16)+") = "+usd(D.cap16)+". Fair M4 = contract IV relative to its delta-matched baseline.";
   var st=D.spyStage,cur=L.dd,mx=D.maxdd;
   $("dd").innerHTML='<div><div class="mu">Current drawdown</div><div class="big '+cls(cur)+'">'+pct(cur)+'</div><div class="mu">high-water mark '+usd(D.hwm)+'</div></div>'
     +'<div><div class="mu">Max drawdown</div><div class="big '+cls(mx)+'">'+pct(mx)+'</div><div class="mu">since the Fri Jan 2 open</div></div>'
@@ -1147,7 +1147,7 @@ function renderWatch(){
     var chg=(r.close16&&r.last17!=null)?100*(r.last17/r.close16-1):null;
     var badge=kind==="s"?'<span class="nbadge am">#'+r.rank+' &middot; ON DECK</span>':'<span class="nbadge hi">#'+r.rank+' &middot; HOLD ZONE</span>';
     return '<div class="wrow"><div class="nhead"><span class="tk">'+esc(r.t)+' <span class="mu" style="font-weight:400;font-size:11.5px">'+esc(r.name||"")+'</span></span>'+badge+'</div>'+
-      '<div class="nhead" style="margin-top:3px"><span class="px">$'+wnum(r.last17,2)+'<small>'+(chg!=null?wsg(chg,2,"% vs Dec 16 close")+' &middot; ':'')+'Dec 17 intraday</small></span></div>'+
+      '<div class="nhead" style="margin-top:3px"><span class="px">$'+wnum(r.last17,2)+'<small>'+(chg!=null?wsg(chg,2,"% vs Dec 16 close")+' &middot; ':'')+'Dec 17 close</small></span></div>'+
       '<div class="wr">Blend <b>'+r.blend.toFixed(1)+'</b> = 60% Strength '+r.strength.toFixed(1)+' + 40% Options '+r.options.toFixed(1)+' &middot; Dec 16 close $'+wnum(r.close16,2)+'</div>'+
       (kind==="s"
         ? '<div class="wk"><span>Moves in</span>At a Monday rebalance, if its Blend score passes a current top-8 holding.</div>'
@@ -1157,7 +1157,7 @@ function renderWatch(){
   var h=WTAB==="s"
     ? '<div class="nh">S100 #9\u201316 On Deck <span class="mu">&middot; next share candidates &middot; Dec 16 close ranking</span></div>'+D.s100.slice(8,16).map(function(r){return card(r,"s")}).join("")
     : '<div class="nh">Liquid Calls #9\u201316 Call Hold Zone <span class="mu">&middot; held calls stay open down to #16 &middot; Dec 16 close ranking</span></div>'+D.u3.slice(8,16).map(function(r){return card(r,"u")}).join("");
-  h+='<div class="nnote">Strength is ranked within each list, so the same ticker can show a slightly different Strength score on the two lists. Prices are the Dec 16 close and the Dec 17 intraday price at '+esc(D.generated)+'.</div>';
+  h+='<div class="nnote">Strength is ranked within each list, so the same ticker can show a slightly different Strength score on the two lists. Prices are the Dec 16 close and the Dec 17 close ('+esc(D.generated)+'.</div>';
   h+='<div class="nnote">Informational only; not a trade signal.</div>';
   $("wbody").innerHTML=h;
   $("wbody").scrollTop=0;
