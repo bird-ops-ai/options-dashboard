@@ -480,7 +480,7 @@ function renderTel(){
   if(D.gate){var G=D.gate,gon=!!G.on;
     var gp='<span class="gpill '+(gon?"amber":"lime")+'">Equity-Curve Gate: '+(gon?"ON \u00B7 50% Shares":"OFF \u00B7 100% Shares")+'</span>';
     var gh=gp+SEP+"since "+esc(mon(G.since))+" open"+SEP+"Shadow drawdown "+pct(G.shadowDD17)+(G.shadowDD17<=G.trigger?' <span class="amber">(at or below the \u221212% trigger)</span>':' (trigger \u221212%)');
-    var gt="Shadow equity "+usd(G.shadow17)+" vs its 40-day average "+usd(G.sma40)+" ("+'<span class="'+(G.vsSma>=0?"lime":"amber")+'">'+sg(100*G.vsSma,2,"%")+"</span> "+(G.vsSma>=0?"above":"below")+")"+SEP+(gon?"stays ON until the shadow curve closes back above its 40-day average":"turns ON if the shadow curve is \u221212% or worse from its high")+" at a Monday open"+SEP+"checked at the "+esc(mon(G.checked))+" open on the prior close; next check Mon Dec 21";
+    var gt="Shadow equity "+usd(ok(G.shadow17R)?G.shadow17R:G.shadow17)+" vs its 40-day average "+usd(ok(G.sma40R)?G.sma40R:G.sma40)+" ("+'<span class="'+(G.vsSma>=0?"lime":"amber")+'">'+sg(100*G.vsSma,2,"%")+"</span> "+(G.vsSma>=0?"above":"below")+")"+SEP+(gon?"stays ON until the shadow curve closes back above its 40-day average":"turns ON if the shadow curve is \u221212% or worse from its high")+" at a Monday open"+SEP+"checked at the "+esc(mon(G.checked))+" open on the prior close; next check Mon Dec 21";
     t+=tel(gh,gt);}
   t+=tel("Shares Sleeve \u00B7 S100 Blend top 8"+SEP+cb,"Held by weekly Blend rank; no stops or targets"+SEP+"ranks and scores from the "+esc(D.rankSource));
   t+=tel("Calls Sleeve"+SEP+"0 open"+SEP+"P&L "+sg(0,2),"4 calls traded in the FY26 replay: all 4 closed on the profit ladder"+SEP+"realized call P&L "+sg(D.closedStats.callPnl,2)+SEP+""+("new calls frozen since the "+mon(D.freezeSince)+" close (drawdown at or below \u221212%)")+"");
@@ -773,10 +773,9 @@ var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since 
 
 /* ---- Account Value vs SPY & QQQ line chart ---- */
 function eqData(){
-  var closes=[],maBy={};
-  D.series.forEach(function(p){if(p.kind!=="o")closes.push(p)});
-  for(var i=39;i<closes.length;i++){var t=0;for(var j=i-39;j<=i;j++)t+=closes[j].equity;maBy[closes[i].ts]=t/40}
-  return D.series.map(function(p){return {ts:p.ts,lab:p.label,eq:p.equity,spy:p.spy_eq,qqq:p.qqq_eq,ma:maBy.hasOwnProperty(p.ts)?maBy[p.ts]:null}});
+  var maBy={},shBy={},GS=(D.gate&&D.gate.shadowSeriesR)||[];
+  GS.forEach(function(g){maBy[g.d]=g.ma;shBy[g.d]=g.v});
+  return D.series.map(function(p){var c=p.kind!=="o"&&maBy.hasOwnProperty(p.d);return {ts:p.ts,lab:p.label,eq:p.equity,spy:p.spy_eq,qqq:p.qqq_eq,ma:c?maBy[p.d]:null,sh:c?shBy[p.d]:null}});
 }
 function drawEquity(){
   var box=$("eqchart"),allP=eqData();
@@ -790,9 +789,9 @@ function drawEquity(){
   var P=rawP.map(function(p){
     var spyNorm=(EQTF==="all")?p.spy:(ok(p.spy)&&ok(baseSpy)&&baseSpy>0?baseEq*(p.spy/baseSpy):null);
     var qqqNorm=(EQTF==="all")?p.qqq:(ok(p.qqq)&&ok(baseQqq)&&baseQqq>0?baseEq*(p.qqq/baseQqq):null);
-    return {ts:p.ts,lab:p.lab,eq:p.eq,spy:spyNorm,qqq:qqqNorm,ma:p.ma};
+    return {ts:p.ts,lab:p.lab,eq:p.eq,spy:spyNorm,qqq:qqqNorm,ma:p.ma,sh:p.sh};
   });
-  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,lab:mon(ts.slice(0,10))+" (market closed)",eq:p.eq,spy:p.spy,qqq:p.qqq,ma:p.ma,closed:true}});
+  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,lab:mon(ts.slice(0,10))+" (market closed)",eq:p.eq,spy:p.spy,qqq:p.qqq,ma:p.ma,sh:p.sh,closed:true}});
   var W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),narrow=W<640;
   var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?10:18,TP=14,BT=30,start=baseEq;
   var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(ok(p.qqq))ys.push(p.qqq);if(ok(p.ma))ys.push(p.ma)});
@@ -828,7 +827,7 @@ function drawEquity(){
     tip.innerHTML=esc(lab(p))+'<br><span class="lime">Blend preview '+usd(p.eq)+' ('+pct(p.eq/start-1)+')</span>'
       +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+pct(p.spy/start-1)+')</span>':'')
       +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+pct(p.qqq/start-1)+')</span>':'')
-      +(ok(p.ma)?'<br><span style="color:'+AMBER+'">40d MA '+usd(p.ma)+' (account '+pct(p.eq/p.ma-1)+' vs MA)</span>':'')
+      +(ok(p.ma)?'<br><span style="color:'+AMBER+'">Gate 40d MA '+usd(p.ma)+(ok(p.sh)?' (shadow equity '+usd(p.sh)+', '+pct(p.sh/p.ma-1)+' vs MA)':'')+'</span>':'')
       +(ok(sp)?'<br>Spread vs SPY '+(sp<0?'\u2212':'+')+usd(Math.abs(sp))+' ('+sg(spt,2," pts")+')':'')
       +(ok(p.qqq)?'<br><span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+((p.eq-p.qqq)<0?'\u2212':'+')+usd(Math.abs(p.eq-p.qqq))+' ('+sg(100*(p.eq-p.qqq)/start,2," pts")+')</span>':'');
     tip.style.display="block";
@@ -842,13 +841,13 @@ function drawEquity(){
   var spd=ok(L.spy)?L.eq-L.spy:null,qspd=ok(L.qqq)?L.eq-L.qqq:null;
   var eqPct=100*(L.eq/start-1),spyPct=ok(L.spy)?100*(L.spy/start-1):null,qqqPct=ok(L.qqq)?100*(L.qqq/start-1):null;
   $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Blend preview '+usd(L.eq)+' ('+sg(eqPct,2,"%")+')</span>'
-    +(ok(L.ma)?SEP+'<span style="color:'+AMBER+'"><i class="sw swd"></i>40d MA '+usd(L.ma)+'</span>':'')
+    +(ok(L.ma)?SEP+'<span style="color:'+AMBER+'"><i class="sw swd"></i>Gate 40d MA '+usd(L.ma)+'</span>':'')
     +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(L.spy)+' ('+sg(spyPct,2,"%")+')</span>'
     +(ok(L.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(L.qqq)+' ('+sg(qqqPct,2,"%")+')</span>':'')
     +SEP+'<span class="'+cls(spd)+'" style="white-space:nowrap">Spread vs SPY '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(ok(spyPct)?eqPct-spyPct:null,2," pts")+')</span>'
     +(ok(qspd)?SEP+'<span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+(qspd<0?'\u2212':'+')+usd(Math.abs(qspd))+' ('+sg(eqPct-qqqPct,2," pts")+')</span>':'')
     +(EQTF!=="all"?SEP+'<span class="mu">'+esc(TFLAB[EQTF])+', rebased to '+esc(rawP[0].lab)+'</span>':'');
-  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. The dotted amber line is the 40-day moving average of Blend's account value (the average of the last 40 daily closes; it starts once 40 closes exist). Hover or tap for each mark.";
+  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. The dotted amber line is the Gate 40d MA: the 40-day moving average of the shadow equity curve (the same strategy run fully invested) that the Equity-Curve Gate checks at each Monday open. The shadow curve is shown on the same $10,000 Fri Jan 2 open start as the account, so its percentages, drawdown and gate signals are unchanged. Hover or tap for each mark.";
 }
 
 /* ---- Current Book block bands (same bandsSVG renderer as the reference terminal) ---- */
