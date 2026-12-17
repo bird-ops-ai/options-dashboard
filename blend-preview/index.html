@@ -250,7 +250,7 @@ td.l,th.l{text-align:left}
   <div class="pvnote" id="pvnote"></div>
   <div id="tel"></div>
   <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY &amp; QQQ <span class="lvtag">PREVIEW</span> <span class="mu" id="eqsub">&middot; simulated from the Mon Dec 14 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div><div class="mu" id="eqfoot" style="margin-top:6px;font-size:11.5px"></div></div>
-  <div class="bar"><div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
+  <div class="bar"><h2 style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Current Book</h2><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
   <div class="panel"><div id="bands"></div></div>
 
   <div class="sec"><h2>Scoreboard <span class="mu">&middot; same $10,000 start &middot; simulated from the Mon Dec 14 open</span></h2><div class="grid3 grid4" id="score"></div><div class="mu" id="since" style="margin-top:6px"></div></div>
@@ -324,15 +324,14 @@ td.l,th.l{text-align:left}
         </ul>
       </div>
       <div class="gsec">
-        <h3>3. Current Book &amp; Scenario Payoffs</h3>
+        <h3>3. Current Book</h3>
         <p>Segmented vertical block bars show where the money sits and how it has moved (each band header gives the exact value of 1 block):</p>
         <ul>
           <li><b>Shares Sleeve</b> (<span class="lime">lime</span>): the dollar value invested in the top-8 shares at each mark, from the Monday open to the latest price.</li>
           <li><b>Calls Sleeve</b> (<span class="red">red</span>): no calls are open, so this band shows the weight of each of the 8 share holdings as a percent of equity, with its Blend rank underneath. Once calls open, this band follows the calls sleeve instead.</li>
           <li><b>Cash &amp; Benchmark</b> (<span class="blue">light blue</span>): the preview's lead or lag versus SPY in percentage points at each mark, with the lead or lag versus QQQ overlaid (<span style="color:#1F5FD1">darker blue</span>). Blocks above the line mean ahead of the benchmark; blocks below mean behind. The header also shows the 0.5% cash buffer in dollars.</li>
-          <li><b>WTD | MTD | YTD | All</b> next to the toggle filters these bands the same way as the account chart, rebasing the benchmark spread to the start of the period.</li>
+          <li><b>WTD | MTD | YTD | All</b> beside the Current Book heading filters these bands the same way as the account chart, rebasing the benchmark spread to the start of the period.</li>
           <li><b>Variant D allocation:</b> Blend keeps only about <b>0.5%</b> of equity in cash. Any money set aside for calls that is not in a call is invested in the top-8 shares, split evenly. When a call qualifies at a weekly rebalance close and there is not enough cash, the shares are <b>trimmed pro rata</b> (each holding reduced by the same percentage) to pay for the call. When a call closes, the proceeds flow back into the shares at the next Monday rebalance.</li>
-          <li><b>Scenario Payoffs:</b> toggle to stress-test the book for underlying moves from <b>&minus;20% to +20%</b>. The shares band shows the shares weight times the move, the calls band is flat because no calls are open, and the benchmark band shows the total versus a fully invested 100% shares book. This is a model only, not a forecast.</li>
         </ul>
       </div>
       <div class="gsec">
@@ -425,7 +424,7 @@ function chiParts(ts){
 (function(){
 "use strict";
 var LIME="#84E100",RED="#E6455D",BLUE="#4DA6FF",QBLUE="#1F5FD1",INK="#F2F2F2",MU="#8E8E8E",DIM="#2A2A2A",AMBER="#FFB547";
-var D=null,VIEW="book";
+var D=null;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function ok(n){return n!=null&&isFinite(n)}
@@ -817,7 +816,7 @@ function drawEquity(){
   $("eqfoot").textContent="Preview curve from actual daily prices: Mon Dec 14 open, Mon close, Tue Dec 15 close, Wed Dec 16 close, Thu Dec 17 intraday ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Dec 14 open. WTD, MTD and YTD rebase all three lines to the last mark before the period (none earlier than the Dec 14 start yet, so all four views match). Hover or tap for each mark.";
 }
 
-/* ---- Current Book & Scenario Payoffs block bands (same bandsSVG renderer as the reference terminal) ---- */
+/* ---- Current Book block bands (same bandsSVG renderer as the reference terminal) ---- */
 function bkSeries(){
   return D.series.map(function(p){return [p.ts,p.shares_val,100*(p.equity-p.spy_eq)/D.start,p.calls_val,p.cash,100*(p.equity-p.qqq_eq)/D.start]});
 }
@@ -849,18 +848,7 @@ function bookBands(){
      vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,xt:se.map(function(p){return p[0]}),vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""}),ov:{color:QBLUE,vals:qspr}}
   ];
 }
-function scenBands(){
-  var T=totals(),mv=[-20,-15,-10,-5,0,5,10,15,20],ws=T.shares/T.eq;
-  var core=mv.map(function(m){return ws*m}),calls=mv.map(function(){return 0}),spr=mv.map(function(m){return ws*m-m});
-  var xl=mv.map(function(m){return[(m>0?"+":m<0?"\u2212":"")+Math.abs(m)+"%"]});
-  function f(v){return sg(v,1)}
-  return [
-    {color:LIME,title:"Shares Sleeve",sub:"shares weight \u00D7 underlying move",readout:(100*ws).toFixed(1)+"% in shares \u00B7 % of equity \u00B7 1 block = 2.5 pts",vals:core,unit:2.5,up:12,dn:12,xl:xl,vl:core.map(f)},
-    {color:RED,title:"Calls Sleeve",sub:"scenario payoff, % of equity",readout:"no calls open \u00B7 1 block = 2.5 pts",vals:calls,unit:2.5,up:12,dn:12,xl:xl,vl:calls.map(f)},
-    {color:BLUE,title:"Cash & Benchmark",sub:"total vs 100% shares",readout:"pts of equity \u00B7 cash "+(100*T.cash/T.eq).toFixed(1)+"% does not move \u00B7 1 block = 2.5 pts",vals:spr,unit:2.5,up:12,dn:12,xl:xl,vl:spr.map(f)}
-  ];
-}
-function drawBands(){var W=Math.max(300,Math.floor($("bands").getBoundingClientRect().width||1000));$("bands").innerHTML=bandsSVG(VIEW==="book"?bookBands():scenBands(),W)}
+function drawBands(){var W=Math.max(300,Math.floor($("bands").getBoundingClientRect().width||1000));$("bands").innerHTML=bandsSVG(bookBands(),W)}
 
 function renderTables(){
   var T=totals(),L=T.L;
@@ -941,10 +929,8 @@ function renderWatch(){
 }
 var WTAB="s";
 function render(){renderTel();drawEquity();drawBands();renderTables()}
-$("viewtog").addEventListener("click",function(e){var v=e.target.getAttribute("data-v");if(!v)return;VIEW=v;[].forEach.call($("viewtog").children,function(b){b.className=b.getAttribute("data-v")===v?"on":""});if(D)drawBands()});
 $("eqtf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;EQTF=tf;[].forEach.call($("eqtf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawEquity()});
 $("bktf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;BKTF=tf;[].forEach.call($("bktf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawBands()});
-$("viewtog").addEventListener("click",function(){$("bktf").style.display=VIEW==="scen"?"none":"flex"});
 var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(D){drawBands();drawEquity()}},120)});
 fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=j;D.series.forEach(function(p){p.short=p.kind==="o"?"Dec 14 open":p.d==="2026-12-17"?"Dec 17 now":mon(p.d)+" close"});var hw=D.start;D.series.forEach(function(p){hw=Math.max(hw,p.equity)});D.hwm=hw;render();if(window.__watchReady)window.__watchReady()}).catch(function(){$("stamp").textContent="could not load the preview data"});
 
