@@ -278,7 +278,8 @@ td.l,th.l{text-align:left}
       <div class="ttl" id="watchttl">Watchlist <span class="mu">// On Deck &middot; Call Hold Zone</span><span class="sub" id="watchsub">Dec 16 close ranking</span></div>
       <button class="modal-x" id="watchclose" type="button" aria-label="Close watchlist"><span class="esc">Esc </span>&times;</button>
     </div>
-    <div class="nbody" id="wbody" role="document"><div class="nempty">loading...</div></div>
+    <div class="ntabs" id="wtabs" role="tablist"><button type="button" role="tab" data-t="s" class="on">Stocks (#9&ndash;16)</button><button type="button" role="tab" data-t="u">Calls (#9&ndash;16)</button></div>
+    <div class="nbody" id="wbody" role="tabpanel"><div class="nempty">loading...</div></div>
   </div>
 </div>
 <div class="modal-bg nbg" id="mkt" role="dialog" aria-modal="true" aria-labelledby="mktttl">
@@ -924,21 +925,21 @@ function renderWatch(){
     var badge=kind==="s"?'<span class="nbadge am">#'+r.rank+' &middot; ON DECK</span>':'<span class="nbadge hi">#'+r.rank+' &middot; HOLD ZONE</span>';
     return '<div class="wrow"><div class="nhead"><span class="tk">'+esc(r.t)+' <span class="mu" style="font-weight:400;font-size:11.5px">'+esc(r.name||"")+'</span></span>'+badge+'</div>'+
       '<div class="nhead" style="margin-top:3px"><span class="px">$'+wnum(r.last17,2)+'<small>'+(chg!=null?wsg(chg,2,"% vs Dec 16 close")+' &middot; ':'')+'Dec 17 intraday</small></span></div>'+
-      '<div class="wr">Blend <b>'+r.blend.toFixed(1)+'</b> = 60% Strength '+r.strength.toFixed(1)+' + 40% Options '+r.options.toFixed(1)+'</div>'+
-      '<div class="wr mu" style="font-size:11.5px">Strength rank within '+(kind==="s"?"S100":"U3")+' &middot; Strength (60%) '+r.strength.toFixed(1)+' &middot; Options (40%) '+r.options.toFixed(1)+' &middot; Dec 16 close $'+wnum(r.close16,2)+'</div>'+
+      '<div class="wr">Blend <b>'+r.blend.toFixed(1)+'</b> = 60% Strength '+r.strength.toFixed(1)+' + 40% Options '+r.options.toFixed(1)+' &middot; Dec 16 close $'+wnum(r.close16,2)+'</div>'+
       (kind==="s"
         ? '<div class="wk"><span>Moves in</span>At a Monday rebalance, if its Blend score passes a current top-8 holding.</div>'
         : '<div class="wk go"><span>Call hold zone</span>A held call stays open while its name remains in the U3 top 16.</div><div class="wk dead"><span>Exit if</span>The name drops below #16 at a weekly re-rank.</div>')+
       '</div>';
   }
-  var h='<div class="nh">S100 #9\u201316 On Deck <span class="mu">&middot; next share candidates &middot; Dec 16 close ranking</span></div>';
-  h+=D.s100.slice(8,16).map(function(r){return card(r,"s")}).join("");
-  h+='<div class="nh">U3 #9\u201316 Call Hold Zone <span class="mu">&middot; held calls stay open down to #16 &middot; Dec 16 close ranking</span></div>';
-  h+=D.u3.slice(8,16).map(function(r){return card(r,"u")}).join("");
+  var h=WTAB==="s"
+    ? '<div class="nh">S100 #9\u201316 On Deck <span class="mu">&middot; next share candidates &middot; Dec 16 close ranking</span></div>'+D.s100.slice(8,16).map(function(r){return card(r,"s")}).join("")
+    : '<div class="nh">U3 #9\u201316 Call Hold Zone <span class="mu">&middot; held calls stay open down to #16 &middot; Dec 16 close ranking</span></div>'+D.u3.slice(8,16).map(function(r){return card(r,"u")}).join("");
   h+='<div class="nnote">Strength is ranked within each list, so the same ticker can show a slightly different Strength score on the two lists. Prices are the Dec 16 close and the Dec 17 intraday price at '+esc(D.generated)+'.</div>';
   h+='<div class="nnote">Informational only; not a trade signal.</div>';
   $("wbody").innerHTML=h;
+  $("wbody").scrollTop=0;
 }
+var WTAB="s";
 function render(){renderTel();drawEquity();drawBands();renderTables()}
 $("viewtog").addEventListener("click",function(e){var v=e.target.getAttribute("data-v");if(!v)return;VIEW=v;[].forEach.call($("viewtog").children,function(b){b.className=b.getAttribute("data-v")===v?"on":""});if(D)drawBands()});
 $("eqtf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;EQTF=tf;[].forEach.call($("eqtf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawEquity()});
@@ -956,6 +957,8 @@ function modal(mid,bid,xid){var m=$(mid),b=$(bid),x=$(xid);if(!m||!b)return null
   return {m:m,b:b,open:open,close:close}}
 modal("guide","guidebtn","guideclose");
 (function(){var w=modal("watch","watchbtn","watchclose");if(!w)return;
+  var tabs=$("wtabs");
+  tabs.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;WTAB=t.getAttribute("data-t");[].forEach.call(tabs.children,function(bn){bn.className=bn.getAttribute("data-t")===WTAB?"on":""});if(D)renderWatch()});
   w.b.addEventListener("click",function(){if(D)renderWatch()});
   window.__watchReady=function(){renderWatch();w.b.classList.remove("off")};
 })();
