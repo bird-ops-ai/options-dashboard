@@ -888,21 +888,21 @@ function cbMonthly(){
   var lastD=S[S.length-1].d;
   var nd=new Date(Date.UTC(+lastD.slice(0,4),+lastD.slice(5,7),0)).getUTCDate();
   var partial=(+lastD.slice(8))<nd-2;
-  var W=cbW("cbmonthly",1100),narrow=W<560,H=narrow?262:258,L=44,R=8,T=36,B=narrow?60:36;
+  var W=cbW("cbmonthly",1100),narrow=W<560,H=narrow?276:258,L=44,R=8,T=narrow?50:36,B=narrow?60:36;
   var hi=Math.max.apply(null,rows.map(function(r){return Math.max(r.b,r.x)}).concat([0]));
   var lo=Math.min.apply(null,rows.map(function(r){return Math.min(r.b,r.x)}).concat([0]));
   hi=Math.ceil((hi+2)/5)*5; lo=Math.floor((lo-2)/5)*5;
   function Y(v){return T+(H-T-B)*(hi-v)/(hi-lo)}
   var o=['<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" '+CBFONT+' font-size="11" role="img" aria-label="Monthly returns, Blend versus "+BN+"">'];
   for(var v=lo;v<=hi;v+=5){o.push('<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="'+(v===0?"#3a3a3a":CBLINE)+'"/>');o.push('<text x="'+(L-6)+'" y="'+(Y(v)+3.5).toFixed(1)+'" fill="'+MU+'" text-anchor="end" font-size="10">'+(v>0?"+":v<0?"\u2212":"")+Math.abs(v)+"%</text>")}
-  var gw=(W-L-R)/rows.length,bw=Math.min(30,gw*0.32);
+  var gw=(W-L-R)/rows.length,bw=Math.min(30,gw*0.32),bgap=gw<40?2:4,nud=gw<40?1.5:3;
   rows.forEach(function(r,i){
-    var cx=L+gw*i+gw/2, xb=cx-bw-2, xs=cx+2, col=r.b>=0?LIME:RED, mn=names[+r.m.slice(5,7)-1];
+    var cx=L+gw*i+gw/2, xb=cx-bw-bgap, xs=cx+bgap, col=r.b>=0?LIME:RED, mn=names[+r.m.slice(5,7)-1];
     o.push('<rect x="'+xb.toFixed(1)+'" y="'+Math.min(Y(0),Y(r.b)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(Math.abs(Y(r.b)-Y(0)),1).toFixed(1)+'" fill="'+col+'" opacity="0.9"><title>'+mn+' Blend '+cbp(r.b,2)+' \u00B7 '+BN+' '+cbp(r.x,2)+'</title></rect>');
     o.push('<rect x="'+xs.toFixed(1)+'" y="'+Math.min(Y(0),Y(r.x)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(Math.abs(Y(r.x)-Y(0)),1).toFixed(1)+'" fill="'+BLUE+'" opacity="'+(r.x>=0?"0.55":"0.45")+'"><title>'+mn+' '+BN+' '+cbp(r.x,2)+'</title></rect>');
-    var fs=gw<34?7:gw<62?8:narrow?9:10.5;
-    o.push('<text class="cbv" data-m="'+i+'" data-up="'+(r.b>=0?1:0)+'" x="'+(xb+bw/2).toFixed(1)+'" y="'+(r.b>=0?Y(r.b)-5:Y(r.b)+fs+2).toFixed(1)+'" fill="'+col+'" font-weight="700" text-anchor="middle" font-size="'+fs+'">'+cbp(r.b,1)+"</text>");
-    o.push('<text class="cbv" data-m="'+i+'" data-up="'+(r.x>=0?1:0)+'" x="'+(xs+bw/2).toFixed(1)+'" y="'+(r.x>=0?Y(r.x)-5:Y(r.x)+fs+2).toFixed(1)+'" fill="#6E9BC7" text-anchor="middle" font-size="'+fs+'">'+cbp(r.x,1)+"</text>");
+    var fs=gw<34?7:gw<62?8:narrow?9:9.5;
+    o.push('<text class="cbv" stroke="#000" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" data-m="'+i+'" data-up="'+(r.b>=0?1:0)+'" data-v="'+r.b.toFixed(4)+'" data-cx="'+(xb+bw/2).toFixed(1)+'" data-tip="'+Y(r.b).toFixed(1)+'" x="'+(xb+bw/2-nud).toFixed(1)+'" y="'+(r.b>=0?Y(r.b)-5:Y(r.b)+fs+2).toFixed(1)+'" fill="'+col+'" font-weight="700" text-anchor="middle" font-size="'+fs+'">'+cbp(r.b,1)+"</text>");
+    o.push('<text class="cbv" stroke="#000" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" data-m="'+i+'" data-up="'+(r.x>=0?1:0)+'" data-v="'+r.x.toFixed(4)+'" data-cx="'+(xs+bw/2).toFixed(1)+'" data-tip="'+Y(r.x).toFixed(1)+'" x="'+(xs+bw/2+nud).toFixed(1)+'" y="'+(r.x>=0?Y(r.x)-5:Y(r.x)+fs+2).toFixed(1)+'" fill="#6E9BC7" text-anchor="middle" font-size="'+fs+'">'+cbp(r.x,1)+"</text>");
     var star=(i===rows.length-1&&partial);
     o.push('<text class="cbm" x="'+cx.toFixed(1)+'" y="'+(H-9)+'" fill="'+MU+'" text-anchor="middle"'+(narrow?' font-size="9.5"':'')+'>'+mn+(star?"*":"")+"</text>");
   });
@@ -955,42 +955,79 @@ function cbSpread(){
   var svg=$("cbmonthly").querySelector("svg"); if(!svg||!svg.getBBox)return;
   var labs=[].slice.call(svg.querySelectorAll("text.cbv"));
   var rects=[].slice.call(svg.querySelectorAll("rect"));
-  var fixed=rects.concat([].slice.call(svg.querySelectorAll("text.cbm")));
-  var vb=svg.viewBox.baseVal, pad=1.5;
+  var months=[].slice.call(svg.querySelectorAll("text.cbm"));
+  var pad=1.5;
   function ov(a,b){return a.x<b.x+b.width+pad&&a.x+a.width+pad>b.x&&a.y<b.y+b.height+pad&&a.y+a.height+pad>b.y}
-  function clear(el,i){
-    var up=el.getAttribute("data-up")==="1", fs=parseFloat(el.getAttribute("font-size")), step=(fs+2)*(up?-1:1), moved=0;
-    for(var t=0;t<40;t++){
-      var a=el.getBBox(), hit=false;
-      fixed.forEach(function(f){if(!hit&&ov(a,f.getBBox()))hit=true});
-      labs.forEach(function(g,j){if(!hit&&j!==i&&ov(a,g.getBBox()))hit=true});
-      if(!hit)break;
-      if(up?a.y<1:a.y+a.height>vb.height-1)break;
-      el.setAttribute("y",(parseFloat(el.getAttribute("y"))+step).toFixed(1)); moved++;
-    }
-    return moved;
-  }
-  labs.forEach(function(el,i){el.setAttribute("data-y0",el.getAttribute("y"))});
-  labs.forEach(function(el,i){clear(el,i)});
-  for(var pass=0;pass<3;pass++){labs.forEach(function(el,i){clear(el,i)})}
-  /* narrow screens: if a label had to travel far from its bar, park both labels of that month,
-     centered on the month, stacked just outside the month's tallest bar on that side */
-  labs.forEach(function(el,i){
-    var fs=parseFloat(el.getAttribute("font-size"));
-    if(Math.abs(parseFloat(el.getAttribute("y"))-parseFloat(el.getAttribute("data-y0")))<=fs*2.2)return;
-    var m=el.getAttribute("data-m"), up=el.getAttribute("data-up")==="1";
-    var grp=labs.filter(function(g){return g.getAttribute("data-m")===m&&g.getAttribute("data-up")===(up?"1":"0")&&g.getAttribute("data-park")!=="1"});
-    var rb=[rects[2*m],rects[2*m+1]].map(function(q){return q.getBBox()});
-    var cx=(Math.min(rb[0].x,rb[1].x)+Math.max(rb[0].x+rb[0].width,rb[1].x+rb[1].width))/2;
-    var edge=up?Math.min(rb[0].y,rb[1].y):Math.max(rb[0].y+rb[0].height,rb[1].y+rb[1].height);
-    grp.forEach(function(g,k){
-      g.setAttribute("data-park","1");
-      g.setAttribute("x",cx.toFixed(1));
-      var y=up?edge-4-k*(fs+3):edge+fs+1+k*(fs+3);
-      g.setAttribute("y",y.toFixed(1));
+  function sb(el){var r=el.getBoundingClientRect(),m=svg.getScreenCTM();if(!m)return el.getBBox();var p=svg.createSVGPoint();p.x=r.left;p.y=r.top;var q=p.matrixTransform(m.inverse());p.x=r.right;p.y=r.bottom;var t=p.matrixTransform(m.inverse());return {x:q.x,y:q.y,width:t.x-q.x,height:t.y-q.y}}
+  var vbW=svg.viewBox&&svg.viewBox.baseVal?svg.viewBox.baseVal.width:0;
+  if(vbW&&vbW<560){
+    /* narrow screens: labels are wider than a month, so turn them upright, each centred on its own bar
+       and starting just past its own bar tip (above positive bars, below negative bars) */
+    labs.forEach(function(el){
+      var cx=+el.getAttribute("data-cx"), tip=+el.getAttribute("data-tip"), up=el.getAttribute("data-up")==="1";
+      var fs=parseFloat(el.getAttribute("font-size"))||7;
+      el.setAttribute("x",cx.toFixed(1));
+      var y=up?tip-4:tip+4;
+      el.setAttribute("y",y.toFixed(1));
+      el.setAttribute("transform","rotate(-90 "+cx.toFixed(1)+" "+y.toFixed(1)+")");
+      var b=sb(el);
+      /* centre the glyphs horizontally on the bar */
+      var dx=cx-(b.x+b.width/2);
+      if(Math.abs(dx)>0.2){cx+=dx;el.setAttribute("x",cx.toFixed(1));el.setAttribute("transform","rotate(-90 "+cx.toFixed(1)+" "+y.toFixed(1)+")");b=sb(el)}
+      /* slide along the vertical so the near end of the text sits 3px past the bar tip */
+      var dy=up?(tip-3)-(b.y+b.height):(tip+3)-b.y;
+      y+=dy; el.setAttribute("y",y.toFixed(1));
+      el.setAttribute("transform","rotate(-90 "+cx.toFixed(1)+" "+y.toFixed(1)+")");
     });
+    /* if two upright labels of neighbouring bars still touch, lift the one belonging to the taller
+       positive bar (or push down the one of the deeper negative bar) just enough to clear */
+    for(var pass=0;pass<8;pass++){
+      var moved=false;
+      for(var i=0;i<labs.length;i++)for(var j=i+1;j<labs.length;j++){
+        var A=labs[i],B=labs[j];
+        if(!ov(sb(A),sb(B)))continue;
+        var va=+A.getAttribute("data-v"), vbv=+B.getAttribute("data-v");
+        var upA=A.getAttribute("data-up")==="1", upB=B.getAttribute("data-up")==="1";
+        var mv,dir;
+        if(upA&&upB){mv=va>=vbv?A:B;dir=-1}
+        else if(!upA&&!upB){mv=va<=vbv?A:B;dir=1}
+        else {mv=upA?A:B;dir=-1}
+        for(var t=0;t<14&&ov(sb(A),sb(B));t++){
+          var yy=parseFloat(mv.getAttribute("y"))+dir*1.5, xx=parseFloat(mv.getAttribute("x"));
+          mv.setAttribute("y",yy.toFixed(1)); mv.setAttribute("transform","rotate(-90 "+xx.toFixed(1)+" "+yy.toFixed(1)+")"); moved=true;
+        }
+      }
+      if(!moved)break;
+    }
+    return;
+  }
+  /* 1. keep each label clear of bars and month names by sliding it outward horizontally, never vertically */
+  labs.forEach(function(el){
+    var dir=(labs.indexOf(el)%2===0)?-1:1;
+    for(var t=0;t<8;t++){
+      var a=el.getBBox(), hit=false;
+      rects.concat(months).forEach(function(f){if(!hit&&ov(a,f.getBBox()))hit=true});
+      if(!hit)break;
+      el.setAttribute("x",(parseFloat(el.getAttribute("x"))+dir*1.5).toFixed(1));
+    }
   });
-  for(var pass2=0;pass2<3;pass2++){labs.forEach(function(el,i){clear(el,i)})}
+  /* 2. if the two labels of a month (or neighbours) still touch, move only the label of the taller
+        positive bar up, or of the deeper negative bar down, by just enough to clear */
+  for(var pass=0;pass<6;pass++){
+    var moved=false;
+    for(var i=0;i<labs.length;i++)for(var j=i+1;j<labs.length;j++){
+      var A=labs[i],B=labs[j];
+      if(!ov(A.getBBox(),B.getBBox()))continue;
+      var va=+A.getAttribute("data-v"), vbv=+B.getAttribute("data-v");
+      var upA=A.getAttribute("data-up")==="1", upB=B.getAttribute("data-up")==="1";
+      var mv, dir;
+      if(upA&&upB){mv=va>=vbv?A:B;dir=-1}
+      else if(!upA&&!upB){mv=va<=vbv?A:B;dir=1}
+      else {mv=upA?A:B;dir=-1}
+      for(var t=0;t<12&&ov(A.getBBox(),B.getBBox());t++){mv.setAttribute("y",(parseFloat(mv.getAttribute("y"))+dir*2).toFixed(1));moved=true}
+    }
+    if(!moved)break;
+  }
 }
 function drawBookCharts(){cbMonthly();cbHoldings()}
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.getAttribute)return;var bm=t.getAttribute("data-bm");if(!bm||!t.parentNode||t.parentNode.id!=="cbtog")return;if(bm===CBBENCH)return;CBBENCH=bm;if(D)cbMonthly()});
