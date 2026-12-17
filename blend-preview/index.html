@@ -1066,7 +1066,7 @@ function renderTables(){
   h='<tr><th class="l">Ticker</th><th class="l">Contract</th><th>Liquid Calls Rank</th><th>Peak Gain</th><th>Ladder Floor</th><th>Days Held</th><th>Value</th><th>P&amp;L</th></tr>';
   $("calls").innerHTML=h+'<tr><td colspan="8" class="mu">0 open calls at the Dec 17 close. Four calls opened and closed during the FY26 replay: LUV, FCX, VZ and APA were all sold on the profit ladder; new calls have been frozen since Aug 17 because the account drawdown is at or below \u221212%.</td></tr>';
   $("callsnote").innerHTML='<span class="lime">\u25CF</span> Calls open only at a weekly rebalance close, from the Liquid Calls Blend top 8 in order, after the contract, fair-value and size checks in the Calls Gate Monitor below. With no calls open, that money stays in the top-8 shares (Variant D).';
-  h='<tr><th>Liquid Calls Rank</th><th class="l">Ticker</th><th>Blend</th><th>Strength</th><th>Options</th><th class="l">Contract</th><th>Bid / Ask</th><th class="l">Contract / M4 fair value</th><th class="l">IV / Delta check</th><th>1 contract cost</th><th>vs cap</th><th class="l">Final verdict</th></tr>';
+  h='<tr><th>Rank</th><th class="l">Ticker</th><th>Blend</th><th>Strength</th><th>Options</th><th class="l">Contract</th><th>Bid / Ask</th><th class="l">Contract / M4 fair value</th><th class="l">IV / Delta check</th><th>1 contract cost</th><th>vs cap</th><th class="l">Final verdict</th></tr>';
   $("gates").innerHTML=h+D.evals.map(function(e){
     var c=contract(e),m4,ivd,cost="\u2014",vs="\u2014",verdict,vc="fail";
     if(e.status==="contract_ok"){
