@@ -350,7 +350,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
         <h3>3. Current Book</h3>
         <p>Three charts summarize the book:</p>
         <ul>
-          <li><b>Monthly Returns</b>: grouped bars for each month of FY26, Blend (<span class="lime">lime</span> when positive, <span class="red">red</span> when negative) next to the selected benchmark, SPY or QQQ (<span class="blue">light blue</span>). The <b>SPY | QQQ</b> toggle at the right of the chart header switches the benchmark bars, legend, title and pill. Each Blend bar is labeled with its monthly return. The pill shows the FY26 return for Blend and for the selected benchmark, and how many months Blend finished positive. A month marked with * is partial (the current month, through the latest close).</li>
+          <li><b>Monthly Returns</b>: grouped bars for each month of FY26, Blend (<span class="lime">lime</span> when positive, <span class="red">red</span> when negative) next to the selected benchmark, SPY or QQQ (<span class="blue">light blue</span>). The <b>SPY | QQQ</b> toggle at the right of the chart header switches the benchmark bars, legend, title and pill. Each Blend bar and each benchmark bar is labeled with its monthly return (benchmark labels in muted blue). The pill shows the FY26 return for Blend and for the selected benchmark, and how many months Blend finished positive. A month marked with * is partial (the current month, through the latest close).</li>
           <li><b>Unrealized P&amp;L</b>: each current share holding's gain or loss versus its remaining cost, sorted best to worst, with its Blend rank beside the ticker.</li>
           <li><b>Blend Score Breakdown</b>: each current holding in Blend rank order, split into its <span class="lime">Strength &times; 60%</span> and <span class="blue">Options &times; 40%</span> contributions, with the total Blend score at the end of the bar. A lower score means the holding is closer to rotating out at the next weekly rebalance.</li>
           <li><b>Variant D allocation:</b> Blend keeps only about <b>0.5%</b> of equity in cash. Any money set aside for calls that is not in a call is invested in the top-8 shares, split evenly. When a call qualifies at a weekly rebalance close and there is not enough cash, the shares are <b>trimmed pro rata</b> (each holding reduced by the same percentage) to pay for the call. When a call closes, the proceeds flow back into the shares at the next Monday rebalance.</li>
@@ -888,7 +888,7 @@ function cbMonthly(){
   var lastD=S[S.length-1].d;
   var nd=new Date(Date.UTC(+lastD.slice(0,4),+lastD.slice(5,7),0)).getUTCDate();
   var partial=(+lastD.slice(8))<nd-2;
-  var W=cbW("cbmonthly",1100),narrow=W<560,H=narrow?210:236,L=44,R=8,T=26,B=28;
+  var W=cbW("cbmonthly",1100),narrow=W<560,H=narrow?262:258,L=44,R=8,T=36,B=narrow?60:36;
   var hi=Math.max.apply(null,rows.map(function(r){return Math.max(r.b,r.x)}).concat([0]));
   var lo=Math.min.apply(null,rows.map(function(r){return Math.min(r.b,r.x)}).concat([0]));
   hi=Math.ceil((hi+2)/5)*5; lo=Math.floor((lo-2)/5)*5;
@@ -900,9 +900,11 @@ function cbMonthly(){
     var cx=L+gw*i+gw/2, xb=cx-bw-2, xs=cx+2, col=r.b>=0?LIME:RED, mn=names[+r.m.slice(5,7)-1];
     o.push('<rect x="'+xb.toFixed(1)+'" y="'+Math.min(Y(0),Y(r.b)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(Math.abs(Y(r.b)-Y(0)),1).toFixed(1)+'" fill="'+col+'" opacity="0.9"><title>'+mn+' Blend '+cbp(r.b,2)+' \u00B7 '+BN+' '+cbp(r.x,2)+'</title></rect>');
     o.push('<rect x="'+xs.toFixed(1)+'" y="'+Math.min(Y(0),Y(r.x)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(Math.abs(Y(r.x)-Y(0)),1).toFixed(1)+'" fill="'+BLUE+'" opacity="'+(r.x>=0?"0.55":"0.45")+'"><title>'+mn+' '+BN+' '+cbp(r.x,2)+'</title></rect>');
-    if(true){var ly=r.b>=0?Y(r.b)-5:Y(r.b)+12;o.push('<text x="'+(xb+bw/2).toFixed(1)+'" y="'+ly.toFixed(1)+'" fill="'+col+'" text-anchor="middle" font-size="'+(gw<34?"7.5":narrow?"9":"10.5")+'">'+cbp(r.b,1)+"</text>")}
+    var fs=gw<34?7:gw<62?8:narrow?9:10.5;
+    o.push('<text class="cbv" data-m="'+i+'" data-up="'+(r.b>=0?1:0)+'" x="'+(xb+bw/2).toFixed(1)+'" y="'+(r.b>=0?Y(r.b)-5:Y(r.b)+fs+2).toFixed(1)+'" fill="'+col+'" font-weight="700" text-anchor="middle" font-size="'+fs+'">'+cbp(r.b,1)+"</text>");
+    o.push('<text class="cbv" data-m="'+i+'" data-up="'+(r.x>=0?1:0)+'" x="'+(xs+bw/2).toFixed(1)+'" y="'+(r.x>=0?Y(r.x)-5:Y(r.x)+fs+2).toFixed(1)+'" fill="#6E9BC7" text-anchor="middle" font-size="'+fs+'">'+cbp(r.x,1)+"</text>");
     var star=(i===rows.length-1&&partial);
-    o.push('<text x="'+cx.toFixed(1)+'" y="'+(H-9)+'" fill="'+MU+'" text-anchor="middle"'+(narrow?' font-size="9.5"':'')+'>'+mn+(star?"*":"")+"</text>");
+    o.push('<text class="cbm" x="'+cx.toFixed(1)+'" y="'+(H-9)+'" fill="'+MU+'" text-anchor="middle"'+(narrow?' font-size="9.5"':'')+'>'+mn+(star?"*":"")+"</text>");
   });
   o.push("</svg>");
   var yb=100*(S[S.length-1].equity/S[0].equity-1), ys=isQ?100*(S[S.length-1].qqq/S[0].qqq-1):100*(S[S.length-1].spy/S[0].spy-1);
@@ -911,6 +913,7 @@ function cbMonthly(){
   var leg='<span class="s"><span class="cbsw" style="background:'+LIME+'"></span>Blend <span class="cbsw" style="background:'+BLUE+';opacity:.55;margin-left:10px"></span>'+BN+'</span>';
   var sub="\u00B7 Blend vs "+BN+" \u00B7 FY26 YTD"+(partial?" \u00B7 *"+names[+lastD.slice(5,7)-1]+" through "+mon(lastD)+" close":"");
   $("cbmonthly").innerHTML=cbHead("Monthly Returns",sub,'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+leg+pill+'<div class="tf cbtog" id="cbtog" role="group" aria-label="Monthly returns benchmark"><button type="button" data-bm="spy" class="'+(isQ?"":"on")+'">SPY</button><button type="button" data-bm="qqq" class="'+(isQ?"on":"")+'">QQQ</button></div></div>')+o.join("");
+  cbSpread();
 }
 function cbHoldings(){
   var H=D.holdings.map(function(h){return {t:h.t,rank:h.rank,pnl:100*(h.value/h.cost-1),blend:h.blend,s:h.strength,o:h.options}});
@@ -947,6 +950,47 @@ function cbHoldings(){
   o2.push("</svg>");
   var leg='<span class="s"><span class="cbsw" style="background:'+LIME+'"></span>Strength \u00D7 60%<span class="cbsw" style="background:'+BLUE+';margin-left:10px"></span>Options \u00D7 40%</span>';
   $("cbscore").innerHTML=cbHead("Blend Score Breakdown","\u00B7 by Blend rank",leg)+o2.join("")+'<div class="mu" style="font-size:10.5px;margin-top:2px">Lower Blend score = closer to rotating out at the next weekly rebalance.</div>';
+}
+function cbSpread(){
+  var svg=$("cbmonthly").querySelector("svg"); if(!svg||!svg.getBBox)return;
+  var labs=[].slice.call(svg.querySelectorAll("text.cbv"));
+  var rects=[].slice.call(svg.querySelectorAll("rect"));
+  var fixed=rects.concat([].slice.call(svg.querySelectorAll("text.cbm")));
+  var vb=svg.viewBox.baseVal, pad=1.5;
+  function ov(a,b){return a.x<b.x+b.width+pad&&a.x+a.width+pad>b.x&&a.y<b.y+b.height+pad&&a.y+a.height+pad>b.y}
+  function clear(el,i){
+    var up=el.getAttribute("data-up")==="1", fs=parseFloat(el.getAttribute("font-size")), step=(fs+2)*(up?-1:1), moved=0;
+    for(var t=0;t<40;t++){
+      var a=el.getBBox(), hit=false;
+      fixed.forEach(function(f){if(!hit&&ov(a,f.getBBox()))hit=true});
+      labs.forEach(function(g,j){if(!hit&&j!==i&&ov(a,g.getBBox()))hit=true});
+      if(!hit)break;
+      if(up?a.y<1:a.y+a.height>vb.height-1)break;
+      el.setAttribute("y",(parseFloat(el.getAttribute("y"))+step).toFixed(1)); moved++;
+    }
+    return moved;
+  }
+  labs.forEach(function(el,i){el.setAttribute("data-y0",el.getAttribute("y"))});
+  labs.forEach(function(el,i){clear(el,i)});
+  for(var pass=0;pass<3;pass++){labs.forEach(function(el,i){clear(el,i)})}
+  /* narrow screens: if a label had to travel far from its bar, park both labels of that month,
+     centered on the month, stacked just outside the month's tallest bar on that side */
+  labs.forEach(function(el,i){
+    var fs=parseFloat(el.getAttribute("font-size"));
+    if(Math.abs(parseFloat(el.getAttribute("y"))-parseFloat(el.getAttribute("data-y0")))<=fs*2.2)return;
+    var m=el.getAttribute("data-m"), up=el.getAttribute("data-up")==="1";
+    var grp=labs.filter(function(g){return g.getAttribute("data-m")===m&&g.getAttribute("data-up")===(up?"1":"0")&&g.getAttribute("data-park")!=="1"});
+    var rb=[rects[2*m],rects[2*m+1]].map(function(q){return q.getBBox()});
+    var cx=(Math.min(rb[0].x,rb[1].x)+Math.max(rb[0].x+rb[0].width,rb[1].x+rb[1].width))/2;
+    var edge=up?Math.min(rb[0].y,rb[1].y):Math.max(rb[0].y+rb[0].height,rb[1].y+rb[1].height);
+    grp.forEach(function(g,k){
+      g.setAttribute("data-park","1");
+      g.setAttribute("x",cx.toFixed(1));
+      var y=up?edge-4-k*(fs+3):edge+fs+1+k*(fs+3);
+      g.setAttribute("y",y.toFixed(1));
+    });
+  });
+  for(var pass2=0;pass2<3;pass2++){labs.forEach(function(el,i){clear(el,i)})}
 }
 function drawBookCharts(){cbMonthly();cbHoldings()}
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.getAttribute)return;var bm=t.getAttribute("data-bm");if(!bm||!t.parentNode||t.parentNode.id!=="cbtog")return;if(bm===CBBENCH)return;CBBENCH=bm;if(D)cbMonthly()});
