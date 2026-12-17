@@ -250,18 +250,18 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
   <div class="mbar" id="mbar"><div class="mreg" id="mreg" role="button" tabindex="0" title="Market regime (context only)"><i class="sq"></i><b id="mreglab">MARKET</b><span class="adv">context</span><span class="lv" id="mlive"></span></div><div class="mtk" id="mtk"><span class="q mu">loading market data...</span></div></div>
   <div class="pvnote" id="pvnote"></div>
   <div id="tel"></div>
-  <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY &amp; QQQ <span class="lvtag">PREVIEW</span> <span class="mu" id="eqsub">&middot; simulated from the Mon Dec 14 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div><div class="mu" id="eqfoot" style="margin-top:6px;font-size:11.5px"></div></div>
+  <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY &amp; QQQ <span class="lvtag">PREVIEW</span> <span class="mu" id="eqsub">&middot; simulated from the Thu Sep 17 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div><div class="mu" id="eqfoot" style="margin-top:6px;font-size:11.5px"></div></div>
   <div class="bar"><h2 style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Current Book</h2><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
   <div class="panel"><div id="bands"></div></div>
 
-  <div class="sec"><h2>Scoreboard <span class="mu">&middot; same $10,000 start &middot; simulated from the Mon Dec 14 open</span></h2><div class="grid3 grid4" id="score"></div><div class="mu" id="since" style="margin-top:6px"></div></div>
+  <div class="sec"><h2>Scoreboard <span class="mu">&middot; same $10,000 start &middot; simulated from the Thu Sep 17 open</span></h2><div class="grid3 grid4" id="score"></div><div class="mu" id="since" style="margin-top:6px"></div></div>
   <div class="sec"><h2>Active Core Book <span class="lvtag">PREVIEW</span> <span class="mu">&middot; shares sleeve &middot; S100 Blend top 8 &middot; held by weekly rank, no stops or targets</span></h2><div class="tw"><table id="core"></table></div><div class="mu" id="corefoot" style="margin-top:6px;font-size:11.5px"></div></div>
   <div class="sec"><h2>Calls Sleeve <span class="mu">&middot; medium-dated calls from the Liquid Calls Blend top 8</span></h2><div class="tw"><table id="calls"></table></div><div class="flag mu" id="callsnote" style="margin-top:8px"></div></div>
-  <div class="sec"><h2>Calls Gate Monitor <span class="mu">&middot; Liquid Calls Blend top 8 &middot; Dec 16 close dry run</span></h2><div class="tw"><table id="gates"></table></div><div class="mu" id="gatefoot" style="margin-top:6px;font-size:11.5px"></div></div>
-  <div class="sec"><h2>Drawdown &amp; SPY Regime <span class="mu">&middot; current / max drawdown and the SPY Stage 4 hedge</span></h2><div class="grid3 grid4" id="dd"></div><div id="flags" style="margin-top:8px"></div></div>
+  <div class="sec"><h2>Calls Gate Monitor <span class="mu">&middot; Liquid Calls Blend top 8 &middot; latest ranking, Dec 16 close</span></h2><div class="tw"><table id="gates"></table></div><div class="mu" id="gatefoot" style="margin-top:6px;font-size:11.5px"></div></div>
+  <div class="sec"><h2>Drawdown &amp; SPY Regime <span class="mu">&middot; current / max drawdown and the SPY Stage 4 hedge</span></h2><div class="grid3 grid4" id="dd"></div><div class="panel" style="margin-top:10px"><div id="ddcurve"></div></div><div id="flags" style="margin-top:8px"></div></div>
   <div class="sec"><h2 id="clsh">Closed Positions</h2><div class="tw" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty">No closed positions yet &mdash; realized share rotations and call exits will appear here automatically.</div></div>
   <div class="sec" id="dlsec"><h2 id="dlh">Rebalance &amp; Call Log <span class="mu">&middot; mechanical weekly rebalances, call checks and call exits, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><div class="foot" style="margin-top:8px">Written automatically from Blend's runs. Every entry follows the rules; nothing here is discretionary.</div></div>
-  <div class="foot" id="foot"></div>
+  <div class="foot" id="foot">Replay notes: start Thu Sep 17, 2026 at the open with $10,000; end Thu Dec 17, 2026 at the intraday mark (2:52 PM CT). Rankings use the point-in-time quarterly S100 and Liquid Calls lists and the saved daily Blend scores (60% Strength + 40% Options). Options-flow history for call checks is not cached for the Thu Sep 17 close, so no call candidates were evaluated that day; weekly call checks from Sep 21 use the saved evaluations. Share trades include 5 bps per side and a 0.5% cash buffer. The Dec 17 RTX mark comes from the public daily price history because RTX is not in the saved intraday bar cache.</div>
 </div>
 <div class="modal-bg nbg" id="news" role="dialog" aria-modal="true" aria-labelledby="newsttl">
   <div class="modal nmodal">
@@ -302,26 +302,26 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
     <div class="modal-b">
       <div class="gsec">
         <h3>Preview</h3>
-        <p>This is a <b>preview mockup</b>. The book is simulated as if Blend started at the <b>Monday Dec 14 open</b> with $10,000, using actual prices at the Monday close, the Tuesday Dec 15 close, the Wednesday Dec 16 close and Thursday Dec 17 intraday. The 8 names are the <b>Dec 16 close</b> S100 Blend top 8, because the Dec 14 ranking inputs are not cached. They are priced from their actual Dec 14 opening prices. Live Blend starts <b>Monday Dec 21</b>.</p>
+        <p>This is a <b>preview simulation</b> of Blend Variant D over the past 3 months. The book starts at the <b>Thursday Sep 17 open</b> with $10,000 and runs through the <b>Thursday Dec 17</b> intraday mark, using actual daily prices, the point-in-time quarterly S100 and Liquid Calls lists, and the saved daily Blend scores. The first allocation happens at the Sep 17 open; after that the book rebalances at the first session of each week, which is normally Monday. Live Blend starts <b>Monday Dec 21</b>.</p>
       </div>
       <div class="gsec">
         <h3>1. Top Telemetry Strip</h3>
         <p>A quick read of the whole book, one line per topic. Each line has a headline and a detail line underneath.</p>
         <ul>
-          <li><b>Status and return:</b> strategy name (<b>60/40 Strength + Options</b>) and <b class="amber">PREVIEW</b> status, total equity, and the return since the Mon Dec 14 open next to SPY's and QQQ's return over the same span. The detail line gives the lead or lag versus SPY and versus QQQ in <b>percentage points</b>, plus the change since the Wednesday close.</li>
+          <li><b>Status and return:</b> strategy name (<b>60/40 Strength + Options</b>) and <b class="amber">PREVIEW</b> status, total equity, and the return since the Thu Sep 17 open next to SPY's and QQQ's return over the same span. The detail line gives the lead or lag versus SPY and versus QQQ in <b>percentage points</b>, plus the change since the Wednesday Dec 16 close.</li>
           <li><b>Allocation:</b> the share of equity in <span class="lime">shares</span>, <span class="red">calls</span> and <span class="blue">cash</span>. Under <b>Variant D</b> the target with no calls open is 99.5% shares and a 0.5% cash buffer, because money meant for calls stays invested in the top-8 shares.</li>
           <li><b>SPY regime:</b> SPY's Weinstein stage, whether the Stage 4 hedge is ON or OFF, and the current drawdown. The detail line compares SPY's close with its 150-day average and says whether that average is flat or rising, or falling.</li>
           <li><b>Shares sleeve:</b> each holding with its share count, dollar value and weight.</li>
-          <li><b>Calls sleeve:</b> how many calls are open and their P&amp;L, plus why none opened in the Dec 16 dry run.</li>
+          <li><b>Calls sleeve:</b> how many calls are open and their P&amp;L, plus the SMCI call that opened and closed during the replay, and the call freeze in effect since Oct 16.</li>
         </ul>
       </div>
       <div class="gsec">
         <h3>2. Account Value vs SPY &amp; QQQ</h3>
-        <p>Tracks the preview account value (<span class="lime">lime line</span>) against the same $10,000 invested in SPY (<span class="blue">light blue line</span>) and in QQQ (<span style="color:#1F5FD1">darker blue line</span>) from the Mon Dec 14 open. The legend above the chart shows each line's latest dollar value and return, then the <b>spread versus SPY</b> and <b>spread versus QQQ</b> in dollars and percentage points. Hover or tap anywhere on the chart to see those exact values at that mark.</p>
+        <p>Tracks the preview account value (<span class="lime">lime line</span>) against the same $10,000 invested in SPY (<span class="blue">light blue line</span>) and in QQQ (<span style="color:#1F5FD1">darker blue line</span>) from the Thu Sep 17 open. The legend above the chart shows each line's latest dollar value and return, then the <b>spread versus SPY</b> and <b>spread versus QQQ</b> in dollars and percentage points. Hover or tap anywhere on the chart to see those exact values at that mark.</p>
         <ul>
-          <li><b>WTD</b> (week to date), <b>MTD</b> (month to date) and <b>YTD</b> (year to date) start each view at the last mark before the period begins and <b>rebase</b> all three lines to that point, so each line shows its change within that period. <b>All</b> shows everything since the Mon Dec 14 open.</li>
-          <li>Because the preview only goes back to Monday Dec 14, there is no earlier mark to rebase from yet, so all four views currently look the same. They will separate as the live record grows.</li>
-          <li>Marks are the Monday open, each daily close, and the latest intraday price. Weekend or holiday gaps are shown as flat closed-day slots.</li>
+          <li><b>WTD</b> (week to date), <b>MTD</b> (month to date) and <b>YTD</b> (year to date) start each view at the last mark before the period begins and <b>rebase</b> all three lines to that point, so each line shows its change within that period. <b>All</b> shows everything since the Thu Sep 17 open.</li>
+          <li>The replay covers three months, so WTD, MTD, YTD and All each show a different stretch of the curve. YTD and All match here because the replay starts after Jan 1.</li>
+          <li>Marks are the Sep 17 open, each daily close, and the latest intraday price. Weekend or holiday gaps are shown as flat closed-day slots.</li>
         </ul>
       </div>
       <div class="gsec">
@@ -338,25 +338,25 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       <div class="gsec">
         <h3>4. Scoreboard</h3>
         <ul>
-          <li><b>Blend preview:</b> total return and current equity since the $10,000 start at the Mon Dec 14 open.</li>
+          <li><b>Blend preview:</b> total return and current equity since the $10,000 start at the Thu Sep 17 open.</li>
           <li><b>vs SPY:</b> the lead or lag in percentage points, with the dollar difference and SPY's own return underneath.</li>
-          <li><b>vs QQQ:</b> the same comparison against QQQ. Both benchmarks start from the same $10,000 at the Dec 14 open.</li>
-          <li><b>Win Rate:</b> the share of fully closed trades that finished profitable. It shows a dash until the first position closes.</li>
+          <li><b>vs QQQ:</b> the same comparison against QQQ. Both benchmarks start from the same $10,000 at the Sep 17 open.</li>
+          <li><b>Win Rate:</b> the share of fully closed trades (share rotations and call exits) that finished profitable during the replay.</li>
         </ul>
       </div>
       <div class="gsec">
         <h3>5. Active Core Book</h3>
-        <p>The shares sleeve: the <b>S100 Blend top 8</b>, held at equal weight. Columns show rank, ticker, shares, entry (the Mon Dec 14 open in this preview), latest mark, value, weight, P&amp;L in dollars and percent, and the three scores. There are <b>no stop or target columns</b>, because shares are held by weekly rank only and have no price stops.</p>
+        <p>The shares sleeve: the <b>S100 Blend top 8</b>, held at equal weight. Columns show rank, ticker, shares, the date the name entered the book, entry price, latest mark, value, weight, P&amp;L in dollars and percent, and the three scores. There are <b>no stop or target columns</b>, because shares are held by weekly rank only and have no price stops.</p>
         <ul>
           <li><b>Blend score:</b> <b>60% Strength + 40% Options score</b>. The 8 highest Blend scores in S100 make up the core book.</li>
           <li><b>Strength (60%):</b> the average of five <b>percentile ranks</b> from 0 to 100 within the list, where 100 is best: <b>1-month relative strength vs SPY</b>, <b>3-month relative strength vs SPY</b>, <b>down-day strength</b> (how the stock holds up on days SPY falls), <b>distance from the 60-day high</b> (closer to the high scores higher) and <b>distance above the 50-day average</b>. A Strength of 80 means the stock ranks, on average, better than about 80% of its list on these five measures.</li>
           <li><b>Options score (40%):</b> built from four market-data pieces: <b>options flow</b> (37.5%), <b>technicals</b> (31.25%), <b>market regime</b> (18.75%) and <b>dealer gamma exposure and dark pool activity</b> (12.5%). If a piece is missing, the remaining weights are rescaled. The score is then adjusted for <b>agreement</b> (pieces pointing the same way add up to +15%) or <b>conflict</b> (pieces pointing opposite ways subtract up to 30%), and for implied-volatility rank and earnings or macro timing. News and social sentiment are not part of it.</li>
-          <li><b>Weekly rebalance:</b> every <b>Monday at the open</b>, Blend re-ranks S100 and holds the new top 8. Names that drop out are sold and replaced; names that stay are resized back to equal weight. Share trades include a 5 bps cost per side in the live run; the preview uses the exact Monday opening price.</li>
+          <li><b>Weekly rebalance:</b> every <b>Monday at the open</b>, Blend re-ranks S100 and holds the new top 8. Names that drop out are sold and replaced; names that stay are resized back to equal weight. Share trades include a 5 bps cost per side, filled at the rebalance opening price.</li>
         </ul>
       </div>
       <div class="gsec">
         <h3>6. Calls Sleeve</h3>
-        <p>Long <b>medium-dated calls</b> bought from the Liquid Calls Blend top 8. The table shows ticker, contract, Liquid Calls rank, peak gain, ladder floor, days held, value and P&amp;L. In this preview it is empty: <b>0 open calls</b>, because none of the Liquid Calls top-8 contracts fit under the single-call cap on a $10,000 book.</p>
+        <p>Long <b>medium-dated calls</b> bought from the Liquid Calls Blend top 8. The table shows ticker, contract, Liquid Calls rank, peak gain, ladder floor, days held, value and P&amp;L. At the Dec 17 mark it is empty: <b>0 open calls</b>. During the replay one call opened, SMCI on Sep 28, and it was stopped out on Oct 14. Since Oct 16 new calls have been frozen because the account drawdown is at or below &minus;12%.</p>
         <ul>
           <li><b>Size:</b> whole contracts only. One call can use at most <b>12.5% of equity</b> ($1,250 on $10,000), all calls together at most 30%, and at most <b>3 names</b> at once.</li>
           <li><b>Trailing profit ladder:</b> the floor follows the call's <b>peak gain</b> (highest bid versus the entry ask). Below +15% peak there is no floor. A +15% peak locks in <b>+5%</b>, and each further <b>+20%</b> of peak gain raises the floor by <b>20 points</b> (+35% peak locks +25%, and so on). If the bid falls back to the floor, the call is sold.</li>
@@ -365,7 +365,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       </div>
       <div class="gsec">
         <h3>7. Calls Gate Monitor</h3>
-        <p>Shows the <b>Liquid Calls Blend top 8</b> checked in rank order (fill-down) at the Dec 16 close dry run. A call opens only if it passes <b>every</b> check:</p>
+        <p>Shows the <b>Liquid Calls Blend top 8</b> checked in rank order (fill-down) at the latest saved ranking, the Dec 16 close. The replay's own weekly call checks are in the Rebalance &amp; Call Log. A call opens only if it passes <b>every</b> check:</p>
         <ul>
           <li><b>Contract:</b> a standard monthly expiration about <b>120&ndash;210 days</b> out, <b>delta 0.70&ndash;0.80</b>, bid-ask spread no more than <b>5% of mid</b>, and open interest of at least <b>100</b>.</li>
           <li><b>M4 fair-value check:</b> the contract's implied volatility compared with a delta-matched baseline must be <b>1.03 or less</b>, so Blend does not buy calls that are priced richly. The column shows PASS or FAIL with the fair M4 value.</li>
@@ -377,7 +377,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       <div class="gsec">
         <h3>8. Drawdown &amp; SPY Regime</h3>
         <ul>
-          <li><b>Current drawdown:</b> how far equity is below its highest value so far (the high-water mark). <b>Max drawdown</b> is the deepest such drop since the start.</li>
+          <li><b>Current drawdown:</b> how far equity is below its highest value so far (the high-water mark). <b>Max drawdown</b> is the deepest such drop since the start. The chart underneath plots the drawdown at every mark since the Sep 17 open, with the &minus;12% new-call freeze level marked.</li>
           <li><b>SPY Weinstein stages</b> use SPY against its 150-day (about 30-week) average: <b>Stage 1</b> basing (SPY below or near a flat average after a decline), <b>Stage 2</b> advance (SPY above a rising average), <b>Stage 3</b> topping (SPY below the average, but the average is still flat or rising), and <b>Stage 4</b> decline (SPY below a falling average that is also under its 200-day average). The preview reads <b>Stage 3</b>.</li>
           <li><b>Stage 4 hedge rule:</b> the hedge turns <b>ON only in Stage 4</b>. While ON, no new calls are opened, shares are cut to the <b>top 4 at their normal 1/8 weight</b>, and the rest moves to cash. In every other stage the hedge is OFF and the full top 8 is held.</li>
         </ul>
@@ -397,7 +397,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       </div>
       <div class="gsec">
         <h3>11. Rebalance &amp; Call Log</h3>
-        <p>A mechanical audit trail, newest first, of every weekly share rebalance, call check, call entry or exit, share trim, and SPY regime change. Each row shows the date and time (CT), the type of event, the ticker or group, and a one-line reason taken from the rules. Preview entries are tagged <b>[Dry-run preview]</b> or <b>[Preview simulation]</b>. Nothing in the log is discretionary.</p>
+        <p>A mechanical audit trail, newest first, of every weekly share rebalance, call check, call entry or exit, share trim, and SPY regime change. Each row shows the date and time (CT), the type of event, the ticker or group, and a one-line reason taken from the rules. Entries come from the 3-month replay: the Sep 17 start, each weekly rebalance, each weekly call check, the SMCI call entry and exit, the call freeze, and SPY stage changes. Nothing in the log is discretionary.</p>
       </div>
       <div class="gsec">
         <h3>12. Market Strip &amp; Market Button</h3>
@@ -405,7 +405,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       </div>
       <div class="gsec">
         <h3>13. Closed Positions &amp; Refresh</h3>
-        <p><b>Closed Positions</b> will list every realized exit (share rotations at a Monday rebalance and call exits) with entry and exit prices, realized P&amp;L and holding time. It is empty in the preview. The preview data is a saved snapshot; the page checks <b>data.json</b> for new marks every 10 minutes, and reloads news and market data every 5 minutes. Live Blend begins with the Monday Dec 21 rebalance.</p>
+        <p><b>Closed Positions</b> lists every realized exit in the replay (share rotations at a weekly rebalance and call exits), newest first, with entry and exit dates and prices, realized P&amp;L in dollars and percent, holding time in trading sessions, and the exit reason. Share P&amp;L includes any partial trims while the name was held. The preview data is a saved snapshot; the page checks <b>data.json</b> for new marks every 10 minutes, and reloads news and market data every 5 minutes. Live Blend begins with the Monday Dec 21 rebalance.</p>
       </div>
     </div>
   </div>
@@ -441,24 +441,24 @@ function contract(e){if(!e.occ)return null;var y=e.exp.slice(2).replace(/-/g,"")
 function totals(){
   var S=D.series,L=S[S.length-1],P=S[S.length-2];
   var eq=L.equity,shares=D.holdings.reduce(function(a,h){return a+h.value},0);
-  return {L:L,P:P,eq:eq,cash:50,shares:shares,calls:0,ret:eq/D.start-1,spyRet:L.spy_ret,qqqRet:L.qqq_ret,
+  return {L:L,P:P,eq:eq,cash:L.cash,shares:shares,calls:L.calls_val||0,ret:eq/D.start-1,spyRet:L.spy_ret,qqqRet:L.qqq_ret,
     day:eq-P.equity,dayPct:eq/P.equity-1};
 }
 function renderTel(){
   var T=totals(),L=T.L,st=D.spyStage;
   var t="";
   t+=tel("BLEND \u00B7 60/40 Strength + Options \u00B7 <span class=\"amber\">PREVIEW</span>"+SEP+"Equity "+usd(T.eq)+SEP+'<span class="'+cls(T.ret)+'">'+pct(T.ret)+"</span> vs SPY "+'<span class="'+cls(T.spyRet)+'">'+pct(T.spyRet)+"</span> vs QQQ "+'<span class="'+cls(T.qqqRet)+'">'+pct(T.qqqRet)+"</span>",
-    '<span class="'+cls(T.ret-T.spyRet)+'">'+sg(100*(T.ret-T.spyRet),2," pts")+"</span> vs SPY \u00B7 <span class=\""+cls(T.ret-T.qqqRet)+"\">"+sg(100*(T.ret-T.qqqRet),2," pts")+"</span> vs QQQ since the Mon Dec 14 open"+SEP+"Since Wed close "+'<span class="'+cls(T.day)+'">'+sg(T.day,2)+"</span> ("+pct(T.dayPct)+")");
+    '<span class="'+cls(T.ret-T.spyRet)+'">'+sg(100*(T.ret-T.spyRet),2," pts")+"</span> vs SPY \u00B7 <span class=\""+cls(T.ret-T.qqqRet)+"\">"+sg(100*(T.ret-T.qqqRet),2," pts")+"</span> vs QQQ since the Thu Sep 17 open"+SEP+"Since Wed close "+'<span class="'+cls(T.day)+'">'+sg(T.day,2)+"</span> ("+pct(T.dayPct)+")");
   t+=tel("Allocation"+SEP+'<span class="lime">Shares '+(100*T.shares/T.eq).toFixed(1)+"%</span>"+SEP+'<span class="red">Calls 0.0%</span>'+SEP+'<span class="blue">Cash '+(100*T.cash/T.eq).toFixed(1)+"%</span>",
     "Variant D: idle calls money stays in the top-8 shares"+SEP+"0.5% cash buffer"+SEP+"8 shares, 0 calls");
   t+=tel("SPY Stage "+st.stage+SEP+"Hedge "+(D.hedge?'<span class="amber">ON</span>':'<span class="lime">OFF</span>')+SEP+"Drawdown "+pct(L.dd),
     "SPY "+st.close.toFixed(2)+" vs 150-day MA "+st.ma150.toFixed(2)+" (as of "+mon(st.asof)+" close)"+SEP+"150-day MA "+(st.ma150_flat_or_rising?"flat or rising":"falling")+SEP+"hedge turns ON only in Stage 4");
   var cb=D.holdings.map(function(h){return h.t+" "+h.shares.toFixed(2)+" sh "+usd(h.value)+" ("+(100*h.value/T.eq).toFixed(1)+"%)"}).join(SEP);
-  t+=tel("Shares Sleeve \u00B7 S100 Blend top 8"+SEP+cb,"Held by weekly Blend rank; no stops or targets"+SEP+"ranks from the "+esc(D.rankSource));
-  t+=tel("Calls Sleeve"+SEP+"0 open"+SEP+"P&L "+sg(0,2),"Dec 16 dry run: none of the Liquid Calls top-8 contracts fit under the 12.5% ("+usd(D.cap16)+") single-call cap");
+  t+=tel("Shares Sleeve \u00B7 S100 Blend top 8"+SEP+cb,"Held by weekly Blend rank; no stops or targets"+SEP+"ranks and scores from the "+esc(D.rankSource));
+  t+=tel("Calls Sleeve"+SEP+"0 open"+SEP+"P&L "+sg(0,2),"1 call traded in the 3-month replay: SMCI, opened Mon Sep 28 and stopped out Wed Oct 14 ("+sg(-525.06,2)+")"+SEP+"new calls frozen since Fri Oct 16 (drawdown at or below \u221212%)");
   $("tel").innerHTML=t;
   $("stamp").textContent="marks: "+D.generated+" (intraday)";
-  $("pvnote").innerHTML='<b>Preview mockup.</b> Simulated as if Blend started at the <b>Mon Dec 14 open</b> with $10,000, marked at actual prices: Mon close, Tue Dec 15 close, Wed Dec 16 close and Thu Dec 17 intraday ('+esc(D.generated)+'). The 8 names are the <b>Dec 16 close</b> S100 Blend top 8 (the Dec 14 ranking inputs are not cached), entered at their actual Dec 14 opening prices. Live Blend starts <b>Mon Dec 21</b>.';
+  $("pvnote").innerHTML='<b>Preview simulation.</b> Blend Variant D replayed from the <b>Thu Sep 17 open</b> with $10,000 through the <b>Thu Dec 17</b> intraday mark ('+esc(D.generated)+'), using actual daily prices, the point-in-time quarterly S100 and Liquid Calls lists, and the saved Blend scores for each day. Initial allocation at the Sep 17 open, then weekly rebalances at the first session of each week (Mondays). Live Blend starts <b>Mon Dec 21</b>.';
 }
 
 function tfCutoffKey(lastTs,tf){
@@ -741,7 +741,7 @@ function dayLabels(series){var last="";return series.map(function(p,i){var d=FD.
 
 /* ---- timeframe state (same WTD / MTD / YTD / All logic as the reference terminal) ---- */
 var EQTF="all",BKTF="all";
-var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since the Mon Dec 14 open"};
+var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since the Thu Sep 17 open"};
 
 /* ---- Account Value vs SPY & QQQ line chart ---- */
 function eqData(){
@@ -783,7 +783,7 @@ function drawEquity(){
   o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.eq).toFixed(1)+'" r="3" fill="'+LIME+'"/>');
   if(ok(L.spy))o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.spy).toFixed(1)+'" r="3" fill="'+BLUE+'"/>');
   if(ok(L.qqq))o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.qqq).toFixed(1)+'" r="3" fill="'+QBLUE+'"/>');
-  o.push('<text x="'+(W-RT)+'" y="'+(TP+2)+'" font-size="10.5" fill="'+AMBER+'" text-anchor="end">PREVIEW \u00B7 simulated from Mon Dec 14 open</text>');
+  o.push('<text x="'+(W-RT)+'" y="'+(TP+2)+'" font-size="10.5" fill="'+AMBER+'" text-anchor="end">PREVIEW \u00B7 simulated from Thu Sep 17 open</text>');
   o.push('<line id="eqcur" x1="0" x2="0" y1="'+TP+'" y2="'+(HT-BT)+'" stroke="#555" stroke-width="1" style="display:none"/>');
   box.innerHTML='<svg viewBox="0 0 '+W+' '+HT+'" height="'+HT+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="Preview account value versus SPY and QQQ">'+o.join("")+'</svg><div id="eqtip"></div>';
   var svg=box.querySelector("svg"),tip=$("eqtip"),cur=$("eqcur");
@@ -814,7 +814,7 @@ function drawEquity(){
     +SEP+'<span class="'+cls(spd)+'" style="white-space:nowrap">Spread vs SPY '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(ok(spyPct)?eqPct-spyPct:null,2," pts")+')</span>'
     +(ok(qspd)?SEP+'<span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+(qspd<0?'\u2212':'+')+usd(Math.abs(qspd))+' ('+sg(eqPct-qqqPct,2," pts")+')</span>':'')
     +(EQTF!=="all"?SEP+'<span class="mu">'+esc(TFLAB[EQTF])+', rebased to '+esc(rawP[0].lab)+'</span>':'');
-  $("eqfoot").textContent="Preview curve from actual daily prices: Mon Dec 14 open, Mon close, Tue Dec 15 close, Wed Dec 16 close, Thu Dec 17 intraday ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Dec 14 open. WTD, MTD and YTD rebase all three lines to the last mark before the period (none earlier than the Dec 14 start yet, so all four views match). Hover or tap for each mark.";
+  $("eqfoot").textContent="Replay curve from actual daily prices: the Thu Sep 17 open, each daily close through Wed Dec 16, and the Thu Dec 17 intraday mark ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Sep 17 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. Hover or tap for each mark.";
 }
 
 /* ---- Current Book block bands (same bandsSVG renderer as the reference terminal) ---- */
@@ -859,19 +859,19 @@ function renderTables(){
   $("score").innerHTML=card("Blend preview",pct(T.ret),usd(T.eq),cls(T.ret))
     +card("vs SPY",sg(spPts,2," pts"),(spPts>=0?"+":"\u2212")+usd(Math.abs(L.equity-L.spy_eq))+" \u00B7 SPY "+pct(T.spyRet),cls(spPts))
     +card("vs QQQ",sg(qqPts,2," pts"),(qqPts>=0?"+":"\u2212")+usd(Math.abs(L.equity-L.qqq_eq))+" \u00B7 QQQ "+pct(T.qqqRet),cls(qqPts))
-    +card("Win Rate","\u2014","0 closed trades","mu");
+    +card("Win Rate",D.closedStats.winRate.toFixed(1)+"%",D.closedStats.wins+" of "+D.closedStats.n+" closed trades profitable","mu");
   $("score").classList.add("grid4");
-  $("since").textContent="Preview: simulated from the Mon Dec 14 open through Thu Dec 17 intraday ("+D.generated+"). Live scoreboard starts Mon Dec 21.";
-  var h='<tr><th>Rank</th><th class="l">Ticker</th><th>Shares</th><th>Entry (Dec 14 open)</th><th>Mark (Dec 17)</th><th>Value</th><th>Weight %</th><th>P&amp;L</th><th>P&amp;L %</th><th>Blend</th><th>Strength (60%)</th><th>Options (40%)</th></tr>';
-  $("core").innerHTML=h+D.holdings.map(function(r){var pnl=r.value-r.cost;return '<tr><td>#'+r.rank+'</td><td class="l">'+esc(r.t)+'</td><td>'+r.shares.toFixed(4)+'</td><td>'+r.entry.toFixed(2)+'</td><td>'+r.mark.toFixed(2)+'</td><td>'+usd(r.value)+'</td><td>'+(100*r.value/T.eq).toFixed(2)+'%</td><td class="'+cls(pnl)+'">'+sg(pnl,2)+'</td><td class="'+cls(pnl)+'">'+sg(100*pnl/r.cost,2,"%")+'</td><td>'+r.blend.toFixed(1)+'</td><td>'+r.strength.toFixed(1)+'</td><td>'+r.options.toFixed(1)+'</td></tr>'}).join("");
+  $("since").textContent="Preview: simulated from the Thu Sep 17 open through Thu Dec 17 intraday ("+D.generated+"). Closed trades: "+D.closedStats.nShares+" share rotations and "+D.closedStats.nCalls+" call. Live scoreboard starts Mon Dec 21.";
+  var h='<tr><th>Rank</th><th class="l">Ticker</th><th>Opened</th><th>Shares</th><th>Entry price</th><th>Mark (Dec 17)</th><th>Value</th><th>Weight %</th><th>P&amp;L</th><th>P&amp;L %</th><th>Blend</th><th>Strength (60%)</th><th>Options (40%)</th></tr>';
+  $("core").innerHTML=h+D.holdings.map(function(r){var pnl=r.value-r.cost;return '<tr><td>#'+r.rank+'</td><td class="l">'+esc(r.t)+'</td><td>'+mon(r.opened)+'</td><td>'+r.shares.toFixed(4)+'</td><td>'+r.entry.toFixed(2)+'</td><td>'+r.mark.toFixed(2)+'</td><td>'+usd(r.value)+'</td><td>'+(100*r.value/T.eq).toFixed(2)+'%</td><td class="'+cls(pnl)+'">'+sg(pnl,2)+'</td><td class="'+cls(pnl)+'">'+sg(100*pnl/r.cost,2,"%")+'</td><td>'+r.blend.toFixed(1)+'</td><td>'+r.strength.toFixed(1)+'</td><td>'+r.options.toFixed(1)+'</td></tr>'}).join("");
   (function(){var H=D.holdings,n=H.length,tv=H.reduce(function(a,h){return a+h.value},0),tc=H.reduce(function(a,h){return a+h.cost},0),tp=tv-tc;
     function avg(k){return H.reduce(function(a,h){return a+h[k]},0)/n}
-    s_foot='<tfoot><tr class="tot"><td colspan="5">Total</td><td>'+usd(tv)+'</td><td>'+(100*tv/T.eq).toFixed(2)+'%</td><td class="'+cls(tp)+'">'+sg(tp,2)+'</td><td class="'+cls(tp)+'">'+sg(100*tp/tc,2,"%")+'</td><td>'+avg("blend").toFixed(1)+'</td><td>'+avg("strength").toFixed(1)+'</td><td>'+avg("options").toFixed(1)+'</td></tr></tfoot>';
+    s_foot='<tfoot><tr class="tot"><td colspan="6">Total</td><td>'+usd(tv)+'</td><td>'+(100*tv/T.eq).toFixed(2)+'%</td><td class="'+cls(tp)+'">'+sg(tp,2)+'</td><td class="'+cls(tp)+'">'+sg(100*tp/tc,2,"%")+'</td><td>'+avg("blend").toFixed(1)+'</td><td>'+avg("strength").toFixed(1)+'</td><td>'+avg("options").toFixed(1)+'</td></tr></tfoot>';
   })();
   $("core").innerHTML=$("core").innerHTML+s_foot;
-  $("corefoot").textContent="Ranks and Blend / Strength / Options scores are from the Dec 16 close dry run. Entry = actual Mon Dec 14 open; each name got "+usd(D.holdings[0].cost)+" (99.5% / 8). Mark = Thu Dec 17 intraday ("+D.generated+").";
+  $("corefoot").textContent="Rank and Blend / Strength / Options scores are from the Mon Dec 14 weekly rebalance, the ranking that set this book. Entry price = actual opening price on the day the name entered the book (Opened column shows the date); P&L uses the remaining cost basis after later rebalances and trims. Mark = Thu Dec 17 intraday ("+D.generated+"). Replay lists are the point-in-time quarterly S100 and Liquid Calls lists; the Watchlist and Calls Gate Monitor show the latest Dec 16 close live ranking.";
   h='<tr><th class="l">Ticker</th><th class="l">Contract</th><th>Liquid Calls Rank</th><th>Peak Gain</th><th>Ladder Floor</th><th>Days Held</th><th>Value</th><th>P&amp;L</th></tr>';
-  $("calls").innerHTML=h+'<tr><td colspan="8" class="mu">0 open calls \u2014 none of the Liquid Calls top-8 contracts fit under the 12.5% ($1,250) single-call cap on a $10,000 book.</td></tr>';
+  $("calls").innerHTML=h+'<tr><td colspan="8" class="mu">0 open calls at the Dec 17 mark. One call opened during the replay (SMCI, Sep 28) and was stopped out on Oct 14; new calls have been frozen since Oct 16 because the account drawdown is at or below \u221212%.</td></tr>';
   $("callsnote").innerHTML='<span class="lime">\u25CF</span> Calls open only at a weekly rebalance close, from the Liquid Calls Blend top 8 in order, after the contract, fair-value and size checks in the Calls Gate Monitor below. With no calls open, that money stays in the top-8 shares (Variant D).';
   h='<tr><th>Liquid Calls Rank</th><th class="l">Ticker</th><th>Blend</th><th>Strength</th><th>Options</th><th class="l">Contract</th><th>Bid / Ask</th><th class="l">Contract / M4 fair value</th><th class="l">IV / Delta check</th><th>1 contract cost</th><th>vs cap</th><th class="l">Final verdict</th></tr>';
   $("gates").innerHTML=h+D.evals.map(function(e){
@@ -892,24 +892,58 @@ function renderTables(){
       else {m4='<span class="mu">not reached</span>';ivd=esc(e.status);verdict="FAIL \u00B7 "+esc(e.status)}
     }
     return '<tr><td>#'+e.rank+'</td><td class="l">'+esc(e.t)+'</td><td>'+e.blend.toFixed(1)+'</td><td>'+e.strength.toFixed(1)+'</td><td>'+e.options.toFixed(1)+'</td><td class="l">'+esc(c||"\u2014")+'</td><td>'+(e.occ?e.bid.toFixed(2)+" / "+e.ask.toFixed(2):"\u2014")+'</td><td class="l">'+m4+'</td><td class="l">'+ivd+'</td><td>'+cost+'</td><td>'+vs+'</td><td class="l"><span class="tag '+vc+'">'+verdict+'</span></td></tr>'}).join("");
-  $("gatefoot").textContent="From the Dec 16 close dry run. 1 contract cost = 100 \u00D7 closing ask + $0.03. Cap = 12.5% of dry-run equity ("+usd(D.dryEquity16)+") = "+usd(D.cap16)+". Fair M4 = contract IV relative to its delta-matched baseline.";
+  $("gatefoot").textContent="From the latest saved ranking (Dec 16 close). 1 contract cost = 100 \u00D7 closing ask + $0.03. Cap = 12.5% of that equity ("+usd(D.dryEquity16)+") = "+usd(D.cap16)+". Fair M4 = contract IV relative to its delta-matched baseline.";
   var st=D.spyStage,cur=L.dd,mx=D.maxdd;
   $("dd").innerHTML='<div><div class="mu">Current drawdown</div><div class="big '+cls(cur)+'">'+pct(cur)+'</div><div class="mu">high-water mark '+usd(D.hwm)+'</div></div>'
-    +'<div><div class="mu">Max drawdown</div><div class="big '+cls(mx)+'">'+pct(mx)+'</div><div class="mu">since the Mon Dec 14 open (preview)</div></div>'
+    +'<div><div class="mu">Max drawdown</div><div class="big '+cls(mx)+'">'+pct(mx)+'</div><div class="mu">since the Thu Sep 17 open</div></div>'
     +'<div><div class="mu">SPY regime</div><div class="big">Stage '+st.stage+'</div><div class="mu">SPY '+st.close.toFixed(2)+' vs 150d MA '+st.ma150.toFixed(2)+' \u00B7 MA '+(st.ma150_flat_or_rising?"flat / rising":"falling")+'</div></div>'
     +'<div><div class="mu">Stage 4 hedge</div><div class="big '+(D.hedge?"amber":"lime")+'">'+(D.hedge?"ON":"OFF")+'</div><div class="mu">turns ON only in Stage 4</div></div>';
   $("flags").innerHTML='<div class="flag mu"><span class="lime">\u25CF</span> SPY stage '+st.stage+' as of the '+mon(st.asof)+' close: below the 150-day average, but the average is flat or rising ('+st.ma150.toFixed(2)+' vs '+st.ma150_63ago.toFixed(2)+' 63 sessions earlier), so this is not Stage 4. Hedge OFF: full top-8 shares, calls allowed if one qualifies.</div>'
+    +'<div class="flag mu">Stage 4 episodes during the 3-month replay (Sep 17 \u2013 Dec 17): none. SPY moved between Stage 2 and Stage 3, and has been Stage 3 since the Nov 5 close, so the hedge never turned ON.</div>'
+    +'<div class="flag mu"><span class="amber">\u25CF</span> Call freeze: new calls have been frozen since the '+mon(D.freezeSince)+' close, when the account drawdown first reached \u221212% from its high-water mark. The freeze is still on at the Dec 17 mark (drawdown '+pct(cur)+'). The \u221220% level is a review flag only and does not change positions.</div>'
     +'<div class="flag mu">Hedge ON rule: SPY below a falling 150-day average that is under its 200-day average. While ON: no new calls, shares cut to the top 4 at their normal weight, the rest in cash.</div>';
+    +'<div class="flag mu">Hedge ON rule: SPY below a falling 150-day average that is under its 200-day average. While ON: no new calls, shares cut to the top 4 at their normal weight, the rest in cash.</div>';
+  drawDD();
+  renderClosed();
   renderLog();
 }
 
+function drawDD(){
+  var box=$("ddcurve"); if(!box) return;
+  var S=D.series,W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),H=170,LF=52,RT=14,TP=12,BT=26;
+  var pts=S.map(function(p,i){return {x:LF+(W-LF-RT)*(S.length>1?i/(S.length-1):0),dd:p.dd,d:p.d,kind:p.kind}});
+  var lo=Math.min.apply(null,pts.map(function(p){return p.dd}).concat([-0.12]))*1.08;
+  function Y(v){return TP+(H-TP-BT)*(0-v)/(0-lo)}
+  var d=pts.map(function(p,i){return (i?"L":"M")+p.x.toFixed(1)+" "+Y(p.dd).toFixed(1)}).join(" ");
+  var area=d+" L"+pts[pts.length-1].x.toFixed(1)+" "+Y(0).toFixed(1)+" L"+pts[0].x.toFixed(1)+" "+Y(0).toFixed(1)+" Z";
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" style="display:block">';
+  var ticks=[0,-0.05,-0.10,-0.15,-0.20];
+  ticks.forEach(function(t){if(t<lo)return;g+='<line x1="'+LF+'" x2="'+(W-RT)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'" stroke="#1d2a3a"/>';g+='<text x="'+(LF-6)+'" y="'+(Y(t)+3.5).toFixed(1)+'" fill="#7f8ea3" font-size="10.5" text-anchor="end">'+(t*100).toFixed(0)+'%</text>'});
+  g+='<line x1="'+LF+'" x2="'+(W-RT)+'" y1="'+Y(-0.12).toFixed(1)+'" y2="'+Y(-0.12).toFixed(1)+'" stroke="#f5b942" stroke-dasharray="4 4"/>';
+  g+='<text x="'+(W-RT)+'" y="'+(Y(-0.12)-4).toFixed(1)+'" fill="#f5b942" font-size="10.5" text-anchor="end">\u221212% new-call freeze</text>';
+  g+='<path d="'+area+'" fill="rgba(230,69,93,0.16)"/><path d="'+d+'" fill="none" stroke="#e6455d" stroke-width="1.6"/>';
+  var seen={};
+  pts.forEach(function(p){var m=p.d.slice(0,7);if(seen[m]||p.kind==="o")return;seen[m]=1;g+='<text x="'+p.x.toFixed(1)+'" y="'+(H-8)+'" fill="#7f8ea3" font-size="10.5" text-anchor="middle">'+mon(p.d)+'</text>'});
+  var last=pts[pts.length-1];
+  g+='<circle cx="'+last.x.toFixed(1)+'" cy="'+Y(last.dd).toFixed(1)+'" r="3" fill="#e6455d"/>';
+  g+='</svg>';
+  box.innerHTML=g;
+}
+
+function renderClosed(){
+  var C=D.closed||[];
+  if(!C.length){$("clsempty").style.display="";return}
+  $("clsempty").style.display="none";
+  var h='<tr><th class="l">Ticker</th><th class="l">Type</th><th>Entry date</th><th>Exit date</th><th>Entry</th><th>Exit</th><th>Invested</th><th>P&amp;L</th><th>P&amp;L %</th><th>Hold (sessions)</th><th class="l">Exit reason</th></tr>';
+  h+=C.map(function(c){return '<tr><td class="l">'+esc(c.t)+(c.kind==="call"?' <span class="mu">'+esc(c.occ)+'</span>':'')+'</td><td class="l">'+(c.kind==="call"?"Call":"Shares")+'</td><td>'+mon(c.in)+'</td><td>'+mon(c.out)+'</td><td>'+c.entry.toFixed(2)+'</td><td>'+c.exit.toFixed(2)+'</td><td>'+usd(c.invested)+'</td><td class="'+cls(c.pnl)+'">'+sg(c.pnl,2)+'</td><td class="'+cls(c.pnl)+'">'+sg(100*c.pnl_pct,2,"%")+'</td><td>'+c.hold+'</td><td class="l">'+esc(c.reason)+'</td></tr>'}).join("");
+  var tp=C.reduce(function(a,c){return a+c.pnl},0);
+  h+='<tfoot><tr class="tot"><td colspan="7">Total realized ('+C.length+' closed)</td><td class="'+cls(tp)+'">'+sg(tp,2)+'</td><td colspan="3"></td></tr></tfoot>';
+  $("cls").innerHTML=h;
+}
+
 function renderLog(){
-  var rows=[];
-  rows.push({dt:"Wed Dec 16 \u00B7 close",tag:"CALL CHECK",tk:"Liquid Calls top 8",rs:"[Dry-run preview] 8 call candidates evaluated, 0 opened. "+D.evals.map(function(e){var c=contract(e);if(e.status==="contract_ok")return e.t+" "+c+": contract OK, fair M4 "+e.fair.toFixed(3)+" pass, 1 contract "+usd(e.cost1)+" > "+usd(e.cap)+" cap \u2192 skipped (size)";var m={no_contract_iv:"no qualifying contract (no contract IV quoted)",liquidity:"no qualifying contract (spread / open interest)",delta:"no qualifying contract (delta outside 0.70\u20130.80)"};return e.t+": "+(m[e.status]||e.status)+" \u2192 skipped"}).join("; ")+"."});
-  rows.push({dt:"Wed Dec 16 \u00B7 open",tag:"REBALANCE",tk:"S100 top 8",rs:"[Dry-run preview] Initial buys at the Dec 16 open, "+usd(1243.75)+" each: "+D.s100.slice(0,8).map(function(r){return "#"+r.rank+" "+r.t+" (Blend "+r.blend.toFixed(1)+")"}).join(", ")+". On deck: "+D.s100.slice(8,12).map(function(r){return r.t}).join(", ")+"."});
-  rows.push({dt:"Wed Dec 16 \u00B7 open",tag:"REGIME",tk:"SPY",rs:"[Dry-run preview] SPY Stage "+D.spyStage.stage+" (as of "+mon(D.spyStage.asof)+" close "+D.spyStage.close.toFixed(2)+" vs 150d MA "+D.spyStage.ma150.toFixed(2)+", MA flat or rising) \u2192 hedge OFF."});
-  rows.push({dt:"Mon Dec 14 \u00B7 open",tag:"PREVIEW",tk:"8 shares",rs:"[Preview simulation] Book started with $10,000: "+D.holdings.map(function(h){return h.t+" "+h.shares.toFixed(4)+" sh @ "+h.entry.toFixed(2)}).join(", ")+"; $50 cash buffer. Names from the Dec 16 close ranking."});
-  $("dllist").innerHTML=rows.map(function(e){return '<div class="dlr"><span class="dt">'+e.dt+'</span><span><span class="tag">'+esc(e.tag)+'</span></span><span class="tk">'+esc(e.tk)+'</span><span class="rs">'+esc(e.rs)+'</span></div>'}).join("");
+  var rows=D.log||[];
+  $("dllist").innerHTML=rows.map(function(e){return '<div class="dlr"><span class="dt">'+esc(e.dt)+'</span><span><span class="tag">'+esc(e.tag)+'</span></span><span class="tk">'+esc(e.tk)+'</span><span class="rs">'+esc(e.rs)+'</span></div>'}).join("");
 }
 
 function renderWatch(){
@@ -938,8 +972,8 @@ var WTAB="s";
 function render(){renderTel();drawEquity();drawBands();renderTables()}
 $("eqtf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;EQTF=tf;[].forEach.call($("eqtf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawEquity()});
 $("bktf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;BKTF=tf;[].forEach.call($("bktf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawBands()});
-var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(D){drawBands();drawEquity()}},120)});
-fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=j;D.series.forEach(function(p){p.short=p.kind==="o"?"Dec 14 open":p.d==="2026-12-17"?"Dec 17 now":mon(p.d)+" close"});var hw=D.start;D.series.forEach(function(p){hw=Math.max(hw,p.equity)});D.hwm=hw;render();if(window.__watchReady)window.__watchReady()}).catch(function(){$("stamp").textContent="could not load the preview data"});
+var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(D){drawBands();drawEquity();drawDD()}},120)});
+fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=j;D.series.forEach(function(p){p.short=p.kind==="o"?"Sep 17 open":p.d==="2026-12-17"?"Dec 17 now":mon(p.d)+" close"});var hw=D.start;D.series.forEach(function(p){hw=Math.max(hw,p.equity)});D.hwm=hw;render();if(window.__watchReady)window.__watchReady()}).catch(function(){$("stamp").textContent="could not load the preview data"});
 
 function modal(mid,bid,xid){var m=$(mid),b=$(bid),x=$(xid);if(!m||!b)return null;
   function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus()}
