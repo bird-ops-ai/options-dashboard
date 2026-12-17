@@ -772,10 +772,11 @@ var EQTF="all",BKTF="all";
 var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since the Fri Jan 2 open"};
 
 /* ---- Account Value vs SPY & QQQ line chart ---- */
+var SHC="#8FD3C8";
 function eqData(){
   var maBy={},shBy={},GS=(D.gate&&D.gate.shadowSeriesR)||[];
   GS.forEach(function(g){maBy[g.d]=g.ma;shBy[g.d]=g.v});
-  return D.series.map(function(p){var c=p.kind!=="o"&&maBy.hasOwnProperty(p.d);return {ts:p.ts,lab:p.label,eq:p.equity,spy:p.spy_eq,qqq:p.qqq_eq,ma:c?maBy[p.d]:null,sh:c?shBy[p.d]:null}});
+  return D.series.map(function(p){var c=p.kind!=="o"&&maBy.hasOwnProperty(p.d);return {ts:p.ts,lab:p.label,eq:p.equity,spy:p.spy_eq,qqq:p.qqq_eq,ma:c?maBy[p.d]:null,sh:c?shBy[p.d]:(p.kind==="o"&&GS.length?(D.gate.shadowOpenR||D.start):null)}});
 }
 function drawEquity(){
   var box=$("eqchart"),allP=eqData();
@@ -794,7 +795,7 @@ function drawEquity(){
   P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,lab:mon(ts.slice(0,10))+" (market closed)",eq:p.eq,spy:p.spy,qqq:p.qqq,ma:p.ma,sh:p.sh,closed:true}});
   var W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),narrow=W<640;
   var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?10:18,TP=14,BT=30,start=baseEq;
-  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(ok(p.qqq))ys.push(p.qqq);if(ok(p.ma))ys.push(p.ma)});
+  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(ok(p.qqq))ys.push(p.qqq);if(ok(p.ma))ys.push(p.ma);if(ok(p.sh))ys.push(p.sh)});
   var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pd=Math.max((hi-lo)*0.12,start*0.002);lo-=pd;hi+=pd;
   var DX=daySlotX(P.map(function(p){return p.ts}),LF,W-LF-RT,"line");
   function X(i){return DX?DX[i]:(P.length>1?LF+(W-LF-RT)*i/(P.length-1):LF+(W-LF-RT)/2)}
@@ -808,6 +809,7 @@ function drawEquity(){
   function path(k){var d="",on=false;P.forEach(function(p,i){if(!ok(p[k])){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1)+" ";on=true});return d}
   o.push('<path d="'+path("spy")+'" fill="none" stroke="'+BLUE+'" stroke-width="1.8"/>');
   o.push('<path class="qqqline" d="'+path("qqq")+'" fill="none" stroke="'+QBLUE+'" stroke-width="1.8"/>');
+  o.push('<path class="shadowline" d="'+path("sh")+'" fill="none" stroke="#8FD3C8" stroke-width="1.4" opacity="0.5"/>');
   o.push('<path class="ma40line" d="'+path("ma")+'" fill="none" stroke="'+AMBER+'" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round" opacity="0.95"/>');
   o.push('<path d="'+path("eq")+'" fill="none" stroke="'+LIME+'" stroke-width="2.2"/>');
   var L=P[P.length-1];
@@ -827,9 +829,8 @@ function drawEquity(){
     tip.innerHTML=esc(lab(p))+'<br><span class="lime">Blend preview '+usd(p.eq)+' ('+pct(p.eq/start-1)+')</span>'
       +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+pct(p.spy/start-1)+')</span>':'')
       +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+pct(p.qqq/start-1)+')</span>':'')
-      +(ok(p.ma)?'<br><span style="color:'+AMBER+'">Gate 40d MA '+usd(p.ma)+(ok(p.sh)?' (shadow equity '+usd(p.sh)+', '+pct(p.sh/p.ma-1)+' vs MA)':'')+'</span>':'')
-      +(ok(sp)?'<br>Spread vs SPY '+(sp<0?'\u2212':'+')+usd(Math.abs(sp))+' ('+sg(spt,2," pts")+')':'')
-      +(ok(p.qqq)?'<br><span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+((p.eq-p.qqq)<0?'\u2212':'+')+usd(Math.abs(p.eq-p.qqq))+' ('+sg(100*(p.eq-p.qqq)/start,2," pts")+')</span>':'');
+      +(ok(p.sh)?'<br><span style="color:'+SHC+'">Shadow equity '+usd(p.sh)+(ok(p.ma)?' ('+pct(p.sh/p.ma-1)+' vs Gate 40d MA)':'')+'</span>':'')
+      +(ok(p.ma)?'<br><span style="color:'+AMBER+'">Gate 40d MA '+usd(p.ma)+'</span>':'');
     tip.style.display="block";
     var bw=box.getBoundingClientRect().width,px=X(best)*r.width/W,tw=tip.offsetWidth;
     tip.style.left=Math.max(0,Math.min(bw-tw,(px+14+tw>bw?px-tw-14:px+14)))+"px";
@@ -841,13 +842,12 @@ function drawEquity(){
   var spd=ok(L.spy)?L.eq-L.spy:null,qspd=ok(L.qqq)?L.eq-L.qqq:null;
   var eqPct=100*(L.eq/start-1),spyPct=ok(L.spy)?100*(L.spy/start-1):null,qqqPct=ok(L.qqq)?100*(L.qqq/start-1):null;
   $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Blend preview '+usd(L.eq)+' ('+sg(eqPct,2,"%")+')</span>'
+    +(ok(L.sh)?SEP+'<span style="color:'+SHC+'"><i class="sw" style="background:'+SHC+';opacity:.6"></i>Shadow '+usd(L.sh)+'</span>':'')
     +(ok(L.ma)?SEP+'<span style="color:'+AMBER+'"><i class="sw swd"></i>Gate 40d MA '+usd(L.ma)+'</span>':'')
     +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(L.spy)+' ('+sg(spyPct,2,"%")+')</span>'
     +(ok(L.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(L.qqq)+' ('+sg(qqqPct,2,"%")+')</span>':'')
-    +SEP+'<span class="'+cls(spd)+'" style="white-space:nowrap">Spread vs SPY '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(ok(spyPct)?eqPct-spyPct:null,2," pts")+')</span>'
-    +(ok(qspd)?SEP+'<span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+(qspd<0?'\u2212':'+')+usd(Math.abs(qspd))+' ('+sg(eqPct-qqqPct,2," pts")+')</span>':'')
     +(EQTF!=="all"?SEP+'<span class="mu">'+esc(TFLAB[EQTF])+', rebased to '+esc(rawP[0].lab)+'</span>':'');
-  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. The dotted amber line is the Gate 40d MA: the 40-day moving average of the shadow equity curve (the same strategy run fully invested) that the Equity-Curve Gate checks at each Monday open. The shadow curve is shown on the same $10,000 Fri Jan 2 open start as the account, so its percentages, drawdown and gate signals are unchanged. Hover or tap for each mark.";
+  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. The dotted amber line is the Gate 40d MA: the 40-day moving average of the shadow equity curve (the same strategy run fully invested) that the Equity-Curve Gate checks at each Monday open. The faint teal line is the shadow equity curve itself. The shadow curve is shown on the same $10,000 Fri Jan 2 open start as the account, so its percentages, drawdown and gate signals are unchanged. Hover or tap for each mark.";
 }
 
 /* ---- Current Book block bands (same bandsSVG renderer as the reference terminal) ---- */
