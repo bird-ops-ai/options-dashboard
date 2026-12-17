@@ -866,7 +866,7 @@ function renderTables(){
   $("core").innerHTML=h+D.holdings.map(function(r){var pnl=r.value-r.cost;return '<tr><td>#'+r.rank+'</td><td class="l">'+esc(r.t)+'</td><td>'+r.shares.toFixed(4)+'</td><td>'+r.entry.toFixed(2)+'</td><td>'+r.mark.toFixed(2)+'</td><td>'+usd(r.value)+'</td><td>'+(100*r.value/T.eq).toFixed(2)+'%</td><td class="'+cls(pnl)+'">'+sg(pnl,2)+'</td><td class="'+cls(pnl)+'">'+sg(100*pnl/r.cost,2,"%")+'</td><td>'+r.blend.toFixed(1)+'</td><td>'+r.strength.toFixed(1)+'</td><td>'+r.options.toFixed(1)+'</td></tr>'}).join("");
   (function(){var H=D.holdings,n=H.length,tv=H.reduce(function(a,h){return a+h.value},0),tc=H.reduce(function(a,h){return a+h.cost},0),tp=tv-tc;
     function avg(k){return H.reduce(function(a,h){return a+h[k]},0)/n}
-    s_foot='<tfoot><tr class="tot"><td colspan="5">Total ('+n+' holdings)</td><td>'+usd(tv)+'</td><td>'+(100*tv/T.eq).toFixed(2)+'%</td><td class="'+cls(tp)+'">'+sg(tp,2)+'</td><td class="'+cls(tp)+'">'+sg(100*tp/tc,2,"%")+'</td><td>'+avg("blend").toFixed(1)+'</td><td>'+avg("strength").toFixed(1)+'</td><td>'+avg("options").toFixed(1)+'</td></tr></tfoot>';
+    s_foot='<tfoot><tr class="tot"><td colspan="5">Total</td><td>'+usd(tv)+'</td><td>'+(100*tv/T.eq).toFixed(2)+'%</td><td class="'+cls(tp)+'">'+sg(tp,2)+'</td><td class="'+cls(tp)+'">'+sg(100*tp/tc,2,"%")+'</td><td>'+avg("blend").toFixed(1)+'</td><td>'+avg("strength").toFixed(1)+'</td><td>'+avg("options").toFixed(1)+'</td></tr></tfoot>';
   })();
   $("core").innerHTML=$("core").innerHTML+s_foot;
   $("corefoot").textContent="Ranks and Blend / Strength / Options scores are from the Dec 16 close dry run. Entry = actual Mon Dec 14 open; each name got "+usd(D.holdings[0].cost)+" (99.5% / 8). Mark = Thu Dec 17 intraday ("+D.generated+").";
