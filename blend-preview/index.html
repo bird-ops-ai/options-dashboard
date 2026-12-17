@@ -44,6 +44,7 @@ body{margin:0;color:var(--ink);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,
 .panel{border:1px solid var(--line);padding:16px 14px 6px}
 .eqhead{font-size:12.5px;margin:0 0 8px;overflow-wrap:anywhere;line-height:1.8}
 .eqhead i.sw{display:inline-block;width:16px;height:2px;margin:0 6px 3px 0;vertical-align:middle}
+.eqhead i.sw.swd{height:0;border-top:2px dotted #FFB547;background:none}
 #eqtip{position:absolute;display:none;pointer-events:none;background:#000;border:1px solid #333;padding:6px 9px;font-size:11.5px;line-height:1.55;white-space:nowrap;z-index:2}
 svg{display:block;width:100%}
 .tw{overflow-x:auto;border-top:1px solid var(--dim)}
@@ -772,7 +773,10 @@ var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since 
 
 /* ---- Account Value vs SPY & QQQ line chart ---- */
 function eqData(){
-  return D.series.map(function(p){return {ts:p.ts,lab:p.label,eq:p.equity,spy:p.spy_eq,qqq:p.qqq_eq}});
+  var closes=[],maBy={};
+  D.series.forEach(function(p){if(p.kind!=="o")closes.push(p)});
+  for(var i=39;i<closes.length;i++){var t=0;for(var j=i-39;j<=i;j++)t+=closes[j].equity;maBy[closes[i].ts]=t/40}
+  return D.series.map(function(p){return {ts:p.ts,lab:p.label,eq:p.equity,spy:p.spy_eq,qqq:p.qqq_eq,ma:maBy.hasOwnProperty(p.ts)?maBy[p.ts]:null}});
 }
 function drawEquity(){
   var box=$("eqchart"),allP=eqData();
@@ -786,12 +790,12 @@ function drawEquity(){
   var P=rawP.map(function(p){
     var spyNorm=(EQTF==="all")?p.spy:(ok(p.spy)&&ok(baseSpy)&&baseSpy>0?baseEq*(p.spy/baseSpy):null);
     var qqqNorm=(EQTF==="all")?p.qqq:(ok(p.qqq)&&ok(baseQqq)&&baseQqq>0?baseEq*(p.qqq/baseQqq):null);
-    return {ts:p.ts,lab:p.lab,eq:p.eq,spy:spyNorm,qqq:qqqNorm};
+    return {ts:p.ts,lab:p.lab,eq:p.eq,spy:spyNorm,qqq:qqqNorm,ma:p.ma};
   });
-  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,lab:mon(ts.slice(0,10))+" (market closed)",eq:p.eq,spy:p.spy,qqq:p.qqq,closed:true}});
+  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,lab:mon(ts.slice(0,10))+" (market closed)",eq:p.eq,spy:p.spy,qqq:p.qqq,ma:p.ma,closed:true}});
   var W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),narrow=W<640;
   var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?10:18,TP=14,BT=30,start=baseEq;
-  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(ok(p.qqq))ys.push(p.qqq)});
+  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(ok(p.qqq))ys.push(p.qqq);if(ok(p.ma))ys.push(p.ma)});
   var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pd=Math.max((hi-lo)*0.12,start*0.002);lo-=pd;hi+=pd;
   var DX=daySlotX(P.map(function(p){return p.ts}),LF,W-LF-RT,"line");
   function X(i){return DX?DX[i]:(P.length>1?LF+(W-LF-RT)*i/(P.length-1):LF+(W-LF-RT)/2)}
@@ -805,6 +809,7 @@ function drawEquity(){
   function path(k){var d="",on=false;P.forEach(function(p,i){if(!ok(p[k])){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1)+" ";on=true});return d}
   o.push('<path d="'+path("spy")+'" fill="none" stroke="'+BLUE+'" stroke-width="1.8"/>');
   o.push('<path class="qqqline" d="'+path("qqq")+'" fill="none" stroke="'+QBLUE+'" stroke-width="1.8"/>');
+  o.push('<path class="ma40line" d="'+path("ma")+'" fill="none" stroke="'+AMBER+'" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round" opacity="0.95"/>');
   o.push('<path d="'+path("eq")+'" fill="none" stroke="'+LIME+'" stroke-width="2.2"/>');
   var L=P[P.length-1];
   o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.eq).toFixed(1)+'" r="3" fill="'+LIME+'"/>');
@@ -823,6 +828,7 @@ function drawEquity(){
     tip.innerHTML=esc(lab(p))+'<br><span class="lime">Blend preview '+usd(p.eq)+' ('+pct(p.eq/start-1)+')</span>'
       +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+pct(p.spy/start-1)+')</span>':'')
       +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+pct(p.qqq/start-1)+')</span>':'')
+      +(ok(p.ma)?'<br><span style="color:'+AMBER+'">40d MA '+usd(p.ma)+' (account '+pct(p.eq/p.ma-1)+' vs MA)</span>':'')
       +(ok(sp)?'<br>Spread vs SPY '+(sp<0?'\u2212':'+')+usd(Math.abs(sp))+' ('+sg(spt,2," pts")+')':'')
       +(ok(p.qqq)?'<br><span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+((p.eq-p.qqq)<0?'\u2212':'+')+usd(Math.abs(p.eq-p.qqq))+' ('+sg(100*(p.eq-p.qqq)/start,2," pts")+')</span>':'');
     tip.style.display="block";
@@ -836,12 +842,13 @@ function drawEquity(){
   var spd=ok(L.spy)?L.eq-L.spy:null,qspd=ok(L.qqq)?L.eq-L.qqq:null;
   var eqPct=100*(L.eq/start-1),spyPct=ok(L.spy)?100*(L.spy/start-1):null,qqqPct=ok(L.qqq)?100*(L.qqq/start-1):null;
   $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Blend preview '+usd(L.eq)+' ('+sg(eqPct,2,"%")+')</span>'
+    +(ok(L.ma)?SEP+'<span style="color:'+AMBER+'"><i class="sw swd"></i>40d MA '+usd(L.ma)+'</span>':'')
     +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(L.spy)+' ('+sg(spyPct,2,"%")+')</span>'
     +(ok(L.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(L.qqq)+' ('+sg(qqqPct,2,"%")+')</span>':'')
     +SEP+'<span class="'+cls(spd)+'" style="white-space:nowrap">Spread vs SPY '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(ok(spyPct)?eqPct-spyPct:null,2," pts")+')</span>'
     +(ok(qspd)?SEP+'<span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+(qspd<0?'\u2212':'+')+usd(Math.abs(qspd))+' ('+sg(eqPct-qqqPct,2," pts")+')</span>':'')
     +(EQTF!=="all"?SEP+'<span class="mu">'+esc(TFLAB[EQTF])+', rebased to '+esc(rawP[0].lab)+'</span>':'');
-  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. Hover or tap for each mark.";
+  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. The dotted amber line is the 40-day moving average of Blend's account value (the average of the last 40 daily closes; it starts once 40 closes exist). Hover or tap for each mark.";
 }
 
 /* ---- Current Book block bands (same bandsSVG renderer as the reference terminal) ---- */
