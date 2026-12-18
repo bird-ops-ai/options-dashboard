@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-17T18:23:18-06:00",
- "generated_ct": "Dec 17, 6:23 PM CT",
+ "generated_iso": "2026-12-18T08:05:53-06:00",
+ "generated_ct": "Dec 18, 8:05 AM CT",
  "tickers": [
   "IBM",
   "CSCO",
@@ -198,7 +198,7 @@
    "NDX lev funds net short, near 52w high (least short) (93%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), widening \u00b7 real yields easing \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (99%ile) \u00b7 NDX lev funds net short, near 52w high (least short) (93%ile)",
-  "snapshot_generated": "2026-12-17 18:23",
+  "snapshot_generated": "2026-12-18 08:06",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -356,7 +356,7 @@
     "cik": "0000858877",
     "days": 90,
     "counts": {
-     "Form 4": 38,
+     "Form 4": 31,
      "8-K": 3,
      "144": 13,
      "10-Q": 1,
@@ -425,7 +425,7 @@
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 38,
+     "filings": 31,
      "buys": {
       "count": 0,
       "shares": 0,
@@ -763,7 +763,7 @@
     "cik": "0001594805",
     "days": 90,
     "counts": {
-     "144": 8,
+     "144": 5,
      "8-K": 2,
      "Form 4": 1,
      "S-3ASR": 1,
@@ -1307,11 +1307,11 @@
     "label": "IBM",
     "items": [
      {
-      "title": "IBM Layoffs Alert: What to Know as IBM Slashes Hundreds of Jobs",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSTQwN1h3NjR4ZUthWkFQWThselpHWGNlb0syX1dObFZOOUllVDJrRmVldWNTZTFyeWdaZ3BRSGZNWXVzMnJIRFE3UGxIUG9QbTAzd3ZucnZDblZoRUNwM2xZSmlwU1pFYWNsb3djeVVmaEtwN1lPaHhycXY2MUFnN0duc3B4WXFsUU1XNXNaalFMOVExTWhfVE1rVHBSQVFTVURyMHVPcXh5UQ?oc=5",
-      "source": "Barchart.com",
-      "published_ct": "Dec 17, 3:32 PM CT",
-      "published_iso": "2026-12-17T15:32:36-06:00"
+      "title": "IBM (IBM) Advances But Underperforms Market: Key Facts",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeWlDbDlEakFTcFIxMkZKUld2amEyMHh0eXNNb1poVkR1aTJJdk9tV1hqUklpRS1wMkQ5MkRkeV9KaTZkRUVCWWtnOWZ5Sk9BRER6dnUtSlBJQlBZM3RZY0ZheXdpS0lrb0xERmtkNExCb0N4ZmxlcHVsVUVnSTJ2dzM2N2UzZw?oc=5",
+      "source": "Nasdaq",
+      "published_ct": "Dec 17, 3:45 PM CT",
+      "published_iso": "2026-12-17T15:45:00-06:00"
      },
      {
       "title": "IBM 261218 227.50C (IBM261218C227500) Stock Options Chain | Quotes & News",
@@ -1443,32 +1443,32 @@
     "label": "SHOP",
     "items": [
      {
-      "title": "Christmas shop chaos: Will supermarkets run out of stock?",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOTnI2ZnVwZ2hhNlpHblM1TXBJREZ2aWdTckFaWHI4YnR6ZVZLeUZQWUt1c0Q3WFcwcEFobng0enYxYVgzUDFGTnZHTy12ZTJGbmxkYTQ2LXdpUnRCd3JzSXpMb2x2Yno4UUk4cUNHTkMtRnhPZnFFVXpoVkJiNld4V09FTjJhTnpVRnE4dzNtRHNid0pFTm9IbUp1U1F2M2NjMHlzSi1CRm1nZWJhQWQ2RnlFNWpGZlkzYjRDd3h3T3dkeDY5X3lVY28wUHc3MnVmR28xbjljSHRNdkhhUjJXVm82dDBXWlFDZHc?oc=5",
-      "source": "The Courier Mail",
-      "published_ct": "Dec 17, 12:04 PM CT",
-      "published_iso": "2026-12-17T12:04:39-06:00"
+      "title": "Nongfu Shop Digital New (NFSN) Stock Chart",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA0TllacXVwakhzRUdIY3p2UzNORXF4RTFIZnlDcF84ZHF0bVNWVFp3YkpfVXA1d1BDdmNBT1BXTkZCRC1xQVFVY2JwR3hFcFZE?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 18, 2:04 AM CT",
+      "published_iso": "2026-12-18T02:04:50-06:00"
      },
      {
-      "title": "The Pok\u00e9mon TCG 30th Celebration Elite Trainer Box is back in stock at Amazon: Shop for $145",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZUI1a0x1dUhjN21uYUJZNG9GYl96a3FyelBldjhQdE5vOTAtTlBYS1dsRlpCU2JHdVdBaFlYOEdpN1RsTVRkdzhtbUQ1OEhHWlg4TnZjc3Ffel9GOFZJaEhJMVdLOEpjRmZwTGdIZjFVYUdfaDhhQ2dTSGZTRk9CYXZWWllfV1JiT2Ew?oc=5",
-      "source": "Mashable",
-      "published_ct": "Dec 17, 8:12 AM CT",
-      "published_iso": "2026-12-17T08:12:38-06:00"
+      "title": "Coles Christmas food supply fears: Coles can't promise usual stock on 22 to 24 December, so shop by Monday",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTGZyMHVwMEhralFjQmZPSXk1eUJCeHpyRGZEcDRLZzdUYTZ2azRiMHpJOUprQUpTX2J2dHZOalRkbE9wT3ZRM2J1dWJnRjVWQmgyNE1LM1VWZVRJbGdsSzI1ZGZBQ2h4Q2plUXRRQ1Y0VmxnaVYzd0Vicy1OYWpfbDBGV25rSnBnXzE2UnNhaWtTcU9qVllWYzlPQ3VlVTdLTURneDB4M254OHdpNGNydkRRRV94SWx1LUE?oc=5",
+      "source": "Nacionale",
+      "published_ct": "Dec 17, 6:36 PM CT",
+      "published_iso": "2026-12-17T18:36:00-06:00"
      },
      {
-      "title": "M&S targets a bigger slice of Britain's weekly food shop",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOWkw5LU9UQzhuTm1RSjJIX1gyTFhtR19Ua2tVRFI5QWpCZUltX1JscTBMZ3lyOXVjci1yOEZQSmRTd1pGODZ5Ni1sNElvTVVvUTRGWW5sUEoyVnVwUVl3eVUzYWlXeUtydFo4SEdCOVJQVFRSdU9kZDZaaUZrck4wRFBKbUllc09HVWFmNFVKQVJuOHozRVZHdllYT2dBM09kdEpBU3d1THViX1llV2g4?oc=5",
-      "source": "Reuters",
-      "published_ct": "Dec 16, 10:33 AM CT",
-      "published_iso": "2026-12-16T10:33:19-06:00"
+      "title": "Shopify Inc (BKK:SHOP06) Stock Holders - Institutional & Insider Ownership",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5sTW1zQ2hMSTR0NVphZXZ3SXc0SEl3YlR6STN3VC1Vb1hCTXNtQTJSenE0NFBPWGFtNDR4REdOWGNGRWdLX3JEbkdiTzFnNFdRdVg4VkY5aFhPMDBoMlo3OUF3?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 17, 4:23 PM CT",
+      "published_iso": "2026-12-17T16:23:54-06:00"
      },
      {
-      "title": "Weiss Schwarz Promotional Card \"January\u2013February 2027 Shop Tournament PR Pack\" Pack",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9xWGJBQ2F1SkQ5ZkhacHBLMWRLWmU3LVFQbU5nZllBVWV6MFJrSmNsemljQ013WlZLNm5pXy1CRVBacXU2dkF5clVZT0I5Qm5oNGRodXpqYw?oc=5",
-      "source": "SNKRDUNK",
-      "published_ct": "Dec 16, 3:17 AM CT",
-      "published_iso": "2026-12-16T03:17:11-06:00"
+      "title": "Shopify Inc. Cl A stock falls Thursday, underperforms market",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcnpKUlZPeWk5WFlMRWQ3VXRLVnJnb2NzQllGT2xRQ1ZxMHItSUF5REVqMkNxRmhhWmxsSm11MGpDc3lrd2EzNzNUTWVYXzdSLW93WW1SbFJYMFUtTmx2QXd1RFZnZ3ZBaU5xQk9keFd6WVJnNTNrV1dKV1hDMExEVno5cVd4OFhzdDlvV0E3RnBTSTFmNmlxYkZyb0JBakZpcnEtLVRRakJCU0pRWnFQSlFuSkc1bDFXcVE?oc=5",
+      "source": "MarketWatch",
+      "published_ct": "Dec 17, 3:35 PM CT",
+      "published_iso": "2026-12-17T15:35:00-06:00"
      }
     ]
    },
@@ -1498,11 +1498,11 @@
       "published_iso": "2026-12-16T09:01:04-06:00"
      },
      {
-      "title": "PG Upgraded by Piper Sandler to Overweight, Price Target Raised to $194",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOTkExZWJjTklRbm53QVpOUk1pNHkzNEVXVmxyc0dlU0ZWTW5STDhDeGs4ZGw3MW5DVFlVR0pCc2N2SkxuVVdtVzZ1QzBsd0ZBS2hVTW1nSXNkRjdLZmJONFdvZDkzbExadG5Wcms4SC0td2hyTEY0RWhZM1pyRUp4UFprSWdRWU04ek9PeG5WSmtKa0FsdzNNbjhtM3VodmFBLUQ5LVpBN1BEY3B6?oc=5",
-      "source": "GuruFocus",
-      "published_ct": "Dec 16, 6:06 AM CT",
-      "published_iso": "2026-12-16T06:06:14-06:00"
+      "title": "Procter & Gamble (PG) Stock Forecast and Price Target 2026 $PG",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1PQkQ5WVg2SUxaSXAzNWM5OWZ1bTVNclY5a3ZRLW03anhLTGQtZFJnZ3hxWHJOYjJ1a2ZhS00yNVpMdTY0Uy1xamEzTXZwbkR0NWQ0dGJ3N0RlMnBtS0p3UA?oc=5",
+      "source": "MarketBeat",
+      "published_ct": "Dec 16, 2:00 AM CT",
+      "published_iso": "2026-12-16T02:00:00-06:00"
      }
     ]
    },
@@ -1545,6 +1545,13 @@
     "label": "APP",
     "items": [
      {
+      "title": "What Has The Market Missed In AppLovin Stock\u2019s Drop?",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNa0Z3VURyVVllWlVXY3BoQjhtTzFvWmlGeGNldk1oV3dzN0h5dmJKNzBnb01leERoYnpGVWR5RTFqN2hraGhDSHpRRFlWWlpOMHRiOFVqRFVjMDVlVk13SWM5dzB2SHJBZzduNEJmN09RSHZ6czlHekxJNDd4Sm85M3Y1Y3Fpd1dkRGlxc0FHUFhKNFhiWVZqSEdzSlI1MFFRZm03cDdsSHk5akN5TXY0dQ?oc=5",
+      "source": "Trefis",
+      "published_ct": "Dec 18, 5:28 AM CT",
+      "published_iso": "2026-12-18T05:28:55-06:00"
+     },
+     {
       "title": "Who Owns Cash App? Details of the Top Shareholders & Board of Directors",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE4ya3h6ODZ0cTZWUVVfMk10TV9NZTRIUXNiRnJqWWR6eThiekQ5RmpNeE9mVEswTTlTeEdtRUNkX1ZLYmxaajg3QzJ4TTRnRXlBQmhqVTRITHQwVEgya0JmeGNJa1pQeElpeVd0NC1oNlM4c1NkUENFaXFB?oc=5",
       "source": "The Motley Fool",
@@ -1559,18 +1566,11 @@
       "published_iso": "2026-12-17T12:11:56-06:00"
      },
      {
-      "title": "Major Risks That May Surprise Every AppLovin Bull (APP)",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSjZkTGp3YzNmZWw2SEhMOEw2MkZfYTlSWkJSNmZDd1BCYWpwSXdrQjFqMUVPa1JNMGhQM3RlMENFaUxBX2UtVFN3cDk4akRoTGl3M0YyMkJLMVBjZlZCMERKRjBYVTZQOFFmLXQyLVkxLXJxN2JqdjZLZ3l5ZllQNFJsblREbjM4Zi01SUxKQWFoX1FC?oc=5",
-      "source": "Seeking Alpha",
-      "published_ct": "Dec 16, 8:45 AM CT",
-      "published_iso": "2026-12-16T08:45:00-06:00"
-     },
-     {
-      "title": "AppLovin to acquire Criteo for $1.5B in all-cash deal (APP)",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamlzTlJGamJoeEdrd2phc3FLZVBLT3R2bzNxejFWZjg3X2UyaTZKbFlsUGt6QXRRZy1xNzFzX1kzcF9TSHUydmh2d2tYc2JUd3VpRjF2WFAyTzN4enB2OFZJQzNYT0lLTkw1MnFYUlZPekNtRXU5a2VPVDduTGlFakRJWGVjM1NVSWN6Q1o3c29FVTA?oc=5",
-      "source": "Seeking Alpha",
-      "published_ct": "Dec 16, 7:14 AM CT",
-      "published_iso": "2026-12-16T07:14:13-06:00"
+      "title": "APP 261218 370.00C (APP261218C370000) Stock Options Chain | Quotes & News",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RTVd6eWk5RlpDUFBDSVdqU25KWUpzT0NMWlp0ME9oSFBwTV9zYy00WFV2QXZITXBmaXZQNTk5NDZEbkNXT20xaUVaZFllR0pkM0plc1lrMFVkN3FRR3Br?oc=5",
+      "source": "Moomoo",
+      "published_ct": "Dec 17, 10:29 AM CT",
+      "published_iso": "2026-12-17T10:29:00-06:00"
      }
     ]
    },
@@ -1579,45 +1579,49 @@
     "label": "Market",
     "items": [
      {
-      "title": "Prediction: Even After Rally, Oracle Stock Has the Potential to Double by the End of 2027",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWHctVzFTMFVPZlRtVG5oeUI4enBWSC11Z0l5bml1SXl5bUZzeUZrSkcwNWlTODdXTGJiMUNJbWtUbXBXeHdzN1BLZGctaW1SMGdOMTN4NTk5YVBsNWg2MHh1YTFxMjZqeFBQQTZfYnJpMXJiZFhKMkFuM29Fa0ZJS0V1cnNWb1U0RVE3R21wQ2hLcnQzd3djdEpoaW1IOVkxUFVqTEpfZGRabzhxOHU5ei0xSEt0aThHQUdPRWN2RXdHaUtiZ1ZNYmNn?oc=5",
-      "source": "The Motley Fool",
-      "published_ct": "Dec 17, 5:45 PM CT",
-      "published_iso": "2026-12-17T17:45:02-06:00"
+      "title": "Why is Bitmine Immersion stock sliding today?",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb3JXOVdySFEyckIzZnZESFNQWjVzOEdISjNnVXFJRlJ3dTZuNFVvSG95ckhnenYwdnIyVW9Sb1FOYXFNSjJjeFJJaXZERHZRTWU3WW5CcXdGTXYzTXhHeXEtY3Y4emlXdFFVUUhnYlpGWmR3elkxT1BmZzhrVWFnMzlUci1IZUpoQkpsdVVDMElfTkRjQjQtd1I2aUs2aWtzcUJSS1Q2YnkwZw?oc=5",
+      "source": "Investing.com",
+      "published_ct": "Dec 18, 8:00 AM CT",
+      "published_iso": "2026-12-18T08:00:45-06:00"
      },
      {
-      "title": "Stock Market Today, Dec. 17: Stocks Surge as Nvidia Jumps Nearly 12%. Is Wall Street's AI Sell-Off Over?",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNY0R0Ty1MT2I1V09ZenBLRmd3Q3NsR0NGN0xBVXVETmF1MUN5N2w1SU16MXM3V1E4ZHVLTVM1VG5ZU3R4enZSaFNMNGFNYklBZXYtOFpYM3NpMmZNb1R3dmJsQ1FnQUlUb3hUZlV6OW5QcEJhVTM1YkNlenN0d2d3b2JiZTlqV3U1TDVUb2h2OGFYaEdjNEQ0Q0pFOEIyaHVxbURXdk9EUk1TMWx6M0tUUUEwT0UxTnhEN0JGRE93U09LQ2xrS3FTdUlEUkVjZ0ZoVmYwTUVXSzJzcDhrRzROeENCVHRaUHctMERhV1pocHM?oc=5",
-      "source": "The Motley Fool",
-      "published_ct": "Dec 17, 4:34 PM CT",
-      "published_iso": "2026-12-17T16:34:15-06:00"
+      "title": "Why is Strategy stock sliding today?",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYjFCVE05LXZMT3k5OF81dzRQQWhicnV2SGp6d2NUaDF6azBsN3BDRkVjUTBSREZVaWhIblVUN3RER0RMVFpzZWVIbVdMdFB2Qm4yN1dvTUpxbXJySVNyZklnVmlYTTFTaE9pQUVvOEl0V0MxeHZ6dmljSlZsNTdlb21aMk01Ynl2a2IzN1FMczNzMFE3R0d3czRCOXdpZw?oc=5",
+      "source": "Investing.com",
+      "published_ct": "Dec 18, 7:58 AM CT",
+      "published_iso": "2026-12-18T07:58:05-06:00"
      },
      {
-      "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5",
-      "source": "Reuters",
-      "published_ct": "Dec 17, 4:29 PM CT",
-      "published_iso": "2026-12-17T16:29:27-06:00"
+      "title": "Why is Darden Restaurants stock surging today?",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNWld2aWltcHFTY1NXZGRZUDNRNy1Ha0NCcjhWbGhtUFFIX3pmdlFMd09qY0pEcXZPbjNsUmhlbWdTZDFNdUEwM3JkVTllZk1mZlE4cU9kUGRmTWxIUXRRWER4NkEwbXhrS19LT3BXYy1HV1NpLXhiSTRsWVFaN2libmhUZFI1c2F3d3UyVHdJbVJkX2ZORVIyd3h2X2lJZDZ4ZGhwXy1zaTdaaGs?oc=5",
+      "source": "Investing.com",
+      "published_ct": "Dec 18, 7:54 AM CT",
+      "published_iso": "2026-12-18T07:54:49-06:00"
      },
      {
-      "title": "Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields \u2013 Kitco PM Report",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdmFiTDc3VjVTSEtoTHIzSWFTM29GeGZpUkV6dEt1SEVhU2NPUXR5aUxLTnljd2JBbV9YZUZGS01IdC1TZEFzSVVDeGtKQVh3dFBudk5ValBmYkhOYzBlVVJyUVd2b0cySXY1TzJ3RV9laTBjWE1aZlV5RzhPMUdsUkNVcjFya2xINk93dlM4UFVweHVHNlphSjBKQmR4MkJKYy1maUhTQjltM0ZOSm13aERFenNKdmNYMVFfV3pR?oc=5",
-      "source": "Kitco",
-      "published_ct": "Dec 17, 3:55 PM CT",
-      "published_iso": "2026-12-17T15:55:17-06:00"
+      "title": "Why is Ondas stock slipping today?",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNLXJUV1RxTVZmcjVBSWdteVFYcFFtdWdxTnpybXVfbnFpaUpHRkZWX2dzdmIwb2lwN3YxRXRKUURCNm5SbXpLdEV5V2dCNkFnSTI1eEZqSzYwV2FiTWM3NUY4ZWxjUzBzUllMV09ZSjVHV2JYZnZyWHdXVVF3SEM0azhXNXlkbTRjT2xiT1BTLTU5WTVya3Q0MW9ZQQ?oc=5",
+      "source": "Investing.com",
+      "published_ct": "Dec 18, 7:52 AM CT",
+      "published_iso": "2026-12-18T07:52:30-06:00"
      },
      {
-      "title": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHNEWTVaUVY5Mk5qZERPdDhPVXVXalN4NWNTem5odGVkVFJ5MXBtVVMxdS1PQmdUb2JjZ0l0cHQwR3pCV281TkdoejhnMGlPVnNsYlNFc2hXay12QnNnQmR4Qy1BVWNaTE5SVTZFSUJ6ZFN2aEIwT2xOakZUbmlJN09YU1NtZXZUNlR4Ml80V3Y0azZ4SnQ0NHlDLXNibHFhSWk4dnJKU1pDR3A5U2VkT3BB?oc=5",
-      "source": "Bloomberg.com",
-      "published_ct": "Dec 17, 3:34 PM CT",
-      "published_iso": "2026-12-17T15:34:29-06:00"
+      "title": "Why is Ionic Digital stock sliding today?",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNUhOOV9ubXN1cDNqdUFmZzVxZ3NhbktBcmp6YXZIOXFNZEd4TGVWTC11LTZVYmpnTk1zcFp4eHFuTFo3S2pXQjEtT2FZdWxDR1kyc1Zsd3V5VTlONC1XVFktQW9CUEpBeFF4Q1dVQUp3dHZXT0ZvSThLc0JCcFFpUTRBZEZQZFc0LU9oa3FQMGstRkVqNGJGb0JMRXc1Ty03dkMtNg?oc=5",
+      "source": "Investing.com",
+      "published_ct": "Dec 18, 7:51 AM CT",
+      "published_iso": "2026-12-18T07:51:26-06:00"
      }
     ]
    }
   ],
   "source": "Google News RSS (public)",
-  "notes": []
+  "notes": [
+   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "MARKET feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "MCD feed: HTTPError: HTTP Error 429: Too Many Requests"
+  ]
  },
  "catalysts": {
   "available": true,
@@ -1710,9 +1714,12 @@
   ]
  },
  "notes": [
+  "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "MARKET feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "MCD feed: HTTPError: HTTP Error 429: Too Many Requests",
   "CPI schedule unavailable",
   "NFP schedule unavailable"
  ],
- "elapsed_s": 14.8,
- "content_hash": "6fa86108526efd51"
+ "elapsed_s": 16.0,
+ "content_hash": "dbf5d02efa68af1a"
 }
