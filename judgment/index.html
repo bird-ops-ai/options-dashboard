@@ -1466,7 +1466,7 @@ modal("guide","guidebtn","guideclose");
     var R=M.regime||{},lab=R.label||"NEUTRAL";
     rg.className="mreg"+(lab==="RISK-ON"?" on":lab==="RISK-OFF"?" off":"");
     rgl.textContent=lab;
-    var sn=sessNow(),st;
+    var sn=BL.sessNow(),st;
     if(liveOn())st=LQSESS==="PRE"?"pre":LQSESS==="POST"?"post":"live";
     else if(sn==="OVERNIGHT"||sn==="CLOSED")st=sn.toLowerCase();
     else st=(M.strip&&M.strip.stale)?"stale":"idle";
