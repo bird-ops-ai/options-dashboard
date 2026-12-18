@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-18T14:41:29-06:00",
- "generated_ct": "Dec 18, 2:41 PM CT",
+ "generated_iso": "2026-12-18T15:47:55-06:00",
+ "generated_ct": "Dec 18, 3:47 PM CT",
  "tickers": [
   "IBM",
   "CSCO",
@@ -198,7 +198,7 @@
    "NDX lev funds net short, near 52w high (least short) (93%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), widening \u00b7 real yields easing \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (99%ile) \u00b7 NDX lev funds net short, near 52w high (least short) (93%ile)",
-  "snapshot_generated": "2026-12-18 14:41",
+  "snapshot_generated": "2026-12-18 15:47",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1307,6 +1307,13 @@
     "label": "IBM",
     "items": [
      {
+      "title": "IBM Stock And 2 Cybersecurity Picks for the Post Quantum Shift",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9fd21SWGdfbmJSRkJJSU50NFZuRWhLLUYwVWdtOWZHUmhsQ3RHb2NUSDJyVUtWRENGbXg5ZGhhR19pZnl5Z0NGUDE5dUJTNU9pd3RGbmNhejU?oc=5",
+      "source": "Webull",
+      "published_ct": "Dec 17, 10:42 PM CT",
+      "published_iso": "2026-12-17T22:42:49-06:00"
+     },
+     {
       "title": "IBM (IBM) Advances But Underperforms Market: Key Facts",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeWlDbDlEakFTcFIxMkZKUld2amEyMHh0eXNNb1poVkR1aTJJdk9tV1hqUklpRS1wMkQ5MkRkeV9KaTZkRUVCWWtnOWZ5Sk9BRER6dnUtSlBJQlBZM3RZY0ZheXdpS0lrb0xERmtkNExCb0N4ZmxlcHVsVUVnSTJ2dzM2N2UzZw?oc=5",
       "source": "Nasdaq",
@@ -1314,11 +1321,11 @@
       "published_iso": "2026-12-17T15:45:00-06:00"
      },
      {
-      "title": "IBM 261218 227.50C (IBM261218C227500) Stock Options Chain | Quotes & News",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DbldzLWh0aWNWRjY4U3cxQTBHWW1GbHJhekFIXzRKaDNublBiUUVtVUsxUmFYREZKd0ZzQnRBY2VpMGxlRHJpYnZKMm42LXdsd19qNl9XQzZQTDFyNHVR?oc=5",
+      "title": "IBM 261218 230.00P (IBM261218P230000) Stock Options Chain | Quotes & News",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XNGZ0QXgtRDlKZWdoWmk3MFM2dkVRaXdnLWpxdmJxbW1USHFLalVKUHpVeW10cXMyX0tJellsSzBUOHlPeVF4a1ptZkk2YUlGT25qWC16S3pFMHlYWndR?oc=5",
       "source": "Moomoo",
-      "published_ct": "Dec 17, 10:00 AM CT",
-      "published_iso": "2026-12-17T10:00:23-06:00"
+      "published_ct": "Dec 17, 9:33 AM CT",
+      "published_iso": "2026-12-17T09:33:00-06:00"
      },
      {
       "title": "IBM: Capping Quantum Hope (NYSE:IBM)",
@@ -1326,13 +1333,6 @@
       "source": "Seeking Alpha",
       "published_ct": "Dec 16, 8:24 AM CT",
       "published_iso": "2026-12-16T08:24:13-06:00"
-     },
-     {
-      "title": "IBM shares first-ever revenue forecast for quantum computing business",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWk9uQjlORWhPNFlZcFlBeW1rQWp4R3ZsMy1JNHkzVXBwaEl5dnRrdDNlZU9feV9fWnFyTTVVVUNOWGlwVm9LcGcwakhMaE1ad25DOXl1b1YzVWpaTWRMZDVDLWtTQnhqT1h0Mzh0V21jdmgxRWw3N1dSNHptZEE2V2NkS2NzOXBTYVNacHhVSUFMdXY0NFhaczZ6TFhmS1pIRWx1Yi1qUXJCenI2bXpDM2VUZ0ptM1R4R2xNVDV2SXk?oc=5",
-      "source": "Moomoo",
-      "published_ct": "Dec 16, 7:21 AM CT",
-      "published_iso": "2026-12-16T07:21:32-06:00"
      }
     ]
    },
@@ -1340,6 +1340,13 @@
     "key": "CSCO",
     "label": "CSCO",
     "items": [
+     {
+      "title": "Dow Jones Top Gainers in Today's US Session: Cisco Systems Leads",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMVVISWl4NWIxY2kzQU5DRTdwZ1Joa1ZSbTBWSDJESVh1amctTEZtNjIwUXljZ1BweDl4djhjYVV6NkVGUjJ6ZE00RzFmMGRocWRvZmhiWnRzLTFIOVVrdjlTTmxxQlBOQ3VFenpoQWlCWGxYcFkzbGNyX3l1UkJzV0ZmSENZSi04eGdybHlZR01DbmNITndsRnpzY01Rd2dhWV9lZDB6YXZDZW5CZV9OZ21Hbw?oc=5",
+      "source": "ChartMill",
+      "published_ct": "Dec 18, 2:10 PM CT",
+      "published_iso": "2026-12-18T14:10:45-06:00"
+     },
      {
       "title": "Cisco: Priced For A Quantum Refresh Before The Orders Show Up (NASDAQ:CSCO)",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdFo2aURSWmZEeXlIbEVBWEhVUEt0OXBGVUl1NjRWZnV6Vi1YR1BIdHFKV1dRenlTcHY2ZnRieUZpUVg0aXRvUHBEcjV6YXYycnpLWU1RMFlYMmdwcE5pc3NhWHR6cUxBSjNiOFJJM1BQdWFSS25jVEthVUhCaDhHMVRGNkJiQ3JXUmpueFExYzREcFFoV0k5OTJTVWNXV3lrNGRR?oc=5",
@@ -1360,13 +1367,6 @@
       "source": "StockTitan",
       "published_ct": "Dec 17, 3:45 PM CT",
       "published_iso": "2026-12-17T15:45:15-06:00"
-     },
-     {
-      "title": "Here's How Much $1,000 Invested In Cisco Systems 15 Years Ago Would Be Worth Today",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUFFDU0pSVlNZLWlrXzVMaWJXc2ZCd2RNTnB1dzRBX2FJc3NYNlM2ckVHMTBGRmJuUDFzSVFzbnJieWdLNWcxelpXcmFhbEIwSzJ6WlB2RlBnNXZlSjRjWWdfRkhEYmExN1ZnV0xHVGY3S2x3WmdHQ3gwOW1vM3NlVHVTVTRQM1RBUTlXaXg3a2luemJHcGxoYXh2czdnbkZ1TWhwWHZzQlVJRmlGVlJxeEQxejRmcW9ZTmhOSnptdXJFQQ?oc=5",
-      "source": "Benzinga",
-      "published_ct": "Dec 17, 10:40 AM CT",
-      "published_iso": "2026-12-17T10:40:24-06:00"
      }
     ]
    },
@@ -1376,17 +1376,10 @@
     "items": [
      {
       "title": "3 AI Stocks Leading the Market Rebound (META, APP, ANET)",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMkVJWmJ0Y0xQNWRLTXB2VklzRHZ2ZTZZMjhOUy1Yemt4X0Q5RmktM1prRXpodXdzQmd6YVkzbW9NYVRaM0dPajFZNTktY2FTb0ExM1c3cFR3dnZkaThpX2prNVFHQVJpWlJrNnZFaElFbHFPTUQwaUp6a011cnBLa09sNm9JWEJwR0ZJ?oc=5",
-      "source": "Finviz",
-      "published_ct": "Dec 18, 2:38 PM CT",
-      "published_iso": "2026-12-18T14:38:25-06:00"
-     },
-     {
-      "title": "Tradr 2X Short META Daily ETF (METQ) ETF Price and Holdings",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE50ajg5MndMbmxLd2poUlZESVAtek9fbi1PRG9CbGE2SmpxeWJ2VXdFdEQzcGRkY3JmNV9jTlJOMkFOSWNIYWxFVUI5MGE3cjBfQ2tIV3B0WW11QTJNUnc?oc=5",
-      "source": "Business Insider",
-      "published_ct": "Dec 18, 11:27 AM CT",
-      "published_iso": "2026-12-18T11:27:52-06:00"
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPQ3JBU2cxemJvQmNneS1kY0czdUNReUlNdzc0ejNoQUxuX2lvbkc2VHdobVhjV1hvWDFoMzkxZmJPUFpzRTJwMTBkdWxoNFpSbWt6WGcwOGFpWnB5NGI5N1ZEUkVmcXlCZzU4cVRIeXFhMC1Wd0gtSC1OTVo0ZHhkMC1mRWJZb2c?oc=5",
+      "source": "Nasdaq",
+      "published_ct": "Dec 18, 12:33 PM CT",
+      "published_iso": "2026-12-18T12:33:00-06:00"
      },
      {
       "title": "Meta Stock Rises as New Muse AI Agent Targets India's 500 Million WhatsApp Users",
@@ -1394,6 +1387,13 @@
       "source": "GuruFocus",
       "published_ct": "Dec 17, 11:21 PM CT",
       "published_iso": "2026-12-17T23:21:46-06:00"
+     },
+     {
+      "title": "Meta Platforms (META) Up 3.8%: GF Value $904.16 vs $703.80",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWjJ6Y3RmZmlXTDdRUXUzU29VTmxud0RhZVVNQm5oREM3RGJNSGcwLW9SZFlVOHRZQ3FISkszRzdONnc0V0wzcnVHN3N2aDB3Yk9NSVFhZ1lBVkxkTEVLeWVHQTJHbUhTZXNuTm05Q3M0MHdSV0FXTGlWaUE3NWJISEI4MXB2UEZqT3FKZV9mY1hVdw?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 17, 4:18 PM CT",
+      "published_iso": "2026-12-17T16:18:03-06:00"
      },
      {
       "title": "Meta's 2027 strategy includes push into enterprise AI services (META)",
@@ -1443,6 +1443,20 @@
     "label": "SHOP",
     "items": [
      {
+      "title": "Shopify: Hoffmeister Plans 5,639-Share Sale for Taxes and Fees | SHOP SEC Filing - Form 144",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRlVXUjE1dGNKLXFyVWd2bGxPdTJIeUV6cWRvbFkzbVBwS3hDRnJuZkt6MXVOQmcxREhBaTFYZm04bzN5YWU2OFFPTW9sQ1dBYXZiYTF6RmJCX3dQRFREUmc5UkNlSmVKQUc3S0VmNkFKUDJ3azFxeExna05kVUJOMm1oeTVjSDNkOFl4YXBGbU9SZw?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 18, 3:04 PM CT",
+      "published_iso": "2026-12-18T15:04:01-06:00"
+     },
+     {
+      "title": "Shopify Officer Jessica Hertz Proposes Share Sales | SHOP SEC Filing - Form 144",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVlFmMnl4Y05XVXpXNThIeFJ5RkZ5UFV6TG9HYTFPUlhwb2VfWmVJZVdFRmsyVmlLWmU4S2hEUVhVRVA5OFVUTnd0dnJBV0p4dWQ0b1FZU2lwdkw0Uzg3RWFnVUQtcnZQRVBwd1FQMDFJRjZhX3Z5VUpSQWZyU2lHaFZzR1NTZFY0M0VkdU9BWTdqUQ?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 18, 3:03 PM CT",
+      "published_iso": "2026-12-18T15:03:46-06:00"
+     },
+     {
       "title": "The Pok\u00e9mon TCG 30th Celebration Elite Trainer Box is back in stock at Amazon: Shop for $145",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZUI1a0x1dUhjN21uYUJZNG9GYl96a3FyelBldjhQdE5vOTAtTlBYS1dsRlpCU2JHdVdBaFlYOEdpN1RsTVRkdzhtbUQ1OEhHWlg4TnZjc3Ffel9GOFZJaEhJMVdLOEpjRmZwTGdIZjFVYUdfaDhhQ2dTSGZTRk9CYXZWWllfV1JiT2Ew?oc=5",
       "source": "Mashable",
@@ -1455,20 +1469,6 @@
       "source": "StockTitan",
       "published_ct": "Dec 18, 2:04 AM CT",
       "published_iso": "2026-12-18T02:04:50-06:00"
-     },
-     {
-      "title": "Shopify Inc (BKK:SHOP06) Stock Price & 30 Year Financial Data",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1tV0xjR1FNUzZORUdUT1NPaGkxQW5oZlM4eW5TemZwZEJEVHpXMHUtUm14b212Q25nc3pzb1hYOUlMU3N3VC04a3JldGgxSElHLXlQRmg5UFR2YWRUSmpta3ZBTQ?oc=5",
-      "source": "GuruFocus",
-      "published_ct": "Dec 17, 8:31 PM CT",
-      "published_iso": "2026-12-17T20:31:15-06:00"
-     },
-     {
-      "title": "Coles Christmas food supply fears: Coles can't promise usual stock on 22 to 24 December, so shop by Monday",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTGZyMHVwMEhralFjQmZPSXk1eUJCeHpyRGZEcDRLZzdUYTZ2azRiMHpJOUprQUpTX2J2dHZOalRkbE9wT3ZRM2J1dWJnRjVWQmgyNE1LM1VWZVRJbGdsSzI1ZGZBQ2h4Q2plUXRRQ1Y0VmxnaVYzd0Vicy1OYWpfbDBGV25rSnBnXzE2UnNhaWtTcU9qVllWYzlPQ3VlVTdLTURneDB4M254OHdpNGNydkRRRV94SWx1LUE?oc=5",
-      "source": "Nacionale",
-      "published_ct": "Dec 17, 6:36 PM CT",
-      "published_iso": "2026-12-17T18:36:00-06:00"
      }
     ]
    },
@@ -1579,39 +1579,39 @@
     "label": "Market",
     "items": [
      {
+      "title": "Bulls Keep Running; CrowdStrike, Tesla Lead 17 Stocks In Buy Zones",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaF9nRldGbHFMa0lpZldjUXRIeWhwNGViQnpUMG90UlU0cFJTWGFTOXBURXB5QXM2RS12WWhxVktKQTgtR1dXdDNvWnRyOTB1VFJxZXh5eklIWGJqaUkybTdxU251UTBfUmpCNU9GOFpubVdwNk9SUFhtRWlMc2RBcllrMzJhc3JjYU9yVVZGZEtYLTN2Qjl4eTFJeGVJUHpNTVowb0ppLUxkUldCM0VRMXV0ZzNsdw?oc=5",
+      "source": "Investor's Business Daily",
+      "published_ct": "Dec 18, 3:41 PM CT",
+      "published_iso": "2026-12-18T15:41:00-06:00"
+     },
+     {
+      "title": "Why IonQ Quantum Stock Popped Today",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTG92QVpsNHhoR3g0M3ZRcUQtcjVfNzd1TVRVSUxuV0hPNlp5anVmWGNEWnYtcm9sVGFtQkRPU3pjOG0zVjdvRFZfTU54WXVndmpuUHdLWnBvZEVIQlRaYlB0UmxHMkZOR3A0ZU4wWHlZMXloaElnWVJzbWJBaFVFZkhYX0E?oc=5",
+      "source": "The Motley Fool",
+      "published_ct": "Dec 18, 3:19 PM CT",
+      "published_iso": "2026-12-18T15:19:06-06:00"
+     },
+     {
+      "title": "US Stocks Close Higher Despite Losses in Micron and Other Memory Chip Stocks",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVGdWaXFPUlNzVGlNNW5SdHh6UUtRa2tvTU92aXRZOFNHV3g0elRIS3VQeGF4ckVtbHM3V1lDMWpKWmd1ZEtpUlhESWwxbktpeEtoNFFzaWpOTGtCT18tbEdOZXVlemxjMmwxTkdlNFlNS2x5U0NBRjFYNExZZl9Ramhn?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 18, 3:02 PM CT",
+      "published_iso": "2026-12-18T15:02:52-06:00"
+     },
+     {
+      "title": "Two More Fed Hikes in 2027? Bond ETFs Reveal Where Investors Are Placing Their Bets",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPd25iRUNIZkt0TjdIdVVqZzhnUGwzMU9zRER2dnRfMXpaTHd2dWNtUnljZ1ZCc3NWM0hwTjR3LXRubzBvWWpELXBYUjVWS1d6azJ1TlhQSkJTNEFlQV9jNFZHNC11STVzbXhMWG5adzBjV3QyMHJqTThjaVhkaFNISWhOdTExdVdHYlo5WXpNQ3Z0QnFfajlOMEc0Y2NFaUJkYkU3eDNvd3dKWEFrZmFUTkdsUlRQZU94bWF6aFJDb2RlRFR3VVNLd2VxV3RGQQ?oc=5",
+      "source": "Benzinga",
+      "published_ct": "Dec 18, 2:46 PM CT",
+      "published_iso": "2026-12-18T14:46:51-06:00"
+     },
+     {
       "title": "Why Vita Coco Stock Rallied Today",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPNDVEQTcxYWp1dDB4bFF5WjB6V3h5Zk9NV3lIaDl0SWhjNFRMbXBCSjcyNWhBYUxHYzhFSHAxdEZPTTFjeUF2OU9jYUhTQlFISDBfTWpVSjhxNGdSZ21DNDRSZ3RGRjB6Z05ZTmlpWUphTGNTT2dBM3lJakVpSW5Wb3R3?oc=5",
       "source": "The Motley Fool",
       "published_ct": "Dec 18, 2:21 PM CT",
       "published_iso": "2026-12-18T14:21:50-06:00"
-     },
-     {
-      "title": "Fed President John Williams Signals Higher Rates as AI Spending Fuels Inflation",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5EdTNBSEZjOUU5VkEtN0sxV3V6eFJrQUhtWFkxaF9vZmkwS1F6SERGYWJwaGVUX3loU20tbF80TVNOTk9BcC1xRW9CcEtBbDMySV9IYjE4dFg3aU1vUmlMaU1EREttYk1UaGRWT2tTQnJNd182R3VKSVln?oc=5",
-      "source": "FF News",
-      "published_ct": "Dec 18, 1:46 PM CT",
-      "published_iso": "2026-12-18T13:46:49-06:00"
-     },
-     {
-      "title": "Popular Treasuries Trade Targets 10-Year Yields Falling Below 4%",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNV0xmTzIxSzMtZnM5cENBcEpyWmhIN1lNQllLRWlJSFN5X0hSQzZWdG43YUJuX0lsb0ZIazl1OHhSMmRCRVdqQTJjTkhwVEhfVW8xVnpqVVhCdWFJd0JybTZ4YnVKM3F0bWhQbFBkSmppSlJ4LWhjb1UtU0xwaTRHZ2podG4tRWhJem1QcGNseTdrLTZkOUpRdTFUX2JOZmF6VHUyQWtOUnFfa3VSNE5sTFhRZHU?oc=5",
-      "source": "Bloomberg.com",
-      "published_ct": "Dec 18, 12:45 PM CT",
-      "published_iso": "2026-12-18T12:45:28-06:00"
-     },
-     {
-      "title": "Why Nike Stock Is Sinking Today",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8zSmk0QTR2OUF5TjNnYl82LUdyNHA3c19CQjhFV3BrTU1rLXVUSk5LYXFPaXY3ZmwxaDl6bjVwUE5vNHZYMEVzdXR0QVI2WHpvNXhXX2lILWxQYVlSSGxNWTE3MTItY0M1MTRWeXFvVlVIbWdUX2JPdkY3OENrMG8?oc=5",
-      "source": "The Motley Fool",
-      "published_ct": "Dec 18, 12:44 PM CT",
-      "published_iso": "2026-12-18T12:44:02-06:00"
-     },
-     {
-      "title": "Why is Samsung Electronics stock sliding today?",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYmhGVkZlZE5wOEJhcnBzS01sQ2x0NUxpbTZvMnd4V2N1N3FKamlRUlBqRkdkODJMc0I1bl92ZDNsaHpoZ296Nmp1VDdzMWJYRDV5bUNsYmkxbjliYjk1cVBNT2J0TlhwZENoSEp2RkZadFBBdnV5bXZka0EwcURPSkRqSmtLUVU0OWl5WElNQmNTXzhLZlEyUmFCWkNzS2R6MFp6M19tV21LWS0z?oc=5",
-      "source": "Investing.com",
-      "published_ct": "Dec 18, 12:33 PM CT",
-      "published_iso": "2026-12-18T12:33:45-06:00"
      }
     ]
    }
@@ -1716,6 +1716,6 @@
   "CPI schedule unavailable",
   "NFP schedule unavailable"
  ],
- "elapsed_s": 4.6,
- "content_hash": "848ff7bf389fb0f4"
+ "elapsed_s": 2.0,
+ "content_hash": "fbf7e9a224f3a65e"
 }
