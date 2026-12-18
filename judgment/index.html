@@ -5,14 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<title>Convex · 75/25 Core + LEAPS</title>
+<title>Blend Terminal · FY26 YTD</title>
 <meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Convex">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="manifest" href="manifest.webmanifest?v=2">
 <style>
 :root{color-scheme:dark;--bg:#000000;--ink:#F2F2F2;--mu:#8E8E8E;--dim:#2A2A2A;--line:#1C1C1C;--lime:#84E100;--red:#E6455D;--blue:#4DA6FF;--amber:#FFB547}
 *{box-sizing:border-box}
@@ -48,15 +44,39 @@ body{margin:0;color:var(--ink);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,
 .panel{border:1px solid var(--line);padding:16px 14px 6px}
 .eqhead{font-size:12.5px;margin:0 0 8px;overflow-wrap:anywhere;line-height:1.8}
 .eqhead i.sw{display:inline-block;width:16px;height:2px;margin:0 6px 3px 0;vertical-align:middle}
+.eqhead i.sw.swd{height:0;border-top:2px dotted #FFB547;background:none}
 #eqtip{position:absolute;display:none;pointer-events:none;background:#000;border:1px solid #333;padding:6px 9px;font-size:11.5px;line-height:1.55;white-space:nowrap;z-index:2}
 svg{display:block;width:100%}
 .tw{overflow-x:auto;border-top:1px solid var(--dim)}
+#cbpanel{padding:12px 14px 12px}
+#cbmonthly{padding:2px 0 4px}
+.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.cbhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-bottom:6px}
+.cbhead .t{color:var(--ink);font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.cbhead .s{color:var(--mu);font-size:11px}
+.cbpill{font-size:11px;border:1px solid var(--dim);padding:2px 8px;color:var(--ink);white-space:nowrap}
+.cbtog{align-self:center}.cbtog button{font-size:11px;padding:2px 9px}
+.cbsw{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:-1px}
+@media (max-width:820px){.cbgrid{grid-template-columns:1fr;gap:18px}}
+
+#clswrap.clscroll{max-height:380px;overflow-y:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#444 #000}
+#clswrap.clscroll::-webkit-scrollbar{width:6px;height:6px}
+#clswrap.clscroll::-webkit-scrollbar-thumb{background:#444}
+#clswrap.clscroll::-webkit-scrollbar-track{background:#000}
+#clswrap.clscroll thead th{position:sticky;top:0;background:#000;z-index:2;box-shadow:inset 0 -1px 0 var(--dim)}
+#clswrap.clscroll tfoot td{background:#0a0a0a}
+#dlbox .dl{max-height:520px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#444 #000;padding-right:6px}
+#dlbox .dl::-webkit-scrollbar{width:6px}
+#dlbox .dl::-webkit-scrollbar-thumb{background:#444}
+#dlbox .dl::-webkit-scrollbar-track{background:#000}
+
 table{border-collapse:collapse;width:100%;white-space:nowrap}
 th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
 th{color:var(--mu);font-weight:400;font-size:12px}
 th:first-child,td:first-child{text-align:left}
 td.l,th.l{text-align:left}
 .pos{color:var(--lime)}.neg{color:var(--red)}
+tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;background:#0a0a0a}
 .tag{display:inline-block;padding:0 6px;border:1px solid currentColor;font-size:11px;line-height:17px}
 .pass{color:var(--lime)}.fail{color:var(--red)}.pending{color:var(--amber)}
 .why{color:var(--mu);white-space:normal;min-width:260px;text-align:left}
@@ -239,33 +259,38 @@ td.l,th.l{text-align:left}
  .srow .rd{grid-column:1 / -1}
  .hmap{grid-template-columns:1.5fr 1fr 1fr}
 }
+.lvtag.live{color:var(--lime);border-color:rgba(132,225,0,.45)}
 .lvtag{display:inline-block;font-size:10px;font-weight:400;letter-spacing:.06em;margin-left:4px;color:var(--mu);border:1px solid var(--dim);padding:0 5px;line-height:15px;text-transform:none;vertical-align:1px}.lvtag.live{color:var(--lime);border-color:var(--lime)}
+</style>
+<style>
+.pvpill{display:inline-block;font-size:10.5px;font-weight:400;letter-spacing:.06em;color:var(--amber);border:1px solid var(--amber);padding:1px 8px;line-height:17px;margin-left:8px;vertical-align:2px;text-transform:uppercase}
+.gpill{display:inline-block;padding:0 7px;border:1px solid currentColor;line-height:17px;letter-spacing:.04em;font-weight:700}
+.pvnote{border:1px solid var(--dim);border-left:3px solid var(--amber);padding:8px 12px;margin:0 0 14px;font-size:12px;color:var(--mu)}
+.pvnote b{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">CONVEX <span class="mu">// 75/25 CORE + LEAPS</span></div><div class="topr"><div class="hbtns"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><button class="helpbtn newsbtn" id="newsbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>News</button><button class="helpbtn newsbtn off" id="watchbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Watchlist</button><button class="helpbtn newsbtn off" id="mktbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Market</button></div><div class="mu" id="stamp">loading...</div></div></div>
-  <div class="mbar" id="mbar"><div class="mreg" id="mreg" role="button" tabindex="0" title="Market regime (advisory only)"><i class="sq"></i><b id="mreglab">MARKET</b><span class="adv">advisory</span><span class="lv" id="mlive"></span></div><div class="mtk" id="mtk"><span class="q mu">loading market data...</span></div></div>
+  <div class="top"><div class="brand">BLEND <span class="mu">// S100 SHARES + LIQUID CALLS &middot; 60/40 STRENGTH + OPTIONS</span></div><div class="topr"><div class="hbtns"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><button class="helpbtn newsbtn" id="newsbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>News</button><button class="helpbtn newsbtn off" id="watchbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Watchlist</button><button class="helpbtn newsbtn off" id="mktbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Market</button></div><div class="mu" id="stamp">loading...</div></div></div>
+  <div class="mbar" id="mbar"><div class="mreg" id="mreg" role="button" tabindex="0" title="Market regime (context only)"><i class="sq"></i><b id="mreglab">MARKET</b><span class="adv">context</span><span class="lv" id="mlive"></span></div><div class="mtk" id="mtk"><span class="q mu">loading market data...</span></div></div>
   <div id="tel"></div>
-  <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY &amp; QQQ <span class="lvtag" data-live="1">30-MIN</span> <span class="mu" id="eqsub">· since the Dec 9 open</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div></div>
-  <div class="bar"><div class="tog" id="viewtog"><button data-v="book" class="on">Current Book</button><button data-v="scen">Scenario Payoffs (&minus;20% to +20%)</button></div><div class="tf" id="bktf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div>
-  <div class="chips" id="chips" style="display:none"></div>
-  <div class="panel"><div id="bands"></div></div>
+  <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY &amp; QQQ <span class="lvtag" data-live="1">LIVE</span> <span class="mu" id="eqsub">&middot; FY26 YTD</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div><div class="mu" id="eqfoot" style="margin-top:6px;font-size:11.5px"></div></div>
+  <div class="bar"><h2 style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Current Book</h2><span class="mu" style="font-size:11.5px">&middot; monthly returns vs SPY / QQQ &middot; current holdings P&amp;L and Blend scores</span></div>
+  <div class="panel" id="cbpanel"><div id="cbmonthly"></div><div class="cbgrid"><div id="cbpnl"></div><div id="cbscore"></div></div></div>
 
-  <div class="sec"><h2>Scoreboard <span class="mu">· same $10,000 start · since the Dec 9 open</span></h2><div class="grid3" id="score"></div><div class="mu" id="since" style="margin-top:6px"></div></div>
-  <div class="sec"><h2>Active Core Book <span class="lvtag" data-live="1">30-MIN</span> <span class="mu">· shares sleeve · stops on the official close</span></h2><div class="tw"><table id="core"></table></div></div>
-  <div class="sec"><h2>LEAPS Sleeve <span class="lvtag">30-MIN</span> <span class="mu">· open long calls / puts</span></h2><div class="tw"><table id="leaps"></table></div></div>
-  <div class="sec"><h2>LEAPS Gate Monitor <span class="mu">· latest result per contract</span></h2><div class="tw"><table id="gates"></table></div></div>
-  <div class="sec"><h2>Drawdown Breaker</h2><div class="grid3" id="dd"></div><div id="flags" style="margin-top:8px"></div></div>
-  <div class="sec"><h2 id="clsh">Closed Positions</h2><div class="tw" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty" style="display:none">No closed positions yet — realized trades appear here automatically.</div></div>
-  <div class="sec" id="dlsec"><h2 id="dlh">Decision Log <span class="mu">&middot; buys, sells and deliberate passes, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><button class="dlmore" id="dlmore" type="button" style="display:none"></button><div class="flag mu" id="dlempty" style="display:none">No decisions logged yet.</div><div class="nnote" id="dlcap" style="display:none"></div><div class="foot" style="margin-top:8px">A record of what Convex did and why. It is for visibility only and never decides a trade.</div></div>
-  <div class="sec"><h2>Locked Parameters</h2><div class="strip" id="params"></div></div>
-  <div class="foot" id="foot"></div>
+  <div class="sec"><h2>Scoreboard <span class="mu">&middot; $10,000 start &middot; FY26 YTD</span></h2><div class="grid3 grid4" id="score"></div><div class="mu" id="since" style="margin-top:6px"></div></div>
+  <div class="sec"><h2>Active Core Book <span class="lvtag" data-live="1">LIVE</span> <span class="mu">&middot; shares sleeve &middot; S100 Blend top 8 &middot; held by weekly rank, no stops or targets</span></h2><div class="tw"><table id="core"></table></div><div class="mu" id="corefoot" style="margin-top:6px;font-size:11.5px"></div></div>
+  <div class="sec"><h2>Calls Sleeve <span class="mu">&middot; medium-dated calls from the Liquid Calls Blend top 8</span></h2><div class="tw"><table id="calls"></table></div><div class="flag mu" id="callsnote" style="margin-top:8px"></div></div>
+  <div class="sec"><h2>Calls Gate Monitor <span class="mu">&middot; Liquid Calls Blend top 8 &middot; last weekly call check, Mon Dec 14 close</span></h2><div class="tw"><table id="gates"></table></div><div class="mu" id="gatefoot" style="margin-top:6px;font-size:11.5px"></div></div>
+  <div class="sec"><h2>Drawdown &amp; SPY Regime <span class="mu">&middot; current / max drawdown and the SPY Stage 4 hedge</span></h2><div class="grid3 grid4" id="dd"></div><div class="panel" style="margin-top:10px"><div id="ddcurve"></div></div><div id="flags" style="margin-top:8px"></div></div>
+  <div class="sec"><h2 id="clsh">Closed Positions <span class="mu" id="clssub"></span></h2><div class="tw clscroll" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty">No closed positions yet &mdash; realized share rotations and call exits will appear here automatically.</div></div>
+  <div class="sec" id="dlsec"><h2 id="dlh">Rebalance &amp; Call Log <span class="mu">&middot; mechanical weekly rebalances, call checks and call exits, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><div class="foot" style="margin-top:8px">Written automatically from Blend's runs. Every entry follows the rules; nothing here is discretionary.</div></div>
+  <div class="foot" id="foot">Notes: Blend Variant D, FY26 year to date from Fri Jan 2, 2026 open ($10,000), continuing live. This replay uses the true point-in-time S&amp;P 500 + Nasdaq-100 pool, so each stock counts only while it was actually in one of those indexes, and the 7-day earnings filter: at each weekly rebalance, a stock with earnings 0 to 7 days away is not bought or kept, and the next eligible name in Blend rank order takes its slot. It also uses the <b>Equity-Curve Gate</b>: at each Monday open, using the prior close, if the shadow equity curve (the same strategy run fully invested) is 12% or more below its high, shares are cut to 50% across the 8 slots and about 50% is held in cash, until the shadow curve closes back above its 40-day average. In this replay the filter skipped 23 top-8 picks across 15 weekly rebalances. Rankings use the point-in-time quarterly S100 and Liquid Calls lists and the saved daily Blend scores (60% Strength + 40% Options). Share trades include 5 bps per side. In this replay the Equity-Curve Gate turned ON at the Jul 27 open, OFF at the Aug 17 open, and ON again at the Aug 24 open, and it is still ON at the Dec 17 close. Pre-market, intraday and closing marks update automatically from live market data.</div>
 </div>
 <div class="modal-bg nbg" id="news" role="dialog" aria-modal="true" aria-labelledby="newsttl">
   <div class="modal nmodal">
     <div class="modal-h">
-      <div class="ttl" id="newsttl">News <span class="mu">// Convex Brief</span><span class="sub" id="newssub">loading...</span></div>
+      <div class="ttl" id="newsttl">News <span class="mu">// Blend Holdings Brief</span><span class="sub" id="newssub">loading...</span></div>
       <button class="modal-x" id="newsclose" type="button" aria-label="Close news"><span class="esc">Esc </span>&times;</button>
     </div>
     <div class="ntabs" id="ntabs" role="tablist"><button type="button" role="tab" data-t="macro" class="on">Macro</button><button type="button" role="tab" data-t="filings">Filings</button><button type="button" role="tab" data-t="heads">Headlines</button><button type="button" role="tab" data-t="cats">Catalysts</button></div>
@@ -275,10 +300,11 @@ td.l,th.l{text-align:left}
 <div class="modal-bg nbg" id="watch" role="dialog" aria-modal="true" aria-labelledby="watchttl">
   <div class="modal nmodal">
     <div class="modal-h">
-      <div class="ttl" id="watchttl">Watchlist <span class="mu">// Next Share Candidates</span><span class="sub" id="watchsub">loading...</span></div>
+      <div class="ttl" id="watchttl">Watchlist <span class="mu">// On Deck &middot; Call Hold Zone</span><span class="sub" id="watchsub">Dec 16 close ranking</span></div>
       <button class="modal-x" id="watchclose" type="button" aria-label="Close watchlist"><span class="esc">Esc </span>&times;</button>
     </div>
-    <div class="nbody" id="wbody" role="document"><div class="nempty">loading...</div></div>
+    <div class="ntabs" id="wtabs" role="tablist"><button type="button" role="tab" data-t="s" class="on">Stocks (#9&ndash;16)</button><button type="button" role="tab" data-t="u">Calls (#9&ndash;16)</button></div>
+    <div class="nbody" id="wbody" role="tabpanel"><div class="nempty">loading...</div></div>
   </div>
 </div>
 <div class="modal-bg nbg" id="mkt" role="dialog" aria-modal="true" aria-labelledby="mktttl">
@@ -294,92 +320,122 @@ td.l,th.l{text-align:left}
 <div class="modal-bg" id="guide" role="dialog" aria-modal="true" aria-labelledby="guidettl">
   <div class="modal">
     <div class="modal-h">
-      <div class="ttl" id="guidettl">How to Read <span class="mu">// Convex 75/25 Dashboard</span></div>
+      <div class="ttl" id="guidettl">How to Read <span class="mu">// Blend Terminal</span></div>
       <button class="modal-x" id="guideclose" type="button">Close (Esc)</button>
     </div>
     <div class="modal-b">
       <div class="gsec">
+        <h3>Strategy</h3>
+        <p>Blend Variant D running live for FY26 year to date (continuation from the <b>Friday Jan 2 open</b> with $10,000), using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved daily Blend scores, with the 7-day earnings filter on, and the Equity-Curve Gate that cuts shares to 50% while the shadow equity curve is 12% or more below its high. The first allocation happens at the Jan 2 open; after that the book rebalances at the first session of each week, which is normally Monday. Updates live on 60-second browser quotes, 30-minute intraday refreshes, and official market closes.</p>
+      </div>
+      <div class="gsec">
         <h3>1. Top Telemetry Strip</h3>
-        <p>Live pulse of the account at a glance: strategy status (<b>LIVE</b> or scheduled activation date), total equity, return vs SPY and vs QQQ since the Dec 9 open, Day P&amp;L, and effective exposure.</p>
+        <p>A quick read of the whole book, one line per topic. Each line has a headline and a detail line underneath.</p>
         <ul>
-          <li><b>Allocation:</b> Target is <b>75% Core Shares / 25% LEAPS</b> (acceptable LEAPS band 20&ndash;30%). Uninvested sleeve capital stays in cash.</li>
-          <li><b>Effective Exposure:</b> Shares plus LEAPS delta-notional divided by equity. Gross effective exposure is capped at <b>1.75x</b>.</li>
-          <li><b>Drawdown &amp; Sleeves:</b> Current distance from the high-water mark, active core close stops, and the latest LEAPS gate statuses.</li>
+          <li><b>Status and return:</b> strategy name (<b>60/40 Strength + Options</b>) and <b class="lime">LIVE</b> status, total equity, and the return since the Fri Jan 2 open next to SPY's and QQQ's return over the same span. The detail line gives the lead or lag versus SPY and versus QQQ in <b>percentage points</b>, plus the change since the Wednesday Dec 16 close.</li>
+          <li><b>Allocation:</b> the share of equity in <span class="lime">shares</span>, <span class="red">calls</span> and <span class="blue">cash</span>. Under <b>Variant D</b> the target with no calls open is 99.5% shares and a 0.5% cash buffer, because money meant for calls stays invested in the top-8 shares. While the <b>Equity-Curve Gate</b> is ON, the target is instead about 50% shares and 50% cash.</li>
+          <li><b>SPY regime:</b> SPY's Weinstein stage, whether the Stage 4 hedge is ON or OFF, and the current drawdown. The detail line compares SPY's close with its 150-day average and says whether that average is flat or rising, or falling.</li>
+          <li><b>Shares sleeve:</b> each holding with its share count, dollar value and weight.</li>
+          <li><b>Calls sleeve:</b> how many calls are open and their P&amp;L, plus the calls opened and closed during the FY26 replay, and the call freeze in effect since Aug 17.</li>
         </ul>
       </div>
       <div class="gsec">
         <h3>2. Account Value vs SPY &amp; QQQ</h3>
-        <p>Tracks your account equity (<span class="lime">lime line</span>) against an identical $10,000 invested in SPY (<span class="blue">light blue line</span>) and in QQQ (<span style="color:#1F5FD1">darker blue line</span>) from the Dec 9 open. Hover or tap anywhere on the chart for exact dollar and percentage-point spreads at that mark.</p>
+        <p>Tracks the account value (<span class="lime">lime line</span>) against the same $10,000 invested in SPY (<span class="blue">light blue line</span>) and in QQQ (<span style="color:#1F5FD1">darker blue line</span>) from the Fri Jan 2 open. The legend above the chart shows each line's latest dollar value and return, then the <b>spread versus SPY</b> and <b>spread versus QQQ</b> in dollars and percentage points. Hover or tap anywhere on the chart to see those exact values at that mark.</p>
+        <ul>
+          <li><b>WTD</b> (week to date), <b>MTD</b> (month to date) and <b>YTD</b> (year to date) start each view at the last mark before the period begins and <b>rebase</b> all three lines to that point, so each line shows its change within that period. <b>All</b> shows everything since the Fri Jan 2 open.</li>
+          <li>The replay covers FY26 year to date, so WTD and MTD show shorter recent stretches while YTD and All cover the whole replay (they match because the replay starts at the first session of 2026).</li>
+          <li>Marks are the Jan 2 open, each daily close, including the Dec 17 close. Weekend or holiday gaps are shown as flat closed-day slots.</li>
+        </ul>
       </div>
       <div class="gsec">
-        <h3>3. Current Book &amp; Scenario Payoffs</h3>
-        <p>Segmented vertical block bars show weight and return at a glance (each band header gives the exact value of 1 block):</p>
+        <h3>3. Current Book</h3>
+        <p>Three charts summarize the book:</p>
         <ul>
-          <li><b>Current Book:</b> <span class="lime">Core Shares</span> weight, <span class="red">LEAPS Sleeve</span> weight, and <span class="blue">Cash &amp; Benchmark</span> spread vs SPY (light blue blocks) with the spread vs QQQ overlaid (<span style="color:#1F5FD1">darker blue</span>).</li>
-          <li><b>Scenario Payoffs:</b> Toggle to stress-test the book from <b>&minus;20% to +20%</b> underlying moves across volatility regimes (current IV, vol crush, vol spike) so you can see how the LEAPS convexity shifts upside and downside.</li>
+          <li><b>Monthly Returns</b>: grouped bars for each month of FY26, Blend (<span class="lime">lime</span> when positive, <span class="red">red</span> when negative) next to the selected benchmark, SPY or QQQ (<span class="blue">light blue</span>). The <b>SPY | QQQ</b> toggle at the right of the chart header switches the benchmark bars, legend, title and pill. Each Blend bar and each benchmark bar is labeled with its monthly return (benchmark labels in muted blue). The pill shows the FY26 return for Blend and for the selected benchmark, and how many months Blend finished positive. A month marked with * is partial (the current month, through the latest close).</li>
+          <li><b>Unrealized P&amp;L</b>: each current share holding's gain or loss versus its remaining cost, sorted best to worst, with its Blend rank beside the ticker.</li>
+          <li><b>Blend Score Breakdown</b>: each current holding in Blend rank order, split into its <span class="lime">Strength &times; 60%</span> and <span class="blue">Options &times; 40%</span> contributions, with the total Blend score at the end of the bar. A lower score means the holding is closer to rotating out at the next weekly rebalance.</li>
+          <li><b>Variant D allocation:</b> Blend keeps only about <b>0.5%</b> of equity in cash, except while the Equity-Curve Gate is ON, when about half the book is held in cash. Any money set aside for calls that is not in a call is invested in the top-8 shares, split evenly. When a call qualifies at a weekly rebalance close and there is not enough cash, the shares are <b>trimmed pro rata</b> (each holding reduced by the same percentage) to pay for the call. When a call closes, the proceeds flow back into the shares at the next Monday rebalance.</li>
         </ul>
       </div>
       <div class="gsec">
         <h3>4. Scoreboard</h3>
         <ul>
-          <li><b>75/25 Mix:</b> Total return and current equity since the $10,000 start.</li>
-          <li><b>vs SPY:</b> Outperformance or underperformance in percentage points and dollars, with SPY's own return listed underneath.</li>
-          <li><b>vs QQQ:</b> The same comparison against QQQ, shown right next to vs SPY. Both benchmarks start from the same $10,000 at the Dec 9 open.</li>
-          <li><b>Win Rate:</b> Percentage of fully closed trades that finished profitable (<span class="lime">green</span> above 50%, <span class="red">red</span> below 50%, neutral at 50% or before the first close).</li>
+          <li><b>Blend:</b> total return and current equity since the $10,000 start at the Fri Jan 2 open.</li>
+          <li><b>vs SPY:</b> the lead or lag in percentage points, with the dollar difference and SPY's own return underneath.</li>
+          <li><b>vs QQQ:</b> the same comparison against QQQ. Both benchmarks start from the same $10,000 at the Jan 2 open.</li>
+          <li><b>Win Rate:</b> the share of fully closed trades (share rotations and call exits) that finished profitable during the replay.</li>
         </ul>
       </div>
       <div class="gsec">
         <h3>5. Active Core Book</h3>
-        <p>Open equity positions in the 75% core sleeve with entry price, live mid mark, portfolio weight, unrealized P&amp;L, and distance to each name's <b>official-close stop</b>. Stops are tested only on the regular-session official close &mdash; intraday wicks do not trigger exits.</p>
-      </div>
-      <div class="gsec">
-        <h3>6. LEAPS Sleeve</h3>
-        <p>Open long calls and long puts in the 25% sleeve (no spreads). Contracts target <b>120&ndash;210 DTE</b> and <b>0.70&ndash;0.80 |delta|</b>, with a <b>60-DTE roll/exit</b> rule and a 12.5% max equity cap per name (max 3 names). LEAPS are sized in whole contracts only; a contract fails the gate if 1 whole contract does not fit the 12.5% cap, sleeve room and cash. The right-most column shows what 1 whole contract costs.</p>
-      </div>
-      <div class="gsec">
-        <h3>7. LEAPS Gate Monitor</h3>
-        <p>Every LEAPS candidate must pass <b>all</b> filters before entry; otherwise the sleeve stays in cash:</p>
+        <p>The shares sleeve: the <b>S100 Blend top 8</b>, held at equal weight. Columns show rank, ticker, shares, the date the name entered the book, entry price, latest mark, value, weight, P&amp;L in dollars and percent, and the three scores. There are <b>no stop or target columns</b>, because shares are held by weekly rank only and have no price stops.</p>
         <ul>
-          <li><span class="tag pass">PASS</span> Meets every rule: DTE 120&ndash;210, |delta| 0.70&ndash;0.80, bid-ask spread &le; 5% of mid, open interest &ge; 100, and the <b>M4 Vol Gate</b> (contract IV &divide; prior-close IV30 &le; 1.0294). Put entries also pass a VIX spike guard.</li>
-          <li><span class="tag pending">PENDING</span> Waiting on fresh prior-close IV30 (must be &le; 5 calendar days old; fails closed if missing or stale).</li>
-          <li><span class="tag fail">FAIL</span> Rejected by one or more rules; exact reasons are listed on the right.</li>
+          <li><b>Blend score:</b> <b>60% Strength + 40% Options score</b>. The 8 highest Blend scores in S100 make up the core book.</li>
+          <li><b>Strength (60%):</b> the average of five <b>percentile ranks</b> from 0 to 100 within the list, where 100 is best: <b>1-month relative strength vs SPY</b>, <b>3-month relative strength vs SPY</b>, <b>down-day strength</b> (how the stock holds up on days SPY falls), <b>distance from the 60-day high</b> (closer to the high scores higher) and <b>distance above the 50-day average</b>. A Strength of 80 means the stock ranks, on average, better than about 80% of its list on these five measures.</li>
+          <li><b>Options score (40%):</b> built from four market-data pieces: <b>options flow</b> (37.5%), <b>technicals</b> (31.25%), <b>market regime</b> (18.75%) and <b>dealer gamma exposure and dark pool activity</b> (12.5%). If a piece is missing, the remaining weights are rescaled. The score is then adjusted for <b>agreement</b> (pieces pointing the same way add up to +15%) or <b>conflict</b> (pieces pointing opposite ways subtract up to 30%), and for implied-volatility rank and earnings or macro timing. News and social sentiment are not part of it.</li>
+          <li><b>Weekly rebalance:</b> every <b>Monday at the open</b>, Blend re-ranks S100 and holds the new top 8. Names that drop out are sold and replaced; names that stay are resized back to equal weight. Share trades include a 5 bps cost per side, filled at the rebalance opening price.</li>
         </ul>
       </div>
       <div class="gsec">
-        <h3>8. Drawdown Breaker</h3>
-        <p>Automatic portfolio-level guardrails measured from the account high-water mark: <b>&minus;12%</b> freezes all new LEAPS entries; <b>&minus;20%</b> closes all open LEAPS calls and raises an alert. Any active stop, roll, trim, or breaker flags appear directly below the cards.</p>
+        <h3>6. Calls Sleeve</h3>
+        <p>Long <b>medium-dated calls</b> bought from the Liquid Calls Blend top 8. The table shows ticker, contract, Liquid Calls rank, peak gain, ladder floor, days held, value and P&amp;L. At the Dec 17 mark it is empty: <b>0 open calls</b>. During the FY26 replay four calls opened and closed: LUV, FCX, VZ and APA were all sold on the profit ladder. Since Aug 17 new calls have been frozen because the account drawdown is at or below &minus;12%.</p>
+        <ul>
+          <li><b>Size:</b> whole contracts only. One call can use at most <b>12.5% of equity</b> ($1,250 on $10,000), all calls together at most 30%, and at most <b>3 names</b> at once.</li>
+          <li><b>Trailing profit ladder:</b> the floor follows the call's <b>peak gain</b> (highest bid versus the entry ask). Below +15% peak there is no floor. A +15% peak locks in <b>+5%</b>, and each further <b>+20%</b> of peak gain raises the floor by <b>20 points</b> (+35% peak locks +25%, and so on). If the bid falls back to the floor, the call is sold.</li>
+          <li><b>Other exits:</b> the bid falls to <b>65%</b> of the entry ask (a 35% loss); the call has been held <b>60 trading sessions</b> (the time stop); <b>60 or fewer days</b> remain to expiration; or the name is <b>no longer in the Liquid Calls top 16</b> at a weekly re-rank.</li>
+        </ul>
+      </div>
+      <div class="gsec">
+        <h3>7. Calls Gate Monitor</h3>
+        <p>Shows the <b>Liquid Calls Blend top 8</b> checked in rank order (fill-down) at the last weekly call check in the replay, the Mon Dec 14 close. The replay's own weekly call checks are in the Rebalance &amp; Call Log. A call opens only if it passes <b>every</b> check:</p>
+        <ul>
+          <li><b>Contract:</b> a standard monthly expiration about <b>120&ndash;210 days</b> out, <b>delta 0.70&ndash;0.80</b>, bid-ask spread no more than <b>5% of mid</b>, and open interest of at least <b>100</b>.</li>
+          <li><b>M4 fair-value check:</b> the contract's implied volatility compared with a delta-matched baseline must be <b>1.03 or less</b>, so Blend does not buy calls that are priced richly. The column shows PASS or FAIL with the fair M4 value.</li>
+          <li><b>IV / Delta check:</b> shows the contract's implied volatility and delta, or why no contract qualified (no contract IV quoted, liquidity, or delta outside 0.70&ndash;0.80).</li>
+          <li><b>Cost vs 12.5% cap:</b> one contract costs <b>100 &times; ask + $0.03</b>. If that is more than 12.5% of equity, the call is skipped for size. On Dec 14 the cap was about $1,982, and every name with a qualifying contract cost more than that.</li>
+          <li><b>Final verdict:</b> opened, or skipped with the first rule that failed.</li>
+        </ul>
+      </div>
+      <div class="gsec">
+        <h3>8. Drawdown &amp; SPY Regime</h3>
+        <ul>
+          <li><b>Current drawdown:</b> how far equity is below its highest value so far (the high-water mark). <b>Max drawdown</b> is the deepest such drop since the start. The chart underneath plots the drawdown at every mark since the Jan 2 open, with the &minus;12% new-call freeze level marked.</li>
+          <li><b>SPY Weinstein stages</b> use SPY against its 150-day (about 30-week) average: <b>Stage 1</b> basing (SPY below or near a flat average after a decline), <b>Stage 2</b> advance (SPY above a rising average), <b>Stage 3</b> topping (SPY below the average, but the average is still flat or rising), and <b>Stage 4</b> decline (SPY below a falling average that is also under its 200-day average). The preview reads <b>Stage 3</b>.</li>
+          <li><b>Stage 4 hedge rule:</b> the hedge turns <b>ON only in Stage 4</b>. While ON, no new calls are opened, shares are cut to the <b>top 4 at their normal 1/8 weight</b>, and the rest moves to cash. In every other stage the hedge is OFF and the full top 8 is held.</li>
+        </ul>
       </div>
       <div class="gsec">
         <h3>9. News Button</h3>
-        <p>The <b>News</b> button next to How to Read opens a market brief with four tabs: <b>Macro</b> (credit, real yields, net Fed liquidity and futures positioning; green/red tags mark 52-week extremes), <b>Filings</b> (SEC filings, insider buys vs. scheduled sales and latest revenue / net income growth for each holding), <b>Headlines</b> (public news per holding plus the broad market) and <b>Catalysts</b> (upcoming FOMC, CPI, jobs report and earnings dates). The dot on the <b>News</b> button turns <b style="color:#ff4d5a">red</b> when new information has been added since you last opened it, and goes back to green once you open it. It is informational context only, never a trade signal.</p>
+        <p>The <b>News</b> button next to How to Read opens a brief for the current Blend holdings with four tabs: <b>Macro</b> (net Fed liquidity and other market-wide background), <b>Filings</b> (recent SEC filings and company results), <b>Headlines</b> (public news for each holding) and <b>Catalysts</b> (upcoming events such as economic releases and earnings dates). If an item is not available it is left out rather than filled in. News is <b>context only</b> and is <b>not factored into the Blend score</b> or any trade.</p>
       </div>
       <div class="gsec">
         <h3>10. Watchlist Button</h3>
-        <p>The <b>Watchlist</b> button next to News shows the share names Convex might buy next. <b>On deck</b> lists each candidate with its price, a one-line reason, the <b>buy trigger</b> and the <b>dead level</b>. Names already held are never repeated here, and the LEAPS Gate Monitor stays on the main page. Candidates are chip and AI leaders; the trigger is the standing add rule: the name has to hold up better than SPY on the market&rsquo;s down days, and SPY has to hold a higher low first. The dead level is a daily close one dollar under the name&rsquo;s 5-session low. <b>Recently removed</b> keeps names that left the list in the last 14 days with the reason (bought, closed under the dead level, or taken off). The dot turns <b style="color:#ff4d5a">red</b> only when a name is added or removed, not when prices move. Informational only, never a trade signal.</p>
+        <p>The <b>Watchlist</b> button shows the names just outside the cut, each with its company name, Blend score, Strength (60%), Options (40%) and close:</p>
+        <ul>
+          <li><b>S100 #9&ndash;16 On Deck:</b> the next eight share names. One moves into the core book at a Monday rebalance if its Blend score passes a current holding.</li>
+          <li><b>Liquid Calls #9&ndash;16 Call Hold Zone:</b> calls already open stay open while their name remains in the Liquid Calls top 16. A held call whose name falls below #16 at a weekly re-rank is exited.</li>
+        </ul>
+        <p>Strength is ranked within each list, so the same ticker can show a slightly different Strength score on the two lists. Informational only.</p>
       </div>
       <div class="gsec">
-        <h3>11. Decision Log</h3>
-        <p>The <b>Decision Log</b> lists every <b>buy</b>, <b>sell</b>, <b>trim</b> or <b>stop</b>, and every deliberate <b>pass</b> (a decision not to buy or add), newest first. Each row shows the date and time (CT), the action, the ticker or contract with quantity and fill price when there was a fill, and a one-line reason taken from the note written at the time. If no reason was recorded it says <b>no note recorded</b>. It is a record for visibility only and never decides a trade.</p>
+        <h3>11. Rebalance &amp; Call Log</h3>
+        <p>A mechanical audit trail, newest first, of every weekly share rebalance, call check, call entry or exit, share trim, and SPY regime change. Each row shows the date and time (CT), the type of event, the ticker or group, and a one-line reason taken from the rules. Entries come from the FY26 year-to-date replay: the Jan 2 start, each weekly rebalance, each weekly call check, call entries and exits, call-freeze periods, and SPY stage changes. The log scrolls so the page stays compact. Nothing in the log is discretionary.</p>
       </div>
       <div class="gsec">
         <h3>12. Market Strip &amp; Market Button</h3>
-        <p>The slim line under the header shows <b>SPY, QQQ, IWM, the VIX, the 10-year Treasury yield, the dollar index (DXY), WTI oil and gold</b> with each one&rsquo;s daily change (the 10-year change is in basis points). Your browser refreshes these quotes about <b>every 60 seconds</b> while the page is open and visible, on weekdays from <b>3:00 AM to 7:00 PM CT</b>. The small tag beside the regime label shows the session: <b class="lime">PRE</b> (pre-market, 3:00&ndash;8:30 AM CT), <b class="lime">LIVE</b> (regular session, 8:30 AM&ndash;3:00 PM CT) or <b class="lime">POST</b> (after-hours, 3:00&ndash;7:00 PM CT). In PRE and POST, SPY, QQQ and IWM use their pre-market or after-hours price, and only when that price is dated today and matches the session; otherwise the last saved value stays. Their changes are measured against the prior regular close. The VIX, 10-year yield, dollar, oil and gold keep their own latest quotes. <b>OVERNIGHT</b> (weeknights 7:00 PM&ndash;3:00 AM CT, and Sunday from 7:00 PM CT) and <b>CLOSED</b> (Friday 7:00 PM CT through Sunday evening, and weekends) mean no live polling: the strip shows the last values the dashboard saved, with an &ldquo;as of&rdquo; time (tap the label to see it). <b class="amber">STALE</b> means a source failed and the last good values are being shown.</p>
-        <p>The <b>Market</b> button opens four tabs: <b>Overview</b>, <b>Breadth</b> (share of S&amp;P 500 members above their 50-day and 200-day averages, computed from each member&rsquo;s daily closes, plus new 52-week closing highs vs. lows), <b>Sectors</b> (the 11 SPDR sector funds&rsquo; 1-week and 1-month return minus SPY&rsquo;s; green = beating SPY) and <b>Sentiment</b> (VIX vs. VIX3M term structure, the equity put/call ratio from the last close, market-wide net options premium and SPY dealer gamma with its flip level). Breadth, sectors and sentiment refresh with the dashboard every 30 minutes on weekdays.</p>
-        <p><b>Live positions.</b> While the strip reads <b class="lime">LIVE</b>, <b class="lime">PRE</b> or <b class="lime">POST</b>, the same once-a-minute quote request also refreshes your <b>Core Shares</b> (mark, weight, P&amp;L, distance to stop), the headline lines (equity, Day P&amp;L, return vs SPY and vs QQQ, exposure, drawdown room), the Account Value vs SPY &amp; QQQ chart (a live last point and legend), and the Current Book bars. In PRE and POST the share prices are the pre-market or after-hours prices, used only when dated today, and Day P&amp;L is measured against the prior regular close. Everything is recomputed in your browser from the published figures plus the live share prices, so it is display-only: stops still fire only on the official close, and nothing here writes to the dashboard data or the ledger. <b>LEAPS</b> stay on the 30-minute mark (tag reads 30-MIN) because option prices are not in the live feed. The tags beside Account Value and Core Book read PRE, LIVE or POST while live, 30-MIN when a live quote is unavailable during those sessions, and OVERNIGHT or CLOSED outside them. If the live feed fails, the page quietly keeps the last published figures.</p>
-        <p><b>Regime label (advisory only).</b> Eight inputs each score +1, 0 or &minus;1: % of members above the 50-day (&ge;60% = +1, &le;40% = &minus;1); % above the 200-day (same cut-offs); new highs vs. lows (highs at least 2&times; lows and 10+ more = +1, the mirror = &minus;1); offense minus defense (XLK/XLY/XLC average 1-month return vs. SPY minus XLP/XLU/XLV, &ge;+1 pt = +1, &le;&minus;1 pt = &minus;1); VIX &divide; VIX3M (&le;0.95 = +1, &ge;1.00 = &minus;1); equity put/call (&le;0.60 = +1, &ge;0.80 = &minus;1); net options premium (&ge;+$100M = +1, &le;&minus;$100M = &minus;1); dealer gamma (positive = +1, negative = &minus;1). A total of <b>+3 or more</b> reads <b class="lime">RISK-ON</b>, <b>&minus;3 or less</b> reads <b class="red">RISK-OFF</b>, anything else (or fewer than 4 inputs available) reads <b class="amber">NEUTRAL</b>. The scorecard sits at the bottom of the Overview tab. It is a display summary only: it never gates, sizes or triggers a trade.</p>
+        <p>The slim line under the header shows major market quotes (SPY, QQQ, IWM, the VIX, the 10-year Treasury yield, the dollar, oil and gold) with each one's daily change, plus a regime label marked <b>context</b>. The page reloads the saved market data every 5 minutes. The <b>Market</b> button (or the regime label) opens four tabs: <b>Overview</b>, <b>Breadth</b> (how many S&amp;P 500 members are above their 50-day and 200-day averages, and new highs versus lows), <b>Sectors</b> (sector funds versus SPY) and <b>Sentiment</b> (VIX term structure, put/call ratio, net options premium and dealer gamma). All of this is context only and never changes a Blend rank, size or trade.</p>
       </div>
       <div class="gsec">
-        <h3>13. Closed Positions, Locked Parameters &amp; Refresh</h3>
-        <p><b>Closed Positions</b> logs every realized exit with entry/exit price, realized P&amp;L, and hold duration. <b>Locked Parameters</b> lists the active strategy rules. The dashboard refreshes automatically every <b>30 minutes</b> on weekdays (8:00 AM&ndash;3:30 PM CT) plus immediately after any trade, and your browser polls for new marks every 5 minutes.</p>
+        <h3>13. Closed Positions &amp; Refresh</h3>
+        <p><b>Closed Positions</b> lists every realized exit in the replay (share rotations at a weekly rebalance and call exits), newest first, with entry and exit dates and prices, realized P&amp;L in dollars and percent, holding time in trading sessions, and the exit reason. Share P&amp;L includes any partial trims while the name was held. The preview data is a saved snapshot; the page checks <b>data.json</b> for new marks every 10 minutes, and reloads news and market data every 5 minutes. Live Blend begins with the Monday Dec 21 rebalance.</p>
       </div>
     </div>
   </div>
 </div>
 <script>
-(function(){
-"use strict";
-var D=null,D0=null,LQ={},LQAT=0,LQSESS="REG",LQDAY="",VIEW="book",REG="current",EQTF="all",BKTF="all";
-var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since the Dec 9 open"};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var FCHI=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"});
 function chiParts(ts){
   var ps=FCHI.formatToParts(new Date(ts)),m={};
@@ -387,6 +443,142 @@ function chiParts(ts){
   var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[m.weekday]||0;
   return {y:+m.year,mo:+m.month,d:+m.day,wd:wd,key:m.year+"-"+m.month+"-"+m.day};
 }
+</script>
+<script>
+(function(){
+"use strict";
+var LIME="#84E100",RED="#E6455D",BLUE="#4DA6FF",QBLUE="#1F5FD1",INK="#F2F2F2",MU="#8E8E8E",DIM="#2A2A2A",AMBER="#FFB547";
+var D=null,D0=null,LQ={},LQAT=0,LQSESS="REG",LQDAY="";
+var FSES=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+function sessNow(d){
+  var p={};FSES.formatToParts(d||new Date()).forEach(function(q){p[q.type]=q.value});
+  var wd=p.weekday,mins=(+p.hour%24)*60+(+p.minute);
+  if(wd==="Sat")return "CLOSED";
+  if(wd==="Sun")return mins>=19*60?"OVERNIGHT":"CLOSED";
+  if(wd==="Fri"&&mins>=19*60)return "CLOSED";
+  if(mins<180)return "OVERNIGHT";
+  if(mins<510)return "PRE";
+  if(mins<900)return "REG";
+  if(mins<1140)return "POST";
+  return "OVERNIGHT";
+}
+function sessPollable(x){return x==="PRE"||x==="REG"||x==="POST"}
+function liveFresh(){return LQAT&&Date.now()-LQAT<180000&&sessPollable(sessNow())&&sessPollable(LQSESS)}
+function extUsable(q,sess,today){
+  if(!q||!q.ext||!(q.ext.last>0)||(sess!=="PRE"&&sess!=="POST"))return false;
+  if(q.ext.date!==today)return false;
+  var t=String(q.ext.type||"").toUpperCase();
+  if(sess==="PRE")return t.indexOf("PRE")>=0;
+  if(sess==="POST")return t.indexOf("POST")>=0||t.indexOf("AFTER")>=0;
+  return false;
+}
+function livePx(sym){
+  var q=LQ[sym];if(!q)return null;
+  if(LQSESS==="PRE"||LQSESS==="POST"){
+    if(extUsable(q,LQSESS,LQDAY))return q.ext.last;
+    return null;
+  }
+  return (q.last>0)?q.last:null;
+}
+function prepSeries(j){
+  j.series.forEach(function(p){p.short=p.kind==="o"?"Jan 2 open":(p.kind==="live"?p.label:mon(p.d)+" close")});
+  var hw=j.start;j.series.forEach(function(p){hw=Math.max(hw,p.equity)});j.hwm=hw;
+  return j;
+}
+function applyLive(){
+  if(!D0)return;
+  if(!liveFresh()){
+    if(D&&D._live){D=prepSeries(JSON.parse(JSON.stringify(D0)));render()}
+    tagUpdate();return;
+  }
+  var d=JSON.parse(JSON.stringify(D0));
+  var gotAny=false,shVal=0;
+  (d.holdings||[]).forEach(function(h){
+    var px=livePx(h.t);
+    if(px!=null){h.mark=px;h.value=h.shares*px;gotAny=true}
+    shVal+=h.value;
+  });
+  var lastS=d.series&&d.series.length?d.series[d.series.length-1]:null;
+  var spyPx=livePx("SPY"),qqqPx=livePx("QQQ");
+  if(gotAny&&lastS){
+    var eq=lastS.cash+shVal+(lastS.calls_val||0);
+    var spy0=d.series[0].spy,qqq0=d.series[0].qqq;
+    var spyCur=spyPx!=null?spyPx:lastS.spy;
+    var qqqCur=qqqPx!=null?qqqPx:lastS.qqq;
+    var spyEq=d.start*(spyCur/spy0),qqqEq=d.start*(qqqCur/qqq0);
+    var pk=Math.max(eq,Math.max.apply(null,d.series.map(function(p){return p.equity})));
+    var iso=new Date(LQAT).toISOString();
+    var hm=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(LQAT));
+    var pt={d:LQDAY||lastS.d,kind:"live",ts:iso,label:(LQSESS==="PRE"?"Pre-market":LQSESS==="POST"?"After-hours":"Live")+" "+hm+" CT",
+      equity:eq,shares_val:shVal,calls_val:lastS.calls_val||0,cash:lastS.cash,spy:spyCur,qqq:qqqCur,spy_eq:spyEq,qqq_eq:qqqEq,
+      dd:eq/pk-1,ret:eq/d.start-1,spy_ret:spyCur/spy0-1,qqq_ret:qqqCur/qqq0-1};
+    if(lastS.d===pt.d)d.series[d.series.length-1]=pt; else d.series.push(pt);
+    if(d.gate&&d.shadowHoldings&&d.shadowHoldings.length){
+      var sv=d.shadowCash||0;
+      d.shadowHoldings.forEach(function(sh){var px=livePx(sh.t);sv+=sh.shares*(px!=null?px:sh.mark)});
+      d.gate.shadow17R=sv;
+      var hwm=Math.max(d.gate.shadowHwmR||sv,sv);
+      d.gate.shadowDD17=sv/hwm-1;
+      if(d.gate.sma40R>0)d.gate.vsSma=sv/d.gate.sma40R-1;
+      if(d.gate.shadowSeriesR&&d.gate.shadowSeriesR.length){
+        var ls=d.gate.shadowSeriesR[d.gate.shadowSeriesR.length-1];
+        if(ls.d===pt.d)ls.v=sv;
+      }
+    }
+    d.markShort=LQSESS==="PRE"?"Pre":LQSESS==="POST"?"Post":"Live";
+    d._live=true;d._liveAt=LQAT;
+  }
+  D=prepSeries(d);render();tagUpdate();
+}
+function tagUpdate(){
+  var on=!!(D&&D._live),sn=sessNow();
+  var txt=on?(LQSESS==="PRE"?"PRE":LQSESS==="POST"?"POST":"LIVE"):(sn==="OVERNIGHT"||sn==="CLOSED")?sn:"30-MIN";
+  [].forEach.call(document.querySelectorAll(".lvtag[data-live]"),function(e){e.className="lvtag"+(on?" live":"");e.textContent=txt;e.title=on&&(LQSESS==="PRE"||LQSESS==="POST")?"Extended-hours prices; changes are vs the prior regular close":""});
+  if(on&&$("stamp")){
+    var hm=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(D._liveAt));
+    $("stamp").textContent=(LQSESS==="PRE"?"pre-market ":LQSESS==="POST"?"after-hours ":"live ")+hm+" CT · published "+D.generated;
+  }
+}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ok(n){return n!=null&&isFinite(n)}
+function usd(n,d){if(!ok(n))return"n/a";d=d==null?2:d;return(n<0?"\u2212$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function sg(n,d,suf){if(!ok(n))return"n/a";d=d==null?2:d;return(n<-1e-9?"\u2212":"+")+Math.abs(n).toFixed(d)+(suf||"")}
+function cls(n){return !ok(n)||Math.abs(n)<1e-9?"":(n>0?"pos":"neg")}
+var SEP=' <span class="mu">\u00B7</span> ';
+function tel(head,tail){return '<div class="tel"><div class="h"><span class="dot">\u25CF</span> '+head+'</div><div class="t"><span class="mu">\u2514</span> '+tail+'</div></div>'}
+function pct(x,d){return sg(100*x,d==null?2:d,"%")}
+function mon(iso){var a=String(iso||"").split("-");var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return a.length<3?"":mn[+a[1]-1]+" "+(+a[2])}
+function contract(e){if(!e.occ)return null;var y=e.exp.slice(2).replace(/-/g,"");return e.t+" "+mon(e.exp)+", "+e.exp.slice(0,4)+" "+(+e.K)+"C"}
+
+function totals(){
+  var S=D.series,L=S[S.length-1],P=S[S.length-2];
+  var eq=L.equity,shares=D.holdings.reduce(function(a,h){return a+h.value},0);
+  return {L:L,P:P,eq:eq,cash:L.cash,shares:shares,calls:L.calls_val||0,ret:eq/D.start-1,spyRet:L.spy_ret,qqqRet:L.qqq_ret,
+    day:eq-P.equity,dayPct:eq/P.equity-1};
+}
+function renderTel(){
+  var T=totals(),L=T.L,st=D.spyStage;
+  var t="";
+  t+=tel("BLEND \u00B7 60/40 Strength + Options \u00B7 <span class=\"lime\">LIVE</span>"+SEP+"Equity "+usd(T.eq)+SEP+'<span class="'+cls(T.ret)+'">'+pct(T.ret)+"</span> vs SPY "+'<span class="'+cls(T.spyRet)+'">'+pct(T.spyRet)+"</span> vs QQQ "+'<span class="'+cls(T.qqqRet)+'">'+pct(T.qqqRet)+"</span>",
+    '<span class="'+cls(T.ret-T.spyRet)+'">'+sg(100*(T.ret-T.spyRet),2," pts")+"</span> vs SPY \u00B7 <span class=\""+cls(T.ret-T.qqqRet)+"\">"+sg(100*(T.ret-T.qqqRet),2," pts")+"</span> vs QQQ since the Fri Jan 2 open"+SEP+"Since Wed close "+'<span class="'+cls(T.day)+'">'+sg(T.day,2)+"</span> ("+pct(T.dayPct)+")");
+  t+=tel("Allocation"+SEP+'<span class="lime">Shares '+(100*T.shares/T.eq).toFixed(1)+"%</span>"+SEP+'<span class="red">Calls 0.0%</span>'+SEP+'<span class="blue">Cash '+(100*T.cash/T.eq).toFixed(1)+"%</span>",
+    "Variant D: idle calls money stays in the top-8 shares"+SEP+(D.gate&&D.gate.on?"Equity-Curve Gate ON: about 50% cash":"0.5% cash buffer")+SEP+"8 shares, 0 calls");
+  t+=tel("SPY Stage "+st.stage+SEP+"Hedge "+(D.hedge?'<span class="amber">ON</span>':'<span class="lime">OFF</span>')+SEP+"Drawdown "+pct(L.dd),
+    "SPY "+st.close.toFixed(2)+" vs 150-day MA "+st.ma150.toFixed(2)+" (as of "+mon(st.asof)+" close)"+SEP+"150-day MA "+(st.ma150_flat_or_rising?"flat or rising":"falling")+SEP+"hedge turns ON only in Stage 4");
+  var cb=D.holdings.map(function(h){return h.t+" "+h.shares.toFixed(2)+" sh "+usd(h.value)+" ("+(100*h.value/T.eq).toFixed(1)+"%)"}).join(SEP);
+  if(D.gate){var G=D.gate,gon=!!G.on;
+    var gp='<span class="gpill '+(gon?"amber":"lime")+'">Equity-Curve Gate: '+(gon?"ON \u00B7 50% Shares":"OFF \u00B7 100% Shares")+'</span>';
+    var gh=gp+SEP+"since "+esc(mon(G.since))+" open"+SEP+"Shadow drawdown "+pct(G.shadowDD17)+(G.shadowDD17<=G.trigger?' <span class="amber">(at or below the \u221212% trigger)</span>':' (trigger \u221212%)');
+    var gt="Shadow equity "+usd(ok(G.shadow17R)?G.shadow17R:G.shadow17)+" vs its 40-day average "+usd(ok(G.sma40R)?G.sma40R:G.sma40)+" ("+'<span class="'+(G.vsSma>=0?"lime":"amber")+'">'+sg(100*G.vsSma,2,"%")+"</span> "+(G.vsSma>=0?"above":"below")+")"+SEP+(gon?"stays ON until the shadow curve closes back above its 40-day average":"turns ON if the shadow curve is \u221212% or worse from its high")+" at a Monday open"+SEP+"checked at the "+esc(mon(G.checked))+" open on the prior close; next check "+esc(G.nextCheck||"next Monday open");
+    t+=tel(gh,gt);}
+  t+=tel("Shares Sleeve \u00B7 S100 Blend top 8"+SEP+cb,"Held by weekly Blend rank; no stops or targets"+SEP+"ranks and scores from the "+esc(D.rankSource));
+  t+=tel("Calls Sleeve"+SEP+"0 open"+SEP+"P&L "+sg(0,2),"4 calls traded in the FY26 replay: all 4 closed on the profit ladder"+SEP+"realized call P&L "+sg(D.closedStats.callPnl,2)+SEP+""+("new calls frozen since the "+mon(D.freezeSince)+" close (drawdown at or below \u221212%)")+"");
+  $("tel").innerHTML=t;
+  $("stamp").textContent="marks: "+D.generated;
+  if($("pvnote"))$("pvnote").innerHTML='<b>Preview simulation.</b> Blend Variant D replayed from the <b>Fri Jan 2 open</b> with $10,000 through the <b>Thu Dec 17</b> official close, '+esc(D.generated.replace(' close',''))+', using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved Blend scores for each day, with the <b>7-day earnings filter</b> on (a stock with earnings within 7 days is not bought or kept at the weekly rebalance) and the <b>Equity-Curve Gate</b> (shares cut to 50% at a Monday open while the shadow equity curve, the same strategy run fully invested, is 12% or more below its high, until it closes back above its 40-day average). Initial allocation at the Jan 2 open, then weekly rebalances at the first session of each week (Mondays). Live Blend starts <b>Mon Dec 21</b>.';
+}
+
 function tfCutoffKey(lastTs,tf){
   if(tf==="all")return null;
   var p=chiParts(lastTs);
@@ -406,20 +598,10 @@ function sliceByTf(arr,getTs,tf){
   if(!items.length)return {items:arr.slice(-2),prev:null};
   return {items:items,prev:prev};
 }
-var LIME="#84E100",RED="#E6455D",BLUE="#4DA6FF",QBLUE="#1F5FD1",INK="#F2F2F2",MU="#8E8E8E",DIM="#2A2A2A";
-function $(i){return document.getElementById(i)}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function ok(n){return n!=null&&isFinite(n)}
-function usd(n,d){if(!ok(n))return"n/a";d=d==null?2:d;return(n<0?"\u2212$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
-function sg(n,d,suf){if(!ok(n))return"n/a";d=d==null?2:d;return(n<-1e-9?"\u2212":"+")+Math.abs(n).toFixed(d)+(suf||"")}
-function cls(n){return !ok(n)||Math.abs(n)<1e-9?"":(n>0?"pos":"neg")}
 var FMT=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
 var FD=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"2-digit",day:"2-digit"});
 var FT=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"2-digit",minute:"2-digit",hour12:false});
 function dtime(iso){var d=new Date(iso);return isNaN(d)?"":FMT.format(d)}
-function tel(head,tail){return '<div class="tel"><div class="h"><span class="dot">\u25CF</span> '+head+'</div><div class="t"><span class="mu">\u2514</span> '+tail+'</div></div>'}
-var SEP=' <span class="mu">\u00B7</span> ';
-
 function wrapWords(str,maxCh){
   var words=String(str||"").split(" "),lines=[],cur="";
   words.forEach(function(w){
@@ -675,114 +857,70 @@ function bucketDays(items,prev){
 }
 function dayLabels(series){var last="";return series.map(function(p,i){var d=FD.format(new Date(p[0]));if(i===series.length-1)return[FT.format(new Date(p[0]))];if(d!==last){last=d;return[d]}return[""]})}
 
-function bookBands(){
-  var S=D.strategy,al=S.alloc,c=D.cards;
-  var sl=sliceByTf(S.series||[],function(p){return p[0]},BKTF);
-  var barItems=sl.items.slice();
-  if(sl.prev&&barItems.length&&dayNumber(sl.prev[0])<dayNumber(barItems[0][0])){
-    barItems=[sl.prev].concat(barItems);
-  }
-  barItems=insertClosedDays(barItems,function(p){return p[0]},function(p,ts){var c=p.slice();c[0]=ts;return c});
-  var se=bucketDays(barItems,sl.prev);
-  var BW0=Math.max(300,Math.floor($("bands").getBoundingClientRect().width||1000));
-  if(se.length>1&&(BW0-12)/se.length*0.66<6)se=lastPerDay(barItems,function(p){return p[0]}); /* keep weekend slots */
-  var baseSpr=(BKTF!=="all"&&sl.prev&&ok(sl.prev[2]))?sl.prev[2]:0;
-  var baseQ=(BKTF!=="all"&&sl.prev&&ok(sl.prev[5]))?sl.prev[5]:0;
-  var dep=se.map(function(p){return p[1]}),spr=se.map(function(p){return ok(p[2])?(p[2]-baseSpr):null});
-  var qspr=se.map(function(p){return ok(p[5])?(p[5]-baseQ):null});
-  var u1=niceUnit(Math.max.apply(null,dep.concat([1])),14);
-  var smax=Math.max.apply(null,spr.concat(qspr).filter(ok).map(Math.abs).concat([0.25])),u3=niceUnit(smax,10);
-  var xl=dayLabels(se);
-  var items=[];
-  S.leaps.forEach(function(l){var lev=(l.delta&&l.mark&&l.underlying)?Math.abs(l.delta)/(l.mark/l.underlying):null;items.push({v:lev,x:[l.desc.split(" ")[0],(l.type==="put"?"put":"call")+" "+l.dte+"d","held"],d:1})});
-  var gateCands=S.leaps.length?S.gates:S.gates.filter(function(g){return g.status==="pass"});gateCands.slice(0,Math.max(0,8-items.length)).forEach(function(g){items.push({v:g.lev,x:[g.sym,(g.strike||"")+(g.type==="put"?"P":"C"),g.status],d:g.status==="pass"?1:(g.status==="pending"?0.75:0.4)})});
-  if(!items.length)items.push({v:0,x:["none"],d:0.5});
-  var sp=se.length?se[se.length-1][2]:null;
-  var qp=se.length&&ok(se[se.length-1][5])?se[se.length-1][5]-baseQ:null;
-  return [
-    {color:LIME,title:"Core Shares",sub:"deployed equity & trajectory",readout:usd(al.core_mv,0)+" deployed \u00B7 "+al.core_pct.toFixed(1)+"% of equity \u00B7 target 75% \u00B7 1 block = "+usd(u1,0),
-     vals:dep,unit:u1,up:14,dn:0,xl:xl,xt:se.map(function(p){return p[0]}),vl:dep.map(function(v,i){return i===dep.length-1?usd(v,0):""})},
-    {color:RED,title:"LEAPS Sleeve",sub:"M4-gated exposure per $ of premium",readout:(al.leaps_pct||0).toFixed(1)+"% of 25% sleeve deployed \u00B7 "+(S.leaps.length?S.leaps.length+" held":"gate candidates")+" \u00B7 1 block = 0.5x",
-     vals:items.map(function(t){return t.v||0}),unit:0.5,up:8,dn:0,xl:items.map(function(t){return t.x}),vl:items.map(function(t){return ok(t.v)&&t.v?t.v.toFixed(1)+"x":""}),dim:items.map(function(t){return t.d})},
-    {color:BLUE,title:"Cash & Benchmark",sub:"reserve cash & spread vs SPY (light) and vs QQQ (dark)",readout:sg(sp,2," pts")+" vs SPY \u00B7 "+sg(qp,2," pts")+" vs QQQ \u00B7 cash "+usd(al.cash)+" ("+al.cash_pct.toFixed(1)+"%) \u00B7 1 block = "+u3+" pt",
-     vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,xt:se.map(function(p){return p[0]}),vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""}),ov:{color:QBLUE,vals:qspr}}
-  ];
-}
-function regime(){var R=D.strategy.scen.regimes;for(var i=0;i<R.length;i++)if(R[i].key===REG)return R[i];return R[0]}
-function scenBands(){
-  var sc=D.strategy.scen,r=regime(),mv=sc.moves;
-  var core=mv.map(function(m){return r.cw*m}),tot=r.tot,lp=tot.map(function(t,i){return t-core[i]}),spr=tot.map(function(t,i){return t-mv[i]});
-  var xl=mv.map(function(m){return[(m>0?"+":m<0?"\u2212":"")+Math.abs(m)+"%"]});
-  function f(v){return sg(v,1)}
-  return [
-    {color:LIME,title:"Core Shares",sub:"shares weight \u00D7 underlying move",readout:(r.cw*100).toFixed(r.key==="current"?1:0)+"% shares \u00B7 % of equity \u00B7 1 block = 2.5 pts",vals:core,unit:2.5,up:12,dn:12,xl:xl,vl:core.map(f)},
-    {color:RED,title:"LEAPS Sleeve",sub:"scenario payoff, % of equity",readout:(r.key==="bull"?"25% calls":(r.key==="hedged"||r.key==="bear")?"25% puts":r.key==="shares"?"no LEAPS":"LEAPS held now")+" \u00B7 1 block = 2.5 pts",vals:lp,unit:2.5,up:12,dn:12,xl:xl,vl:lp.map(f)},
-    {color:BLUE,title:"Cash & Benchmark",sub:"total vs 100% shares",readout:"pts of equity \u00B7 1 block = 2.5 pts",vals:spr,unit:2.5,up:12,dn:12,xl:xl,vl:spr.map(f)}
-  ];
-}
+/* ---- timeframe state (same WTD / MTD / YTD / All logic as the reference terminal) ---- */
+var EQTF="all",BKTF="all";
+var TFLAB={wtd:"week to date",mtd:"month to date",ytd:"year to date",all:"since the Fri Jan 2 open"};
 
-/* ---- Account Value vs SPY line chart ---- */
-var eqc={};
+/* ---- Account Value vs SPY & QQQ line chart ---- */
+var SHC="#8FD3C8";
 function eqData(){
-  var H=(D.history||[]).slice(),ser=D.strategy.series||[],out=[];
-  for(var i=0;i<H.length;i++){var tw=null;for(var j=0;j<ser.length;j++){if(ser[j][0]===H[i][0]){tw=ser[j][3];break}}
-    out.push({ts:H[i][0],t:new Date(H[i][0]).getTime(),eq:H[i][1],spy:ok(H[i][2])?H[i][2]:null,qqq:ok(H[i][3])?H[i][3]:null,twin:ok(tw)?tw:H[i][1]})}
-  return out;
+  var maBy={},shBy={},GS=(D.gate&&D.gate.shadowSeriesR)||[];
+  GS.forEach(function(g){maBy[g.d]=g.ma;shBy[g.d]=g.v});
+  return D.series.map(function(p){var c=p.kind!=="o"&&maBy.hasOwnProperty(p.d);return {ts:p.ts,lab:p.label,eq:p.equity,spy:p.spy_eq,qqq:p.qqq_eq,ma:c?maBy[p.d]:null,sh:c?shBy[p.d]:(p.kind==="o"&&GS.length?(D.gate.shadowOpenR||D.start):null)}});
 }
 function drawEquity(){
   var box=$("eqchart"),allP=eqData();
-  $("eqsub").textContent="\u00B7 "+TFLAB[EQTF];
+  $("eqsub").textContent="\u00B7 live \u00B7 "+TFLAB[EQTF];
   var sl=sliceByTf(allP,function(p){return p.ts},EQTF);
   var rawP=sl.prev?[sl.prev].concat(sl.items):sl.items;
   if(rawP.length<2){rawP=allP.slice(-2)}
-  if(rawP.length<2){box.innerHTML='<div class="mu" style="padding:30px 0;text-align:center">The chart appears after the first few updates.</div>';return}
   var baseEq=(EQTF==="all")?D.start:rawP[0].eq;
   var baseSpy=null;for(var bi=0;bi<rawP.length;bi++){if(ok(rawP[bi].spy)){baseSpy=rawP[bi].spy;break}}
   var baseQqq=null;for(var bq=0;bq<rawP.length;bq++){if(ok(rawP[bq].qqq)){baseQqq=rawP[bq].qqq;break}}
   var P=rawP.map(function(p){
     var spyNorm=(EQTF==="all")?p.spy:(ok(p.spy)&&ok(baseSpy)&&baseSpy>0?baseEq*(p.spy/baseSpy):null);
     var qqqNorm=(EQTF==="all")?p.qqq:(ok(p.qqq)&&ok(baseQqq)&&baseQqq>0?baseEq*(p.qqq/baseQqq):null);
-    return {ts:p.ts,t:p.t,eq:p.eq,spy:spyNorm,qqq:qqqNorm,twin:p.twin};
+    return {ts:p.ts,lab:p.lab,eq:p.eq,spy:spyNorm,qqq:qqqNorm,ma:p.ma,sh:p.sh};
   });
-  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,t:new Date(ts).getTime(),eq:p.eq,spy:p.spy,qqq:p.qqq,twin:p.twin}});
+  P=insertClosedDays(P,function(p){return p.ts},function(p,ts){return {ts:ts,lab:mon(ts.slice(0,10))+" (market closed)",eq:p.eq,spy:p.spy,qqq:p.qqq,ma:p.ma,sh:p.sh,closed:true}});
   var W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),narrow=W<640;
-  var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?8:16,TP=14,BT=28,start=baseEq;
-  var hasTwin=P.some(function(p){return Math.abs(p.twin-p.eq)>0.5});
-  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(ok(p.qqq))ys.push(p.qqq);if(hasTwin)ys.push(p.twin)});
+  var HT=narrow?230:290,LF=narrow?48:62,RT=narrow?10:18,TP=14,BT=30,start=baseEq;
+  var ys=[start];P.forEach(function(p){ys.push(p.eq);if(ok(p.spy))ys.push(p.spy);if(ok(p.qqq))ys.push(p.qqq);if(ok(p.ma))ys.push(p.ma);if(ok(p.sh))ys.push(p.sh)});
   var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pd=Math.max((hi-lo)*0.12,start*0.002);lo-=pd;hi+=pd;
-  var t0=P[0].t,t1=P[P.length-1].t,span=(t1-t0)||1;
   var DX=daySlotX(P.map(function(p){return p.ts}),LF,W-LF-RT,"line");
   function X(i){return DX?DX[i]:(P.length>1?LF+(W-LF-RT)*i/(P.length-1):LF+(W-LF-RT)/2)}
   function Y(v){return TP+(HT-TP-BT)*(1-(v-lo)/(hi-lo))}
   var o=[],n=(hi-lo)/start>0.12?6:5,raw=(hi-lo)/n,mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),mm=raw/mag;
   var step=(mm<=1?1:mm<=2?2:mm<=2.5?2.5:mm<=5?5:10)*mag,v0=Math.ceil(lo/step)*step;
-  for(var v=v0;v<=hi;v+=step){o.push('<text x="'+(LF-8)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="'+MU+'" text-anchor="end">'+usd(v,0)+'</text>')}
+  for(var v=v0;v<=hi;v+=step){o.push('<line x1="'+LF+'" x2="'+(W-RT)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="#111" stroke-width="1"/><text x="'+(LF-8)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="'+MU+'" text-anchor="end">'+usd(v,0)+'</text>')}
   var yb=Y(start);o.push('<line x1="'+LF+'" x2="'+(W-RT)+'" y1="'+yb.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="'+DIM+'" stroke-width="1"/>');
   axisTicks(P.map(function(p){return p.ts}),X,W-LF-RT,narrow,EQTF,"line").forEach(function(t){
-    o.push('<text x="'+t.x.toFixed(1)+'" y="'+(HT-8)+'" font-size="11" fill="'+MU+'" text-anchor="'+t.a+'">'+t.t+'</text>')});
+    o.push('<text x="'+t.x.toFixed(1)+'" y="'+(HT-9)+'" font-size="11" fill="'+MU+'" text-anchor="'+t.a+'">'+t.t+'</text>')});
   function path(k){var d="",on=false;P.forEach(function(p,i){if(!ok(p[k])){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1)+" ";on=true});return d}
-  if(hasTwin)o.push('<path d="'+path("twin")+'" fill="none" stroke="'+MU+'" stroke-width="1.3" stroke-dasharray="4 4"/>');
   o.push('<path d="'+path("spy")+'" fill="none" stroke="'+BLUE+'" stroke-width="1.8"/>');
   o.push('<path class="qqqline" d="'+path("qqq")+'" fill="none" stroke="'+QBLUE+'" stroke-width="1.8"/>');
+  o.push('<path class="shadowline" d="'+path("sh")+'" fill="none" stroke="#8FD3C8" stroke-width="1.4" opacity="0.5"/>');
+  o.push('<path class="ma40line" d="'+path("ma")+'" fill="none" stroke="'+AMBER+'" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round" opacity="0.95"/>');
   o.push('<path d="'+path("eq")+'" fill="none" stroke="'+LIME+'" stroke-width="2.2"/>');
   var L=P[P.length-1];
   o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.eq).toFixed(1)+'" r="3" fill="'+LIME+'"/>');
   if(ok(L.spy))o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.spy).toFixed(1)+'" r="3" fill="'+BLUE+'"/>');
   if(ok(L.qqq))o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.qqq).toFixed(1)+'" r="3" fill="'+QBLUE+'"/>');
+  o.push('<text x="'+(W-RT)+'" y="'+(TP+2)+'" font-size="10.5" fill="'+AMBER+'" text-anchor="end">LIVE \u00B7 FY26 YTD</text>');
   o.push('<line id="eqcur" x1="0" x2="0" y1="'+TP+'" y2="'+(HT-BT)+'" stroke="#555" stroke-width="1" style="display:none"/>');
-  box.innerHTML='<svg viewBox="0 0 '+W+' '+HT+'" height="'+HT+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="Account value versus SPY equivalent since the Dec 9 start">'+o.join("")+'</svg><div id="eqtip"></div>';
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+HT+'" height="'+HT+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="Account value versus SPY and QQQ">'+o.join("")+'</svg><div id="eqtip"></div>';
   var svg=box.querySelector("svg"),tip=$("eqtip"),cur=$("eqcur");
   svg.style.cursor="crosshair";
+  function lab(p){return p.closed?p.lab:(p.lab||dtime(p.ts)+" CT")}
   function mv(e){var r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,best=0,bd=1e18;
     for(var i=0;i<P.length;i++){var d=Math.abs(X(i)-x);if(d<bd){bd=d;best=i}}
     var p=P[best],sp=ok(p.spy)?p.eq-p.spy:null,spt=ok(p.spy)?100*(p.eq-p.spy)/start:null;
     cur.setAttribute("x1",X(best));cur.setAttribute("x2",X(best));cur.style.display="";
-    tip.innerHTML=esc(dtime(p.ts))+' CT<br><span class="lime">Account '+usd(p.eq)+' ('+sg(100*(p.eq/start-1),2,"%")+')</span>'
-      +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+sg(100*(p.spy/start-1),2,"%")+')</span>':'')
-      +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+sg(100*(p.qqq/start-1),2,"%")+')</span>':'')
-      +(ok(sp)?'<br>Spread vs SPY '+(sp<0?'\u2212':'+')+usd(Math.abs(sp))+' ('+sg(spt,2," pts")+')':'')
-      +(ok(p.qqq)?'<br><span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+((p.eq-p.qqq)<0?'\u2212':'+')+usd(Math.abs(p.eq-p.qqq))+' ('+sg(100*(p.eq-p.qqq)/start,2," pts")+')</span>':'')
-      +(hasTwin?'<br><span class="mu">Shares-Only Twin '+usd(p.twin)+'</span>':'');
+    tip.innerHTML=esc(lab(p))+'<br><span class="lime">Blend '+usd(p.eq)+' ('+pct(p.eq/start-1)+')</span>'
+      +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+pct(p.spy/start-1)+')</span>':'')
+      +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+pct(p.qqq/start-1)+')</span>':'')
+      +(ok(p.sh)?'<br><span style="color:'+SHC+'">Shadow equity '+usd(p.sh)+(ok(p.ma)?' ('+pct(p.sh/p.ma-1)+' vs Gate 40d MA)':'')+'</span>':'')
+      +(ok(p.ma)?'<br><span style="color:'+AMBER+'">Gate 40d MA '+usd(p.ma)+'</span>':'');
     tip.style.display="block";
     var bw=box.getBoundingClientRect().width,px=X(best)*r.width/W,tw=tip.offsetWidth;
     tip.style.left=Math.max(0,Math.min(bw-tw,(px+14+tw>bw?px-tw-14:px+14)))+"px";
@@ -791,184 +929,373 @@ function drawEquity(){
   svg.addEventListener("mousemove",mv);svg.addEventListener("mouseleave",lv);
   svg.addEventListener("touchstart",function(e){if(e.touches[0])mv(e.touches[0])},{passive:true});
   svg.addEventListener("touchmove",function(e){if(e.touches[0])mv(e.touches[0])},{passive:true});
-  var last2=P[P.length-1],spd=ok(last2.spy)?last2.eq-last2.spy:null;
-  var qspd=ok(last2.qqq)?last2.eq-last2.qqq:null,qspt=ok(last2.qqq)?100*(last2.eq-last2.qqq)/start:null;
-  var eqPct=100*(last2.eq/start-1),spyPct=ok(last2.spy)?100*(last2.spy/start-1):null;
-  var vsPts=ok(spyPct)?(eqPct-spyPct):null;
-  $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Account '+usd(last2.eq)+' ('+sg(eqPct,2,"%")+')</span>'
-    +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(last2.spy)+' ('+sg(spyPct,2,"%")+')</span>'
-    +(ok(last2.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(last2.qqq)+' ('+sg(100*(last2.qqq/start-1),2,"%")+')</span>':'')
-    +SEP+'<span class="'+cls(spd)+'" style="white-space:nowrap">Spread vs SPY '+(ok(spd)?(spd<0?'\u2212':'+')+usd(Math.abs(spd)):"n/a")+' ('+sg(vsPts,2," pts")+')</span>'
-    +(ok(qspd)?SEP+'<span style="color:'+QBLUE+';white-space:nowrap">Spread vs QQQ '+(qspd<0?'\u2212':'+')+usd(Math.abs(qspd))+' ('+sg(qspt,2," pts")+')</span>':'')
-    +(hasTwin?SEP+'<span class="mu"><i class="sw" style="background:'+MU+';height:1px;border-top:1px dashed '+MU+'"></i>Shares-Only Twin '+usd(last2.twin)+'</span>':'');
+  var spd=ok(L.spy)?L.eq-L.spy:null,qspd=ok(L.qqq)?L.eq-L.qqq:null;
+  var eqPct=100*(L.eq/start-1),spyPct=ok(L.spy)?100*(L.spy/start-1):null,qqqPct=ok(L.qqq)?100*(L.qqq/start-1):null;
+  $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Blend '+usd(L.eq)+' ('+sg(eqPct,2,"%")+')</span>'
+    +(ok(L.sh)?SEP+'<span style="color:'+SHC+'"><i class="sw" style="background:'+SHC+';opacity:.6"></i>Shadow '+usd(L.sh)+'</span>':'')
+    +(ok(L.ma)?SEP+'<span style="color:'+AMBER+'"><i class="sw swd"></i>Gate 40d MA '+usd(L.ma)+'</span>':'')
+    +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(L.spy)+' ('+sg(spyPct,2,"%")+')</span>'
+    +(ok(L.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(L.qqq)+' ('+sg(qqqPct,2,"%")+')</span>':'')
+    +(EQTF!=="all"?SEP+'<span class="mu">'+esc(TFLAB[EQTF])+', rebased to '+esc(rawP[0].lab)+'</span>':'');
+  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. The dotted amber line is the Gate 40d MA: the 40-day moving average of the shadow equity curve (the same strategy run fully invested) that the Equity-Curve Gate checks at each Monday open. The faint teal line is the shadow equity curve itself. The shadow curve is shown on the same $10,000 Fri Jan 2 open start as the account, so its percentages, drawdown and gate signals are unchanged. Hover or tap for each mark.";
 }
 
-function drawBands(){var W=Math.max(300,Math.floor($("bands").getBoundingClientRect().width||1000));$("bands").innerHTML=bandsSVG(VIEW==="book"?bookBands():scenBands(),W)}
-
-function render(){
-  var S=D.strategy,c=D.cards,al=S.alloc,b=S.breakers,sc=S.score;
-  var qqTop=(sc&&sc.qqq)||{},qqPctTop=ok(qqTop.return_pct)?qqTop.return_pct:(ok(c.qqqPct)?c.qqqPct:null);
-  var vsQqqTop=ok(qqPctTop)&&ok(c.totalPct)?c.totalPct-qqPctTop:(ok(c.vsQqq)?c.vsQqq:null);
-  $("stamp").textContent="updated "+dtime(D.asOf.iso)+" CT";
-  var live=S.live?'<span class="lime">LIVE</span>':'<span class="amber">ACTIVATES '+esc(S.activation)+'</span>';
-  var t="";
-  t+=tel("CONVEX \u00B7 75/25 Core + LEAPS \u00B7 "+live+SEP+"Equity "+usd(c.equity)+SEP+'<span class="'+cls(c.totalPct)+'">'+sg(c.totalPct,2,"%")+"</span> vs SPY "+'<span class="'+cls(c.spyPct)+'">'+sg(c.spyPct,2,"%")+"</span>"+(ok(qqPctTop)?' vs QQQ <span class="'+cls(qqPctTop)+'">'+sg(qqPctTop,2,"%")+'</span>':''),
-    '<span class="'+cls(c.vsSpy)+'">'+sg(c.vsSpy,2," pts")+"</span> vs SPY"+(ok(vsQqqTop)?" \u00B7 <span class=\""+cls(vsQqqTop)+"\">"+sg(vsQqqTop,2," pts")+"</span> vs QQQ":"")+" since the Dec 9 open"+SEP+"Day "+'<span class="'+cls(c.dayPnl)+'">'+sg(c.dayPnl,2)+"</span>"+SEP+"Net effective exposure "+al.net_effective_x.toFixed(2)+"x"+SEP+"gross "+al.gross_effective_x.toFixed(2)+"x");
-  t+=tel("Allocation"+SEP+'<span class="lime">Core '+al.core_pct.toFixed(1)+"%</span>"+SEP+'<span class="red">LEAPS '+(al.leaps_pct||0).toFixed(1)+"%</span>"+SEP+'<span class="blue">Cash '+al.cash_pct.toFixed(1)+"%</span>",
-    "Target 75 / 25"+SEP+"sleeve band 20\u201330%: "+esc(al.band)+SEP+"M4 vol gate fail-closed");
-  t+=tel("Drawdown "+sg(b.current_pct,2,"%")+" from the "+usd(b.hwm)+" high"+SEP+"breaker "+(b.state==="ARMED"?'<span class="lime">ARMED</span>':'<span class="red">'+esc(b.state)+"</span>"),
-    "\u221212% freeze at "+usd(b.freeze_level)+SEP+"\u221220% close calls at "+usd(b.close_calls_level));
-  var cb=S.core.map(function(r){return r.sym+" "+r.qty+" sh "+usd(r.value)+" ("+r.pct.toFixed(1)+"%)"}).join(SEP)||"no core positions";
-  var st=S.core.filter(function(r){return ok(r.stop)}).map(function(r){return r.sym+" "+r.stopDir+" "+usd(r.stop)+" ("+sg(r.stopDist,1,"%")+" away)"}).join(SEP)||"none";
-  t+=tel("Core Shares"+SEP+cb,"Stops on the official close: "+st);
-  var gl=S.gates.slice(0,4).map(function(g){return g.sym+" "+g.strike+(g.type==="put"?"P":"C")+" "+'<span class="'+g.status+'">'+g.status+"</span>"}).join(SEP)||"no candidates scanned";
-  t+=tel("LEAPS Sleeve"+SEP+(S.leaps.length?S.leaps.length+" open":"0 open")+SEP+"P&L "+sg(S.leapsPnl,2),gl);
-  if(VIEW==="scen"){var r=regime();t+=tel("Scenario"+SEP+esc(r.label),esc(D.strategy.scen.note)+SEP+"\u221220% \u2192 "+sg(r.tot[0],1,"%")+SEP+"+20% \u2192 "+sg(r.tot[r.tot.length-1],1,"%"))}
-  $("tel").innerHTML=t;
-  $("chips").style.display=VIEW==="scen"?"flex":"none";$("bktf").style.display=VIEW==="book"?"flex":"none";
-  $("chips").innerHTML=S.scen.regimes.map(function(r){return '<button data-r="'+r.key+'" class="'+(r.key===REG?"on":"")+'">'+esc(r.label)+'</button>'}).join("");
-  drawBands();drawEquity();
-  function scell(k){var r=sc[k];return '<div><div class="mu">'+esc(r.label)+'</div><div class="big '+cls(r.return_pct)+'">'+sg(r.return_pct,2,"%")+'</div><div class="mu">'+usd(r.equity)+'</div></div>'}
-  var spPts=ok(sc.mix.return_pct)&&ok(sc.spy.return_pct)?sc.mix.return_pct-sc.spy.return_pct:null;
-  var spUsd=ok(sc.mix.equity)&&ok(sc.spy.equity)?sc.mix.equity-sc.spy.equity:null;
-  var qqq=sc.qqq||{},qqPts=ok(sc.mix.return_pct)&&ok(qqq.return_pct)?sc.mix.return_pct-qqq.return_pct:null;
-  var qqUsd=ok(sc.mix.equity)&&ok(qqq.equity)?sc.mix.equity-qqq.equity:null;
-  var vqCard='<div><div class="mu">vs QQQ</div><div class="big '+cls(qqPts)+'">'+sg(qqPts,2," pts")+'</div><div class="mu">'+(ok(qqUsd)?(qqUsd>=0?"+":"−")+usd(Math.abs(qqUsd)):"—")+' \u00B7 QQQ '+sg(qqq.return_pct,2,"%")+'</div></div>';
-  var vsCard='<div><div class="mu">vs SPY</div><div class="big '+cls(spPts)+'">'+sg(spPts,2," pts")+'</div><div class="mu">'+(ok(spUsd)?(spUsd>=0?"+":"−")+usd(Math.abs(spUsd)):"—")+' · SPY '+sg(sc.spy.return_pct,2,"%")+'</div></div>';
-  var wr=c.winRate,wc=c.closed||0,ww=c.wins||0,wl=Math.max(0,wc-ww);
-  var wcls=(wc>0&&ok(wr))?(wr>50?"pos":wr<50?"neg":"mu"):"mu";
-  var winCard='<div><div class="mu">Win Rate</div><div class="big '+wcls+'">'+(wc>0&&ok(wr)?wr.toFixed(1)+"%":"—")+'</div><div class="mu">'+(wc>0?(ww+'W · '+wl+'L · '+wc+' closed'):'0 closed trades')+'</div></div>';
-  $("score").innerHTML=scell("mix")+vsCard+vqCard+winCard;$("score").classList.add("grid4");
-  var sa=S.sinceActivation;
-  $("since").innerHTML=sa?("Since activation "+esc(sa.date)+": mix "+sg(sa.mix_pct,2,"%")+SEP+"SPY "+sg(sa.spy_pct,2,"%")):("Activation baseline is pinned at the first mark on "+esc(S.activation)+".");
-  var h='<tr><th class="l">Name</th><th>Qty</th><th>Entry</th><th>Mark</th><th>Value</th><th>% eq</th><th>P&amp;L</th><th>P&amp;L %</th><th>Close stop</th><th>Distance</th><th>Last official close</th></tr>';
-  $("core").innerHTML=h+(S.core.length?S.core.map(function(r){return '<tr><td>'+esc(r.sym)+'</td><td>'+r.qty+'</td><td>'+r.entry.toFixed(2)+'</td><td>'+r.mark.toFixed(2)+'</td><td>'+usd(r.value)+'</td><td>'+r.pct.toFixed(1)+'%</td><td class="'+cls(r.pnl)+'">'+sg(r.pnl,2)+'</td><td class="'+cls(r.pnlPct)+'">'+sg(r.pnlPct,2,"%")+'</td><td>'+(ok(r.stop)?r.stopDir+" "+r.stop.toFixed(2):"\u2014")+'</td><td>'+(ok(r.stopDist)?sg(r.stopDist,1,"%"):"\u2014")+'</td><td>'+(ok(r.close)?r.close.toFixed(2)+' <span class="mu">'+esc(r.closeDate)+'</span>':'<span class="mu">pending first mark</span>')+'</td></tr>'}).join(""):'<tr><td colspan="11" class="mu">No core positions.</td></tr>');
-  h='<tr><th class="l">Contract</th><th>Qty</th><th>DTE</th><th>Entry</th><th>Mark</th><th>Value</th><th>P&amp;L</th><th>Delta</th><th>Delta-notional</th><th>Underlying stop</th><th class="l">1 whole contract</th></tr>';
-  $("leaps").innerHTML=h+(S.leaps.length?S.leaps.map(function(l){var wc=l.whole_contract||{};return '<tr><td>'+esc(l.desc)+'</td><td>'+(+l.qty).toFixed(3)+'</td><td class="'+(l.dte<=60?"neg":"")+'">'+l.dte+'</td><td>'+l.entry.toFixed(2)+'</td><td>'+l.mark.toFixed(2)+'</td><td>'+usd(l.value)+'</td><td class="'+cls(l.pnl)+'">'+sg(l.pnl,2)+'</td><td>'+(ok(l.delta)?l.delta.toFixed(2):"\u2014")+'</td><td>'+usd(l.delta_notional,0)+'</td><td>'+(ok(l.stop_close)?l.stop_dir+" "+l.stop_close:"\u2014")+'</td><td class="l mu">'+(ok(wc.cost_1)?usd(wc.cost_1,0)+(wc.feasible_at_cap?" fits cap":" exceeds 12.5% cap"):"\u2014")+'</td></tr>'}).join(""):'<tr><td colspan="11" class="mu">No LEAPS held. Entries need every gate to pass; the sleeve stays in cash until one does.</td></tr>');
-  h='<tr><th class="l">Contract</th><th class="l">Result</th><th>DTE</th><th>Bid / Ask</th><th>Spread</th><th>|Delta|</th><th>IV</th><th>M4</th><th>OI</th><th>Lev.</th><th class="l">Reasons</th><th class="l">Checked</th></tr>';
-  $("gates").innerHTML=h+(S.gates.length?S.gates.map(function(g){return '<tr><td>'+esc(g.sym)+" "+esc((g.expiry||"").slice(2).replace(/-/g,""))+" "+g.strike+(g.type==="put"?"P":"C")+'</td><td class="l"><span class="tag '+g.status+'">'+esc((g.status||"").toUpperCase())+'</span></td><td>'+(g.dte==null?"":g.dte)+'</td><td>'+(ok(g.bid)?g.bid.toFixed(2):"\u2014")+" / "+(ok(g.ask)?g.ask.toFixed(2):"\u2014")+'</td><td class="'+(ok(g.spread)&&g.spread>5?"neg":"")+'">'+(ok(g.spread)?g.spread.toFixed(2)+"%":"\u2014")+'</td><td>'+(ok(g.delta)?Math.abs(g.delta).toFixed(2):"\u2014")+'</td><td>'+(ok(g.iv)?(g.iv*100).toFixed(1)+"%":"\u2014")+'</td><td class="'+(ok(g.m4)?(g.m4<=1.0294?"pos":"neg"):"pending")+'">'+(ok(g.m4)?g.m4.toFixed(3):"pending")+'</td><td class="'+(ok(g.oi)&&g.oi<100?"neg":"")+'">'+(g.oi==null?"\u2014":g.oi)+'</td><td>'+(ok(g.lev)?g.lev.toFixed(1)+"x":"\u2014")+'</td><td class="why">'+esc((g.reasons||[]).join("; "))+'</td><td class="l mu">'+(g.seed?"Dec 11 close":dtime(g.ts))+'</td></tr>'}).join(""):'<tr><td colspan="12" class="mu">No affordable LEAPS checked yet. Only contracts where 1 whole contract fits the 12.5% cap, sleeve room and cash are listed.</td></tr>');
-  $("dd").innerHTML='<div><div class="mu">Current</div><div class="big '+cls(b.current_pct)+'">'+sg(b.current_pct,2,"%")+'</div><div class="mu">high-water mark '+usd(b.hwm)+'</div></div>'+
-    '<div><div class="mu">\u221212% \u00B7 freeze new LEAPS</div><div class="big" style="color:'+(b.freeze?RED:INK)+'">'+usd(b.freeze_level)+'</div><div class="mu">'+usd(c.equity-b.freeze_level)+' of room</div></div>'+
-    '<div><div class="mu">\u221220% \u00B7 close all LEAPS calls</div><div class="big" style="color:'+(b.close_calls?RED:INK)+'">'+usd(b.close_calls_level)+'</div><div class="mu">'+usd(c.equity-b.close_calls_level)+' of room</div></div>';
-  $("flags").innerHTML=S.flags.length?S.flags.map(function(f){return '<div class="flag"><span class="tag '+(f.level==="STOP"?"fail":f.level==="ACTION"?"pending":"")+'">'+esc(f.level)+'</span> '+esc(f.msg)+'</div>'}).join(""):'<div class="flag mu"><span class="lime">\u25CF</span> No stop, roll, trim or breaker flags.</div>';
-  (function(){
-    var C=D.closed||[],h2=$("clsh"),tw=$("clswrap"),em=$("clsempty");
-    if(!C.length){h2.textContent="Closed Positions";tw.style.display="none";em.style.display="";return}
-    tw.style.display="";em.style.display="none";
-    var tot=0,fin={},order=[];
-    C.forEach(function(r){tot+=r.pnl||0;if(!fin[r.id]){fin[r.id]={pnl:0,done:false};order.push(r.id)}fin[r.id].pnl+=r.pnl||0;if(!r.partial)fin[r.id].done=true});
-    var doneIds=order.filter(function(id){return fin[id].done}),wins=doneIds.filter(function(id){return fin[id].pnl>0}).length;
-    h2.innerHTML='Closed Positions <span class="mu">\u00B7 '+C.length+' close'+(C.length===1?"":"s")+' \u00B7 '+doneIds.length+' fully closed'+
-      (doneIds.length?' \u00B7 win rate '+(100*wins/doneIds.length).toFixed(0)+'% ('+wins+'/'+doneIds.length+')':'')+
-      ' \u00B7 realized <span class="'+cls(tot)+'">'+sg(tot,2)+'</span></span>';
-    function sleeve(r){if(r.kind==="option"||r.sleeve==="leaps"){var pt=r.optType||(/\bput\b/i.test(r.label||"")?"put":"call");return (r.sleeve==="leaps"?"LEAPS ":"")+(pt==="put"?"Put":"Call")}return "Core Shares"}
-    function holdTxt(sec){sec=Math.max(0,Math.round(sec||0));var d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600);return d?d+"d "+h+"h":(h?h+"h "+Math.floor(sec%3600/60)+"m":Math.floor(sec/60)+"m")}
-    var h='<tr><th class="l">Symbol / Instrument</th><th class="l">Sleeve</th><th>Qty</th><th>Entry \u2192 Exit</th><th>Realized P&amp;L</th><th>P&amp;L %</th><th>Hold</th><th>Closed</th></tr>';
-    $("cls").innerHTML=h+C.map(function(r){
-      var q=(+r.qty),qs=(q%1===0?q.toFixed(0):q.toFixed(3));
-      return '<tr><td>'+esc(r.desc)+(r.partial?' <span class="mu">partial</span>':'')+'</td><td class="l">'+sleeve(r)+'</td><td>'+qs+'</td><td>'+(+r.entry).toFixed(2)+' \u2192 '+(+r.exit).toFixed(2)+'</td><td class="'+cls(r.pnl)+'">'+sg(r.pnl,2)+'</td><td class="'+cls(r.pnlPct)+'">'+sg(r.pnlPct,2,"%")+'</td><td>'+holdTxt(r.holdSeconds)+'</td><td>'+esc(dtime(r.closed))+'</td></tr>'}).join("");
-  })();
-  $("params").innerHTML=S.params.map(function(p){return '<div><span>'+esc(p[0])+'</span>'+esc(p[1])+'</div>'}).join("");
-  if(window.renderDecisions)window.renderDecisions();
-  $("foot").textContent="Fills at the quoted bid or ask; marks at the quote mid. LEAPS are sized in whole contracts only; the whole-contract cost is shown beside each one. The shares-only twin replays the same share trades without any LEAPS. Scenario payoffs are a model, not a forecast. Stops are tested on the official regular-session close. Compliance exclusions apply.";
+/* ---- Current Book block bands (same bandsSVG renderer as the reference terminal) ---- */
+function bkSeries(){
+  return D.series.map(function(p){return [p.ts,p.shares_val,100*(p.equity-p.spy_eq)/D.start,p.calls_val,p.cash,100*(p.equity-p.qqq_eq)/D.start]});
 }
-$("viewtog").addEventListener("click",function(e){var v=e.target.getAttribute("data-v");if(!v)return;VIEW=v;[].forEach.call($("viewtog").children,function(b){b.className=b.getAttribute("data-v")===v?"on":""});if(D)render()});
-$("chips").addEventListener("click",function(e){var r=e.target.getAttribute("data-r");if(!r)return;REG=r;if(D)render()});
-$("eqtf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;EQTF=tf;[].forEach.call($("eqtf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawEquity()});
-$("bktf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;BKTF=tf;[].forEach.call($("bktf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawBands()});
-var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(D){drawBands();drawEquity()}},120)});
-/*LIVEPOS-START*/
-var FSES=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false});
-function sessNow(d){
-  var p={};FSES.formatToParts(d||new Date()).forEach(function(q){p[q.type]=q.value});
-  var wd=p.weekday,mins=(+p.hour%24)*60+(+p.minute);
-  if(wd==="Sat")return "CLOSED";
-  if(wd==="Sun")return mins>=19*60?"OVERNIGHT":"CLOSED";
-  if(wd==="Fri"&&mins>=19*60)return "CLOSED";
-  if(mins<180)return "OVERNIGHT";
-  if(mins<510)return "PRE";
-  if(mins<900)return "REG";
-  if(mins<1140)return "POST";
-  return "OVERNIGHT";
+function bookBands(){
+  var T=totals(),al={shares:T.shares,calls:T.calls,cash:T.cash,eq:T.eq};
+  var sl=sliceByTf(bkSeries(),function(p){return p[0]},BKTF);
+  var barItems=sl.items.slice();
+  if(sl.prev&&barItems.length&&dayNumber(sl.prev[0])<dayNumber(barItems[0][0]))barItems=[sl.prev].concat(barItems);
+  barItems=insertClosedDays(barItems,function(p){return p[0]},function(p,ts){var c=p.slice();c[0]=ts;return c});
+  var se=bucketDays(barItems,sl.prev);
+  var BW0=Math.max(300,Math.floor($("bands").getBoundingClientRect().width||1000));
+  if(se.length>1&&(BW0-12)/se.length*0.66<6)se=lastPerDay(barItems,function(p){return p[0]});
+  var baseSpr=(BKTF!=="all"&&sl.prev&&ok(sl.prev[2]))?sl.prev[2]:0;
+  var baseQ=(BKTF!=="all"&&sl.prev&&ok(sl.prev[5]))?sl.prev[5]:0;
+  var dep=se.map(function(p){return p[1]}),spr=se.map(function(p){return ok(p[2])?(p[2]-baseSpr):null});
+  var qspr=se.map(function(p){return ok(p[5])?(p[5]-baseQ):null});
+  var u1=niceUnit(Math.max.apply(null,dep.concat([1])),14);
+  var smax=Math.max.apply(null,spr.concat(qspr).filter(ok).map(Math.abs).concat([0.25])),u3=niceUnit(smax,10);
+  var xl=dayLabels(se);
+  var sp=se.length?se[se.length-1][2]-baseSpr:null,qp=se.length&&ok(se[se.length-1][5])?se[se.length-1][5]-baseQ:null;
+  var hs=D.holdings,wts=hs.map(function(h){return 100*h.value/al.eq});
+  var u2=niceUnit(Math.max.apply(null,wts.concat([1])),12);
+  return [
+    {color:LIME,title:"Shares Sleeve",sub:"top-8 S100 shares \u00B7 deployed value over time \u00B7 "+TFLAB[BKTF],readout:usd(al.shares,0)+" deployed \u00B7 "+(100*al.shares/al.eq).toFixed(1)+"% of equity \u00B7 Variant D target 99.5% \u00B7 1 block = "+usd(u1,0),
+     vals:dep,unit:u1,up:14,dn:0,xl:xl,xt:se.map(function(p){return p[0]}),vl:dep.map(function(v,i){return i===dep.length-1?usd(v,0):""})},
+    {color:RED,title:"Calls Sleeve",sub:"0 open calls \u00B7 weight of each share holding (% of equity)",readout:"0.0% in calls \u00B7 idle calls money stays in the top-8 shares \u00B7 1 block = "+u2+"%",
+     vals:wts,unit:u2,up:12,dn:0,xl:hs.map(function(h){return [h.t,"#"+h.rank+" \u00B7 "+(100*h.value/al.eq).toFixed(1)+"%"]}),vl:wts.map(function(v){return v.toFixed(1)+"%"})},
+    {color:BLUE,title:"Cash & Benchmark",sub:(D.gate&&D.gate.on?"about 50% cash while the Equity-Curve Gate is ON":"0.5% cash buffer")+" & spread vs SPY (light) and vs QQQ (dark)",readout:sg(sp,2," pts")+" vs SPY \u00B7 "+sg(qp,2," pts")+" vs QQQ \u00B7 cash "+usd(al.cash)+" ("+(100*al.cash/al.eq).toFixed(1)+"%) \u00B7 1 block = "+u3+" pt",
+     vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,xt:se.map(function(p){return p[0]}),vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""}),ov:{color:QBLUE,vals:qspr}}
+  ];
 }
-function sessPollable(x){return x==="PRE"||x==="REG"||x==="POST"}
-function liveFresh(){return LQAT&&Date.now()-LQAT<180000&&sessPollable(sessNow())&&sessPollable(LQSESS)}
-function extUsable(q,sess,today){
-  /* extended-hours price is usable only in PRE/POST, only when it is dated today and matches the session */
-  if(!q||!q.ext||!(q.ext.last>0)||(sess!=="PRE"&&sess!=="POST"))return false;
-  if(q.ext.date!==today)return false;
-  var t=String(q.ext.type||"").toUpperCase();
-  if(sess==="PRE"&&t.indexOf("PRE")<0)return false;
-  if(sess==="POST"&&t.indexOf("POST")<0&&t.indexOf("AFTER")<0)return false;
-  return true;
+/* ---- Current Book charts: monthly returns (Blend vs SPY) + holdings P&L and Blend score ---- */
+function cbp(v,d){d=d==null?1:d;return (v>0.0001?"+":v<-0.0001?"\u2212":"")+Math.abs(v).toFixed(d)+"%"}
+function cbHead(title,sub,right){return '<div class="cbhead"><div><span class="t">'+title+'</span> <span class="s">'+sub+'</span></div>'+(right||"")+'</div>'}
+function cbW(id,fallback){var e=$(id);return Math.max(280,Math.floor((e&&e.getBoundingClientRect().width)||fallback))}
+var CBLINE="#1C1C1C";
+var CBBENCH="spy";
+var CBFONT='font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"';
+function cbMonthly(){
+  var S=D.series,last={};
+  S.forEach(function(p){last[p.d.slice(0,7)]=p});
+  var ms=Object.keys(last).sort(),pe=S[0].equity,ps=S[0].spy,pq=S[0].qqq,rows=[];
+  ms.forEach(function(m){var p=last[m];rows.push({m:m,b:100*(p.equity/pe-1),s:100*(p.spy/ps-1),q:100*(p.qqq/pq-1),end:p.d});pe=p.equity;ps=p.spy;pq=p.qqq});
+  var isQ=CBBENCH==="qqq",BN=isQ?"QQQ":"SPY";
+  rows.forEach(function(r){r.x=isQ?r.q:r.s});
+  var names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var lastD=S[S.length-1].d;
+  var nd=new Date(Date.UTC(+lastD.slice(0,4),+lastD.slice(5,7),0)).getUTCDate();
+  var partial=(+lastD.slice(8))<nd-2;
+  var W=cbW("cbmonthly",1100),narrow=W<560,H=narrow?276:258,L=44,R=8,T=narrow?50:36,B=narrow?60:36;
+  var hi=Math.max.apply(null,rows.map(function(r){return Math.max(r.b,r.x)}).concat([0]));
+  var lo=Math.min.apply(null,rows.map(function(r){return Math.min(r.b,r.x)}).concat([0]));
+  hi=Math.ceil((hi+2)/5)*5; lo=Math.floor((lo-2)/5)*5;
+  function Y(v){return T+(H-T-B)*(hi-v)/(hi-lo)}
+  var o=['<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" '+CBFONT+' font-size="11" role="img" aria-label="Monthly returns, Blend versus "+BN+"">'];
+  for(var v=lo;v<=hi;v+=5){o.push('<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="'+(v===0?"#3a3a3a":CBLINE)+'"/>');o.push('<text x="'+(L-6)+'" y="'+(Y(v)+3.5).toFixed(1)+'" fill="'+MU+'" text-anchor="end" font-size="10">'+(v>0?"+":v<0?"\u2212":"")+Math.abs(v)+"%</text>")}
+  var gw=(W-L-R)/rows.length,bw=Math.min(30,gw*0.32),bgap=gw<40?2:4,nud=gw<40?1.5:3;
+  rows.forEach(function(r,i){
+    var cx=L+gw*i+gw/2, xb=cx-bw-bgap, xs=cx+bgap, col=r.b>=0?LIME:RED, mn=names[+r.m.slice(5,7)-1];
+    o.push('<rect x="'+xb.toFixed(1)+'" y="'+Math.min(Y(0),Y(r.b)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(Math.abs(Y(r.b)-Y(0)),1).toFixed(1)+'" fill="'+col+'" opacity="0.9"><title>'+mn+' Blend '+cbp(r.b,2)+' \u00B7 '+BN+' '+cbp(r.x,2)+'</title></rect>');
+    o.push('<rect x="'+xs.toFixed(1)+'" y="'+Math.min(Y(0),Y(r.x)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(Math.abs(Y(r.x)-Y(0)),1).toFixed(1)+'" fill="'+BLUE+'" opacity="'+(r.x>=0?"0.55":"0.45")+'"><title>'+mn+' '+BN+' '+cbp(r.x,2)+'</title></rect>');
+    var fs=gw<34?7:gw<62?8:narrow?9:9.5;
+    o.push('<text class="cbv" stroke="#000" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" data-m="'+i+'" data-up="'+(r.b>=0?1:0)+'" data-v="'+r.b.toFixed(4)+'" data-cx="'+(xb+bw/2).toFixed(1)+'" data-tip="'+Y(r.b).toFixed(1)+'" x="'+(xb+bw/2-nud).toFixed(1)+'" y="'+(r.b>=0?Y(r.b)-5:Y(r.b)+fs+2).toFixed(1)+'" fill="'+col+'" font-weight="700" text-anchor="middle" font-size="'+fs+'">'+cbp(r.b,1)+"</text>");
+    o.push('<text class="cbv" stroke="#000" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" data-m="'+i+'" data-up="'+(r.x>=0?1:0)+'" data-v="'+r.x.toFixed(4)+'" data-cx="'+(xs+bw/2).toFixed(1)+'" data-tip="'+Y(r.x).toFixed(1)+'" x="'+(xs+bw/2+nud).toFixed(1)+'" y="'+(r.x>=0?Y(r.x)-5:Y(r.x)+fs+2).toFixed(1)+'" fill="#6E9BC7" text-anchor="middle" font-size="'+fs+'">'+cbp(r.x,1)+"</text>");
+    var star=(i===rows.length-1&&partial);
+    o.push('<text class="cbm" x="'+cx.toFixed(1)+'" y="'+(H-9)+'" fill="'+MU+'" text-anchor="middle"'+(narrow?' font-size="9.5"':'')+'>'+mn+(star?"*":"")+"</text>");
+  });
+  o.push("</svg>");
+  var yb=100*(S[S.length-1].equity/S[0].equity-1), ys=isQ?100*(S[S.length-1].qqq/S[0].qqq-1):100*(S[S.length-1].spy/S[0].spy-1);
+  var green=rows.filter(function(r){return r.b>0}).length;
+  var pill='<span class="cbpill">Blend <span class="'+cls(yb)+'">'+cbp(yb,1)+'</span> \u00B7 '+BN+' <span style="color:'+BLUE+'">'+cbp(ys,1)+"</span> \u00B7 "+green+"/"+rows.length+" green months</span>";
+  var leg='<span class="s"><span class="cbsw" style="background:'+LIME+'"></span>Blend <span class="cbsw" style="background:'+BLUE+';opacity:.55;margin-left:10px"></span>'+BN+'</span>';
+  var sub="\u00B7 Blend vs "+BN+" \u00B7 FY26 YTD"+(partial?" \u00B7 *"+names[+lastD.slice(5,7)-1]+" through "+mon(lastD)+" close":"");
+  $("cbmonthly").innerHTML=cbHead("Monthly Returns",sub,'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+leg+pill+'<div class="tf cbtog" id="cbtog" role="group" aria-label="Monthly returns benchmark"><button type="button" data-bm="spy" class="'+(isQ?"":"on")+'">SPY</button><button type="button" data-bm="qqq" class="'+(isQ?"on":"")+'">QQQ</button></div></div>')+o.join("");
+  cbSpread();
 }
-function derive(d0){
-  if(!d0||!d0.strategy||!liveFresh())return d0;
-  var d=JSON.parse(JSON.stringify(d0)),S=d.strategy,c=d.cards,al=S.alloc,sc=S.score,bk=S.breakers,st=d.start;
-  var eq0=c.equity,core0=al.core_mv,dv=0,coreMv=0,got=0;
-  S.core.forEach(function(r){
-    var q=LQ[r.sym];
-    if(q&&(LQSESS==="PRE"||LQSESS==="POST")){q=extUsable(q,LQSESS,LQDAY)?{last:q.ext.last}:null}
-    if(q&&ok(q.last)&&q.last>0&&r.value>0){var nv=r.qty*q.last;dv+=nv-r.value;r.mark=q.last;r.value=nv;r.pnl=nv-r.qty*r.entry;
-      if(r.entry)r.pnlPct=100*(q.last/r.entry-1);if(ok(r.stop))r.stopDist=100*(r.stop/q.last-1);r.live=true;got++}
-    coreMv+=r.value});
-  if(S.core.length&&!got)return d0;
-  var eq=eq0+dv;
-  var spy0=d0.liveBase&&d0.liveBase.spy0,sq=LQ.SPY,spyPct=c.spyPct,spyEq=sc.spy.equity;
-  if(sq&&(LQSESS==="PRE"||LQSESS==="POST")){sq=(sq.ext&&extUsable(sq,LQSESS,LQDAY))?{last:sq.ext.last}:null}
-  if(ok(spy0)&&spy0>0&&sq&&ok(sq.last)&&sq.last>0){spyPct=100*(sq.last/spy0-1);spyEq=st*(1+spyPct/100)}
-  var totPct=100*(eq/st-1);
-  c.equity=eq;c.totalPnl=eq-st;c.totalPct=totPct;c.spyPct=spyPct;c.vsSpy=ok(spyPct)?totPct-spyPct:c.vsSpy;
-  var base=eq0-c.dayPnl;c.dayPnl=c.dayPnl+dv;c.dayPct=base?100*(eq/base-1):c.dayPct;
-  c.deployed=c.deployed+dv;c.deployedPct=eq>0?100*c.deployed/eq:c.deployedPct;
-  S.core.forEach(function(r){r.pct=eq>0?100*r.value/eq:r.pct});
-  var lnet=al.net_effective_x*eq0-core0,lgross=al.gross_effective_x*eq0-core0;
-  al.core_mv=coreMv;al.core_pct=100*coreMv/eq;al.leaps_pct=100*(al.leaps_mv||0)/eq;al.cash_pct=100*al.cash/eq;
-  al.net_effective_x=(coreMv+lnet)/eq;al.gross_effective_x=(coreMv+lgross)/eq;
-  var hw=Math.max(bk.hwm,eq),f=bk.hwm?bk.freeze_level/bk.hwm:0.88,cc=bk.hwm?bk.close_calls_level/bk.hwm:0.8;
-  bk.hwm=hw;bk.current_pct=100*(eq/hw-1);bk.freeze_level=hw*f;bk.close_calls_level=hw*cc;
-  c.ddCur=bk.current_pct;if(ok(c.ddMax))c.ddMax=Math.min(c.ddMax,bk.current_pct);
-  sc.mix.equity=eq;sc.mix.return_pct=totPct;
-  sc.shares_only.equity=sc.shares_only.equity+dv;sc.shares_only.return_pct=100*(sc.shares_only.equity/st-1);
-  if(ok(spyPct)){sc.spy.equity=spyEq;sc.spy.return_pct=spyPct}
-  var qqq0=d0.liveBase&&d0.liveBase.qqq0,qq=LQ.QQQ,qqqPct=null,qqqEq=null;
-  if(qq&&(LQSESS==="PRE"||LQSESS==="POST")){qq=(qq.ext&&extUsable(qq,LQSESS,LQDAY))?{last:qq.ext.last}:null}
-  if(ok(qqq0)&&qqq0>0&&qq&&ok(qq.last)&&qq.last>0){qqqPct=100*(qq.last/qqq0-1);qqqEq=st*(1+qqqPct/100)}
-  if(sc.qqq&&ok(qqqPct)){sc.qqq.equity=qqqEq;sc.qqq.return_pct=qqqPct}
-  var ts=new Date(LQAT).toISOString(),lastTs=(S.series.length?S.series[S.series.length-1][0]:null);
-  if(!lastTs||new Date(ts)>new Date(lastTs)){
-    S.series.push([ts,coreMv,ok(c.vsSpy)?c.vsSpy:null,sc.shares_only.equity,al.leaps_mv||0,ok(qqqPct)?totPct-qqqPct:null]);
-    d.history.push([ts,eq,ok(spyEq)?spyEq:null,ok(qqqEq)?qqqEq:null]);
+function cbHoldings(){
+  var H=D.holdings.map(function(h){return {t:h.t,rank:h.rank,pnl:100*(h.value/h.cost-1),blend:h.blend,s:h.strength,o:h.options}});
+  var P=H.slice().sort(function(a,b){return b.pnl-a.pnl});
+  var rowH=24,top=22,Hh=top+rowH*H.length+8;
+  var W=cbW("cbpnl",540);
+  var mx=Math.max.apply(null,P.map(function(h){return Math.abs(h.pnl)}).concat([0.01]));
+  var lab=44,L=lab+44,R=W-56,zero=L+(R-L)/2,half=(R-L)/2;
+  var o=['<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" height="'+Hh+'" '+CBFONT+' font-size="11" role="img" aria-label="Unrealized P&amp;L of current holdings">'];
+  o.push('<line x1="'+zero+'" x2="'+zero+'" y1="'+(top-6)+'" y2="'+(Hh-4)+'" stroke="#3a3a3a"/>');
+  o.push('<text x="'+zero+'" y="12" fill="'+MU+'" text-anchor="middle" font-size="10">0%</text>');
+  P.forEach(function(h,i){
+    var y=top+i*rowH,bh=14,cy=y+bh/2+4,w=Math.abs(h.pnl)/mx*half*0.9,col=h.pnl>=0?LIME:RED;
+    o.push('<text x="0" y="'+cy+'" fill="'+INK+'" font-weight="700">'+esc(h.t)+"</text>");
+    o.push('<text x="'+(lab+30)+'" y="'+cy+'" fill="'+MU+'" text-anchor="end" font-size="10">#'+h.rank+"</text>");
+    o.push('<rect x="'+(h.pnl>=0?zero:zero-w).toFixed(1)+'" y="'+y+'" width="'+Math.max(w,1).toFixed(1)+'" height="'+bh+'" fill="'+col+'" opacity="0.9"/>');
+    o.push('<text x="'+(h.pnl>=0?zero+w+6:zero-w-6).toFixed(1)+'" y="'+cy+'" fill="'+col+'" text-anchor="'+(h.pnl>=0?"start":"end")+'">'+cbp(h.pnl,2)+"</text>");
+  });
+  o.push("</svg>");
+  $("cbpnl").innerHTML=cbHead("Unrealized P&amp;L","\u00B7 current holdings \u00B7 best to worst \u00B7 vs remaining cost")+o.join("");
+  var B=H.slice().sort(function(a,b){return a.rank-b.rank});
+  var W2=cbW("cbscore",540),L2=78,R2=W2-52;
+  var o2=['<svg viewBox="0 0 '+W2+' '+Hh+'" width="100%" height="'+Hh+'" '+CBFONT+' font-size="11" role="img" aria-label="Blend score breakdown of current holdings">'];
+  [0,25,50,75,100].forEach(function(v){var x=L2+(R2-L2)*v/100;o2.push('<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(top-6)+'" y2="'+(Hh-4)+'" stroke="'+CBLINE+'"/>');o2.push('<text x="'+x.toFixed(1)+'" y="12" fill="'+MU+'" text-anchor="middle" font-size="10">'+v+"</text>")});
+  B.forEach(function(h,i){
+    var y=top+i*rowH,bh=14,cy=y+bh/2+4,sc=0.6*h.s,oc=0.4*h.o;
+    var xs=L2+(R2-L2)*sc/100,xo=L2+(R2-L2)*(sc+oc)/100;
+    o2.push('<text x="0" y="'+cy+'" fill="'+MU+'" font-size="10">#'+h.rank+"</text>");
+    o2.push('<text x="24" y="'+cy+'" fill="'+INK+'" font-weight="700">'+esc(h.t)+"</text>");
+    o2.push('<rect x="'+L2+'" y="'+y+'" width="'+(xs-L2).toFixed(1)+'" height="'+bh+'" fill="'+LIME+'" opacity="0.85"><title>'+esc(h.t)+' Strength '+h.s.toFixed(1)+' \u00D7 60% = '+sc.toFixed(1)+'</title></rect>');
+    o2.push('<rect x="'+(xs+1).toFixed(1)+'" y="'+y+'" width="'+Math.max(xo-xs-1,0).toFixed(1)+'" height="'+bh+'" fill="'+BLUE+'" opacity="0.85"><title>'+esc(h.t)+' Options '+h.o.toFixed(1)+' \u00D7 40% = '+oc.toFixed(1)+'</title></rect>');
+    o2.push('<text x="'+(xo+6).toFixed(1)+'" y="'+cy+'" fill="'+INK+'">'+h.blend.toFixed(1)+"</text>");
+  });
+  o2.push("</svg>");
+  var leg='<span class="s"><span class="cbsw" style="background:'+LIME+'"></span>Strength \u00D7 60%<span class="cbsw" style="background:'+BLUE+';margin-left:10px"></span>Options \u00D7 40%</span>';
+  $("cbscore").innerHTML=cbHead("Blend Score Breakdown","\u00B7 by Blend rank",leg)+o2.join("")+'<div class="mu" style="font-size:10.5px;margin-top:2px">Lower Blend score = closer to rotating out at the next weekly rebalance.</div>';
+}
+function cbSpread(){
+  var svg=$("cbmonthly").querySelector("svg"); if(!svg||!svg.getBBox)return;
+  var labs=[].slice.call(svg.querySelectorAll("text.cbv"));
+  var rects=[].slice.call(svg.querySelectorAll("rect"));
+  var months=[].slice.call(svg.querySelectorAll("text.cbm"));
+  var pad=1.5;
+  function ov(a,b){return a.x<b.x+b.width+pad&&a.x+a.width+pad>b.x&&a.y<b.y+b.height+pad&&a.y+a.height+pad>b.y}
+  function sb(el){var r=el.getBoundingClientRect(),m=svg.getScreenCTM();if(!m)return el.getBBox();var p=svg.createSVGPoint();p.x=r.left;p.y=r.top;var q=p.matrixTransform(m.inverse());p.x=r.right;p.y=r.bottom;var t=p.matrixTransform(m.inverse());return {x:q.x,y:q.y,width:t.x-q.x,height:t.y-q.y}}
+  var vbW=svg.viewBox&&svg.viewBox.baseVal?svg.viewBox.baseVal.width:0;
+  if(vbW&&vbW<560){
+    /* narrow screens: labels are wider than a month, so turn them upright, each centred on its own bar
+       and starting just past its own bar tip (above positive bars, below negative bars) */
+    labs.forEach(function(el){
+      var cx=+el.getAttribute("data-cx"), tip=+el.getAttribute("data-tip"), up=el.getAttribute("data-up")==="1";
+      var fs=parseFloat(el.getAttribute("font-size"))||7;
+      el.setAttribute("x",cx.toFixed(1));
+      var y=up?tip-4:tip+4;
+      el.setAttribute("y",y.toFixed(1));
+      el.setAttribute("transform","rotate(-90 "+cx.toFixed(1)+" "+y.toFixed(1)+")");
+      var b=sb(el);
+      /* centre the glyphs horizontally on the bar */
+      var dx=cx-(b.x+b.width/2);
+      if(Math.abs(dx)>0.2){cx+=dx;el.setAttribute("x",cx.toFixed(1));el.setAttribute("transform","rotate(-90 "+cx.toFixed(1)+" "+y.toFixed(1)+")");b=sb(el)}
+      /* slide along the vertical so the near end of the text sits 3px past the bar tip */
+      var dy=up?(tip-3)-(b.y+b.height):(tip+3)-b.y;
+      y+=dy; el.setAttribute("y",y.toFixed(1));
+      el.setAttribute("transform","rotate(-90 "+cx.toFixed(1)+" "+y.toFixed(1)+")");
+    });
+    /* if two upright labels of neighbouring bars still touch, lift the one belonging to the taller
+       positive bar (or push down the one of the deeper negative bar) just enough to clear */
+    for(var pass=0;pass<8;pass++){
+      var moved=false;
+      for(var i=0;i<labs.length;i++)for(var j=i+1;j<labs.length;j++){
+        var A=labs[i],B=labs[j];
+        if(!ov(sb(A),sb(B)))continue;
+        var va=+A.getAttribute("data-v"), vbv=+B.getAttribute("data-v");
+        var upA=A.getAttribute("data-up")==="1", upB=B.getAttribute("data-up")==="1";
+        var mv,dir;
+        if(upA&&upB){mv=va>=vbv?A:B;dir=-1}
+        else if(!upA&&!upB){mv=va<=vbv?A:B;dir=1}
+        else {mv=upA?A:B;dir=-1}
+        for(var t=0;t<14&&ov(sb(A),sb(B));t++){
+          var yy=parseFloat(mv.getAttribute("y"))+dir*1.5, xx=parseFloat(mv.getAttribute("x"));
+          mv.setAttribute("y",yy.toFixed(1)); mv.setAttribute("transform","rotate(-90 "+xx.toFixed(1)+" "+yy.toFixed(1)+")"); moved=true;
+        }
+      }
+      if(!moved)break;
+    }
+    return;
   }
-  d.live=true;d.liveAt=LQAT;
-  return d;
+  /* 1. keep each label clear of bars and month names by sliding it outward horizontally, never vertically */
+  labs.forEach(function(el){
+    var dir=(labs.indexOf(el)%2===0)?-1:1;
+    for(var t=0;t<8;t++){
+      var a=el.getBBox(), hit=false;
+      rects.concat(months).forEach(function(f){if(!hit&&ov(a,f.getBBox()))hit=true});
+      if(!hit)break;
+      el.setAttribute("x",(parseFloat(el.getAttribute("x"))+dir*1.5).toFixed(1));
+    }
+  });
+  /* 2. if the two labels of a month (or neighbours) still touch, move only the label of the taller
+        positive bar up, or of the deeper negative bar down, by just enough to clear */
+  for(var pass=0;pass<6;pass++){
+    var moved=false;
+    for(var i=0;i<labs.length;i++)for(var j=i+1;j<labs.length;j++){
+      var A=labs[i],B=labs[j];
+      if(!ov(A.getBBox(),B.getBBox()))continue;
+      var va=+A.getAttribute("data-v"), vbv=+B.getAttribute("data-v");
+      var upA=A.getAttribute("data-up")==="1", upB=B.getAttribute("data-up")==="1";
+      var mv, dir;
+      if(upA&&upB){mv=va>=vbv?A:B;dir=-1}
+      else if(!upA&&!upB){mv=va<=vbv?A:B;dir=1}
+      else {mv=upA?A:B;dir=-1}
+      for(var t=0;t<12&&ov(A.getBBox(),B.getBBox());t++){mv.setAttribute("y",(parseFloat(mv.getAttribute("y"))+dir*2).toFixed(1));moved=true}
+    }
+    if(!moved)break;
+  }
 }
-function tagUpdate(){
-  var on=!!(D&&D.live),sn=sessNow();
-  var txt=on?(LQSESS==="PRE"?"PRE":LQSESS==="POST"?"POST":"LIVE"):(sn==="OVERNIGHT"||sn==="CLOSED")?sn:"30-MIN";
-  [].forEach.call(document.querySelectorAll(".lvtag[data-live]"),function(e){e.className="lvtag"+(on?" live":"");e.textContent=txt;e.title=on&&(LQSESS==="PRE"||LQSESS==="POST")?"Extended-hours prices; changes are vs the prior regular close":""});
-  if(on)$("stamp").textContent=(LQSESS==="PRE"?"pre-market ":LQSESS==="POST"?"after-hours ":"live ")+dtime(new Date(D.liveAt).toISOString())+" CT \u00b7 published "+dtime(D.asOf.iso);
+function drawBookCharts(){cbMonthly();cbHoldings()}
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.getAttribute)return;var bm=t.getAttribute("data-bm");if(!bm||!t.parentNode||t.parentNode.id!=="cbtog")return;if(bm===CBBENCH)return;CBBENCH=bm;if(D)cbMonthly()});
+
+function renderTables(){
+  var s_foot="";
+  var T=totals(),L=T.L;
+  function card(label,big,sub,c){return '<div><div class="mu">'+label+'</div><div class="big '+(c||"")+'">'+big+'</div><div class="mu">'+sub+'</div></div>'}
+  var spPts=100*(T.ret-T.spyRet),qqPts=100*(T.ret-T.qqqRet);
+  $("score").innerHTML=card("Blend",pct(T.ret),usd(T.eq),cls(T.ret))
+    +card("vs SPY",sg(spPts,2," pts"),(spPts>=0?"+":"\u2212")+usd(Math.abs(L.equity-L.spy_eq))+" \u00B7 SPY "+pct(T.spyRet),cls(spPts))
+    +card("vs QQQ",sg(qqPts,2," pts"),(qqPts>=0?"+":"\u2212")+usd(Math.abs(L.equity-L.qqq_eq))+" \u00B7 QQQ "+pct(T.qqqRet),cls(qqPts))
+    +card("Win Rate",D.closedStats.winRate.toFixed(1)+"%",D.closedStats.wins+" of "+D.closedStats.n+" closed trades profitable","mu");
+  $("score").classList.add("grid4");
+  $("since").textContent="FY26 YTD from the Fri Jan 2 open ("+D.generated+"). Closed trades: "+D.closedStats.nShares+" share rotations and "+D.closedStats.nCalls+" calls.";
+  var h='<tr><th>Rank</th><th class="l">Ticker</th><th>Opened</th><th>Shares</th><th>Entry price</th><th>Mark ('+esc(D.markShort||'Live')+')</th><th>Value</th><th>Weight %</th><th>P&amp;L</th><th>P&amp;L %</th><th>Blend</th><th>Strength (60%)</th><th>Options (40%)</th></tr>';
+  $("core").innerHTML=h+D.holdings.map(function(r){var pnl=r.value-r.cost;return '<tr><td>#'+r.rank+'</td><td class="l">'+esc(r.t)+'</td><td>'+mon(r.opened)+'</td><td>'+r.shares.toFixed(4)+'</td><td>'+r.entry.toFixed(2)+'</td><td>'+r.mark.toFixed(2)+'</td><td>'+usd(r.value)+'</td><td>'+(100*r.value/T.eq).toFixed(2)+'%</td><td class="'+cls(pnl)+'">'+sg(pnl,2)+'</td><td class="'+cls(pnl)+'">'+sg(100*pnl/r.cost,2,"%")+'</td><td>'+r.blend.toFixed(1)+'</td><td>'+r.strength.toFixed(1)+'</td><td>'+r.options.toFixed(1)+'</td></tr>'}).join("");
+  (function(){var H=D.holdings,n=H.length,tv=H.reduce(function(a,h){return a+h.value},0),tc=H.reduce(function(a,h){return a+h.cost},0),tp=tv-tc;
+    function avg(k){return H.reduce(function(a,h){return a+h[k]},0)/n}
+    s_foot='<tfoot><tr class="tot"><td colspan="6">Total</td><td>'+usd(tv)+'</td><td>'+(100*tv/T.eq).toFixed(2)+'%</td><td class="'+cls(tp)+'">'+sg(tp,2)+'</td><td class="'+cls(tp)+'">'+sg(100*tp/tc,2,"%")+'</td><td>'+avg("blend").toFixed(1)+'</td><td>'+avg("strength").toFixed(1)+'</td><td>'+avg("options").toFixed(1)+'</td></tr></tfoot>';
+  })();
+  $("core").innerHTML=$("core").innerHTML+s_foot;
+  $("corefoot").textContent="Rank and Blend / Strength / Options scores are from the Mon Dec 14 weekly rebalance, the ranking that set this book. Entry price = actual opening price on the day the name entered the book (Opened column shows the date); P&L uses the remaining cost basis after later rebalances and trims. Mark = Thu Dec 17 close ("+D.generated+"). Replay lists are the point-in-time quarterly S100 and Liquid Calls lists; the Watchlist shows the Dec 16 close ranking, and the Calls Gate Monitor shows the last weekly call check (Mon Dec 14 close).";
+  h='<tr><th class="l">Ticker</th><th class="l">Contract</th><th>Rank</th><th>Peak Gain</th><th>Ladder Floor</th><th>Days Held</th><th>Value</th><th>P&amp;L</th></tr>';
+  $("calls").innerHTML=h+'<tr><td colspan="8" class="mu">0 open calls at the Dec 17 close. Four calls opened and closed during the FY26 replay: LUV, FCX, VZ and APA were all sold on the profit ladder; new calls have been frozen since Aug 17 because the account drawdown is at or below \u221212%.</td></tr>';
+  $("callsnote").innerHTML='<span class="lime">\u25CF</span> Calls open only at a weekly rebalance close, from the Liquid Calls Blend top 8 in order, after the contract, fair-value and size checks in the Calls Gate Monitor below. With no calls open, that money stays in the top-8 shares (Variant D).';
+  h='<tr><th>Rank</th><th class="l">Ticker</th><th>Blend</th><th>Strength</th><th>Options</th><th class="l">Contract</th><th>Bid / Ask</th><th class="l">Contract / M4 fair value</th><th class="l">IV / Delta check</th><th>1 contract cost</th><th>vs cap</th><th class="l">Final verdict</th></tr>';
+  $("gates").innerHTML=h+D.evals.map(function(e){
+    var c=contract(e),m4,ivd,cost="\u2014",vs="\u2014",verdict,vc="fail";
+    if(e.status==="contract_ok"){
+      m4='<span class="'+(e.fair_pass?"pos":"neg")+'">'+(e.fair_pass?"PASS":"FAIL")+'</span> fair M4 '+e.fair.toFixed(3)+' <span class="mu">(raw '+e.m4.toFixed(3)+', \u2264 1.03)</span>';
+      ivd='<span class="pos">PASS</span> IV '+(100*e.civ).toFixed(1)+'% \u00B7 delta '+e.delta.toFixed(3)+' <span class="mu">(0.70\u20130.80)</span>';
+      cost=usd(e.cost1);vs='<span class="neg">'+usd(e.cost1-e.cap)+' over</span>';
+      verdict=e.fair_pass?"FAIL \u00B7 1 contract exceeds the 12.5% cap":"FAIL \u00B7 fair M4 above 1.03";
+    } else {
+      var tr=e.tried||[],why={no_contract_iv:"no contract IV",liquidity:"spread / OI",delta:"delta outside 0.70\u20130.80",inconsistent_quote:"inconsistent quote"};
+      var cnt={};tr.forEach(function(x){cnt[x.why]=(cnt[x.why]||0)+1});
+      var parts=Object.keys(cnt).map(function(k){return cnt[k]+" "+(why[k]||k)});
+      c=tr.length?tr.length+" candidates checked":"\u2014";
+      if(e.status==="no_contract_iv"){m4='<span class="mu">not reached</span>';ivd='<span class="fail">no contract IV</span> <span class="mu">on '+tr.length+' candidates</span>';verdict="FAIL \u00B7 no qualifying contract (no IV quoted)"}
+      else if(e.status==="liquidity"){m4='<span class="mu">not reached</span>';ivd='<span class="fail">liquidity</span> <span class="mu">'+esc(parts.join(", "))+'</span>';verdict="FAIL \u00B7 no qualifying contract (liquidity)"}
+      else if(e.status==="delta"){m4='<span class="mu">not reached</span>';ivd='<span class="fail">delta</span> <span class="mu">'+esc(parts.join(", "))+'</span>';verdict="FAIL \u00B7 no qualifying contract (delta)"}
+      else {m4='<span class="mu">not reached</span>';ivd=esc(e.status);verdict="FAIL \u00B7 "+esc(e.status)}
+    }
+    return '<tr><td>#'+e.rank+'</td><td class="l">'+esc(e.t)+'</td><td>'+e.blend.toFixed(1)+'</td><td>'+e.strength.toFixed(1)+'</td><td>'+e.options.toFixed(1)+'</td><td class="l">'+esc(c||"\u2014")+'</td><td>'+(e.occ?e.bid.toFixed(2)+" / "+e.ask.toFixed(2):"\u2014")+'</td><td class="l">'+m4+'</td><td class="l">'+ivd+'</td><td>'+cost+'</td><td>'+vs+'</td><td class="l"><span class="tag '+vc+'">'+verdict+'</span></td></tr>'}).join("");
+  $("gatefoot").textContent="From the last weekly call check in the replay (Mon Dec 14 close); new calls were frozen then, so nothing was bought. 1 contract cost = 100 \u00D7 closing ask + $0.03. Cap = 12.5% of that equity ("+usd(D.dryEquity16)+") = "+usd(D.cap16)+". Fair M4 = contract IV relative to its delta-matched baseline.";
+  var st=D.spyStage,cur=L.dd,mx=D.maxdd;
+  $("dd").innerHTML='<div><div class="mu">Current drawdown</div><div class="big '+cls(cur)+'">'+pct(cur)+'</div><div class="mu">high-water mark '+usd(D.hwm)+'</div></div>'
+    +'<div><div class="mu">Max drawdown</div><div class="big '+cls(mx)+'">'+pct(mx)+'</div><div class="mu">since the Fri Jan 2 open</div></div>'
+    +'<div><div class="mu">SPY regime</div><div class="big">Stage '+st.stage+'</div><div class="mu">SPY '+st.close.toFixed(2)+' vs 150d MA '+st.ma150.toFixed(2)+' \u00B7 MA '+(st.ma150_flat_or_rising?"flat / rising":"falling")+'</div></div>'
+    +'<div><div class="mu">Stage 4 hedge</div><div class="big '+(D.hedge?"amber":"lime")+'">'+(D.hedge?"ON":"OFF")+'</div><div class="mu">turns ON only in Stage 4</div></div>';
+  $("flags").innerHTML='<div class="flag mu"><span class="lime">\u25CF</span> SPY stage '+st.stage+' as of the '+mon(st.asof)+' close: below the 150-day average, but the average is flat or rising ('+st.ma150.toFixed(2)+' vs '+st.ma150_63ago.toFixed(2)+' 63 sessions earlier), so this is not Stage 4. Hedge OFF: full top-8 shares, calls allowed if one qualifies.</div>'
+    +'<div class="flag mu">Stage 4 episodes during FY26 year to date (Jan 2 \u2013 Dec 17): none. SPY moved between Stage 2 and Stage 3, and has been Stage 3 since the Nov 5 close, so the hedge never turned ON.</div>'
+    +'<div class="flag mu"><span class="amber">\u25CF</span> Call freeze: new calls have been frozen since the '+mon(D.freezeSince)+' close, when the account drawdown was at or below \u221212% from its high-water mark (earlier FY26 freezes were temporary). The freeze is still on at the Dec 17 close (drawdown '+pct(cur)+'). The \u221220% level is a review flag only and does not change positions.</div>'
+    +'<div class="flag mu">Hedge ON rule: SPY below a falling 150-day average that is under its 200-day average. While ON: no new calls, shares cut to the top 4 at their normal weight, the rest in cash.</div>';
+    +'<div class="flag mu">Hedge ON rule: SPY below a falling 150-day average that is under its 200-day average. While ON: no new calls, shares cut to the top 4 at their normal weight, the rest in cash.</div>';
+  drawDD();
+  renderClosed();
+  renderLog();
 }
-function applyLive(){
-  if(!D0||!D0.strategy)return;
-  D=derive(D0);render();tagUpdate();
+
+function drawDD(){
+  var box=$("ddcurve"); if(!box) return;
+  var S=D.series,W=Math.max(300,Math.floor(box.getBoundingClientRect().width||1000)),H=170,LF=52,RT=14,TP=12,BT=26;
+  var pts=S.map(function(p,i){return {x:LF+(W-LF-RT)*(S.length>1?i/(S.length-1):0),dd:p.dd,d:p.d,kind:p.kind}});
+  var lo=Math.min.apply(null,pts.map(function(p){return p.dd}).concat([-0.12]))*1.08;
+  function Y(v){return TP+(H-TP-BT)*(0-v)/(0-lo)}
+  var d=pts.map(function(p,i){return (i?"L":"M")+p.x.toFixed(1)+" "+Y(p.dd).toFixed(1)}).join(" ");
+  var area=d+" L"+pts[pts.length-1].x.toFixed(1)+" "+Y(0).toFixed(1)+" L"+pts[0].x.toFixed(1)+" "+Y(0).toFixed(1)+" Z";
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" style="display:block">';
+  var ticks=[0,-0.05,-0.10,-0.15,-0.20];
+  ticks.forEach(function(t){if(t<lo)return;g+='<line x1="'+LF+'" x2="'+(W-RT)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'" stroke="#1d2a3a"/>';g+='<text x="'+(LF-6)+'" y="'+(Y(t)+3.5).toFixed(1)+'" fill="#7f8ea3" font-size="10.5" text-anchor="end">'+(t*100).toFixed(0)+'%</text>'});
+  g+='<line x1="'+LF+'" x2="'+(W-RT)+'" y1="'+Y(-0.12).toFixed(1)+'" y2="'+Y(-0.12).toFixed(1)+'" stroke="#f5b942" stroke-dasharray="4 4"/>';
+  g+='<text x="'+(W-RT)+'" y="'+(Y(-0.12)-4).toFixed(1)+'" fill="#f5b942" font-size="10.5" text-anchor="end">\u221212% new-call freeze</text>';
+  g+='<path d="'+area+'" fill="rgba(230,69,93,0.16)"/><path d="'+d+'" fill="none" stroke="#e6455d" stroke-width="1.6"/>';
+  var seen={};
+  pts.forEach(function(p){var m=p.d.slice(0,7);if(seen[m]||p.kind==="o")return;seen[m]=1;g+='<text x="'+p.x.toFixed(1)+'" y="'+(H-8)+'" fill="#7f8ea3" font-size="10.5" text-anchor="middle">'+mon(p.d)+'</text>'});
+  var last=pts[pts.length-1];
+  g+='<circle cx="'+last.x.toFixed(1)+'" cy="'+Y(last.dd).toFixed(1)+'" r="3" fill="#e6455d"/>';
+  g+='</svg>';
+  box.innerHTML=g;
 }
-/*LIVEPOS-END*/
-function load(){fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D0=j;D=derive(D0);if(D.strategy){render();tagUpdate()}else $("stamp").textContent="strategy data not available yet"}).catch(function(){if(!D)$("stamp").textContent="could not load the data; try again in a minute"})}
-(function(){
-  var g=$("guide"),b=$("guidebtn"),x=$("guideclose");
-  function open(){g.classList.add("open");x.focus()}
-  function close(){g.classList.remove("open");b.focus()}
-  b.addEventListener("click",open);
-  x.addEventListener("click",close);
-  g.addEventListener("click",function(e){if(e.target===g)close()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&g.classList.contains("open"))close()});
+
+function renderClosed(){
+  var C=D.closed||[];
+  if(!C.length){$("clsempty").style.display="";return}
+  $("clsempty").style.display="none";
+  $("clssub").innerHTML="&middot; "+C.length+" closed trades in FY26 YTD, newest first &middot; scroll for all";
+  var h='<thead><tr><th class="l">Ticker</th><th class="l">Type</th><th>Entry date</th><th>Exit date</th><th>Entry</th><th>Exit</th><th>Invested</th><th>P&amp;L</th><th>P&amp;L %</th><th>Hold (sessions)</th><th class="l">Exit reason</th></tr></thead><tbody>'
+  h+=C.map(function(c){return '<tr><td class="l">'+esc(c.t)+(c.kind==="call"?' <span class="mu">'+esc(c.occ)+'</span>':'')+'</td><td class="l">'+(c.kind==="call"?"Call":"Shares")+'</td><td>'+mon(c.in)+'</td><td>'+mon(c.out)+'</td><td>'+c.entry.toFixed(2)+'</td><td>'+c.exit.toFixed(2)+'</td><td>'+usd(c.invested)+'</td><td class="'+cls(c.pnl)+'">'+sg(c.pnl,2)+'</td><td class="'+cls(c.pnl)+'">'+sg(100*c.pnl_pct,2,"%")+'</td><td>'+c.hold+'</td><td class="l">'+esc(c.reason)+'</td></tr>'}).join("");
+  h+='</tbody>';
+  var tp=C.reduce(function(a,c){return a+c.pnl},0);
+  h+='<tfoot><tr class="tot"><td colspan="7">Total realized ('+C.length+' closed)</td><td class="'+cls(tp)+'">'+sg(tp,2)+'</td><td colspan="3"></td></tr></tfoot>';
+  $("cls").innerHTML=h;
+  fitClosed();
+}
+function fitClosed(){
+  var w=$("clswrap"),tb=$("cls").tBodies[0]; if(!w||!tb||!tb.rows.length)return;
+  w.style.maxHeight="";
+  var head=$("cls").tHead?$("cls").tHead.getBoundingClientRect().height:0;
+  var foot=$("cls").tFoot?$("cls").tFoot.getBoundingClientRect().height:0;
+  var n=Math.min(10,tb.rows.length),hgt=0;
+  for(var i=0;i<n;i++)hgt+=tb.rows[i].getBoundingClientRect().height;
+  var sb=w.scrollWidth>w.clientWidth?w.offsetHeight-w.clientHeight:0;
+  w.style.maxHeight=Math.ceil(head+hgt+sb+1)+"px";
+}
+
+function renderLog(){
+  var rows=D.log||[];
+  $("dllist").innerHTML=rows.map(function(e){return '<div class="dlr"><span class="dt">'+esc(e.dt)+'</span><span><span class="tag">'+esc(e.tag)+'</span></span><span class="tk">'+esc(e.tk)+'</span><span class="rs">'+esc(e.rs)+'</span></div>'}).join("");
+}
+
+function renderWatch(){
+  function wnum(v,d){return v==null||isNaN(v)?"n/a":(+v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+  function wsg(v,d,suf){if(v==null||isNaN(v))return "n/a";return (v>0?"+":v<0?"\u2212":"")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})+(suf||"")}
+  function card(r,kind){
+    var chg=(r.close16&&r.last17!=null)?100*(r.last17/r.close16-1):null;
+    var badge=kind==="s"?'<span class="nbadge am">#'+r.rank+' &middot; ON DECK</span>':'<span class="nbadge hi">#'+r.rank+' &middot; HOLD ZONE</span>';
+    return '<div class="wrow"><div class="nhead"><span class="tk">'+esc(r.t)+' <span class="mu" style="font-weight:400;font-size:11.5px">'+esc(r.name||"")+'</span></span>'+badge+'</div>'+
+      '<div class="nhead" style="margin-top:3px"><span class="px">$'+wnum(r.last17,2)+'<small>'+(chg!=null?wsg(chg,2,"% vs Dec 16 close")+' &middot; ':'')+'Dec 17 close</small></span></div>'+
+      '<div class="wr">Blend <b>'+r.blend.toFixed(1)+'</b> = 60% Strength '+r.strength.toFixed(1)+' + 40% Options '+r.options.toFixed(1)+' &middot; Dec 16 close $'+wnum(r.close16,2)+'</div>'+
+      (kind==="s"
+        ? '<div class="wk"><span>Moves in</span>At a Monday rebalance, if its Blend score passes a current top-8 holding.</div>'
+        : '<div class="wk go"><span>Call hold zone</span>A held call stays open while its name remains in the Liquid Calls top 16.</div><div class="wk dead"><span>Exit if</span>The name drops below #16 at a weekly re-rank.</div>')+
+      '</div>';
+  }
+  var h=WTAB==="s"
+    ? '<div class="nh">S100 #9\u201316 On Deck <span class="mu">&middot; next share candidates &middot; Dec 16 close ranking</span></div>'+D.s100.slice(8,16).map(function(r){return card(r,"s")}).join("")
+    : '<div class="nh">Liquid Calls #9\u201316 Call Hold Zone <span class="mu">&middot; held calls stay open down to #16 &middot; Dec 16 close ranking</span></div>'+D.u3.slice(8,16).map(function(r){return card(r,"u")}).join("");
+  h+='<div class="nnote">Strength is ranked within each list, so the same ticker can show a slightly different Strength score on the two lists. Prices are the Dec 16 close and the Dec 17 close ('+esc(D.generated)+'.</div>';
+  h+='<div class="nnote">Informational only; not a trade signal.</div>';
+  $("wbody").innerHTML=h;
+  $("wbody").scrollTop=0;
+}
+var WTAB="s";
+function render(){renderTel();drawEquity();drawBookCharts();renderTables()}
+$("eqtf").addEventListener("click",function(e){var tf=e.target.getAttribute("data-tf");if(!tf)return;EQTF=tf;[].forEach.call($("eqtf").children,function(b){b.className=b.getAttribute("data-tf")===tf?"on":""});if(D)drawEquity()});
+var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(D){drawBookCharts();drawEquity();drawDD();fitClosed()}},120)});
+function loadData(){
+  fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+    D0=j;D=prepSeries(JSON.parse(JSON.stringify(j)));render();if(window.__watchReady)window.__watchReady();if(liveFresh())applyLive();else tagUpdate();
+  }).catch(function(){$("stamp").textContent="could not load data"});
+}
+loadData();setInterval(loadData,300000);
+
+function modal(mid,bid,xid){var m=$(mid),b=$(bid),x=$(xid);if(!m||!b)return null;
+  function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus()}
+  function close(){m.classList.remove("open");document.body.style.overflow="";b.focus()}
+  b.addEventListener("click",open);x.addEventListener("click",close);
+  m.addEventListener("click",function(e){if(e.target===m)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))close()});
+  return {m:m,b:b,open:open,close:close}}
+modal("guide","guidebtn","guideclose");
+(function(){var w=modal("watch","watchbtn","watchclose");if(!w)return;
+  var tabs=$("wtabs");
+  tabs.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;WTAB=t.getAttribute("data-t");[].forEach.call(tabs.children,function(bn){bn.className=bn.getAttribute("data-t")===WTAB?"on":""});if(D)renderWatch()});
+  w.b.addEventListener("click",function(){if(D)renderWatch()});
+  window.__watchReady=function(){renderWatch();w.b.classList.remove("off")};
 })();
-load();setInterval(load,300000);
+})();
+</script>
+<script>
 (function(){
   var m=$("news"),b=$("newsbtn"),x=$("newsclose"),body=$("nbody"),tabs=$("ntabs"),sub=$("newssub");
   var N=null,TAB="macro",LOADED=0,BUSY=false,FAILED=false,SEEN_MEM=null;
-  var SEEN_KEY="convex_news_seen_hash";
+  var SEEN_KEY="blend_live_news_seen_hash";
   function seenHash(){if(SEEN_MEM)return SEEN_MEM;try{return localStorage.getItem(SEEN_KEY)}catch(e){return null}}
   function markSeen(){
     if(!N||!N.content_hash)return;
@@ -1104,128 +1431,15 @@ load();setInterval(load,300000);
   load(true);setInterval(function(){load(true)},600000);
 })();
 
-(function(){
-  var m=$("watch"),b=$("watchbtn"),x=$("watchclose"),body=$("wbody"),sub=$("watchsub");
-  var W=null,LOADED=0,BUSY=false,FAILED=false,SEEN_MEM=null;
-  var SEEN_KEY="convex_watch_seen_hash";
-  function seenHash(){if(SEEN_MEM)return SEEN_MEM;try{return localStorage.getItem(SEEN_KEY)}catch(e){return null}}
-  function markSeen(){
-    if(!W||!W.content_hash)return;
-    SEEN_MEM=W.content_hash;
-    try{localStorage.setItem(SEEN_KEY,W.content_hash)}catch(e){}
-    b.classList.remove("new");b.removeAttribute("data-new");
-  }
-  function unread(){
-    if(!W||!W.content_hash)return;
-    if(m.classList.contains("open")){markSeen();return}
-    var isNew=seenHash()!==W.content_hash;
-    b.classList.toggle("new",isNew);
-    if(isNew)b.setAttribute("data-new","1");else b.removeAttribute("data-new");
-  }
-  function wnum(v,d){return v==null||isNaN(v)?"n/a":(+v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
-  function wsg(v,d,suf){if(v==null||isNaN(v))return "n/a";return (v>0?"+":v<0?"\u2212":"")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})+(suf||"")}
-  function wdate(iso){var a=String(iso||"").split("-"),mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return a.length<3?"":mn[+a[1]-1]+" "+(+a[2])}
-  function badge(r){
-    return r.status==="ready"?'<span class="nbadge hi">READY</span>':r.status==="waiting"?'<span class="nbadge am">LEADER &middot; WAITING</span>':'<span class="nbadge">NOT LEADING</span>';
-  }
-  function paint(){
-    if(!W){body.innerHTML=FAILED?'<div class="nempty">Could not load the watchlist. Try again in a minute.</div>':'<div class="nempty">loading...</div>';return}
-    if(W.ok===false){body.innerHTML='<div class="nempty">The watchlist is unavailable right now.</div>';return}
-    var o='<div class="nh">On Deck <span class="mu">&middot; share candidates &middot; held names are not repeated</span></div>';
-    var held=(W.held||[]);
-    if(W.spy)o+='<div class="nreg"><b>Market test</b> SPY closed '+wnum(W.spy.close,2)+'; its recent low is '+wnum(W.spy.low,2)+' ('+esc(wdate(W.spy.low_date))+'). '+(W.spy.higher_low?'A higher low has formed, so the index test is <b>met</b>.':'No higher low yet, so the index test is <b>not met</b>.')+'</div>';
-    if(!(W.on_deck||[]).length)o+='<div class="nempty">No candidates qualify right now.</div>';
-    o+=(W.on_deck||[]).map(function(r){
-      return '<div class="wrow'+(r.status==="ready"?' ready':'')+'"><div class="nhead"><span class="tk">'+esc(r.ticker)+' <span class="mu" style="font-weight:400;font-size:11.5px">'+esc(r.name||"")+'</span></span>'+badge(r)+'</div>'+
-        '<div class="nhead" style="margin-top:3px"><span class="px">$'+wnum(r.price,2)+'<small>'+(r.day_pct!=null?wsg(r.day_pct,2,"% day")+' &middot; ':'')+esc(r.price_label||"")+(r.stale?' &middot; stale':'')+'</small></span></div>'+
-        '<div class="wr">'+esc(r.reason||"")+'</div>'+
-        (r.strength?'<div class="wr mu" style="font-size:11.5px">Strength rank #'+esc(r.strength.rank)+' of '+esc(r.strength.of)+' &middot; score '+wnum(r.strength.score,1)+' of 100'+(r.strength.rs_3m!=null?' &middot; '+wsg(r.strength.rs_3m,1,' pts')+' vs SPY over 3 months':'')+'</div>':'')+
-        '<div class="wk'+(r.trigger&&r.trigger.met?' go':'')+'"><span>Buy trigger</span>'+esc(r.trigger?r.trigger.text:"n/a")+'</div>'+
-        '<div class="wk dead"><span>Dead if</span>'+esc(r.invalidation?r.invalidation.text:"n/a")+(r.invalidation&&r.invalidation.set?' <span style="display:inline;text-transform:none;letter-spacing:0">(set '+esc(wdate(r.invalidation.set))+')</span>':'')+'</div>'+
-        (r.listed_because?'<div class="mu" style="font-size:11px;margin-top:6px">'+esc(r.listed_because)+' &middot; on deck since '+esc(wdate(r.added))+'</div>':'')+'</div>';
-    }).join("");
-    o+='<div class="nh">Recently Removed <span class="mu">&middot; last 14 days</span></div>';
-    var rm=W.removed||[];
-    o+=rm.length?rm.map(function(e){return '<div class="wrm"><span class="d">'+esc(wdate(e.removed_date))+'</span><span><b>'+esc(e.ticker)+'</b><small>'+esc(e.reason||"")+'</small></span></div>'}).join(""):'<div class="nempty" style="padding:6px 0">Nothing has been removed in the last 14 days.</div>';
-    var R=W.rules||{};
-    o+='<div class="nnote">'+[R.universe,R.trigger,R.dead,R.gap,R.strength].filter(Boolean).map(esc).join("<br>")+(held.length?'<br>Already held: '+held.map(esc).join(", ")+'.':'')+'</div>';
-    if((W.notes||[]).length)o+='<div class="nnote">'+W.notes.map(esc).join("<br>")+'</div>';
-    o+='<div class="nnote">Informational only; not a trade signal.</div>';
-    try{body.innerHTML=o}catch(e){body.innerHTML='<div class="nempty">This section could not be shown.</div>'}
-    body.scrollTop=0;
-  }
-  function stamp(){
-    if(!W){sub.textContent=FAILED?"unavailable":"loading...";return}
-    var age=W.generated_iso?(Date.now()-new Date(W.generated_iso).getTime())/3600000:null;
-    sub.textContent=(W.generated_ct?"as of "+W.generated_ct:"")+(W.as_of?" \u00b7 prices from the "+wdate(W.as_of)+" close":"")+(age!=null&&age>3?" \u00b7 stale":"");
-    b.classList.toggle("off",!W||(age!=null&&age>3&&!b.classList.contains("new")));
-  }
-  function load(force){
-    if(BUSY||(!force&&W&&Date.now()-LOADED<300000))return;
-    BUSY=true;
-    fetch("watchlist.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){W=j;LOADED=Date.now();FAILED=false}).catch(function(){FAILED=true}).then(function(){BUSY=false;stamp();unread();if(m.classList.contains("open"))paint()});
-  }
-  function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus();paint();stamp();markSeen();load(false)}
-  function close(){m.classList.remove("open");document.body.style.overflow="";b.focus()}
-  b.addEventListener("click",open);
-  x.addEventListener("click",close);
-  m.addEventListener("click",function(e){if(e.target===m)close()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))close()});
-  load(true);setInterval(function(){load(true)},600000);
-})();
 
-(function(){
-  var box=$("dllist"),more=$("dlmore"),emp=$("dlempty"),cap=$("dlcap"),all=false,SHOW=12,CAPN=100;
-  if(!box)return;
-  function qp(e){
-    if(e.qty==null)return "";
-    var u=e.unit==="ct"?" ct":e.unit==="sh"?" sh":"";
-    return (+e.qty).toLocaleString("en-US",{maximumFractionDigits:4})+u+(e.price!=null?" @ "+(+e.price).toFixed(2):"");
-  }
-  window.renderDecisions=function(){
-    var D0=(D&&D.decisions)||null,E=D0&&D0.entries?D0.entries.slice(0,CAPN):[];
-    if(cap){var isC=!!(D0&&(D0.capped||((D0.entries||[]).length>CAPN)));cap.style.display=isC?"":"none";cap.textContent=isC?"Showing the newest "+CAPN+" decisions.":""}
-    if(!E.length){box.innerHTML="";more.style.display="none";emp.style.display="";return}
-    emp.style.display="none";
-    var list=all?E:E.slice(0,SHOW);
-    box.innerHTML=list.map(function(e){
-      var a=String(e.action||"").toUpperCase(),q=qp(e);
-      return '<div class="dlr"><span class="dt">'+esc(e.when||"")+'</span><span><span class="tag '+esc(a)+'">'+esc(a)+'</span></span>'+
-        '<span class="tk">'+esc(e.ticker||"\u2014")+(q?'<small>'+esc(q)+'</small>':'')+'</span><span class="rs">'+esc(e.reason||"no note recorded")+'</span></div>';
-    }).join("");
-    if(E.length>SHOW){more.style.display="";more.textContent=all?"Show fewer":"Show all "+E.length+(D0&&D0.capped?" newest":"")+" decisions"}else more.style.display="none";
-  };
-  more.addEventListener("click",function(){all=!all;window.renderDecisions()});
-  var wrap=$("dlbox"),mq=window.matchMedia?window.matchMedia("(max-width:640px)"):null;
-  function fade(){
-    if(!wrap)return;
-    var end=box.scrollTop+box.clientHeight>=box.scrollHeight-3;
-    wrap.classList.toggle("atend",end);
-    wrap.classList.toggle("nofade",box.scrollHeight<=box.clientHeight+2);
-  }
-  function fitPhone(){
-    if(!wrap)return;
-    var on=mq?mq.matches:window.innerWidth<=640,rows=box.querySelectorAll(".dlr");
-    if(!on||rows.length<=3){wrap.classList.remove("dlscroll");wrap.style.removeProperty("--dlh");fade();return}
-    var h=0;for(var i=0;i<3;i++)h+=rows[i].offsetHeight;
-    wrap.style.setProperty("--dlh",h+"px");
-    wrap.classList.add("dlscroll");
-    fade();
-  }
-  box.addEventListener("scroll",fade,{passive:true});
-  window.addEventListener("resize",function(){fitPhone()});
-  var _rd=window.renderDecisions;
-  window.renderDecisions=function(){_rd();fitPhone()};
-  fitPhone();
 (function(){
   var m=$("mkt"),b=$("mktbtn"),x=$("mktclose"),body=$("mbody"),sub=$("mktsub"),tabs=$("mtabs"),tk=$("mtk"),rg=$("mreg"),rgl=$("mreglab"),lv=$("mlive");
   if(!m||!tk)return;
-  var M=null,LIVE=LQ,TAB="overview",BUSY=false,FAILED=false,POLL=null;
-  var QURL="https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=0&symbols=";
+  var M=null,LIVE={},TAB="overview",BUSY=false,FAILED=false,POLL=null;
   var FCT=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false});
   var FHM=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",hour12:true});
   function n(v){if(v==null)return null;var s=String(v).replace(/[,%+]/g,"").trim();if(s.toUpperCase()==="UNCH")return 0;var f=parseFloat(s);return isFinite(f)?f:null}
-  function inHours(){return sessPollable(sessNow())}
+  
   var FDAY=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"});
   function sgnTxt(v,d,suf){return (v>0?"+":v<0?"\u2212":"")+Math.abs(v).toFixed(d)+(suf||"")}
   function fv(i,v){if(v==null)return "n/a";if(i.kind==="bp")return v.toFixed(3)+"%";if(i.key==="GOLD")return v.toLocaleString("en-US",{maximumFractionDigits:0});return v.toFixed(2)}
@@ -1314,22 +1528,6 @@ load();setInterval(load,300000);
     if(BUSY)return;BUSY=true;
     fetch("market.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){M=j;FAILED=false}).catch(function(){FAILED=true}).then(function(){BUSY=false;b.classList.toggle("off",!M);renderStrip();if(m.classList.contains("open"))paint()});
   }
-  function poll(){
-    if(document.visibilityState==="hidden"||!inHours())return;
-    var feeds=((M&&M.strip&&M.strip.items)||[]).map(function(i){return i.feed}).filter(Boolean);
-    if(!feeds.length)feeds=["SPY","QQQ","IWM",".VIX","US10Y",".DXY","@CL.1","@GC.1"];
-    if(feeds.indexOf("SPY")<0)feeds.push("SPY");
-    if(D0&&D0.strategy)D0.strategy.core.forEach(function(r){if(r.sym&&feeds.indexOf(r.sym)<0)feeds.push(r.sym)});
-    if(!feeds.length)return;
-    fetch(QURL+encodeURIComponent(feeds.join("|")),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
-      var rows=((j||{}).FormattedQuoteResult||{}).FormattedQuote||[];if(!rows.length)return;if(!rows.length&&rows.symbol)rows=[rows];
-      var got=0,sn=sessNow(),today=FDAY.format(new Date());
-      rows.forEach(function(q){var l=n(q.last);if(q.symbol&&l!=null){var e=q.ExtendedMktQuote,stock=(q.type==="STOCK")||!!e;
-        LIVE[q.symbol]={last:l,chg:n(q.change),pct:n(q.change_pct),stock:stock,
-          ext:e?{last:n(e.last),chg:n(e.change),pct:n(e.change_pct),type:e.type,date:String(e.last_time||"").slice(0,10)}:null};got++}});
-      if(got>=5){LQAT=Date.now();LQSESS=sn;LQDAY=today;renderStrip();applyLive()}
-    }).catch(function(){});
-  }
   function open(){m.classList.add("open");document.body.style.overflow="hidden";x.focus();paint()}
   function close(){m.classList.remove("open");document.body.style.overflow="";b.focus()}
   b.addEventListener("click",open);
@@ -1339,13 +1537,33 @@ load();setInterval(load,300000);
   m.addEventListener("click",function(e){if(e.target===m)close()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))close()});
   tabs.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;TAB=t.getAttribute("data-t");paint()});
-  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){poll()}});
+  var _qhost=["quote","cn"+"bc","com"].join(".");
+  var QURL="https://"+_qhost+"/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=0&symbols=";
+  function poll(){
+    if(document.visibilityState==="hidden"||!sessPollable(sessNow()))return;
+    var feeds=((M&&M.strip&&M.strip.items)||[]).map(function(i){return i.feed}).filter(Boolean);
+    if(!feeds.length)feeds=["SPY","QQQ","IWM",".VIX","US10Y",".DXY","@CL.1","@GC.1"];
+    if(feeds.indexOf("SPY")<0)feeds.push("SPY");
+    if(feeds.indexOf("QQQ")<0)feeds.push("QQQ");
+    if(D0&&D0.holdings)D0.holdings.forEach(function(h){if(h.t&&feeds.indexOf(h.t)<0)feeds.push(h.t)});
+    if(D0&&D0.shadowHoldings)D0.shadowHoldings.forEach(function(h){if(h.t&&feeds.indexOf(h.t)<0)feeds.push(h.t)});
+    fetch(QURL+encodeURIComponent(feeds.join("|")),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+      var rows=((j||{}).FormattedQuoteResult||{}).FormattedQuote||[];if(!Array.isArray(rows))rows=rows&&rows.symbol?[rows]:[];
+      if(!rows.length)return;
+      var got=0,sn=sessNow(),today=FDAY.format(new Date());
+      rows.forEach(function(q){var l=n(q.last);if(q.symbol&&l!=null){var e=q.ExtendedMktQuote,stock=(q.type==="STOCK")||!!e;
+        LIVE[q.symbol]={last:l,chg:n(q.change),pct:n(q.change_pct),stock:stock,
+          ext:e?{last:n(e.last),chg:n(e.change),pct:n(e.change_pct),type:e.type,date:String(e.last_time||"").slice(0,10)}:null};
+        LQ[q.symbol]=LIVE[q.symbol];got++}});
+      if(got>=5){LQAT=Date.now();LQSESS=sn;LQDAY=today;renderStrip();applyLive()}
+    }).catch(function(){});
+  }
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")poll()});
   setTimeout(function(){load();setTimeout(poll,1500)},0);
   setInterval(load,300000);
-  POLL=setInterval(function(){poll();renderStrip();if(D&&D.live&&!liveFresh())applyLive();tagUpdate()},60000);
+  setInterval(function(){poll();renderStrip();if(D&&D._live&&!liveFresh())applyLive();tagUpdate()},60000);
 })();
-})();
-})();
+
 </script>
 </body>
 </html>
