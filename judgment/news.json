@@ -1,1 +1,1718 @@
-{"ok":true,"generated_iso":"2026-12-17T15:36:34-06:00","generated_ct":"Dec 17, 3:36 PM CT","tickers":["AVGO"],"macro":{"available":true,"rates":[{"id":"BAMLH0A0HYM2","label":"HY credit spread (OAS)","unit":"pct","date":"2026-12-15","value":3.91,"chg_1m":0.57,"chg_3m":1.21,"pctile_1y":100},{"id":"DFII10","label":"10Y real yield (TIPS)","unit":"pct","date":"2026-12-15","value":2.77,"chg_1m":-0.14,"chg_3m":0.17,"pctile_1y":85},{"id":"DGS10","label":"10Y nominal yield","unit":"pct","date":"2026-12-15","value":4.84,"chg_1m":-0.31,"chg_3m":-0.13,"pctile_1y":74},{"id":"T10Y2Y","label":"10Y-2Y curve","unit":"pct","date":"2026-12-16","value":0.19,"chg_1m":-0.1,"chg_3m":-0.14,"pctile_1y":3},{"id":"ICSA","label":"Initial jobless claims","unit":"count","date":"2026-12-12","value":181000.0,"chg_1m":-21000.0,"chg_3m":-17000.0,"pctile_1y":2},{"id":"STLFSI4","label":"St. Louis Fed stress idx","unit":"index","date":"2026-12-11","value":-0.2243,"chg_1m":0.6415,"chg_3m":0.6239,"pctile_1y":93}],"liquidity":{"available":true,"as_of":"2026-12-09","formula":"WALCL - TGA - ON RRP","net_busd":5919.801,"net_tusd":5.92,"chg_4w_busd":73.22,"chg_13w_busd":23.319,"walcl_busd":6743.107,"tga_busd":823.025,"rrp_busd":0.281},"positioning":{"report_date":"2026-12-14","markets":[{"key":"sp500","label":"E-mini S&P 500","groups":[{"label":"Lev funds","report_date":"2026-12-14","net":-158377.0,"wow_change":70501.0,"pctile_52w":99,"extreme":true},{"label":"Asset mgrs","report_date":"2026-12-14","net":899875.0,"wow_change":-30006.0,"pctile_52w":11,"extreme":false}]},{"key":"nasdaq100","label":"Nasdaq-100 Consol.","groups":[{"label":"Lev funds","report_date":"2026-12-14","net":-2968.0,"wow_change":-821.0,"pctile_52w":93,"extreme":true},{"label":"Asset mgrs","report_date":"2026-12-14","net":80421.0,"wow_change":-3033.0,"pctile_52w":72,"extreme":false}]},{"key":"ust10y","label":"UST 10Y Note","groups":[{"label":"Lev funds","report_date":"2026-12-14","net":-2583067.0,"wow_change":34318.0,"pctile_52w":3,"extreme":true},{"label":"Asset mgrs","report_date":"2026-12-14","net":3185536.0,"wow_change":-39449.0,"pctile_52w":91,"extreme":true}]},{"key":"gold","label":"Gold (COMEX)","groups":[{"label":"Managed money","report_date":"2026-12-14","net":107629.0,"wow_change":8778.0,"pctile_52w":51,"extreme":false}]},{"key":"wti","label":"WTI Crude (NYMEX)","groups":[{"label":"Managed money","report_date":"2026-12-14","net":-7675.0,"wow_change":-1755.0,"pctile_52w":1,"extreme":true}]}],"extremes":5},"regime":["credit moderate (near 1y wide), widening","real yields easing","curve flat","stress below-avg","liquidity tailwind (4w)","S&P lev funds net short, near 52w high (least short) (99%ile)","NDX lev funds net short, near 52w high (least short) (93%ile)"],"regime_line":"credit moderate (near 1y wide), widening \u00b7 real yields easing \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity tailwind (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (99%ile) \u00b7 NDX lev funds net short, near 52w high (least short) (93%ile)","snapshot_generated":"2026-12-17 15:36","takeaways":{"rates_credit":{"stance":"bearish","label":"BEARISH","text":"Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.91% (+57bp over 1 month, 100th percentile of the past year) and widening, while the 10-year real yield is 2.77% (-14bp over 1 month) and falling. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."},"liquidity":{"stance":"bullish","label":"BULLISH","text":"Net Fed Liquidity is the Fed's balance sheet minus the Treasury's cash account and reverse-repo balances, a rough gauge of how much cash is available in the financial system. It stands at $5.92T, +$73B over 4 weeks and +$23B over 13 weeks. Rising liquidity means more cash is entering the system, which has historically been supportive for stocks."},"positioning":{"stance":"mixed","label":"MIXED","text":"The CFTC Commitments of Traders report shows how large speculators, mainly leveraged funds and managed money, are betting in futures; readings at or above the 90th or at or below the 10th percentile of the past year are extremes that often act as a contrarian or squeeze warning rather than a simple trend signal. S&P 500 leveraged funds are net short 158,377 contracts but at the 99th percentile, meaning they are the least short they have been in a year, so most of the short-covering fuel is already spent; Nasdaq-100 leveraged funds are net short 2,968 contracts but at the 93rd percentile, meaning they are the least short they have been in a year, so most of the short-covering fuel is already spent. Elsewhere, 10Y Treasury leveraged funds are net short at the 3rd percentile; WTI crude managed money is net short at the 1st percentile. Overall this reads as mixed and calls for caution rather than a clear bullish or bearish signal."}}},"filings":{"available":true,"holdings":[{"ticker":"AVGO","kind":"stock","company":"Broadcom Inc.","cik":"0001730168","days":90,"counts":{"10-K":1,"Form 4":3,"144":6,"8-K":2,"424B3":1},"filings":[{"form":"10-K","date":"2026-12-16","desc":"Annual report","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm","dilution":false},{"form":"Form 4","date":"2026-12-16","desc":"Insider transaction","url":"https://www.sec.gov/Archives/edgar/data/1730168/000110465926137886/xslF345X06/tm2632044-2_4seq1.xml","dilution":false},{"form":"Form 4","date":"2026-12-16","desc":"Insider transaction","url":"https://www.sec.gov/Archives/edgar/data/1730168/000110465926137882/xslF345X06/tm2632044-1_4seq1.xml","dilution":false},{"form":"144","date":"2026-12-14","desc":"Planned insider sale notice","url":"https://www.sec.gov/Archives/edgar/data/1730168/000197372726000070/xsl144X01/primary_doc.xml","dilution":false},{"form":"144","date":"2026-12-14","desc":"Planned insider sale notice","url":"https://www.sec.gov/Archives/edgar/data/1730168/000197372726000068/xsl144X01/primary_doc.xml","dilution":false},{"form":"144","date":"2026-12-14","desc":"Planned insider sale notice","url":"https://www.sec.gov/Archives/edgar/data/1730168/000197372726000067/xsl144X01/primary_doc.xml","dilution":false},{"form":"8-K","date":"2026-12-09","desc":"Results of operations and financial condition; Other events; Financial statements and exhibits","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm","dilution":false},{"form":"8-K","date":"2026-10-27","desc":"Creation of a direct financial obligation","url":"https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm","dilution":false}],"dilution_flag":true,"dilution":[{"form":"424B3","date":"2026-09-18","desc":"Prospectus supplement","url":"https://www.sec.gov/Archives/edgar/data/1730168/000119312526395593/d154803d424b3.htm"}],"form4":{"available":true,"days":90,"filings":3,"buys":{"count":0,"shares":0,"value":0},"sells_discretionary":{"count":0,"shares":0,"value":0},"sells_10b5_1":{"count":49,"shares":1403996.0,"value":500012406.64},"cluster_buy":false,"sellers":["SAMUELI HENRY"]},"financials":{"revenue":{"label":"Revenue","value":106531000000,"yoy_pct":66.7,"period_end":"2026-11-01","fp":"FY","fy":2026,"form":"10-K"},"operating_income":{"label":"Operating income","value":54742000000,"yoy_pct":114.8,"period_end":"2026-11-01","fp":"FY","fy":2026,"form":"10-K"},"net_income":{"label":"Net income","value":45466000000,"yoy_pct":96.6,"period_end":"2026-11-01","fp":"FY","fy":2026,"form":"10-K"}}}],"window_days":90,"notes":[],"source":"SEC EDGAR (public)"},"headlines":{"available":true,"groups":[{"key":"AVGO","label":"AVGO","items":[{"title":"Broadcom: The Dependable, Disciplined, No Drama AI Company Lands SpaceX","url":"https://news.google.com/rss/articles/CBMirgFBVV95cUxObXN4bmZEQk5YMm9JV2FHYUNzejQxckpiUHVrSmtwa1FoN053aXY2VlE4bk9HZnBNZGJ0NGFQQjVmeHZ2OEwyRURJUnplcEVHS2FEdTdjOTNsVWM5SlhXTVpBT3UyS2Y2RjRzbnhucHR2YS1wMXJ2SVFHZllhcUI3V3VGUnotVldaWUZGSWZWMnBPNWRUdmxwcUNvWkEzckx5Wm1hYnB4cUJSWmZoUUE?oc=5","source":"Seeking Alpha","published_ct":"Dec 17, 7:26 AM CT","published_iso":"2026-12-17T07:26:24-06:00"},{"title":"Broadcom Inc (AVGO) Stock Up 3.1% and Still Undervalued -- GF Score: 98/100","url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcnRya0N4SWhXa0o3Vl9ISWk5X0k2ZTJQbFdFVW9YbThlX2txSDluNjFoWUxieXNubjViS1VxOE4yWDk4X2p1UnM3N1JiYlJiV1U3T2NTZ3hraFhLcU40c0tyQkhsTjdDV0c0TkxRUTZjWDNBektJSmpmWlJ0SjhjOENhclFiNksxenpEWmZwbmFSR2xYMzNKbEZrYmRJVVMtZEtLZmRkUlc?oc=5","source":"GuruFocus","published_ct":"Dec 16, 5:50 PM CT","published_iso":"2026-12-16T17:50:40-06:00"},{"title":"Broadcom: The Hidden 2027 Growth Engine (NASDAQ:AVGO)","url":"https://news.google.com/rss/articles/CBMihgFBVV95cUxNd21tYldCcENmZ0xDQTUyMVhlcTJJN2x6cThIdXBrN0hiOVZSbE5aWkNJTlh5Q1Q2czM2cGRkMGpibGxpc3BIdi1vQnRCWlRNZDBaYlloay1TZmN3cUxnX0pSWEdfTTRrQVNDeW9IUUJwN0h6QTRFc19PN1VZMTZhUUp3MWU0UQ?oc=5","source":"Seeking Alpha","published_ct":"Dec 16, 9:39 AM CT","published_iso":"2026-12-16T09:39:26-06:00"},{"title":"Broadcom Stock Is Gaining Wednesday: What's Going On?","url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSTJGTGdJbF9QQ2hPR196eF82ZUo1U2RnZkd6UkRsSFlVQmlOVExyOVFmR3JZWGZhQVRKX0ZQV2ZCZHRRMTk3TGtwTERqMkVuY185OEx2MW40ejZaUkR1ZEdab1NhVkNBYmtINHFvOFQ5UHItTG5XQ3NvcHRJSUZXaGdYaXhHNl9ES0twUlJycFhSZFpOZjNjQV9jSXZKWk9xR2hBZVpOZGY?oc=5","source":"Benzinga","published_ct":"Dec 16, 9:24 AM CT","published_iso":"2026-12-16T09:24:55-06:00"}]},{"key":"MARKET","label":"Market","items":[{"title":"Dow Gains 1,057 Points as Nvidia Stock Soars: Stock Market Today","url":"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbFI2aHpwS25HeTRjeWw0aE56ZmdtYVZZMUdyVzd0aXo3NWNSc21Ka0ZXWTY4WjljeTd1NXBrMnIxenViQm55QzlNdnBYckctVS1oTXlBSlVTSHBFM1ZlUG5Pdzhxb0I5RUJld1NyNTlXYVBYekRhcnFjQWJtcGhtX3FHc3RpeEFGNGh0ZkdBU0NDS19Na1lxSGs5dzlpSjJzVkY1UzBlTUtHQQ?oc=5","source":"Kiplinger","published_ct":"Dec 17, 3:13 PM CT","published_iso":"2026-12-17T15:13:14-06:00"},{"title":"Update: Chipmakers Propel US Equity Indexes Amid Surging Treasury Yields","url":"https://news.google.com/rss/articles/CBMitgFBVV95cUxQSVdQUzZ3VXpOc2RaTmFZZFNPeUdkUzZONXU4bnRQekxJT2ZaQmJFZTdSY2VnaXBncTdIVnFkM2kzTThpVVFBUk5qZGJ3SjYtenotYTd6N0hndWtRa05BSHIwQzBhNzh4S1gwVVlIdGtvT1FpOHJjSTFzZmlCeWhYVDRpMzBFUVA5bXBBdlY2d0dELU9BTzB2Wng0TXZRcnJCUkthNWxSLWdjVzBrOFJERnVUckJyQQ?oc=5","source":"Moomoo","published_ct":"Dec 17, 3:08 PM CT","published_iso":"2026-12-17T15:08:08-06:00"},{"title":"US yields rise as risk appetite returns","url":"https://news.google.com/rss/articles/CBMilgFBVV95cUxQLUJLZjZTa0Y3cFpWcGw4SHVDRjF0UmFtYTBueHpwbjdXVFNHVmpFeFlwdm43b01iRjlmdi1rRUNRZGNCNmljSHBtTk1JdEI1VHFrM3RqcjJIekJkdm91bTBWR1FRdTF4QXlncmRtOVpySWZkLUVaMmt2SFBPaFdOeTdCUXY2QUhoMFBJdnhEeXcxSTJSTnfSAZsBQVVfeXFMUFZYVVJTNHRobmE1QVNobnNFYVl3bkd2NnZYWVJuZkduOG43MHczYzRTTU1yanR6Znl5eFRwR0NiWkRCcnphWXNGc1R4VXBJWTdaN3hvbE41SGhtZTRHZGowNEZ4NEZKcE5XSEdPSUFET3llV21ydEhZNHczbzJRenJCZDRYNEVWeG53U19GY1pDaldSeUdUZS1JakU?oc=5","source":"Livemint","published_ct":"Dec 17, 1:56 PM CT","published_iso":"2026-12-17T13:56:47-06:00"},{"title":"Why is Spotify stock sliding today?","url":"https://news.google.com/rss/articles/CBMinAFBVV95cUxNdDFBM0l0VFVuYWt5Y3Job0x5a3JtSjJsTlZXeV9VX3VQaXZpSVV4VWxxdnNtR1dvc1VZQktfOWFlcU94aVc0azUxb0d5Vk5UdmNBOVNjNkJHNjhXNDJRLXRMMUNpamk1SGl3bVdYXy10NkE3bTlLN1FySmRqZDlZVy1fOHNfUE0zdmFDTzRnbEl1bEFRRlgzblJVamI?oc=5","source":"Investing.com","published_ct":"Dec 17, 1:46 PM CT","published_iso":"2026-12-17T13:46:25-06:00"},{"title":"Why CarMax Stock Hit the Gas Today","url":"https://news.google.com/rss/articles/CBMigwFBVV95cUxNeDFvNXhCck1lWFRYWFB0dllabnNrM0owNl9odkNoSzM0UDZYTWxYRTFXLVlNT2c3emZYcjdqMFBFQVoyT2ZIbENxNHloSXFBby1LdFQzRFV3U20wV25JYU5tWG42S2dBTW54WnB3c2dSNUs5dk1zdFdkUGFfMXlKSkRaZw?oc=5","source":"The Motley Fool","published_ct":"Dec 17, 12:43 PM CT","published_iso":"2026-12-17T12:43:18-06:00"}]}],"source":"Google News RSS (public)","notes":[]},"catalysts":{"available":true,"events":[{"kind":"NFP","label":"Jobs report (NFP)","date":"2027-01-08","detail":"December 2026 data","time":"8:30 AM ET","source":"bls.gov"},{"kind":"CPI","label":"CPI inflation report","date":"2027-01-13","detail":"December 2026 data","time":"8:30 AM ET","source":"bls.gov"},{"kind":"FOMC","label":"FOMC rate decision","date":"2027-01-27","detail":"meeting Jan 26\u201327","time":null,"source":"federalreserve.gov"},{"kind":"NFP","label":"Jobs report (NFP)","date":"2027-02-05","detail":"January 2027 data","time":"8:30 AM ET","source":"bls.gov"},{"kind":"CPI","label":"CPI inflation report","date":"2027-02-11","detail":"January 2027 data","time":"8:30 AM ET","source":"bls.gov"}],"window_days":60,"notes":["AVGO: next earnings date unavailable"]},"notes":["AVGO: next earnings date unavailable"],"elapsed_s":1.1,"content_hash":"8e5e53b0796ae0a5"}
+{
+ "ok": true,
+ "generated_iso": "2026-12-17T18:23:18-06:00",
+ "generated_ct": "Dec 17, 6:23 PM CT",
+ "tickers": [
+  "IBM",
+  "CSCO",
+  "META",
+  "MCD",
+  "SHOP",
+  "PG",
+  "V",
+  "APP"
+ ],
+ "macro": {
+  "available": true,
+  "rates": [
+   {
+    "id": "BAMLH0A0HYM2",
+    "label": "HY credit spread (OAS)",
+    "unit": "pct",
+    "date": "2026-12-16",
+    "value": 3.89,
+    "chg_1m": 0.46,
+    "chg_3m": 1.21,
+    "pctile_1y": 99
+   },
+   {
+    "id": "DFII10",
+    "label": "10Y real yield (TIPS)",
+    "unit": "pct",
+    "date": "2026-12-16",
+    "value": 2.81,
+    "chg_1m": -0.11,
+    "chg_3m": 0.19,
+    "pctile_1y": 89
+   },
+   {
+    "id": "DGS10",
+    "label": "10Y nominal yield",
+    "unit": "pct",
+    "date": "2026-12-16",
+    "value": 4.9,
+    "chg_1m": -0.22,
+    "chg_3m": -0.1,
+    "pctile_1y": 76
+   },
+   {
+    "id": "T10Y2Y",
+    "label": "10Y-2Y curve",
+    "unit": "pct",
+    "date": "2026-12-17",
+    "value": 0.18,
+    "chg_1m": -0.12,
+    "chg_3m": -0.09,
+    "pctile_1y": 2
+   },
+   {
+    "id": "ICSA",
+    "label": "Initial jobless claims",
+    "unit": "count",
+    "date": "2026-12-12",
+    "value": 181000.0,
+    "chg_1m": -21000.0,
+    "chg_3m": -17000.0,
+    "pctile_1y": 2
+   },
+   {
+    "id": "STLFSI4",
+    "label": "St. Louis Fed stress idx",
+    "unit": "index",
+    "date": "2026-12-11",
+    "value": -0.2243,
+    "chg_1m": 0.6415,
+    "chg_3m": 0.6239,
+    "pctile_1y": 93
+   }
+  ],
+  "liquidity": {
+   "available": true,
+   "as_of": "2026-12-16",
+   "formula": "WALCL - TGA - ON RRP",
+   "net_busd": 5815.409,
+   "net_tusd": 5.815,
+   "chg_4w_busd": -33.402,
+   "chg_13w_busd": 65.944,
+   "walcl_busd": 6749.679,
+   "tga_busd": 924.399,
+   "rrp_busd": 9.871
+  },
+  "positioning": {
+   "report_date": "2026-12-14",
+   "markets": [
+    {
+     "key": "sp500",
+     "label": "E-mini S&P 500",
+     "groups": [
+      {
+       "label": "Lev funds",
+       "report_date": "2026-12-14",
+       "net": -158377.0,
+       "wow_change": 70501.0,
+       "pctile_52w": 99,
+       "extreme": true
+      },
+      {
+       "label": "Asset mgrs",
+       "report_date": "2026-12-14",
+       "net": 899875.0,
+       "wow_change": -30006.0,
+       "pctile_52w": 11,
+       "extreme": false
+      }
+     ]
+    },
+    {
+     "key": "nasdaq100",
+     "label": "Nasdaq-100 Consol.",
+     "groups": [
+      {
+       "label": "Lev funds",
+       "report_date": "2026-12-14",
+       "net": -2968.0,
+       "wow_change": -821.0,
+       "pctile_52w": 93,
+       "extreme": true
+      },
+      {
+       "label": "Asset mgrs",
+       "report_date": "2026-12-14",
+       "net": 80421.0,
+       "wow_change": -3033.0,
+       "pctile_52w": 72,
+       "extreme": false
+      }
+     ]
+    },
+    {
+     "key": "ust10y",
+     "label": "UST 10Y Note",
+     "groups": [
+      {
+       "label": "Lev funds",
+       "report_date": "2026-12-14",
+       "net": -2583067.0,
+       "wow_change": 34318.0,
+       "pctile_52w": 3,
+       "extreme": true
+      },
+      {
+       "label": "Asset mgrs",
+       "report_date": "2026-12-14",
+       "net": 3185536.0,
+       "wow_change": -39449.0,
+       "pctile_52w": 91,
+       "extreme": true
+      }
+     ]
+    },
+    {
+     "key": "gold",
+     "label": "Gold (COMEX)",
+     "groups": [
+      {
+       "label": "Managed money",
+       "report_date": "2026-12-14",
+       "net": 107629.0,
+       "wow_change": 8778.0,
+       "pctile_52w": 51,
+       "extreme": false
+      }
+     ]
+    },
+    {
+     "key": "wti",
+     "label": "WTI Crude (NYMEX)",
+     "groups": [
+      {
+       "label": "Managed money",
+       "report_date": "2026-12-14",
+       "net": -7675.0,
+       "wow_change": -1755.0,
+       "pctile_52w": 1,
+       "extreme": true
+      }
+     ]
+    }
+   ],
+   "extremes": 5
+  },
+  "regime": [
+   "credit moderate (near 1y wide), widening",
+   "real yields easing",
+   "curve flat",
+   "stress below-avg",
+   "liquidity neutral (4w)",
+   "S&P lev funds net short, near 52w high (least short) (99%ile)",
+   "NDX lev funds net short, near 52w high (least short) (93%ile)"
+  ],
+  "regime_line": "credit moderate (near 1y wide), widening \u00b7 real yields easing \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (99%ile) \u00b7 NDX lev funds net short, near 52w high (least short) (93%ile)",
+  "snapshot_generated": "2026-12-17 18:23",
+  "takeaways": {
+   "rates_credit": {
+    "stance": "bearish",
+    "label": "BEARISH",
+    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.89% (+46bp over 1 month, 99th percentile of the past year) and widening, while the 10-year real yield is 2.81% (-11bp over 1 month) and falling. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
+   },
+   "liquidity": {
+    "stance": "bearish",
+    "label": "BEARISH",
+    "text": "Net Fed Liquidity is the Fed's balance sheet minus the Treasury's cash account and reverse-repo balances, a rough gauge of how much cash is available in the financial system. It stands at $5.82T, -$33B over 4 weeks and +$66B over 13 weeks. Falling liquidity means cash is draining out of the system, which is a headwind for risk assets like stocks."
+   },
+   "positioning": {
+    "stance": "mixed",
+    "label": "MIXED",
+    "text": "The CFTC Commitments of Traders report shows how large speculators, mainly leveraged funds and managed money, are betting in futures; readings at or above the 90th or at or below the 10th percentile of the past year are extremes that often act as a contrarian or squeeze warning rather than a simple trend signal. S&P 500 leveraged funds are net short 158,377 contracts but at the 99th percentile, meaning they are the least short they have been in a year, so most of the short-covering fuel is already spent; Nasdaq-100 leveraged funds are net short 2,968 contracts but at the 93rd percentile, meaning they are the least short they have been in a year, so most of the short-covering fuel is already spent. Elsewhere, 10Y Treasury leveraged funds are net short at the 3rd percentile; WTI crude managed money is net short at the 1st percentile. Overall this reads as mixed and calls for caution rather than a clear bullish or bearish signal."
+   }
+  }
+ },
+ "filings": {
+  "available": true,
+  "holdings": [
+   {
+    "ticker": "IBM",
+    "kind": "stock",
+    "company": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "cik": "0000051143",
+    "days": 90,
+    "counts": {
+     "Form 4": 13,
+     "8-K": 3,
+     "424B5": 1,
+     "424B3": 1,
+     "10-Q": 1
+    },
+    "filings": [
+     {
+      "form": "Form 4",
+      "date": "2026-12-11",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000187541526000006/xslF345X06/primarydocument.xml",
+      "dilution": false
+     },
+     {
+      "form": "8-K",
+      "date": "2026-11-19",
+      "desc": "Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926130189/tm2630132d1_8k.htm",
+      "dilution": false
+     },
+     {
+      "form": "424B5",
+      "date": "2026-11-16",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926128526/tm2628653d2_ex-filingfees.htm",
+      "dilution": true
+     },
+     {
+      "form": "424B3",
+      "date": "2026-11-09",
+      "desc": "Prospectus supplement",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926124179/tm2628653-1_424b3.htm",
+      "dilution": true
+     },
+     {
+      "form": "10-Q",
+      "date": "2026-10-22",
+      "desc": "Quarterly report",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+      "dilution": false
+     },
+     {
+      "form": "8-K",
+      "date": "2026-10-21",
+      "desc": "Results of operations and financial condition; Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021.htm",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-10-01",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000163025326000005/xslF345X06/primarydocument.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-10-01",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000145314926000008/xslF345X06/primarydocument.xml",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": true,
+    "dilution": [
+     {
+      "form": "424B5",
+      "date": "2026-11-16",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926128526/tm2628653d2_ex-filingfees.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-11-09",
+      "desc": "Prospectus supplement",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926124179/tm2628653-1_424b3.htm"
+     }
+    ],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 13,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_10b5_1": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "cluster_buy": false,
+     "sellers": []
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 17103000000,
+      "yoy_pct": 4.7,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 2190000000,
+      "yoy_pct": 25.6,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     }
+    }
+   },
+   {
+    "ticker": "CSCO",
+    "kind": "stock",
+    "company": "CISCO SYSTEMS, INC.",
+    "cik": "0000858877",
+    "days": 90,
+    "counts": {
+     "Form 4": 38,
+     "8-K": 3,
+     "144": 13,
+     "10-Q": 1,
+     "SCHEDULE 13G": 1
+    },
+    "filings": [
+     {
+      "form": "Form 4",
+      "date": "2026-12-17",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000106804526000002/xslF345X06/wk-form4_1797543908.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-17",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000111626826000017/xslF345X06/wk-form4_1797543898.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-17",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000206767726000011/xslF345X06/wk-form4_1797543879.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-17",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000218/xslF345X06/wk-form4_1797543864.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-17",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000124621526000006/xslF345X06/wk-form4_1797543845.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-17",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000124316026000008/xslF345X06/wk-form4_1797543837.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-17",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000217/xslF345X06/wk-form4_1797543832.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-17",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000178417126000007/xslF345X06/wk-form4_1797543826.xml",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": false,
+    "dilution": [],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 38,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_10b5_1": {
+      "count": 1,
+      "shares": 638.0,
+      "value": 75922.0
+     },
+     "cluster_buy": false,
+     "sellers": [
+      "Tuszik Oliver"
+     ]
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 18517000000,
+      "yoy_pct": 24.4,
+      "period_end": "2026-10-24",
+      "fp": "Q1",
+      "fy": 2027,
+      "form": "10-Q"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 5598000000,
+      "yoy_pct": 66.5,
+      "period_end": "2026-10-24",
+      "fp": "Q1",
+      "fy": 2027,
+      "form": "10-Q"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 4552000000,
+      "yoy_pct": 59.2,
+      "period_end": "2026-10-24",
+      "fp": "Q1",
+      "fy": 2027,
+      "form": "10-Q"
+     }
+    }
+   },
+   {
+    "ticker": "META",
+    "kind": "stock",
+    "company": "Meta Platforms, Inc.",
+    "cik": "0001326801",
+    "days": 90,
+    "counts": {
+     "Form 4": 33,
+     "144": 20,
+     "8-K": 6,
+     "424B5": 8,
+     "S-3ASR": 1,
+     "10-Q": 1
+    },
+    "filings": [
+     {
+      "form": "Form 4",
+      "date": "2026-12-16",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019375/xslF345X06/ownership.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-14",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000192109426001325/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-09",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019066/xslF345X06/ownership.xml",
+      "dilution": false
+     },
+     {
+      "form": "8-K",
+      "date": "2026-12-08",
+      "desc": "Director/officer departures or appointments",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-07",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000192109426001292/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-02",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018755/xslF345X06/ownership.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-11-30",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000192109426001260/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-25",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018246/xslF345X06/ownership.xml",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": true,
+    "dilution": [
+     {
+      "form": "424B5",
+      "date": "2026-11-06",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678d424b5.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-11-05",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526448015/d135326d424b5.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-11-04",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526446110/d44678d424b5.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-11-03",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526444440/d135326d424b5.htm"
+     }
+    ],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 33,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_10b5_1": {
+      "count": 29,
+      "shares": 24466.0,
+      "value": 15346669.41
+     },
+     "cluster_buy": false,
+     "sellers": [
+      "Bosworth Andrew",
+      "LI SUSAN J",
+      "Mahoney Curtis J."
+     ]
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 64601000000,
+      "yoy_pct": 26.1,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 12988000000,
+      "yoy_pct": -36.8,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 9860000000,
+      "yoy_pct": 264.0,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     }
+    }
+   },
+   {
+    "ticker": "MCD",
+    "kind": "stock",
+    "company": "MCDONALDS CORP",
+    "cik": "0000063908",
+    "days": 90,
+    "counts": {
+     "8-K": 3,
+     "Form 4": 5,
+     "10-Q": 1
+    },
+    "filings": [
+     {
+      "form": "8-K",
+      "date": "2026-11-17",
+      "desc": "Other events; Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000110465926129050/tm2630018d1_8k.htm",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-16",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000194355126000007/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-12",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000194355126000005/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "10-Q",
+      "date": "2026-11-06",
+      "desc": "Quarterly report",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+      "dilution": false
+     },
+     {
+      "form": "8-K",
+      "date": "2026-11-04",
+      "desc": "Results of operations and financial condition; Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/mcd-20261104.htm",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-10-02",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000133221526000004/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-10-02",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000174593826000005/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-10-02",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000155433926000004/xslF345X06/form4.xml",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": false,
+    "dilution": [],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 5,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_10b5_1": {
+      "count": 2,
+      "shares": 1500.0,
+      "value": 417180.0
+     },
+     "cluster_buy": false,
+     "sellers": [
+      "Banner Jonathan"
+     ]
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 7157000000,
+      "yoy_pct": 1.1,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 3595000000,
+      "yoy_pct": 7.1,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 2486000000,
+      "yoy_pct": 9.1,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     }
+    }
+   },
+   {
+    "ticker": "SHOP",
+    "kind": "stock",
+    "company": "SHOPIFY INC.",
+    "cik": "0001594805",
+    "days": 90,
+    "counts": {
+     "144": 8,
+     "8-K": 2,
+     "Form 4": 1,
+     "S-3ASR": 1,
+     "10-Q": 1
+    },
+    "filings": [
+     {
+      "form": "144",
+      "date": "2026-12-11",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000195004726012178/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-04",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000078/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-01",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000195004726011757/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-01",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000195004726011756/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "8-K",
+      "date": "2026-12-01",
+      "desc": "Regulation FD disclosure; Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000075/shop-20261201.htm",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-13",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000072/xslF345X06/wk-form4_1794604087.xml",
+      "dilution": false
+     },
+     {
+      "form": "S-3ASR",
+      "date": "2026-11-03",
+      "desc": "Automatic shelf registration",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000114036126041714/ny20084341x1_ex107.htm",
+      "dilution": true
+     },
+     {
+      "form": "10-Q",
+      "date": "2026-11-03",
+      "desc": "Quarterly report",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": true,
+    "dilution": [
+     {
+      "form": "S-3ASR",
+      "date": "2026-11-03",
+      "desc": "Automatic shelf registration",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000114036126041714/ny20084341x1_ex107.htm"
+     }
+    ],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 1,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_10b5_1": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "cluster_buy": false,
+     "sellers": []
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 3742000000,
+      "yoy_pct": 31.6,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 568000000,
+      "yoy_pct": 65.6,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 462000000,
+      "yoy_pct": 75.0,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     }
+    }
+   },
+   {
+    "ticker": "PG",
+    "kind": "stock",
+    "company": "PROCTER & GAMBLE Co",
+    "cik": "0000080424",
+    "days": 90,
+    "counts": {
+     "Form 4": 43,
+     "144": 13,
+     "8-K": 7,
+     "424B5": 6,
+     "10-Q": 1,
+     "S-3ASR": 3
+    },
+    "filings": [
+     {
+      "form": "Form 4",
+      "date": "2026-12-10",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000290/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-10",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000289/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-10",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000288/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-10",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000287/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-10",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000286/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-10",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000285/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-12",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000275/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-11-09",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000274/xsl144X01/primary_doc.xml",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": true,
+    "dilution": [
+     {
+      "form": "424B5",
+      "date": "2026-10-29",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000162828026068216/pgeurfilingfees.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-10-28",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000162828026067935/pgesopfilingfees.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-10-28",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000162828026067929/pgexfilingfees.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-10-27",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000162828026067378/pg-eur424b5prelim.htm"
+     }
+    ],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 43,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 4,
+      "shares": 71921.0,
+      "value": 12018960.5
+     },
+     "sells_10b5_1": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "cluster_buy": false,
+     "sellers": [
+      "Abd El Hak Hesham",
+      "Santos de Azevedo Juliana Monteiro",
+      "Schulten Andre"
+     ]
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 23276000000,
+      "yoy_pct": 4.0,
+      "period_end": "2026-09-30",
+      "fp": "Q1",
+      "fy": 2027,
+      "form": "10-Q"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 5937000000,
+      "yoy_pct": 1.4,
+      "period_end": "2026-09-30",
+      "fp": "Q1",
+      "fy": 2027,
+      "form": "10-Q"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 4731000000,
+      "yoy_pct": -0.4,
+      "period_end": "2026-09-30",
+      "fp": "Q1",
+      "fy": 2027,
+      "form": "10-Q"
+     }
+    }
+   },
+   {
+    "ticker": "V",
+    "kind": "stock",
+    "company": "VISA INC.",
+    "cik": "0001403161",
+    "days": 90,
+    "counts": {
+     "Form 4": 26,
+     "144": 14,
+     "8-K": 3,
+     "10-K": 1
+    },
+    "filings": [
+     {
+      "form": "Form 4",
+      "date": "2026-12-14",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000172/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-07",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000171/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-04",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000170/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-04",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000169/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-03",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000196430626000535/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-03",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000196430626000534/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-02",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000168/xslF345X06/form4.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-02",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000167/xslF345X06/form4.xml",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": false,
+    "dilution": [],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 26,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_10b5_1": {
+      "count": 5,
+      "shares": 32016.0,
+      "value": 13622998.88
+     },
+     "cluster_buy": false,
+     "sellers": [
+      "Fabara Paul D",
+      "MCINERNEY RYAN",
+      "Taneja Rajat"
+     ]
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 45903000000,
+      "yoy_pct": 14.8,
+      "period_end": "2026-09-30",
+      "fp": "FY",
+      "fy": 2026,
+      "form": "10-K"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 28110000000,
+      "yoy_pct": 17.2,
+      "period_end": "2026-09-30",
+      "fp": "FY",
+      "fy": 2026,
+      "form": "10-K"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 23504000000,
+      "yoy_pct": 17.2,
+      "period_end": "2026-09-30",
+      "fp": "FY",
+      "fy": 2026,
+      "form": "10-K"
+     }
+    }
+   },
+   {
+    "ticker": "APP",
+    "kind": "stock",
+    "company": "AppLovin Corp",
+    "cik": "0001751008",
+    "days": 90,
+    "counts": {
+     "8-K": 2,
+     "Form 4": 11,
+     "10-Q": 1
+    },
+    "filings": [
+     {
+      "form": "8-K",
+      "date": "2026-12-16",
+      "desc": "Entry into a material definitive agreement; Regulation FD disclosure; Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-24",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000184699826000007/xslF345X06/primarydocument.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-24",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000213393826000007/xslF345X06/primarydocument.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-24",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000200306526000009/xslF345X06/primarydocument.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-24",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000213394726000009/xslF345X06/primarydocument.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-11-24",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000184839526000016/xslF345X06/primarydocument.xml",
+      "dilution": false
+     },
+     {
+      "form": "10-Q",
+      "date": "2026-11-04",
+      "desc": "Quarterly report",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000069/app-20260930.htm",
+      "dilution": false
+     },
+     {
+      "form": "8-K",
+      "date": "2026-11-04",
+      "desc": "Results of operations and financial condition; Submission of matters to a vote of security holders; Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000068/app-20261029.htm",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": false,
+    "dilution": [],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 11,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_10b5_1": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "cluster_buy": false,
+     "sellers": []
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 2184815000,
+      "yoy_pct": 55.5,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 1708968000,
+      "yoy_pct": 58.4,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 1438902000,
+      "yoy_pct": 72.2,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     }
+    }
+   }
+  ],
+  "window_days": 90,
+  "notes": [],
+  "source": "SEC EDGAR (public)"
+ },
+ "headlines": {
+  "available": true,
+  "groups": [
+   {
+    "key": "IBM",
+    "label": "IBM",
+    "items": [
+     {
+      "title": "IBM Layoffs Alert: What to Know as IBM Slashes Hundreds of Jobs",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSTQwN1h3NjR4ZUthWkFQWThselpHWGNlb0syX1dObFZOOUllVDJrRmVldWNTZTFyeWdaZ3BRSGZNWXVzMnJIRFE3UGxIUG9QbTAzd3ZucnZDblZoRUNwM2xZSmlwU1pFYWNsb3djeVVmaEtwN1lPaHhycXY2MUFnN0duc3B4WXFsUU1XNXNaalFMOVExTWhfVE1rVHBSQVFTVURyMHVPcXh5UQ?oc=5",
+      "source": "Barchart.com",
+      "published_ct": "Dec 17, 3:32 PM CT",
+      "published_iso": "2026-12-17T15:32:36-06:00"
+     },
+     {
+      "title": "IBM 261218 227.50C (IBM261218C227500) Stock Options Chain | Quotes & News",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DbldzLWh0aWNWRjY4U3cxQTBHWW1GbHJhekFIXzRKaDNublBiUUVtVUsxUmFYREZKd0ZzQnRBY2VpMGxlRHJpYnZKMm42LXdsd19qNl9XQzZQTDFyNHVR?oc=5",
+      "source": "Moomoo",
+      "published_ct": "Dec 17, 10:00 AM CT",
+      "published_iso": "2026-12-17T10:00:23-06:00"
+     },
+     {
+      "title": "IBM: Capping Quantum Hope (NYSE:IBM)",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1HbG5faERTc2swOExOMVhUY0Vhb3JaSTJnV0t2al80Vms3MHBXQ0hfdlowbFZRYlBlNUNMRW9xczdMSkFyM25BdGxQZWhKZGpDYkJabDFpVzBIUmZtSUFCSXhqUGhuUVVpRHBsd0Z3djVYOWM?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 16, 8:24 AM CT",
+      "published_iso": "2026-12-16T08:24:13-06:00"
+     },
+     {
+      "title": "IBM shares first-ever revenue forecast for quantum computing business",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWk9uQjlORWhPNFlZcFlBeW1rQWp4R3ZsMy1JNHkzVXBwaEl5dnRrdDNlZU9feV9fWnFyTTVVVUNOWGlwVm9LcGcwakhMaE1ad25DOXl1b1YzVWpaTWRMZDVDLWtTQnhqT1h0Mzh0V21jdmgxRWw3N1dSNHptZEE2V2NkS2NzOXBTYVNacHhVSUFMdXY0NFhaczZ6TFhmS1pIRWx1Yi1qUXJCenI2bXpDM2VUZ0ptM1R4R2xNVDV2SXk?oc=5",
+      "source": "Moomoo",
+      "published_ct": "Dec 16, 7:21 AM CT",
+      "published_iso": "2026-12-16T07:21:32-06:00"
+     }
+    ]
+   },
+   {
+    "key": "CSCO",
+    "label": "CSCO",
+    "items": [
+     {
+      "title": "Here's How Much $1,000 Invested In Cisco Systems 15 Years Ago Would Be Worth Today",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUFFDU0pSVlNZLWlrXzVMaWJXc2ZCd2RNTnB1dzRBX2FJc3NYNlM2ckVHMTBGRmJuUDFzSVFzbnJieWdLNWcxelpXcmFhbEIwSzJ6WlB2RlBnNXZlSjRjWWdfRkhEYmExN1ZnV0xHVGY3S2x3WmdHQ3gwOW1vM3NlVHVTVTRQM1RBUTlXaXg3a2luemJHcGxoYXh2czdnbkZ1TWhwWHZzQlVJRmlGVlJxeEQxejRmcW9ZTmhOSnptdXJFQQ?oc=5",
+      "source": "Benzinga",
+      "published_ct": "Dec 17, 10:40 AM CT",
+      "published_iso": "2026-12-17T10:40:24-06:00"
+     },
+     {
+      "title": "Cisco: Accelerating Growth Comes At A Price (NASDAQ:CSCO)",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOaWdCbno5R0xfT3Frc0NtS3VCcnNLaExBZ2hOckZtZW5QVWlSNXJFNVpWaWFwdXdHaWhMNWVHR2lIMk5Oa2IxYWJBWmlraE5QbEdKQmk5Z2hTTmU2N0U3c3pVeXdmOUZjS1liNnRNU2JxcGEtOC14clJPOEZ5VkZUTEtJOGlrdlRreHhr?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 17, 9:22 AM CT",
+      "published_iso": "2026-12-17T09:22:00-06:00"
+     },
+     {
+      "title": "Cisco Stock Is Making a Comeback Few Expected",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPWU1LLXFXaVU1RHBHV1RsZ1R3YkFBNlhacF94eW03NUJNQ3FNRW1sdmtWX05jXzNKcmIwdWhCSXp3UFIxRC1vN044ZEV2UUhwR3VhOTBTTEZja2dsckZDLWljQzhOWENMamZCaDQtWHp1NUhpYzZRdllqQ1NCdWd2M1Nua19yeHd5ZmZqcmIyLU9EN3M?oc=5",
+      "source": "24/7 Wall St.",
+      "published_ct": "Dec 16, 12:43 PM CT",
+      "published_iso": "2026-12-16T12:43:00-06:00"
+     },
+     {
+      "title": "CSCO is Overvalued at 20.79X P/E: Should You Still Buy the Stock?",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYmROQVJTQjNnNVJqeWpmei1ibmY1b2ZSYlM0Z0Zxa21pcDNxZUtWVjVOb0htTlBqeXZZS09RXy1CSTdXQ1p0ZnpadTlYVTI3ZUh4WDhabEJEbDRwUU9UQTN6MThFcm54LURHUG5lV3BxLUtCRmRCTEZOTy1LNkotTUxsZThfN05BQWNyb0FfajJndnNwSXVUUXIzQ0pSR2VSZEVadQ?oc=5",
+      "source": "Zacks Investment Research",
+      "published_ct": "Dec 15, 12:07 PM CT",
+      "published_iso": "2026-12-15T12:07:22-06:00"
+     }
+    ]
+   },
+   {
+    "key": "META",
+    "label": "META",
+    "items": [
+     {
+      "title": "Meta's 2027 strategy includes push into enterprise AI services (META)",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOC05X1dxd0NpaGhGMFczU2kwU1RJazBGdnd4eDNfY0tVV0hrelVLcXcxV1dZMm5QYjJmWXFrOXFPODYxVmg0QkluQ2hmUXA3WnB2T0F0SG5NeXFpTzE4VHBTR1JPUlFnOF9tNDBCQkZTajJSNHdidEtCYUZPcWE0VEt6WWZSU2ttU25JSjcyZ0NxRnV3VEFVTHBWQU9yZ0Ff?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 17, 2:14 PM CT",
+      "published_iso": "2026-12-17T14:14:15-06:00"
+     },
+     {
+      "title": "Meta Has 55 Buy Ratings and Just One Sell, and It's Up 10% in a Month. Here's What Wall Street Expects",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWnRuQnNLTUQzREVleFduY1VfZVlpM2p2QVhNUEw5QkJQWG0xUEs5SVN0UnRITXdQaUhHdGF2aDRRVnlkM0RoVTN4TXVnVm15OHdoZ1dLOWpWYk52S0NqR1V0VUQzX2RfZlVUZVdBTDB0NlJITnF2ZFgzaW1MSWZ1cjRMYUpEc3BLcndCR085NDFSLVJfN2thVVlGUG5Qd3FPbzE0SlZZT1BvVTMwTmdFN0c1cmZfenZiRXlaUDhRc1EtelZXaWNrMWExSUtBN2ZnQkw0ZTV5clo?oc=5",
+      "source": "24/7 Wall St.",
+      "published_ct": "Dec 17, 12:33 PM CT",
+      "published_iso": "2026-12-17T12:33:00-06:00"
+     },
+     {
+      "title": "Meta stock climbs on power plant approval and analyst boost",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQLW0zVFNPUVloN18zMjVablc1OVRSbTlKWVM0UHN1cjJTNWs4VVJvNUd3cWhMVkRVQkt2X1JXZWVBd1JVWUFVZ1FtMTU5YUVVYXFZM0FyYVFHN3pHZUh5VmNrc1Fxb3Fwa1NyVUV1UnROa0xENXBVU093UHFSenphNFJicW5UR0lTV2RTWkNRajZlSXVXYkgwanZ0UDVHU1ZycFFWNFgxNlA4VUpXYmhlakxXcw?oc=5",
+      "source": "StreetInsider",
+      "published_ct": "Dec 17, 9:02 AM CT",
+      "published_iso": "2026-12-17T09:02:23-06:00"
+     },
+     {
+      "title": "Meta Reportedly Introducing Monthly AI Token Budgets For Employees",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbDRZYWY0MTlTc2ZVc1dzRnJMRXRpeEQ5cGZyNkRJYUh0WFBKNVhaLWtYakg4Sy0wUC1rcDJZdmRscjNzMlNjNkdqdnJXMjcyOERaQnJtSF9yMU84R2NWWGE0dmJRb19EZVc5QWt0Q0pmTndNcjhtdm1XSllIbkdGNFdJa0NDOTlzazM5V0NMYWlzR1NtSjFSQWl3?oc=5",
+      "source": "Nasdaq",
+      "published_ct": "Dec 17, 5:36 AM CT",
+      "published_iso": "2026-12-17T05:36:00-06:00"
+     }
+    ]
+   },
+   {
+    "key": "MCD",
+    "label": "MCD",
+    "items": [
+     {
+      "title": "MCD Initiated by Piper Sandler at Neutral, $300 Price Target",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRktBaHZmQ0pNQUtrMlhscnluMEJtTjhKTjhLX2REcHBaclZNSnAyVmpXZlBnSnpCME9jMEdtRV91NC1nUEFILUpOMVBra2NVZ3I1aDJLRlpMcmFJQV9WLXdTMFJrZTFEYWMxTWwtX3d0ZDJoVWFtblYtOWQwZ2pYN3pZX1U4cmMtUUpJbEU3eThJVWIySHhicWFOZUJmQQ?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 17, 12:52 PM CT",
+      "published_iso": "2026-12-17T12:52:49-06:00"
+     },
+     {
+      "title": "McDonald's (NYSE:MCD) Stock Price Down 1.2% - Time to Sell?",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOT3Ricl93OFVhQ0ZlZnZXUUtOOHh6QUVuak8yTnY5NGgyby1wYzhGX2hYZUxBa05MVV9LZXNBaEpkaHNLV3BWVnpmdlNaZUMxNzN2aHppMlZOcXBXZkluem5qZDFaakoyOUF5aEpOaTV0ckNrVEc4QWh6SDNNak1QZk9rTHZmd3FFcVRzZ1lCbzhCQThfMk5IWmExRDdlMzJDMmZtYUZxRzZrZXBuYVFYWA?oc=5",
+      "source": "MarketBeat",
+      "published_ct": "Dec 16, 4:56 PM CT",
+      "published_iso": "2026-12-16T16:56:11-06:00"
+     },
+     {
+      "title": "McDonald's Corporation (MCD) Stock Chart",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9mbXhTdVc5RXJKWXlMdjJRM2h6WHRoVkJ1Y2Z6b1pJa3RscWtfLW01NFA2b2ZiM0pWNng5eVRTTGk5eHRoR0JZMU1qVmpXd1U?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 15, 9:48 AM CT",
+      "published_iso": "2026-12-15T09:48:51-06:00"
+     },
+     {
+      "title": "McDonald's (MCD) Faces Franchisee Backlash Over Costly Upgrade Plan",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMzl1bnZ1dE9uTE1PeE0yT0l4RE91UmU3Z0FVQS1uQlludXV6VHpTNXlBZUZ6Y1dYTURtWEdqWThBdmRNMEZ4dktBWENWMF9ENlMyX2R1OENFbkQ4VHhjMHhUZWI0UEpqZU1jSzB0ZEpsN3NGeU1JV2dwM1NJa1BlUkhQRmhhOGZEc2VYb05scVBYWlpvemtvanBEUnJ1UDU3UXV2MkpR?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 15, 4:19 AM CT",
+      "published_iso": "2026-12-15T04:19:15-06:00"
+     }
+    ]
+   },
+   {
+    "key": "SHOP",
+    "label": "SHOP",
+    "items": [
+     {
+      "title": "Christmas shop chaos: Will supermarkets run out of stock?",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOTnI2ZnVwZ2hhNlpHblM1TXBJREZ2aWdTckFaWHI4YnR6ZVZLeUZQWUt1c0Q3WFcwcEFobng0enYxYVgzUDFGTnZHTy12ZTJGbmxkYTQ2LXdpUnRCd3JzSXpMb2x2Yno4UUk4cUNHTkMtRnhPZnFFVXpoVkJiNld4V09FTjJhTnpVRnE4dzNtRHNid0pFTm9IbUp1U1F2M2NjMHlzSi1CRm1nZWJhQWQ2RnlFNWpGZlkzYjRDd3h3T3dkeDY5X3lVY28wUHc3MnVmR28xbjljSHRNdkhhUjJXVm82dDBXWlFDZHc?oc=5",
+      "source": "The Courier Mail",
+      "published_ct": "Dec 17, 12:04 PM CT",
+      "published_iso": "2026-12-17T12:04:39-06:00"
+     },
+     {
+      "title": "The Pok\u00e9mon TCG 30th Celebration Elite Trainer Box is back in stock at Amazon: Shop for $145",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZUI1a0x1dUhjN21uYUJZNG9GYl96a3FyelBldjhQdE5vOTAtTlBYS1dsRlpCU2JHdVdBaFlYOEdpN1RsTVRkdzhtbUQ1OEhHWlg4TnZjc3Ffel9GOFZJaEhJMVdLOEpjRmZwTGdIZjFVYUdfaDhhQ2dTSGZTRk9CYXZWWllfV1JiT2Ew?oc=5",
+      "source": "Mashable",
+      "published_ct": "Dec 17, 8:12 AM CT",
+      "published_iso": "2026-12-17T08:12:38-06:00"
+     },
+     {
+      "title": "M&S targets a bigger slice of Britain's weekly food shop",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOWkw5LU9UQzhuTm1RSjJIX1gyTFhtR19Ua2tVRFI5QWpCZUltX1JscTBMZ3lyOXVjci1yOEZQSmRTd1pGODZ5Ni1sNElvTVVvUTRGWW5sUEoyVnVwUVl3eVUzYWlXeUtydFo4SEdCOVJQVFRSdU9kZDZaaUZrck4wRFBKbUllc09HVWFmNFVKQVJuOHozRVZHdllYT2dBM09kdEpBU3d1THViX1llV2g4?oc=5",
+      "source": "Reuters",
+      "published_ct": "Dec 16, 10:33 AM CT",
+      "published_iso": "2026-12-16T10:33:19-06:00"
+     },
+     {
+      "title": "Weiss Schwarz Promotional Card \"January\u2013February 2027 Shop Tournament PR Pack\" Pack",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9xWGJBQ2F1SkQ5ZkhacHBLMWRLWmU3LVFQbU5nZllBVWV6MFJrSmNsemljQ013WlZLNm5pXy1CRVBacXU2dkF5clVZT0I5Qm5oNGRodXpqYw?oc=5",
+      "source": "SNKRDUNK",
+      "published_ct": "Dec 16, 3:17 AM CT",
+      "published_iso": "2026-12-16T03:17:11-06:00"
+     }
+    ]
+   },
+   {
+    "key": "PG",
+    "label": "PG",
+    "items": [
+     {
+      "title": "Golden Cross Forms in PG Electroplast Ltd Amid Mixed Technical Signals and Modest Momentum",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQT0dnTE5pQ0xWTi1sVjkxcVU2NXRWTlU0NVNNVGFrY1JldUFhNEg4ZmRnNUlZQ2xTSm8ydzhScG80ZFhhQjJkVVhiQ0FlUkJRcmF3T1plWnlzQjBoc05BejF2MnJyRERCank3TnJYaFVOTG4zckY1UjFEVlJXMlhXV2xZNno5SmZ6ckFXV1I0WmFxLUZkQmlFbEY5UFlMcUY3MVNzMFNWTHo2S0Y4UjBLYmRiRTVDb1c3WWcyb2Z0aWJuUlZja2tKcnQzOEVIN1E?oc=5",
+      "source": "MarketsMojo",
+      "published_ct": "Dec 17, 6:30 AM CT",
+      "published_iso": "2026-12-17T06:30:26-06:00"
+     },
+     {
+      "title": "Procter & Gamble: A Gamble At The Current Price - Strong Sell Confirmed (NYSE:PG)",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTHRhc1R1dC1VcFdjRjZJVjd3MFoyLWkwRDZ4bjF4LUhrWTdhU0F3MEtfYzhKWndfMjVIOVlOYi1rMG4xbkZ1d1A0SmVQMkY3M0R4clluLVQ2VEVndTcwUXdLWThqVGVTZ2E4eHVxbGtEOTMyczI3REdaZEZXR3diQkZhUG5DeEFIeHQ3dWxIMmJ6eE1POUhSTzFhRDVsR2JPQ2tkcDZYQk5BRDBsbnFLeg?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 16, 9:48 AM CT",
+      "published_iso": "2026-12-16T09:48:46-06:00"
+     },
+     {
+      "title": "Procter & Gamble: Comparing The Best Dividend Kings In The Market (NYSE:PG)",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWGJkSlB6eVY0VjM2eTBjSW10bFpfUXV2c2ZnQW41bmxmSmdpZ2FueW50cWJGVlVLRmZWWk84Nm1HVHVreHRvN0dMYXpEa3ZnTnJRSW16azltSVc4Rmpxek9ZR05VM2lPRWlYb2lnU1djZ0t4c05VUTBicjFTQ1ZkRy1POF9TZVZjdFRXMmQxWHpUaEcySWxuX3M2eWlHbFFvYUpfcFVR?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 16, 9:01 AM CT",
+      "published_iso": "2026-12-16T09:01:04-06:00"
+     },
+     {
+      "title": "PG Upgraded by Piper Sandler to Overweight, Price Target Raised to $194",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOTkExZWJjTklRbm53QVpOUk1pNHkzNEVXVmxyc0dlU0ZWTW5STDhDeGs4ZGw3MW5DVFlVR0pCc2N2SkxuVVdtVzZ1QzBsd0ZBS2hVTW1nSXNkRjdLZmJONFdvZDkzbExadG5Wcms4SC0td2hyTEY0RWhZM1pyRUp4UFprSWdRWU04ek9PeG5WSmtKa0FsdzNNbjhtM3VodmFBLUQ5LVpBN1BEY3B6?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 16, 6:06 AM CT",
+      "published_iso": "2026-12-16T06:06:14-06:00"
+     }
+    ]
+   },
+   {
+    "key": "V",
+    "label": "V",
+    "items": [
+     {
+      "title": "Stock option rights after illegal dismissal: Uber v Ceballos",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5MbGVhTUJxT18zd3phXzQwNG9TdmJaQm1TcmZ6dXNkeTQ4R2U5bU8td09XWFBsdFBVanQtTjBTeWRqclRjVEExZjBITjBjVFNDbE9oRVRUN05KWS1qUzF3bGtWdm5NeHlPMDA0OGtDNUg3UTdPbUppag?oc=5",
+      "source": "Law.asia",
+      "published_ct": "Dec 17, 10:07 AM CT",
+      "published_iso": "2026-12-17T10:07:13-06:00"
+     },
+     {
+      "title": "Stellar V Capital (SVCC) Stock Chart & Technical Analysis",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE02dW1oUVdnam1IcmNneHdJX3NJNVIxMXJkZ2ZLWFJyTG04dkhGblRkaDh1XzJLbEZSb0pmLTlOSlF6UjdYVWZtNW9lSjNCMS1p?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 17, 3:18 AM CT",
+      "published_iso": "2026-12-17T03:18:45-06:00"
+     },
+     {
+      "title": "Live Oak Acquisition V (LOKV) Stock Chart",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE55TGxoRTB3UTdfckdSNmVTOXVlUDQ0d1dLWENaSnNjekF2clNtREdLaDNQMWZuVlRwVnp4R25STjdRX0lBaHlhTGxBNEhOcjVo?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 16, 11:11 PM CT",
+      "published_iso": "2026-12-16T23:11:30-06:00"
+     },
+     {
+      "title": "Inflection Point Acquisition V (IPEX) Stock Chart",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5lSUtjX3UyTDJ2am1XZlM2YUpoaGQ2aUVJcDgzclhwS0NLTEpIamtmOGZnRFlvRGtFRlJMT2IydVU2LUFqaWZBbDBXSDVvVGRt?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 16, 2:50 PM CT",
+      "published_iso": "2026-12-16T14:50:03-06:00"
+     }
+    ]
+   },
+   {
+    "key": "APP",
+    "label": "APP",
+    "items": [
+     {
+      "title": "Who Owns Cash App? Details of the Top Shareholders & Board of Directors",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE4ya3h6ODZ0cTZWUVVfMk10TV9NZTRIUXNiRnJqWWR6eThiekQ5RmpNeE9mVEswTTlTeEdtRUNkX1ZLYmxaajg3QzJ4TTRnRXlBQmhqVTRITHQwVEgya0JmeGNJa1pQeElpeVd0NC1oNlM4c1NkUENFaXFB?oc=5",
+      "source": "The Motley Fool",
+      "published_ct": "Dec 17, 3:44 PM CT",
+      "published_iso": "2026-12-17T15:44:00-06:00"
+     },
+     {
+      "title": "APP Stock Sinks 36% in a Year: Buy, Hold or Sell the Stock?",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYlJrd25YT0lyTW5pREp2WVVpNUNhVUpiYi1zaGc4ZzhIUlJFMFRCbDlKV3J5MURxYXhKaW9GcHQ3dTJxdVQ4VE5JQkhpV25BTHNvdVF4R0VtVklFS2tVZF9TWG5SSGg0ejdYZ3MxRWRnYUVuN1V0dEdSVXNfWnRJamxQWGN0aG9wUElKOEtGbUR0SUhPT1JMMzBwdk4?oc=5",
+      "source": "Zacks Investment Research",
+      "published_ct": "Dec 17, 12:11 PM CT",
+      "published_iso": "2026-12-17T12:11:56-06:00"
+     },
+     {
+      "title": "Major Risks That May Surprise Every AppLovin Bull (APP)",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSjZkTGp3YzNmZWw2SEhMOEw2MkZfYTlSWkJSNmZDd1BCYWpwSXdrQjFqMUVPa1JNMGhQM3RlMENFaUxBX2UtVFN3cDk4akRoTGl3M0YyMkJLMVBjZlZCMERKRjBYVTZQOFFmLXQyLVkxLXJxN2JqdjZLZ3l5ZllQNFJsblREbjM4Zi01SUxKQWFoX1FC?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 16, 8:45 AM CT",
+      "published_iso": "2026-12-16T08:45:00-06:00"
+     },
+     {
+      "title": "AppLovin to acquire Criteo for $1.5B in all-cash deal (APP)",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamlzTlJGamJoeEdrd2phc3FLZVBLT3R2bzNxejFWZjg3X2UyaTZKbFlsUGt6QXRRZy1xNzFzX1kzcF9TSHUydmh2d2tYc2JUd3VpRjF2WFAyTzN4enB2OFZJQzNYT0lLTkw1MnFYUlZPekNtRXU5a2VPVDduTGlFakRJWGVjM1NVSWN6Q1o3c29FVTA?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 16, 7:14 AM CT",
+      "published_iso": "2026-12-16T07:14:13-06:00"
+     }
+    ]
+   },
+   {
+    "key": "MARKET",
+    "label": "Market",
+    "items": [
+     {
+      "title": "Prediction: Even After Rally, Oracle Stock Has the Potential to Double by the End of 2027",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWHctVzFTMFVPZlRtVG5oeUI4enBWSC11Z0l5bml1SXl5bUZzeUZrSkcwNWlTODdXTGJiMUNJbWtUbXBXeHdzN1BLZGctaW1SMGdOMTN4NTk5YVBsNWg2MHh1YTFxMjZqeFBQQTZfYnJpMXJiZFhKMkFuM29Fa0ZJS0V1cnNWb1U0RVE3R21wQ2hLcnQzd3djdEpoaW1IOVkxUFVqTEpfZGRabzhxOHU5ei0xSEt0aThHQUdPRWN2RXdHaUtiZ1ZNYmNn?oc=5",
+      "source": "The Motley Fool",
+      "published_ct": "Dec 17, 5:45 PM CT",
+      "published_iso": "2026-12-17T17:45:02-06:00"
+     },
+     {
+      "title": "Stock Market Today, Dec. 17: Stocks Surge as Nvidia Jumps Nearly 12%. Is Wall Street's AI Sell-Off Over?",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNY0R0Ty1MT2I1V09ZenBLRmd3Q3NsR0NGN0xBVXVETmF1MUN5N2w1SU16MXM3V1E4ZHVLTVM1VG5ZU3R4enZSaFNMNGFNYklBZXYtOFpYM3NpMmZNb1R3dmJsQ1FnQUlUb3hUZlV6OW5QcEJhVTM1YkNlenN0d2d3b2JiZTlqV3U1TDVUb2h2OGFYaEdjNEQ0Q0pFOEIyaHVxbURXdk9EUk1TMWx6M0tUUUEwT0UxTnhEN0JGRE93U09LQ2xrS3FTdUlEUkVjZ0ZoVmYwTUVXSzJzcDhrRzROeENCVHRaUHctMERhV1pocHM?oc=5",
+      "source": "The Motley Fool",
+      "published_ct": "Dec 17, 4:34 PM CT",
+      "published_iso": "2026-12-17T16:34:15-06:00"
+     },
+     {
+      "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5",
+      "source": "Reuters",
+      "published_ct": "Dec 17, 4:29 PM CT",
+      "published_iso": "2026-12-17T16:29:27-06:00"
+     },
+     {
+      "title": "Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields \u2013 Kitco PM Report",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdmFiTDc3VjVTSEtoTHIzSWFTM29GeGZpUkV6dEt1SEVhU2NPUXR5aUxLTnljd2JBbV9YZUZGS01IdC1TZEFzSVVDeGtKQVh3dFBudk5ValBmYkhOYzBlVVJyUVd2b0cySXY1TzJ3RV9laTBjWE1aZlV5RzhPMUdsUkNVcjFya2xINk93dlM4UFVweHVHNlphSjBKQmR4MkJKYy1maUhTQjltM0ZOSm13aERFenNKdmNYMVFfV3pR?oc=5",
+      "source": "Kitco",
+      "published_ct": "Dec 17, 3:55 PM CT",
+      "published_iso": "2026-12-17T15:55:17-06:00"
+     },
+     {
+      "title": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHNEWTVaUVY5Mk5qZERPdDhPVXVXalN4NWNTem5odGVkVFJ5MXBtVVMxdS1PQmdUb2JjZ0l0cHQwR3pCV281TkdoejhnMGlPVnNsYlNFc2hXay12QnNnQmR4Qy1BVWNaTE5SVTZFSUJ6ZFN2aEIwT2xOakZUbmlJN09YU1NtZXZUNlR4Ml80V3Y0azZ4SnQ0NHlDLXNibHFhSWk4dnJKU1pDR3A5U2VkT3BB?oc=5",
+      "source": "Bloomberg.com",
+      "published_ct": "Dec 17, 3:34 PM CT",
+      "published_iso": "2026-12-17T15:34:29-06:00"
+     }
+    ]
+   }
+  ],
+  "source": "Google News RSS (public)",
+  "notes": []
+ },
+ "catalysts": {
+  "available": true,
+  "events": [
+   {
+    "kind": "EARN",
+    "label": "IBM earnings",
+    "ticker": "IBM",
+    "date": "2027-01-27",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   },
+   {
+    "kind": "EARN",
+    "label": "META earnings",
+    "ticker": "META",
+    "date": "2027-01-27",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   },
+   {
+    "kind": "FOMC",
+    "label": "FOMC rate decision",
+    "date": "2027-01-27",
+    "detail": "meeting Jan 26\u201327",
+    "time": null,
+    "source": "federalreserve.gov"
+   },
+   {
+    "kind": "EARN",
+    "label": "PG earnings",
+    "ticker": "PG",
+    "date": "2027-01-28",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   },
+   {
+    "kind": "EARN",
+    "label": "V earnings",
+    "ticker": "V",
+    "date": "2027-02-04",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   },
+   {
+    "kind": "EARN",
+    "label": "CSCO earnings",
+    "ticker": "CSCO",
+    "date": "2027-02-10",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   },
+   {
+    "kind": "EARN",
+    "label": "MCD earnings",
+    "ticker": "MCD",
+    "date": "2027-02-10",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   },
+   {
+    "kind": "EARN",
+    "label": "SHOP earnings",
+    "ticker": "SHOP",
+    "date": "2027-02-10",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   },
+   {
+    "kind": "EARN",
+    "label": "APP earnings",
+    "ticker": "APP",
+    "date": "2027-02-10",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   }
+  ],
+  "window_days": 60,
+  "notes": [
+   "CPI schedule unavailable",
+   "NFP schedule unavailable"
+  ]
+ },
+ "notes": [
+  "CPI schedule unavailable",
+  "NFP schedule unavailable"
+ ],
+ "elapsed_s": 14.8,
+ "content_hash": "6fa86108526efd51"
+}
