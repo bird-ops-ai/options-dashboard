@@ -1,6 +1,6 @@
 {
  "preview": false,
- "generated": "Thu Dec 17, 6:23 PM CT after-hours",
+ "generated": "Thu Dec 17, 6:33 PM CT after-hours",
  "markShort": "Post",
  "start": 10000.0,
  "simStart": "2026-01-02",
@@ -4605,7 +4605,7 @@
    "qqq_ret": 0.030448666258104273
   },
   {
-   "label": "After-hours 6:23 PM CT",
+   "label": "After-hours 6:33 PM CT",
    "d": "2026-12-17",
    "kind": "live",
    "equity": 17199.147054206194,
@@ -4616,7 +4616,7 @@
    "qqq": 667.39,
    "spy_eq": 10487.523880357585,
    "qqq_eq": 10763.313227752154,
-   "ts": "2026-12-17T18:23:18.926984-06:00",
+   "ts": "2026-12-17T18:33:19.929360-06:00",
    "hold_vals": {},
    "dd": -0.19425323979868758,
    "ret": 0.7199147054206194,
@@ -4846,7 +4846,7 @@
    "options": 41.8,
    "close16": 119.43,
    "last17": 120.12,
-   "name": "WMT"
+   "name": "Walmart"
   },
   {
    "rank": 7,
@@ -5724,6 +5724,9 @@
   }
  ],
  "watchAsOf": "Dec 16 close",
+ "watchPrevLabel": "Dec 16 close",
+ "watchLastLabel": "Dec 17 close",
+ "watchRebalance": null,
  "holdings": [
   {
    "rank": 1,
