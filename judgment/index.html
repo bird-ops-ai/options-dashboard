@@ -303,7 +303,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       <div class="ttl" id="watchttl">Watchlist <span class="mu">// On Deck &middot; Call Hold Zone</span><span class="sub" id="watchsub">Dec 16 close ranking</span></div>
       <button class="modal-x" id="watchclose" type="button" aria-label="Close watchlist"><span class="esc">Esc </span>&times;</button>
     </div>
-    <div class="ntabs" id="wtabs" role="tablist"><button type="button" role="tab" data-t="s" class="on">Stocks (#9&ndash;16)</button><button type="button" role="tab" data-t="u">Calls (#9&ndash;16)</button></div>
+    <div class="ntabs" id="wtabs" role="tablist"><button type="button" role="tab" data-t="s" class="on">Stocks (On Deck)</button><button type="button" role="tab" data-t="u">Calls (#9&ndash;16)</button></div>
     <div class="nbody" id="wbody" role="tabpanel"><div class="nempty">loading...</div></div>
   </div>
 </div>
@@ -401,7 +401,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
         <h3>8. Drawdown &amp; SPY Regime</h3>
         <ul>
           <li><b>Current drawdown:</b> how far equity is below its highest value so far (the high-water mark). <b>Max drawdown</b> is the deepest such drop since the start. The chart underneath plots the drawdown at every mark since the Jan 2 open, with the &minus;12% new-call freeze level marked.</li>
-          <li><b>SPY Weinstein stages</b> use SPY against its 150-day (about 30-week) average: <b>Stage 1</b> basing (SPY below or near a flat average after a decline), <b>Stage 2</b> advance (SPY above a rising average), <b>Stage 3</b> topping (SPY below the average, but the average is still flat or rising), and <b>Stage 4</b> decline (SPY below a falling average that is also under its 200-day average). The preview reads <b>Stage 3</b>.</li>
+          <li><b>SPY Weinstein stages</b> use SPY against its 150-day (about 30-week) average: <b>Stage 1</b> basing (SPY below or near a flat average after a decline), <b>Stage 2</b> advance (SPY above a rising average), <b>Stage 3</b> topping (SPY below the average, but the average is still flat or rising), and <b>Stage 4</b> decline (SPY below a falling average that is also under its 200-day average). The latest reading is <b>Stage 3</b>.</li>
           <li><b>Stage 4 hedge rule:</b> the hedge turns <b>ON only in Stage 4</b>. While ON, no new calls are opened, shares are cut to the <b>top 4 at their normal 1/8 weight</b>, and the rest moves to cash. In every other stage the hedge is OFF and the full top 8 is held.</li>
         </ul>
       </div>
@@ -411,9 +411,9 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       </div>
       <div class="gsec">
         <h3>10. Watchlist Button</h3>
-        <p>The <b>Watchlist</b> button shows the names just outside the cut, each with its company name, Blend score, Strength (60%), Options (40%) and close:</p>
+        <p>The <b>Watchlist</b> button shows the next S100 share candidates that are not currently held, in Blend rank order, each with its company name, Blend score, Strength (60%), Options (40%) and close:</p>
         <ul>
-          <li><b>S100 #9&ndash;16 On Deck:</b> the next eight share names. One moves into the core book at a Monday rebalance if its Blend score passes a current holding.</li>
+          <li><b>S100 On Deck:</b> the next eight share names not currently held. One moves into the core book at a Monday rebalance if its Blend score passes a current holding.</li>
           <li><b>Liquid Calls #9&ndash;16 Call Hold Zone:</b> calls already open stay open while their name remains in the Liquid Calls top 16. A held call whose name falls below #16 at a weekly re-rank is exited.</li>
         </ul>
         <p>Strength is ranked within each list, so the same ticker can show a slightly different Strength score on the two lists. Informational only.</p>
@@ -428,7 +428,7 @@ tfoot tr.tot td{font-weight:700;border-top:1px solid var(--dim);border-bottom:0;
       </div>
       <div class="gsec">
         <h3>13. Closed Positions &amp; Refresh</h3>
-        <p><b>Closed Positions</b> lists every realized exit in the replay (share rotations at a weekly rebalance and call exits), newest first, with entry and exit dates and prices, realized P&amp;L in dollars and percent, holding time in trading sessions, and the exit reason. Share P&amp;L includes any partial trims while the name was held. The preview data is a saved snapshot; the page checks <b>data.json</b> for new marks every 10 minutes, and reloads news and market data every 5 minutes. Live Blend begins with the Monday Dec 21 rebalance.</p>
+        <p><b>Closed Positions</b> lists every realized exit in the replay (share rotations at a weekly rebalance and call exits), newest first, with entry and exit dates and prices, realized P&amp;L in dollars and percent, holding time in trading sessions, and the exit reason. Share P&amp;L includes any partial trims while the name was held. The page checks <b>data.json</b> for new marks every 5 minutes, reloads news and market data every 5 minutes, and refreshes quotes in the browser every 60 seconds during pre-market, regular and after-hours sessions. The next weekly rebalance is Monday Dec 21.</p>
       </div>
     </div>
   </div>
@@ -537,7 +537,8 @@ function tagUpdate(){
   [].forEach.call(document.querySelectorAll(".lvtag[data-live]"),function(e){e.className="lvtag"+(on?" live":"");e.textContent=txt;e.title=on&&(LQSESS==="PRE"||LQSESS==="POST")?"Extended-hours prices; changes are vs the prior regular close":""});
   if(on&&$("stamp")){
     var hm=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(D._liveAt));
-    $("stamp").textContent=(LQSESS==="PRE"?"pre-market ":LQSESS==="POST"?"after-hours ":"live ")+hm+" CT · published "+D.generated;
+    var FDT=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
+    $("stamp").textContent=(LQSESS==="PRE"?"pre-market ":LQSESS==="POST"?"after-hours ":"live ")+FDT.format(new Date(D._liveAt))+" CT · published "+D.generated;
   }
 }
 function $(i){return document.getElementById(i)}
@@ -1146,7 +1147,7 @@ function renderTables(){
     +card("Win Rate",D.closedStats.winRate.toFixed(1)+"%",D.closedStats.wins+" of "+D.closedStats.n+" closed trades profitable","mu");
   $("score").classList.add("grid4");
   $("since").textContent="FY26 YTD from the Fri Jan 2 open ("+D.generated+"). Closed trades: "+D.closedStats.nShares+" share rotations and "+D.closedStats.nCalls+" calls.";
-  var h='<tr><th>Rank</th><th class="l">Ticker</th><th>Opened</th><th>Shares</th><th>Entry price</th><th>Mark ('+esc(D.markShort||'Live')+')</th><th>Value</th><th>Weight %</th><th>P&amp;L</th><th>P&amp;L %</th><th>Blend</th><th>Strength (60%)</th><th>Options (40%)</th></tr>';
+  var h='<tr><th>Rank</th><th class="l">Ticker</th><th>Opened</th><th>Shares</th><th>Entry price</th><th>Mark</th><th>Value</th><th>Weight %</th><th>P&amp;L</th><th>P&amp;L %</th><th>Blend</th><th>Strength (60%)</th><th>Options (40%)</th></tr>';
   $("core").innerHTML=h+D.holdings.map(function(r){var pnl=r.value-r.cost;return '<tr><td>#'+r.rank+'</td><td class="l">'+esc(r.t)+'</td><td>'+mon(r.opened)+'</td><td>'+r.shares.toFixed(4)+'</td><td>'+r.entry.toFixed(2)+'</td><td>'+r.mark.toFixed(2)+'</td><td>'+usd(r.value)+'</td><td>'+(100*r.value/T.eq).toFixed(2)+'%</td><td class="'+cls(pnl)+'">'+sg(pnl,2)+'</td><td class="'+cls(pnl)+'">'+sg(100*pnl/r.cost,2,"%")+'</td><td>'+r.blend.toFixed(1)+'</td><td>'+r.strength.toFixed(1)+'</td><td>'+r.options.toFixed(1)+'</td></tr>'}).join("");
   (function(){var H=D.holdings,n=H.length,tv=H.reduce(function(a,h){return a+h.value},0),tc=H.reduce(function(a,h){return a+h.cost},0),tp=tv-tc;
     function avg(k){return H.reduce(function(a,h){return a+h[k]},0)/n}
@@ -1243,6 +1244,11 @@ function renderLog(){
   $("dllist").innerHTML=rows.map(function(e){return '<div class="dlr"><span class="dt">'+esc(e.dt)+'</span><span><span class="tag">'+esc(e.tag)+'</span></span><span class="tk">'+esc(e.tk)+'</span><span class="rs">'+esc(e.rs)+'</span></div>'}).join("");
 }
 
+function watchCands(){
+  var held={};(D.holdings||[]).forEach(function(h){held[h.t]=1});
+  var src=(D.s100All&&D.s100All.length)?D.s100All:D.s100;
+  return src.filter(function(r){return !held[r.t]}).slice(0,8);
+}
 function renderWatch(){
   function wnum(v,d){return v==null||isNaN(v)?"n/a":(+v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
   function wsg(v,d,suf){if(v==null||isNaN(v))return "n/a";return (v>0?"+":v<0?"\u2212":"")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})+(suf||"")}
@@ -1258,7 +1264,7 @@ function renderWatch(){
       '</div>';
   }
   var h=WTAB==="s"
-    ? '<div class="nh">S100 #9\u201316 On Deck <span class="mu">&middot; next share candidates &middot; Dec 16 close ranking</span></div>'+D.s100.slice(8,16).map(function(r){return card(r,"s")}).join("")
+    ? '<div class="nh">S100 On Deck <span class="mu">&middot; next share candidates not currently held &middot; '+esc(D.watchAsOf||"Dec 16 close")+' ranking</span></div>'+watchCands().map(function(r){return card(r,"s")}).join("")
     : '<div class="nh">Liquid Calls #9\u201316 Call Hold Zone <span class="mu">&middot; held calls stay open down to #16 &middot; Dec 16 close ranking</span></div>'+D.u3.slice(8,16).map(function(r){return card(r,"u")}).join("");
   h+='<div class="nnote">Strength is ranked within each list, so the same ticker can show a slightly different Strength score on the two lists. Prices are the Dec 16 close and the Dec 17 close ('+esc(D.generated)+'.</div>';
   h+='<div class="nnote">Informational only; not a trade signal.</div>';
@@ -1467,7 +1473,7 @@ modal("guide","guidebtn","guideclose");
     rg.className="mreg"+(lab==="RISK-ON"?" on":lab==="RISK-OFF"?" off":"");
     rgl.textContent=lab;
     var sn=BL.sessNow(),st;
-    if(liveOn())st=LQSESS==="PRE"?"pre":LQSESS==="POST"?"post":"live";
+    if(liveOn())st=BL.LQSESS==="PRE"?"pre":BL.LQSESS==="POST"?"post":"live";
     else if(sn==="OVERNIGHT"||sn==="CLOSED")st=sn.toLowerCase();
     else st=(M.strip&&M.strip.stale)?"stale":"idle";
     lv.className="lv "+(st==="live"||st==="pre"||st==="post"?"live":st==="stale"?"stale":"");
@@ -1557,13 +1563,13 @@ modal("guide","guidebtn","guideclose");
         LIVE[q.symbol]={last:l,chg:n(q.change),pct:n(q.change_pct),stock:stock,
           ext:e?{last:n(e.last),chg:n(e.change),pct:n(e.change_pct),type:e.type,date:String(e.last_time||"").slice(0,10)}:null};
         BL.LQ[q.symbol]=LIVE[q.symbol];got++}});
-      if(got>=5){BL.LQAT=Date.now();BL.LQSESS=sn;BL.LQDAY=today;renderStrip();BL.applyLive()}
+      if(got>=5){BL.LQAT=Date.now();BL.LQSESS=sn;BL.LQDAY=today;try{renderStrip()}catch(e){console.error(e)}BL.applyLive()}
     }).catch(function(){});
   }
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")poll()});
   setTimeout(function(){load();setTimeout(poll,1500)},0);
   setInterval(load,300000);
-  setInterval(function(){poll();renderStrip();if(BL.D&&BL.D._live&&!BL.liveFresh())BL.applyLive();BL.tagUpdate()},60000);
+  setInterval(function(){poll();try{renderStrip()}catch(e){console.error(e)}if(BL.D&&BL.D._live&&!BL.liveFresh())BL.applyLive();BL.tagUpdate()},60000);
 })();
 
 </script>
