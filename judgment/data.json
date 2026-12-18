@@ -9559,12 +9559,12 @@
  "closedStats": {
   "n": 257,
   "wins": 135,
-  "nShares": 0,
-  "nCalls": 257,
-  "shareWins": 0,
-  "callWins": 135,
-  "sharePnl": 0,
-  "callPnl": 7129.487659827688,
+  "nShares": 253,
+  "nCalls": 4,
+  "shareWins": 131,
+  "callWins": 4,
+  "sharePnl": 3884.9676598276874,
+  "callPnl": 3244.5200000000004,
   "winRate": 52.52918287937743
  },
  "log": [
