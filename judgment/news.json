@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-18T11:11:04-06:00",
- "generated_ct": "Dec 18, 11:11 AM CT",
+ "generated_iso": "2026-12-18T14:41:29-06:00",
+ "generated_ct": "Dec 18, 2:41 PM CT",
  "tickers": [
   "IBM",
   "CSCO",
@@ -198,7 +198,7 @@
    "NDX lev funds net short, near 52w high (least short) (93%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), widening \u00b7 real yields easing \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (99%ile) \u00b7 NDX lev funds net short, near 52w high (least short) (93%ile)",
-  "snapshot_generated": "2026-12-18 11:11",
+  "snapshot_generated": "2026-12-18 14:41",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1341,32 +1341,32 @@
     "label": "CSCO",
     "items": [
      {
+      "title": "Cisco: Priced For A Quantum Refresh Before The Orders Show Up (NASDAQ:CSCO)",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdFo2aURSWmZEeXlIbEVBWEhVUEt0OXBGVUl1NjRWZnV6Vi1YR1BIdHFKV1dRenlTcHY2ZnRieUZpUVg0aXRvUHBEcjV6YXYycnpLWU1RMFlYMmdwcE5pc3NhWHR6cUxBSjNiOFJJM1BQdWFSS25jVEthVUhCaDhHMVRGNkJiQ3JXUmpueFExYzREcFFoV0k5OTJTVWNXV3lrNGRR?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 18, 9:01 AM CT",
+      "published_iso": "2026-12-18T09:01:41-06:00"
+     },
+     {
+      "title": "Is Cisco Stock A Buy Today At This Price?",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWEVZX0otd1dxRjc5V2dXSFR5OHhhZWpPMG54bTJpck5UOHpGdGdQNXBCYVJrNEhSS1prRHBoandyanhXaEt3ZXB3VWtkTkEzdVZ4cEZxVW8tT2tLTkhiZ3B6UzhUUGVGUHFHT0R5ZlFKb1ZpRi1ZcjNNaDhUcVBBVmR2bXl6cjBmYkc0cjRxeU1NbTlNcFhEaWVhVThtWTF6MGV3?oc=5",
+      "source": "Trefis",
+      "published_ct": "Dec 18, 8:41 AM CT",
+      "published_iso": "2026-12-18T08:41:39-06:00"
+     },
+     {
+      "title": "Cisco Director Shimer Gets 2,279-Share Stock Grant",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPV2pONHpKdDRRS2hDSW05OU9QYmF0YUctRnlNdUlRWTV3c3dyLU9UT2VTQTRtWUlyd2dlekw0SVp3YnU3U1pNSTVhZ2VLVHY4ZFE0QUdqdXRVSVR2Z0xGWmViM1hQcjYyd0hpUzNoYWJPX3h2R01jX0tSbFU4Y0RuTUJKRVZMTWdRVzRwWkdLbHNoaDVLQUp1SmdRbWJ3WUh6MmdSYlNGUFI4QWtJVi12Rg?oc=5",
+      "source": "StockTitan",
+      "published_ct": "Dec 17, 3:45 PM CT",
+      "published_iso": "2026-12-17T15:45:15-06:00"
+     },
+     {
       "title": "Here's How Much $1,000 Invested In Cisco Systems 15 Years Ago Would Be Worth Today",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUFFDU0pSVlNZLWlrXzVMaWJXc2ZCd2RNTnB1dzRBX2FJc3NYNlM2ckVHMTBGRmJuUDFzSVFzbnJieWdLNWcxelpXcmFhbEIwSzJ6WlB2RlBnNXZlSjRjWWdfRkhEYmExN1ZnV0xHVGY3S2x3WmdHQ3gwOW1vM3NlVHVTVTRQM1RBUTlXaXg3a2luemJHcGxoYXh2czdnbkZ1TWhwWHZzQlVJRmlGVlJxeEQxejRmcW9ZTmhOSnptdXJFQQ?oc=5",
       "source": "Benzinga",
       "published_ct": "Dec 17, 10:40 AM CT",
       "published_iso": "2026-12-17T10:40:24-06:00"
-     },
-     {
-      "title": "Cisco: Accelerating Growth Comes At A Price (NASDAQ:CSCO)",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOaWdCbno5R0xfT3Frc0NtS3VCcnNLaExBZ2hOckZtZW5QVWlSNXJFNVpWaWFwdXdHaWhMNWVHR2lIMk5Oa2IxYWJBWmlraE5QbEdKQmk5Z2hTTmU2N0U3c3pVeXdmOUZjS1liNnRNU2JxcGEtOC14clJPOEZ5VkZUTEtJOGlrdlRreHhr?oc=5",
-      "source": "Seeking Alpha",
-      "published_ct": "Dec 17, 9:22 AM CT",
-      "published_iso": "2026-12-17T09:22:00-06:00"
-     },
-     {
-      "title": "Cisco Stock Is Making a Comeback Few Expected",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPWU1LLXFXaVU1RHBHV1RsZ1R3YkFBNlhacF94eW03NUJNQ3FNRW1sdmtWX05jXzNKcmIwdWhCSXp3UFIxRC1vN044ZEV2UUhwR3VhOTBTTEZja2dsckZDLWljQzhOWENMamZCaDQtWHp1NUhpYzZRdllqQ1NCdWd2M1Nua19yeHd5ZmZqcmIyLU9EN3M?oc=5",
-      "source": "24/7 Wall St.",
-      "published_ct": "Dec 16, 12:43 PM CT",
-      "published_iso": "2026-12-16T12:43:00-06:00"
-     },
-     {
-      "title": "CSCO is Overvalued at 20.79X P/E: Should You Still Buy the Stock?",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYmROQVJTQjNnNVJqeWpmei1ibmY1b2ZSYlM0Z0Zxa21pcDNxZUtWVjVOb0htTlBqeXZZS09RXy1CSTdXQ1p0ZnpadTlYVTI3ZUh4WDhabEJEbDRwUU9UQTN6MThFcm54LURHUG5lV3BxLUtCRmRCTEZOTy1LNkotTUxsZThfN05BQWNyb0FfajJndnNwSXVUUXIzQ0pSR2VSZEVadQ?oc=5",
-      "source": "Zacks Investment Research",
-      "published_ct": "Dec 15, 12:07 PM CT",
-      "published_iso": "2026-12-15T12:07:22-06:00"
      }
     ]
    },
@@ -1374,6 +1374,20 @@
     "key": "META",
     "label": "META",
     "items": [
+     {
+      "title": "3 AI Stocks Leading the Market Rebound (META, APP, ANET)",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMkVJWmJ0Y0xQNWRLTXB2VklzRHZ2ZTZZMjhOUy1Yemt4X0Q5RmktM1prRXpodXdzQmd6YVkzbW9NYVRaM0dPajFZNTktY2FTb0ExM1c3cFR3dnZkaThpX2prNVFHQVJpWlJrNnZFaElFbHFPTUQwaUp6a011cnBLa09sNm9JWEJwR0ZJ?oc=5",
+      "source": "Finviz",
+      "published_ct": "Dec 18, 2:38 PM CT",
+      "published_iso": "2026-12-18T14:38:25-06:00"
+     },
+     {
+      "title": "Tradr 2X Short META Daily ETF (METQ) ETF Price and Holdings",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE50ajg5MndMbmxLd2poUlZESVAtek9fbi1PRG9CbGE2SmpxeWJ2VXdFdEQzcGRkY3JmNV9jTlJOMkFOSWNIYWxFVUI5MGE3cjBfQ2tIV3B0WW11QTJNUnc?oc=5",
+      "source": "Business Insider",
+      "published_ct": "Dec 18, 11:27 AM CT",
+      "published_iso": "2026-12-18T11:27:52-06:00"
+     },
      {
       "title": "Meta Stock Rises as New Muse AI Agent Targets India's 500 Million WhatsApp Users",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVVF1R2ZDeGR3UXoyU2RJWERaTkdwYXFYYzFpZy1vSHpVU1B4bm1JR0dXSi1RVDlDVEpoZTRMZ2tOZGYtNFNOaXd0MGJ3R3hSQ185N0xuS2Y5Nmdud0lnSnlEZW9VNlVDSzNpNFhQdWo0dktRLVNuaXFOS2FoemktVXpoalZVOHFPak9KZWxDMzE0Umwxc1RRYk9kUGhpb0JMS2d2V1lZQWducG55MHg4UU92dTN5WmdhSEE?oc=5",
@@ -1387,20 +1401,6 @@
       "source": "Seeking Alpha",
       "published_ct": "Dec 17, 2:14 PM CT",
       "published_iso": "2026-12-17T14:14:15-06:00"
-     },
-     {
-      "title": "Meta Has 55 Buy Ratings and Just One Sell, and It's Up 10% in a Month. Here's What Wall Street Expects",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWnRuQnNLTUQzREVleFduY1VfZVlpM2p2QVhNUEw5QkJQWG0xUEs5SVN0UnRITXdQaUhHdGF2aDRRVnlkM0RoVTN4TXVnVm15OHdoZ1dLOWpWYk52S0NqR1V0VUQzX2RfZlVUZVdBTDB0NlJITnF2ZFgzaW1MSWZ1cjRMYUpEc3BLcndCR085NDFSLVJfN2thVVlGUG5Qd3FPbzE0SlZZT1BvVTMwTmdFN0c1cmZfenZiRXlaUDhRc1EtelZXaWNrMWExSUtBN2ZnQkw0ZTV5clo?oc=5",
-      "source": "24/7 Wall St.",
-      "published_ct": "Dec 17, 12:33 PM CT",
-      "published_iso": "2026-12-17T12:33:00-06:00"
-     },
-     {
-      "title": "Meta stock climbs on power plant approval and analyst boost",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQLW0zVFNPUVloN18zMjVablc1OVRSbTlKWVM0UHN1cjJTNWs4VVJvNUd3cWhMVkRVQkt2X1JXZWVBd1JVWUFVZ1FtMTU5YUVVYXFZM0FyYVFHN3pHZUh5VmNrc1Fxb3Fwa1NyVUV1UnROa0xENXBVU093UHFSenphNFJicW5UR0lTV2RTWkNRajZlSXVXYkgwanZ0UDVHU1ZycFFWNFgxNlA4VUpXYmhlakxXcw?oc=5",
-      "source": "StreetInsider",
-      "published_ct": "Dec 17, 9:02 AM CT",
-      "published_iso": "2026-12-17T09:02:23-06:00"
      }
     ]
    },
@@ -1416,13 +1416,6 @@
       "published_iso": "2026-12-17T12:52:49-06:00"
      },
      {
-      "title": "McDonald's (NYSE:MCD) Stock Price Down 1.2% - Time to Sell?",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOT3Ricl93OFVhQ0ZlZnZXUUtOOHh6QUVuak8yTnY5NGgyby1wYzhGX2hYZUxBa05MVV9LZXNBaEpkaHNLV3BWVnpmdlNaZUMxNzN2aHppMlZOcXBXZkluem5qZDFaakoyOUF5aEpOaTV0ckNrVEc4QWh6SDNNak1QZk9rTHZmd3FFcVRzZ1lCbzhCQThfMk5IWmExRDdlMzJDMmZtYUZxRzZrZXBuYVFYWA?oc=5",
-      "source": "MarketBeat",
-      "published_ct": "Dec 16, 4:56 PM CT",
-      "published_iso": "2026-12-16T16:56:11-06:00"
-     },
-     {
       "title": "McDonald's Corporation (MCD) Stock Chart",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9mbXhTdVc5RXJKWXlMdjJRM2h6WHRoVkJ1Y2Z6b1pJa3RscWtfLW01NFA2b2ZiM0pWNng5eVRTTGk5eHRoR0JZMU1qVmpXd1U?oc=5",
       "source": "StockTitan",
@@ -1435,6 +1428,13 @@
       "source": "GuruFocus",
       "published_ct": "Dec 15, 4:19 AM CT",
       "published_iso": "2026-12-15T04:19:15-06:00"
+     },
+     {
+      "title": "McDonald's (NYSE:MCD) Stock Forecast & Analyst Predictions",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOT0xIUUNTTlBwM1lqdWpNODBnTE1wTDdYYjlBMmM2bF9la0oyZXdVSkx5b095YU5oMWZXUEl5cUlXU3hESWpHb3JjM2xEQkd4X3VBNlhUUmVQSXAyd0Yyd1k5UHVUaml3aVZrODFLQXYtZS0wRDNVbEx5R01GOXB5OQ?oc=5",
+      "source": "Simply Wall St",
+      "published_ct": "Dec 15, 2:00 AM CT",
+      "published_iso": "2026-12-15T02:00:00-06:00"
      }
     ]
    },
@@ -1545,11 +1545,18 @@
     "label": "APP",
     "items": [
      {
-      "title": "Why AppLovin (APP) Stock Is Up Today",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1UbFFyQ0Z2OTZzNTR6dUQ1N2dnMnhudHJxYU5xUm8tOE8zSjNKVUNibGxfcVJRdWJMbllnNDR6SkZFdVpJaW5NUkdMMGQxdGduSGFEQ3daT1dHRktsLUF2cTFab3g4Ymd4Q2ZobF9jZ0hlQklRdjFpQ3NFUFRGdw?oc=5",
-      "source": "Quiver Quantitative",
-      "published_ct": "Dec 18, 9:32 AM CT",
-      "published_iso": "2026-12-18T09:32:00-06:00"
+      "title": "Why AppLovin (APP) Stock Is Up Today: $1.5 Billion Criteo Deal",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcTRDQm1uLXAydjYwdFVMVTctN0JpSGIzeDFlXzk4Ykc5aFJTaWlqQXlaMC1ubEZKT2ViUUhxbE93cElJaFpySDNrRDR5WkppZ2VzZHRPdVZzLXFhQ3JIUUtMczBudDhtX0xVekhBZG9pdm8tbERpSVlhTU5NTDJIR0Z3UUZEMjRXbmw5OWg0WnktWHYtSUFvaGMxU0M?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 18, 11:26 AM CT",
+      "published_iso": "2026-12-18T11:26:15-06:00"
+     },
+     {
+      "title": "AppLovin extends recent gains with another 7% advance (APP)",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRVZPbnl1X0ozZW1id01UT1R2YzV0UEs1a2lCdlZueVhrOWRRWG9GTVN4QXdkcFdUUld2UlFTNE5fdnF6NkxuOWZjSzBYZVA2cmpaSjlnUmRCa3V3MjlTcTMySGRMdUtkWHlZYm1zMWgwWEtOanF5NHZ1NGJiODdoZWZHNHh2NkhxOXFLSDQ1VVVhOVZL?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 18, 9:37 AM CT",
+      "published_iso": "2026-12-18T09:37:40-06:00"
      },
      {
       "title": "What Has The Market Missed In AppLovin Stock\u2019s Drop?",
@@ -1564,13 +1571,6 @@
       "source": "The Motley Fool",
       "published_ct": "Dec 17, 3:44 PM CT",
       "published_iso": "2026-12-17T15:44:00-06:00"
-     },
-     {
-      "title": "APP Stock Sinks 36% in a Year: Buy, Hold or Sell the Stock?",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYlJrd25YT0lyTW5pREp2WVVpNUNhVUpiYi1zaGc4ZzhIUlJFMFRCbDlKV3J5MURxYXhKaW9GcHQ3dTJxdVQ4VE5JQkhpV25BTHNvdVF4R0VtVklFS2tVZF9TWG5SSGg0ejdYZ3MxRWRnYUVuN1V0dEdSVXNfWnRJamxQWGN0aG9wUElKOEtGbUR0SUhPT1JMMzBwdk4?oc=5",
-      "source": "Zacks Investment Research",
-      "published_ct": "Dec 17, 12:11 PM CT",
-      "published_iso": "2026-12-17T12:11:56-06:00"
      }
     ]
    },
@@ -1579,48 +1579,45 @@
     "label": "Market",
     "items": [
      {
-      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day - TV18",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY0hFek5NcW1zMzNmYzZ2WXFCRTljYWhwQmpIZ1VNVEpFQmxCdG8tMFFVeUhCaE5McWRBN1lWTGxCTXRUcGlxaFF4WWZUN3ZyVzR2RFlEOGxZNWRzdlJITThTOXdiRWs4ZUpaNVhhZ2xxNFVzMlFucHdCYk1FWWdSejJqTHp5LXkyVzlKOWRmREJsWVY1SURPLUt4ZzBaaGRQZmpYOWZKd2cyRGRqN2RvRngxUQ?oc=5",
-      "source": "LinkedIn",
-      "published_ct": "Dec 18, 9:34 AM CT",
-      "published_iso": "2026-12-18T09:34:01-06:00"
+      "title": "Why Vita Coco Stock Rallied Today",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPNDVEQTcxYWp1dDB4bFF5WjB6V3h5Zk9NV3lIaDl0SWhjNFRMbXBCSjcyNWhBYUxHYzhFSHAxdEZPTTFjeUF2OU9jYUhTQlFISDBfTWpVSjhxNGdSZ21DNDRSZ3RGRjB6Z05ZTmlpWUphTGNTT2dBM3lJakVpSW5Wb3R3?oc=5",
+      "source": "The Motley Fool",
+      "published_ct": "Dec 18, 2:21 PM CT",
+      "published_iso": "2026-12-18T14:21:50-06:00"
      },
      {
-      "title": "Why is Rigetti Computing stock surging today?",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQOFJKVzE1amgzYU9XZm9vT2xpYi15bWRJdlNOeHVYclJwblBvYTZDNnR3NVFWcTd5VnJySmZENUVUNWhSMHZKeUpMbE56ak5kMlBIazFPbnQtTFZoenlxNVVKQ0NBb1FRWm1JU0oyZTNrbGFkTmVFZEVrVXp6cHNzMVZyTXFtTWk1ZE9kUmlCOFprT01ZRmJQR0JaOEw3VFdXMlFreGRRUzZzdw?oc=5",
+      "title": "Fed President John Williams Signals Higher Rates as AI Spending Fuels Inflation",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5EdTNBSEZjOUU5VkEtN0sxV3V6eFJrQUhtWFkxaF9vZmkwS1F6SERGYWJwaGVUX3loU20tbF80TVNOTk9BcC1xRW9CcEtBbDMySV9IYjE4dFg3aU1vUmlMaU1EREttYk1UaGRWT2tTQnJNd182R3VKSVln?oc=5",
+      "source": "FF News",
+      "published_ct": "Dec 18, 1:46 PM CT",
+      "published_iso": "2026-12-18T13:46:49-06:00"
+     },
+     {
+      "title": "Popular Treasuries Trade Targets 10-Year Yields Falling Below 4%",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNV0xmTzIxSzMtZnM5cENBcEpyWmhIN1lNQllLRWlJSFN5X0hSQzZWdG43YUJuX0lsb0ZIazl1OHhSMmRCRVdqQTJjTkhwVEhfVW8xVnpqVVhCdWFJd0JybTZ4YnVKM3F0bWhQbFBkSmppSlJ4LWhjb1UtU0xwaTRHZ2podG4tRWhJem1QcGNseTdrLTZkOUpRdTFUX2JOZmF6VHUyQWtOUnFfa3VSNE5sTFhRZHU?oc=5",
+      "source": "Bloomberg.com",
+      "published_ct": "Dec 18, 12:45 PM CT",
+      "published_iso": "2026-12-18T12:45:28-06:00"
+     },
+     {
+      "title": "Why Nike Stock Is Sinking Today",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8zSmk0QTR2OUF5TjNnYl82LUdyNHA3c19CQjhFV3BrTU1rLXVUSk5LYXFPaXY3ZmwxaDl6bjVwUE5vNHZYMEVzdXR0QVI2WHpvNXhXX2lILWxQYVlSSGxNWTE3MTItY0M1MTRWeXFvVlVIbWdUX2JPdkY3OENrMG8?oc=5",
+      "source": "The Motley Fool",
+      "published_ct": "Dec 18, 12:44 PM CT",
+      "published_iso": "2026-12-18T12:44:02-06:00"
+     },
+     {
+      "title": "Why is Samsung Electronics stock sliding today?",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYmhGVkZlZE5wOEJhcnBzS01sQ2x0NUxpbTZvMnd4V2N1N3FKamlRUlBqRkdkODJMc0I1bl92ZDNsaHpoZ296Nmp1VDdzMWJYRDV5bUNsYmkxbjliYjk1cVBNT2J0TlhwZENoSEp2RkZadFBBdnV5bXZka0EwcURPSkRqSmtLUVU0OWl5WElNQmNTXzhLZlEyUmFCWkNzS2R6MFp6M19tV21LWS0z?oc=5",
       "source": "Investing.com",
-      "published_ct": "Dec 18, 9:32 AM CT",
-      "published_iso": "2026-12-18T09:32:17-06:00"
-     },
-     {
-      "title": "Why is Digi Power X stock surging today?",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNc3FjSTdMb0dnOFpMejRIUTVHQ0FoYWlfSFlmOW5HWU9ubXVWSGgwLVRXUVpOMGR1SllCZ1B5dGtjUF9WQy02RGhZMEFfYmI1UnNoSzdYZ0k3LUk4UEl3aTY0V0VudC1lbHpjTEtzeGM5a0ZWZmZSQnNKQ3FTYl9ya0dCNGdPSE5FQTNrN3FYdlNDdDR0X2RIR21mQ25tSklxUG8w?oc=5",
-      "source": "Investing.com",
-      "published_ct": "Dec 18, 9:22 AM CT",
-      "published_iso": "2026-12-18T09:22:21-06:00"
-     },
-     {
-      "title": "Micron, Sandisk, Nvidia, Palo Alto, Nike, Carnival, and More Stocks That Explain Today\u2019s Market",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE54R0VMT1AzVktxbU5TYmdkbU5qMEp5TGtfUXZCX0w5ZnRGRzd4VFZRWWxDeHByakVGZHAxa3Y4ekhXcU0xMWF1dFNURF8yUTRmOGllMnZJTmFhd3JDX2xnZ214UEk?oc=5",
-      "source": "Barron's",
-      "published_ct": "Dec 18, 9:19 AM CT",
-      "published_iso": "2026-12-18T09:19:00-06:00"
-     },
-     {
-      "title": "S&P 500 Today: What Investors Need to Know at the Stock Market\u2019s Open",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQM19qVWdGRnFZSG9JU01PYmRtOGluLWZBNEFTNTZRWWNOX1hfVy1fNmpWc1hOdmx5YmF1Y0FlUXN6WkpCcGF3THRjNXpVeTJ1c1d4Q1JKcGx1S2EwWUFnbFI4bVlYRm9qbF91ZEltaEZfaHJjLTNOeWIzcDItbk1yWEFyVm9IRjduMXFEbmcydzdSMmdWU2dId0hScHJDV0p5dUFfNWljRjhIeExoZm5B?oc=5",
-      "source": "24/7 Wall St.",
-      "published_ct": "Dec 18, 9:09 AM CT",
-      "published_iso": "2026-12-18T09:09:00-06:00"
+      "published_ct": "Dec 18, 12:33 PM CT",
+      "published_iso": "2026-12-18T12:33:45-06:00"
      }
     ]
    }
   ],
   "source": "Google News RSS (public)",
   "notes": [
-   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
-   "MARKET feed: HTTPError: HTTP Error 503: Service Unavailable",
-   "MCD feed: HTTPError: HTTP Error 429: Too Many Requests",
    "V feed: HTTPError: HTTP Error 429: Too Many Requests"
   ]
  },
@@ -1715,13 +1712,10 @@
   ]
  },
  "notes": [
-  "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
-  "MARKET feed: HTTPError: HTTP Error 503: Service Unavailable",
-  "MCD feed: HTTPError: HTTP Error 429: Too Many Requests",
   "V feed: HTTPError: HTTP Error 429: Too Many Requests",
   "CPI schedule unavailable",
   "NFP schedule unavailable"
  ],
- "elapsed_s": 1.5,
- "content_hash": "72ed39c5118d1332"
+ "elapsed_s": 4.6,
+ "content_hash": "848ff7bf389fb0f4"
 }
