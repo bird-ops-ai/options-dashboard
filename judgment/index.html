@@ -449,6 +449,7 @@ function chiParts(ts){
 "use strict";
 var LIME="#84E100",RED="#E6455D",BLUE="#4DA6FF",QBLUE="#1F5FD1",INK="#F2F2F2",MU="#8E8E8E",DIM="#2A2A2A",AMBER="#FFB547";
 var D=null,D0=null,LQ={},LQAT=0,LQSESS="REG",LQDAY="";
+window.__BL={LQ:LQ,get LQAT(){return LQAT},set LQAT(v){LQAT=v},get LQSESS(){return LQSESS},set LQSESS(v){LQSESS=v},get LQDAY(){return LQDAY},set LQDAY(v){LQDAY=v},get D(){return D},get D0(){return D0},sessNow:function(d){return sessNow(d)},sessPollable:function(x){return sessPollable(x)},extUsable:function(q,s,t){return extUsable(q,s,t)},liveFresh:function(){return liveFresh()},applyLive:function(){return applyLive()},tagUpdate:function(){return tagUpdate()}};
 var FSES=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false});
 function sessNow(d){
   var p={};FSES.formatToParts(d||new Date()).forEach(function(q){p[q.type]=q.value});
@@ -1446,19 +1447,20 @@ modal("guide","guidebtn","guideclose");
   function fc(i,c){if(c==null)return '<span class="mu">n/a</span>';var cl=c>0?"pos":c<0?"neg":"mu";return '<span class="'+cl+'">'+(i.kind==="bp"?sgnTxt(c,0,"bp"):sgnTxt(c,2,"%"))+'</span>'}
   function dlab(iso){var a=String(iso||"").split("-"),mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return a.length<3?"":mn[+a[1]-1]+" "+(+a[2])}
   function money(v){if(v==null)return "n/a";var a=Math.abs(v),s=v<0?"\u2212$":"+$";return a>=1e9?s+(a/1e9).toFixed(2)+"B":a>=1e6?s+Math.round(a/1e6)+"M":s+Math.round(a/1e3)+"K"}
-  function liveOn(){return LQAT&&Date.now()-LQAT<180000&&sessPollable(sessNow())&&sessPollable(LQSESS)}
+  var BL=window.__BL;
+  function liveOn(){return BL.LQAT&&Date.now()-BL.LQAT<180000&&BL.sessPollable(BL.sessNow())&&BL.sessPollable(BL.LQSESS)}
   function stampTxt(){
-    if(liveOn())return (LQSESS==="PRE"?"pre-market quotes":LQSESS==="POST"?"after-hours quotes":"live quotes")+" \u00b7 updated "+FHM.format(new Date(LQAT))+" CT"+((LQSESS==="PRE"||LQSESS==="POST")?" \u00b7 changes vs the prior regular close":"");
+    if(liveOn())return (BL.LQSESS==="PRE"?"pre-market quotes":BL.LQSESS==="POST"?"after-hours quotes":"live quotes")+" \u00b7 updated "+FHM.format(new Date(BL.LQAT))+" CT"+((BL.LQSESS==="PRE"||BL.LQSESS==="POST")?" \u00b7 changes vs the prior regular close":"");
     if(!M)return "loading...";
     return "as of "+(M.strip.as_of_ct||M.generated_ct||"")+(M.session==="open"?"":" \u00b7 equities from the "+dlab(M.last_close)+" close")+(M.strip.stale?" \u00b7 stale":"");
   }
   function renderStrip(){
     if(!M){if(FAILED)tk.innerHTML='<span class="q mu">market data unavailable right now</span>';return}
     var items=(M.strip&&M.strip.items)||[];
-    var extS=liveOn()&&(LQSESS==="PRE"||LQSESS==="POST");
+    var extS=liveOn()&&(BL.LQSESS==="PRE"||BL.LQSESS==="POST");
     tk.innerHTML=items.map(function(i){var L=LIVE[i.feed],v=i.last,c=i.chg;
       if(L&&liveOn()){
-        if(extS&&L.stock){if(extUsable(L,LQSESS,LQDAY)){v=L.ext.last;c=L.ext.pct}/* else keep the published value */}
+        if(extS&&L.stock){if(BL.extUsable(L,BL.LQSESS,BL.LQDAY)){v=L.ext.last;c=L.ext.pct}/* else keep the published value */}
         else{v=L.last;c=i.kind==="bp"?(L.chg!=null?Math.round(L.chg*100):null):L.pct}}
       return '<span class="q"><span class="s">'+esc(i.label)+'</span><span class="v">'+fv(i,v)+'</span>'+fc(i,c)+'</span>'}).join("");
     var R=M.regime||{},lab=R.label||"NEUTRAL";
@@ -1540,28 +1542,28 @@ modal("guide","guidebtn","guideclose");
   var _qhost=["quote","cn"+"bc","com"].join(".");
   var QURL="https://"+_qhost+"/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=0&symbols=";
   function poll(){
-    if(document.visibilityState==="hidden"||!sessPollable(sessNow()))return;
+    if(document.visibilityState==="hidden"||!BL.sessPollable(BL.sessNow()))return;
     var feeds=((M&&M.strip&&M.strip.items)||[]).map(function(i){return i.feed}).filter(Boolean);
     if(!feeds.length)feeds=["SPY","QQQ","IWM",".VIX","US10Y",".DXY","@CL.1","@GC.1"];
     if(feeds.indexOf("SPY")<0)feeds.push("SPY");
     if(feeds.indexOf("QQQ")<0)feeds.push("QQQ");
-    if(D0&&D0.holdings)D0.holdings.forEach(function(h){if(h.t&&feeds.indexOf(h.t)<0)feeds.push(h.t)});
-    if(D0&&D0.shadowHoldings)D0.shadowHoldings.forEach(function(h){if(h.t&&feeds.indexOf(h.t)<0)feeds.push(h.t)});
+    var d0=BL.D0;if(d0&&d0.holdings)d0.holdings.forEach(function(h){if(h.t&&feeds.indexOf(h.t)<0)feeds.push(h.t)});
+    if(d0&&d0.shadowHoldings)d0.shadowHoldings.forEach(function(h){if(h.t&&feeds.indexOf(h.t)<0)feeds.push(h.t)});
     fetch(QURL+encodeURIComponent(feeds.join("|")),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
       var rows=((j||{}).FormattedQuoteResult||{}).FormattedQuote||[];if(!Array.isArray(rows))rows=rows&&rows.symbol?[rows]:[];
       if(!rows.length)return;
-      var got=0,sn=sessNow(),today=FDAY.format(new Date());
+      var got=0,sn=BL.sessNow(),today=FDAY.format(new Date());
       rows.forEach(function(q){var l=n(q.last);if(q.symbol&&l!=null){var e=q.ExtendedMktQuote,stock=(q.type==="STOCK")||!!e;
         LIVE[q.symbol]={last:l,chg:n(q.change),pct:n(q.change_pct),stock:stock,
           ext:e?{last:n(e.last),chg:n(e.change),pct:n(e.change_pct),type:e.type,date:String(e.last_time||"").slice(0,10)}:null};
-        LQ[q.symbol]=LIVE[q.symbol];got++}});
-      if(got>=5){LQAT=Date.now();LQSESS=sn;LQDAY=today;renderStrip();applyLive()}
+        BL.LQ[q.symbol]=LIVE[q.symbol];got++}});
+      if(got>=5){BL.LQAT=Date.now();BL.LQSESS=sn;BL.LQDAY=today;renderStrip();BL.applyLive()}
     }).catch(function(){});
   }
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")poll()});
   setTimeout(function(){load();setTimeout(poll,1500)},0);
   setInterval(load,300000);
-  setInterval(function(){poll();renderStrip();if(D&&D._live&&!liveFresh())applyLive();tagUpdate()},60000);
+  setInterval(function(){poll();renderStrip();if(BL.D&&BL.D._live&&!BL.liveFresh())BL.applyLive();BL.tagUpdate()},60000);
 })();
 
 </script>
