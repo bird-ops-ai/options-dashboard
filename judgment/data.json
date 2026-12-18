@@ -1,7 +1,7 @@
 {
  "preview": false,
- "generated": "Thu Dec 17, 3:00 PM CT close",
- "markShort": "Dec 17",
+ "generated": "Thu Dec 17, 6:23 PM CT after-hours",
+ "markShort": "Post",
  "start": 10000.0,
  "simStart": "2026-01-02",
  "rankSource": "Dec 14 weekly rebalance (point-in-time S100 Blend ranking, 7-day earnings filter, Equity-Curve Gate)",
@@ -4605,23 +4605,23 @@
    "qqq_ret": 0.030448666258104273
   },
   {
-   "label": "Thu Dec 17 close",
+   "label": "After-hours 6:23 PM CT",
    "d": "2026-12-17",
-   "kind": "c",
-   "equity": 17199.606978647927,
-   "shares_val": 8617.081046440553,
-   "calls_val": 0.0,
+   "kind": "live",
+   "equity": 17199.147054206194,
+   "shares_val": 8616.62112199882,
+   "calls_val": 0,
    "cash": 8582.525932207373,
-   "spy": 719.0499877929688,
-   "qqq": 667.3900146484375,
-   "spy_eq": 10486.21119413409,
-   "qqq_eq": 10763.313463994413,
-   "ts": "2026-12-17T15:00:00-06:00",
+   "spy": 719.14,
+   "qqq": 667.39,
+   "spy_eq": 10487.523880357585,
+   "qqq_eq": 10763.313227752154,
+   "ts": "2026-12-17T18:23:18.926984-06:00",
    "hold_vals": {},
-   "dd": -0.19423169322851785,
-   "ret": 0.7199606978647928,
-   "spy_ret": 0.048621119413408964,
-   "qqq_ret": 0.07633134639944128
+   "dd": -0.19425323979868758,
+   "ret": 0.7199147054206194,
+   "spy_ret": 0.04875238803575854,
+   "qqq_ret": 0.07633132277521537
   }
  ],
  "maxdd": -0.20313519403150948,
@@ -4949,6 +4949,781 @@
    "name": "NFLX"
   }
  ],
+ "s100All": [
+  {
+   "rank": 1,
+   "t": "PANW",
+   "blend": 85.46,
+   "strength": 89.5,
+   "options": 79.4,
+   "close16": 455.27,
+   "last17": 465.99,
+   "name": "Palo Alto Networks"
+  },
+  {
+   "rank": 2,
+   "t": "APP",
+   "blend": 79.52,
+   "strength": 87.8,
+   "options": 67.1,
+   "close16": 448.21,
+   "last17": 450.08,
+   "name": "AppLovin"
+  },
+  {
+   "rank": 3,
+   "t": "MCD",
+   "blend": 79.22,
+   "strength": 95.1,
+   "options": 55.4,
+   "close16": 279.0,
+   "last17": 279.695,
+   "name": "McDonald's"
+  },
+  {
+   "rank": 4,
+   "t": "CSCO",
+   "blend": 77.88,
+   "strength": 92.4,
+   "options": 56.1,
+   "close16": 120.15,
+   "last17": 125.22,
+   "name": "Cisco Systems"
+  },
+  {
+   "rank": 5,
+   "t": "IBM",
+   "blend": 74.22,
+   "strength": 85.5,
+   "options": 57.3,
+   "close16": 267.77,
+   "last17": 270.77,
+   "name": "IBM"
+  },
+  {
+   "rank": 6,
+   "t": "PG",
+   "blend": 74.1,
+   "strength": 91.1,
+   "options": 48.6,
+   "close16": 172.78,
+   "last17": 171.905,
+   "name": "Procter & Gamble"
+  },
+  {
+   "rank": 7,
+   "t": "AMGN",
+   "blend": 74.0,
+   "strength": 90.8,
+   "options": 48.8,
+   "close16": 466.91,
+   "last17": 471.95,
+   "name": "Amgen"
+  },
+  {
+   "rank": 8,
+   "t": "VZ",
+   "blend": 72.58,
+   "strength": 88.3,
+   "options": 49.0,
+   "close16": 47.83,
+   "last17": 48.47,
+   "name": "Verizon"
+  },
+  {
+   "rank": 9,
+   "t": "V",
+   "blend": 69.8,
+   "strength": 85.4,
+   "options": 46.4,
+   "close16": 418.96,
+   "last17": 423.8675,
+   "name": "Visa"
+  },
+  {
+   "rank": 10,
+   "t": "MA",
+   "blend": 68.7,
+   "strength": 83.5,
+   "options": 46.5,
+   "close16": 642.64,
+   "last17": 645.77,
+   "name": "Mastercard"
+  },
+  {
+   "rank": 11,
+   "t": "META",
+   "blend": 68.0,
+   "strength": 78.4,
+   "options": 52.4,
+   "close16": 677.91,
+   "last17": 703.8,
+   "name": "Meta Platforms"
+  },
+  {
+   "rank": 12,
+   "t": "LLY",
+   "blend": 66.96,
+   "strength": 82.6,
+   "options": 43.5,
+   "close16": 1331.11,
+   "last17": 1325.0,
+   "name": "Eli Lilly"
+  },
+  {
+   "rank": 13,
+   "t": "AVGO",
+   "blend": 66.08,
+   "strength": 77.2,
+   "options": 49.4,
+   "close16": 360.68,
+   "last17": 389.05,
+   "name": "Broadcom"
+  },
+  {
+   "rank": 14,
+   "t": "KO",
+   "blend": 65.08,
+   "strength": 80.6,
+   "options": 41.8,
+   "close16": 93.14,
+   "last17": 92.79,
+   "name": "Coca-Cola"
+  },
+  {
+   "rank": 15,
+   "t": "PLTR",
+   "blend": 64.7,
+   "strength": 72.9,
+   "options": 52.4,
+   "close16": 182.96,
+   "last17": 194.8,
+   "name": "Palantir"
+  },
+  {
+   "rank": 16,
+   "t": "TJX",
+   "blend": 64.64,
+   "strength": 80.8,
+   "options": 40.4,
+   "close16": 139.82,
+   "last17": 138.8,
+   "name": "TJX Companies"
+  },
+  {
+   "rank": 17,
+   "t": "GE",
+   "blend": 64.28,
+   "strength": 76.4,
+   "options": 46.1,
+   "close16": 320.2,
+   "last17": 330.35,
+   "name": "GE Aerospace"
+  },
+  {
+   "rank": 18,
+   "t": "ABBV",
+   "blend": 64.24,
+   "strength": 79.2,
+   "options": 41.8,
+   "close16": 284.5,
+   "last17": 283.47,
+   "name": "AbbVie"
+  },
+  {
+   "rank": 19,
+   "t": "BRK-B",
+   "blend": 64.18,
+   "strength": 79.1,
+   "options": 41.8,
+   "close16": 558.17,
+   "last17": 563.96,
+   "name": "Berkshire Hathaway"
+  },
+  {
+   "rank": 20,
+   "t": "ANET",
+   "blend": 63.74,
+   "strength": 71.3,
+   "options": 52.4,
+   "close16": 204.11,
+   "last17": 217.62,
+   "name": "Arista Networks"
+  },
+  {
+   "rank": 21,
+   "t": "TMO",
+   "blend": 62.8,
+   "strength": 76.8,
+   "options": 41.8,
+   "close16": 698.45,
+   "last17": 710.305,
+   "name": "Thermo Fisher Scientific"
+  },
+  {
+   "rank": 22,
+   "t": "PEP",
+   "blend": 62.6,
+   "strength": 79.8,
+   "options": 36.8,
+   "close16": 136.1,
+   "last17": 136.515,
+   "name": "PepsiCo"
+  },
+  {
+   "rank": 23,
+   "t": "MRNA",
+   "blend": 61.68,
+   "strength": 76.2,
+   "options": 39.9,
+   "close16": 220.83,
+   "last17": 250.04,
+   "name": "Moderna"
+  },
+  {
+   "rank": 24,
+   "t": "HD",
+   "blend": 60.82,
+   "strength": 73.5,
+   "options": 41.8,
+   "close16": 328.54,
+   "last17": 327.76,
+   "name": "Home Depot"
+  },
+  {
+   "rank": 25,
+   "t": "WMT",
+   "blend": 60.58,
+   "strength": 73.1,
+   "options": 41.8,
+   "close16": 119.43,
+   "last17": 120.12,
+   "name": "Walmart"
+  },
+  {
+   "rank": 26,
+   "t": "ABT",
+   "blend": 60.52,
+   "strength": 77.4,
+   "options": 35.2,
+   "close16": null,
+   "last17": null,
+   "name": "Abbott Laboratories"
+  },
+  {
+   "rank": 27,
+   "t": "COST",
+   "blend": 59.5,
+   "strength": 71.3,
+   "options": 41.8,
+   "close16": 1013.51,
+   "last17": 1017.67,
+   "name": "Costco"
+  },
+  {
+   "rank": 28,
+   "t": "AMZN",
+   "blend": 58.42,
+   "strength": 70.9,
+   "options": 39.7,
+   "close16": 250.29,
+   "last17": 259.43,
+   "name": "Amazon"
+  },
+  {
+   "rank": 29,
+   "t": "T",
+   "blend": 57.5,
+   "strength": 75.5,
+   "options": 30.5,
+   "close16": 22.43,
+   "last17": 22.6521,
+   "name": "AT&T"
+  },
+  {
+   "rank": 30,
+   "t": "ACN",
+   "blend": 56.18,
+   "strength": 68.7,
+   "options": 37.4,
+   "close16": 220.9,
+   "last17": 215.45,
+   "name": "Accenture"
+  },
+  {
+   "rank": 31,
+   "t": "LIN",
+   "blend": 55.3,
+   "strength": 68.1,
+   "options": 36.1,
+   "close16": 487.91,
+   "last17": 491.57,
+   "name": "Linde"
+  },
+  {
+   "rank": 32,
+   "t": "JNJ",
+   "blend": 54.94,
+   "strength": 63.7,
+   "options": 41.8,
+   "close16": 253.5,
+   "last17": 251.625,
+   "name": "Johnson & Johnson"
+  },
+  {
+   "rank": 33,
+   "t": "AAPL",
+   "blend": 54.88,
+   "strength": 63.6,
+   "options": 41.8,
+   "close16": 326.57,
+   "last17": 328.73,
+   "name": "Apple"
+  },
+  {
+   "rank": 34,
+   "t": "CRWD",
+   "blend": 53.0,
+   "strength": 61.4,
+   "options": 40.4,
+   "close16": 235.13,
+   "last17": 241.1,
+   "name": "CRWD"
+  },
+  {
+   "rank": 35,
+   "t": "TSLA",
+   "blend": 52.26,
+   "strength": 63.1,
+   "options": 36.0,
+   "close16": 363.56,
+   "last17": 376.03,
+   "name": "TSLA"
+  },
+  {
+   "rank": 36,
+   "t": "DDOG",
+   "blend": 51.1,
+   "strength": 56.5,
+   "options": 43.0,
+   "close16": null,
+   "last17": null,
+   "name": "DDOG"
+  },
+  {
+   "rank": 37,
+   "t": "PFE",
+   "blend": 50.12,
+   "strength": 63.8,
+   "options": 29.6,
+   "close16": 25.5,
+   "last17": 25.585,
+   "name": "PFE"
+  },
+  {
+   "rank": 38,
+   "t": "MPWR",
+   "blend": 50.0,
+   "strength": 58.8,
+   "options": 36.8,
+   "close16": 1382.66,
+   "last17": 1523.435,
+   "name": "MPWR"
+  },
+  {
+   "rank": 39,
+   "t": "MRK",
+   "blend": 49.9,
+   "strength": 63.9,
+   "options": 28.9,
+   "close16": 134.27,
+   "last17": 137.89,
+   "name": "MRK"
+  },
+  {
+   "rank": 40,
+   "t": "BKNG",
+   "blend": 46.68,
+   "strength": 55.6,
+   "options": 33.3,
+   "close16": 146.09,
+   "last17": 148.8499,
+   "name": "BKNG"
+  }
+ ],
+ "u3All": [
+  {
+   "rank": 1,
+   "t": "META",
+   "blend": 73.52,
+   "strength": 87.6,
+   "options": 52.4,
+   "close16": 677.91,
+   "last17": 703.8,
+   "name": "Meta Platforms"
+  },
+  {
+   "rank": 2,
+   "t": "AVGO",
+   "blend": 72.32,
+   "strength": 87.6,
+   "options": 49.4,
+   "close16": 360.68,
+   "last17": 389.05,
+   "name": "Broadcom"
+  },
+  {
+   "rank": 3,
+   "t": "PLTR",
+   "blend": 71.84,
+   "strength": 84.8,
+   "options": 52.4,
+   "close16": 182.96,
+   "last17": 194.8,
+   "name": "Palantir"
+  },
+  {
+   "rank": 4,
+   "t": "KO",
+   "blend": 71.26,
+   "strength": 90.9,
+   "options": 41.8,
+   "close16": 93.14,
+   "last17": 92.79,
+   "name": "Coca-Cola"
+  },
+  {
+   "rank": 5,
+   "t": "CCL",
+   "blend": 67.68,
+   "strength": 81.0,
+   "options": 47.7,
+   "close16": 28.68,
+   "last17": 29.34,
+   "name": "CCL"
+  },
+  {
+   "rank": 6,
+   "t": "WMT",
+   "blend": 67.54,
+   "strength": 84.7,
+   "options": 41.8,
+   "close16": 119.43,
+   "last17": 120.12,
+   "name": "Walmart"
+  },
+  {
+   "rank": 7,
+   "t": "AMZN",
+   "blend": 66.46,
+   "strength": 84.3,
+   "options": 39.7,
+   "close16": 250.29,
+   "last17": 259.43,
+   "name": "Amazon"
+  },
+  {
+   "rank": 8,
+   "t": "AAPL",
+   "blend": 62.44,
+   "strength": 76.2,
+   "options": 41.8,
+   "close16": 326.57,
+   "last17": 328.73,
+   "name": "Apple"
+  },
+  {
+   "rank": 9,
+   "t": "TSLA",
+   "blend": 59.1,
+   "strength": 74.5,
+   "options": 36.0,
+   "close16": 363.56,
+   "last17": 376.03,
+   "name": "TSLA"
+  },
+  {
+   "rank": 10,
+   "t": "CRWD",
+   "blend": 58.76,
+   "strength": 71.0,
+   "options": 40.4,
+   "close16": 235.13,
+   "last17": 241.1,
+   "name": "CRWD"
+  },
+  {
+   "rank": 11,
+   "t": "MRK",
+   "blend": 56.98,
+   "strength": 75.7,
+   "options": 28.9,
+   "close16": 134.27,
+   "last17": 137.89,
+   "name": "MRK"
+  },
+  {
+   "rank": 12,
+   "t": "CVX",
+   "blend": 53.2,
+   "strength": 65.2,
+   "options": 35.2,
+   "close16": 192.81,
+   "last17": 196.74,
+   "name": "CVX"
+  },
+  {
+   "rank": 13,
+   "t": "NKE",
+   "blend": 51.5,
+   "strength": 64.7,
+   "options": 31.7,
+   "close16": 33.59,
+   "last17": 34.01,
+   "name": "NKE"
+  },
+  {
+   "rank": 14,
+   "t": "MU",
+   "blend": 48.88,
+   "strength": 51.4,
+   "options": 45.1,
+   "close16": 801.79,
+   "last17": 859.81,
+   "name": "MU"
+  },
+  {
+   "rank": 15,
+   "t": "ORCL",
+   "blend": 48.34,
+   "strength": 51.9,
+   "options": 43.0,
+   "close16": 112.42,
+   "last17": 120.01,
+   "name": "Oracle"
+  },
+  {
+   "rank": 16,
+   "t": "NFLX",
+   "blend": 48.18,
+   "strength": 63.1,
+   "options": 25.8,
+   "close16": 59.6,
+   "last17": 60.48,
+   "name": "NFLX"
+  },
+  {
+   "rank": 17,
+   "t": "VLO",
+   "blend": 47.26,
+   "strength": 55.3,
+   "options": 35.2,
+   "close16": 333.48,
+   "last17": 348.69,
+   "name": "VLO"
+  },
+  {
+   "rank": 18,
+   "t": "JPM",
+   "blend": 46.06,
+   "strength": 53.3,
+   "options": 35.2,
+   "close16": 292.01,
+   "last17": 300.88,
+   "name": "JPM"
+  },
+  {
+   "rank": 19,
+   "t": "UBER",
+   "blend": 44.68,
+   "strength": 51.0,
+   "options": 35.2,
+   "close16": 58.3,
+   "last17": 58.875,
+   "name": "UBER"
+  },
+  {
+   "rank": 20,
+   "t": "OXY",
+   "blend": 44.42,
+   "strength": 44.3,
+   "options": 44.6,
+   "close16": null,
+   "last17": null,
+   "name": "OXY"
+  },
+  {
+   "rank": 21,
+   "t": "BAC",
+   "blend": 44.14,
+   "strength": 54.3,
+   "options": 28.9,
+   "close16": 44.78,
+   "last17": 46.12,
+   "name": "BAC"
+  },
+  {
+   "rank": 22,
+   "t": "GOOGL",
+   "blend": 42.34,
+   "strength": 48.1,
+   "options": 33.7,
+   "close16": 266.0,
+   "last17": 280.18,
+   "name": "Alphabet"
+  },
+  {
+   "rank": 23,
+   "t": "MSFT",
+   "blend": 40.98,
+   "strength": 45.5,
+   "options": 34.2,
+   "close16": 422.29,
+   "last17": 440.335,
+   "name": "MSFT"
+  },
+  {
+   "rank": 24,
+   "t": "TXN",
+   "blend": 40.12,
+   "strength": 53.8,
+   "options": 19.6,
+   "close16": 273.26,
+   "last17": 286.53,
+   "name": "TXN"
+  },
+  {
+   "rank": 25,
+   "t": "GOOG",
+   "blend": 39.56,
+   "strength": 46.2,
+   "options": 29.6,
+   "close16": 261.96,
+   "last17": 275.88,
+   "name": "Alphabet"
+  },
+  {
+   "rank": 26,
+   "t": "MRVL",
+   "blend": 39.22,
+   "strength": 36.7,
+   "options": 43.0,
+   "close16": 159.15,
+   "last17": 174.2,
+   "name": "MRVL"
+  },
+  {
+   "rank": 27,
+   "t": "ASML",
+   "blend": 36.4,
+   "strength": 39.0,
+   "options": 32.5,
+   "close16": 1329.46,
+   "last17": 1389.455,
+   "name": "ASML"
+  },
+  {
+   "rank": 28,
+   "t": "HPE",
+   "blend": 36.28,
+   "strength": 33.8,
+   "options": 40.0,
+   "close16": null,
+   "last17": null,
+   "name": "HPE"
+  },
+  {
+   "rank": 29,
+   "t": "AMD",
+   "blend": 36.22,
+   "strength": 29.1,
+   "options": 46.9,
+   "close16": 454.45,
+   "last17": 501.37,
+   "name": "AMD"
+  },
+  {
+   "rank": 30,
+   "t": "NOW",
+   "blend": 30.4,
+   "strength": 21.6,
+   "options": 43.6,
+   "close16": 75.91,
+   "last17": 79.11,
+   "name": "NOW"
+  },
+  {
+   "rank": 31,
+   "t": "SMCI",
+   "blend": 26.74,
+   "strength": 15.7,
+   "options": 43.3,
+   "close16": 23.04,
+   "last17": 25.155,
+   "name": "SMCI"
+  },
+  {
+   "rank": 32,
+   "t": "AMAT",
+   "blend": 24.9,
+   "strength": 18.1,
+   "options": 35.1,
+   "close16": 304.9,
+   "last17": 323.74,
+   "name": "AMAT"
+  },
+  {
+   "rank": 33,
+   "t": "LRCX",
+   "blend": 24.42,
+   "strength": 13.3,
+   "options": 41.1,
+   "close16": 184.87,
+   "last17": 197.74,
+   "name": "LRCX"
+  },
+  {
+   "rank": 34,
+   "t": "NVDA",
+   "blend": 24.32,
+   "strength": 9.0,
+   "options": 47.3,
+   "close16": 123.28,
+   "last17": 137.8812,
+   "name": "NVDA"
+  },
+  {
+   "rank": 35,
+   "t": "ARM",
+   "blend": 24.04,
+   "strength": 18.8,
+   "options": 31.9,
+   "close16": 170.79,
+   "last17": 189.565,
+   "name": "ARM"
+  },
+  {
+   "rank": 36,
+   "t": "MSTR",
+   "blend": 19.58,
+   "strength": 3.1,
+   "options": 44.3,
+   "close16": 53.63,
+   "last17": 58.58,
+   "name": "MSTR"
+  },
+  {
+   "rank": 37,
+   "t": "INTC",
+   "blend": 17.78,
+   "strength": 12.9,
+   "options": 25.1,
+   "close16": 53.65,
+   "last17": 57.905,
+   "name": "INTC"
+  }
+ ],
+ "watchAsOf": "Dec 16 close",
  "holdings": [
   {
    "rank": 1,
@@ -4958,8 +5733,8 @@
    "options": 81.1,
    "entry": 279.0199890136719,
    "shares": 3.901156587830109,
-   "mark": 270.7699890136719,
-   "value": 1056.3161264273722,
+   "mark": 270.82,
+   "value": 1056.5112271161502,
    "cost": 1089.0451908724067,
    "opened": "2026-12-07",
    "close16": 270.7699890136719,
@@ -4973,8 +5748,8 @@
    "options": 77.0,
    "entry": 119.06999969482422,
    "shares": 9.005472876213199,
-   "mark": 125.22000122070312,
-   "value": 1127.6653245524258,
+   "mark": 125.22,
+   "value": 1127.6653135594167,
    "cost": 1072.81806165328,
    "opened": "2026-12-14",
    "close16": 125.22000122070312,
@@ -4988,8 +5763,8 @@
    "options": 75.3,
    "entry": 687.5599975585938,
    "shares": 1.5595463034934252,
-   "mark": 703.7999877929688,
-   "value": 1097.6086693612422,
+   "mark": 703.8,
+   "value": 1097.6086883986725,
    "cost": 1072.81806165328,
    "opened": "2026-12-14",
    "close16": 703.7999877929688,
@@ -5003,8 +5778,8 @@
    "options": 62.7,
    "entry": 269.896022931957,
    "shares": 3.7402576853065113,
-   "mark": 279.69500732421875,
-   "value": 1046.1314006862701,
+   "mark": 279.68,
+   "value": 1046.075269426525,
    "cost": 1009.9856668383339,
    "opened": "2026-11-23",
    "close16": 279.69500732421875,
@@ -5018,8 +5793,8 @@
    "options": 72.5,
    "entry": 161.25,
    "shares": 6.6498086984338185,
-   "mark": 166.6300048828125,
-   "value": 1108.0576558897963,
+   "mark": 166.63,
+   "value": 1108.057623420027,
    "cost": 1072.81806165328,
    "opened": "2026-12-14",
    "close16": 166.6300048828125,
@@ -5033,8 +5808,8 @@
    "options": 60.7,
    "entry": 174.72999572753906,
    "shares": 6.136792072578594,
-   "mark": 171.90499877929688,
-   "value": 1054.9452337454218,
+   "mark": 171.9,
+   "value": 1054.9145572762602,
    "cost": 1072.81806165328,
    "opened": "2026-12-14",
    "close16": 171.90499877929688,
@@ -5048,8 +5823,8 @@
    "options": 61.3,
    "entry": 435.0,
    "shares": 2.4977719663360003,
-   "mark": 423.86749267578125,
-   "value": 1058.7243406466964,
+   "mark": 423.64,
+   "value": 1058.1561158185832,
    "cost": 1087.0743425274238,
    "opened": "2026-12-07",
    "close16": 423.86749267578125,
@@ -5063,8 +5838,8 @@
    "options": 54.4,
    "entry": 452.0400085449219,
    "shares": 2.37209457648237,
-   "mark": 450.0799865722656,
-   "value": 1067.632295131329,
+   "mark": 450.08,
+   "value": 1067.632326983185,
    "cost": 1072.81806165328,
    "opened": "2026-12-14",
    "close16": 450.0799865722656,
@@ -5075,42 +5850,42 @@
   {
    "t": "MCD",
    "shares": 6.737064102527107,
-   "mark": 279.69500732421875
+   "mark": 279.68
   },
   {
    "t": "V",
    "shares": 4.499061633322144,
-   "mark": 423.86749267578125
+   "mark": 423.64
   },
   {
    "t": "IBM",
    "shares": 7.026880022052155,
-   "mark": 270.7699890136719
+   "mark": 270.82
   },
   {
    "t": "META",
    "shares": 2.8091014848441858,
-   "mark": 703.7999877929688
+   "mark": 703.8
   },
   {
    "t": "PG",
    "shares": 11.053773578023959,
-   "mark": 171.90499877929688
+   "mark": 171.9
   },
   {
    "t": "CSCO",
    "shares": 16.220927311762367,
-   "mark": 125.22000122070312
+   "mark": 125.22
   },
   {
    "t": "SHOP",
    "shares": 11.977834481000377,
-   "mark": 166.6300048828125
+   "mark": 166.63
   },
   {
    "t": "APP",
    "shares": 4.272465002477035,
-   "mark": 450.0799865722656
+   "mark": 450.08
   }
  ],
  "shadowCash": 0.0,
@@ -11689,14 +12464,14 @@
   "since": "2026-08-24",
   "checked": "2026-12-14",
   "nextCheck": "Mon Dec 21",
-  "shadow17": 15521.244064740718,
-  "shadow17R": 15521.244064740718,
+  "shadow17": 15520.415635066036,
+  "shadow17R": 15520.415635066036,
   "shadowHwm": 20559.963258867087,
   "shadowHwmR": 20559.963258867087,
-  "shadowDD17": -0.24507432871764856,
-  "sma40": 16004.125337992915,
-  "sma40R": 16004.125337992915,
-  "vsSma": -0.030172300144754693,
+  "shadowDD17": -0.24511462206176837,
+  "sma40": 16004.104627251047,
+  "sma40R": 16004.104627251047,
+  "vsSma": -0.030222808676307222,
   "trigger": -0.12,
   "transitions": [
    {
@@ -11712,7 +12487,7 @@
     "on": true
    }
   ],
-  "cashPct17": 0.49899546791167726,
+  "cashPct17": 0.4990088116089713,
   "shadowOpenR": 10000.0,
   "shadowSeriesR": [
    {
@@ -12922,8 +13697,8 @@
    },
    {
     "d": "2026-12-17",
-    "v": 15521.244064740718,
-    "ma": 16004.125337992915
+    "v": 15520.415635066036,
+    "ma": 16004.104627251047
    }
   ]
  }
