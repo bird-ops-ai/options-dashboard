@@ -4,7 +4,7 @@
  "markShort": "Dec 21",
  "start": 10000.0,
  "simStart": "2026-01-02",
- "rankSource": "Dec 14 weekly rebalance (point-in-time S100 Blend ranking, 7-day earnings filter, Equity-Curve Gate)",
+ "rankSource": "Mon Dec 21 weekly rebalance (point-in-time S100 Blend ranking, 7-day earnings filter, Equity-Curve Gate)",
  "series": [
   {
    "label": "Fri Jan 2 open (start)",
@@ -10990,7 +10990,7 @@
    "dt": "Mon Aug 17 \u00b7 close",
    "tag": "FREEZE",
    "tk": "Calls sleeve",
-   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $18,760.53), so new calls are frozen. The freeze is still on at the Dec 17 close.",
+   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $18,760.53), so new calls are frozen. The freeze is still on at the Mon Dec 21 close.",
    "ord": 3
   },
   {
