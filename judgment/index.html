@@ -299,10 +299,19 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #guidettl{font-size:12px;letter-spacing:.02em}
 }
 </style>
+<style>
+/* Top status pills (dynamic sweep 2026-12-21): driven by data.json, click to jump to the matching panel */
+.hstat{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hstat a{display:inline-block;font-size:10.5px;letter-spacing:.04em;padding:1px 7px;line-height:16px;border:1px solid var(--dim);border-radius:9px;color:var(--mu);text-decoration:none;white-space:nowrap;cursor:pointer}
+.hstat a b{font-weight:600}
+.hstat a.on{color:var(--lime);border-color:rgba(132,225,0,.45)}
+.hstat a.warn{color:var(--amber);border-color:rgba(255,176,0,.45)}
+.hstat a:hover{filter:brightness(1.25)}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">BLEND <span class="mu">// S100 SHARES + LIQUID CALLS <span class="bsep">&middot;</span> <span class="b2">60/40 STRENGTH + OPTIONS</span></span></div><div class="topr"><div class="hbtns"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><button class="helpbtn newsbtn" id="newsbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>News</button><button class="helpbtn newsbtn off" id="watchbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Watchlist</button><button class="helpbtn newsbtn off" id="mktbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Market</button></div><div class="mu" id="stamp">loading...</div></div></div>
+  <div class="top"><div class="brand">BLEND <span class="mu">// S100 SHARES + LIQUID CALLS <span class="bsep">&middot;</span> <span class="b2">60/40 STRENGTH + OPTIONS</span></span></div><div class="topr"><div class="hbtns"><button class="helpbtn" id="guidebtn" type="button">How to Read</button><button class="helpbtn newsbtn" id="newsbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>News</button><button class="helpbtn newsbtn off" id="watchbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Watchlist</button><button class="helpbtn newsbtn off" id="mktbtn" type="button" aria-haspopup="dialog"><span class="nd" aria-hidden="true"></span>Market</button></div><div class="hstat" id="hstat" aria-label="Current status, linked to the panels below"></div><div class="mu" id="stamp">loading...</div></div></div>
   <div class="mbar" id="mbar"><div class="mreg" id="mreg" role="button" tabindex="0" title="Market regime (context only)"><i class="sq"></i><b id="mreglab">MARKET</b><span class="adv">context</span><span class="lv" id="mlive"></span></div><div class="mtk" id="mtk"><span class="q mu">loading market data...</span></div></div>
   <div id="tel"></div>
   <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY &amp; QQQ <span class="lvtag" data-live="1">LIVE</span> <span class="mu" id="eqsub">&middot; FY26 YTD</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div><div class="mu" id="eqfoot" style="margin-top:6px;font-size:11.5px"></div></div>
@@ -311,9 +320,9 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
   <div class="sec"><h2>Scoreboard <span class="mu">&middot; $10,000 start &middot; FY26 YTD</span></h2><div class="grid3 grid4" id="score"></div><div class="mu" id="since" style="margin-top:6px"></div></div>
   <div class="sec"><h2>Active Core Book <span class="lvtag" data-live="1">LIVE</span> <span class="mu">&middot; shares sleeve &middot; S100 Blend top 8 &middot; held by weekly rank, no stops or targets</span></h2><div class="tw"><table id="core"></table></div><div class="mu" id="corefoot" style="margin-top:6px;font-size:11.5px"></div></div>
-  <div class="sec"><h2>Calls Sleeve <span class="mu">&middot; medium-dated calls from the Liquid Calls Blend top 8</span></h2><div class="tw"><table id="calls"></table></div><div class="flag mu" id="callsnote" style="margin-top:8px"></div></div>
+  <div class="sec" id="callssec"><h2>Calls Sleeve <span class="mu">&middot; medium-dated calls from the Liquid Calls Blend top 8</span></h2><div class="tw"><table id="calls"></table></div><div class="flag mu" id="callsnote" style="margin-top:8px"></div></div>
   <div class="sec"><h2>Calls Gate Monitor <span class="mu">&middot; Liquid Calls Blend top 8 &middot; last weekly call check, Mon Dec 14 close</span></h2><div class="tw"><table id="gates"></table></div><div class="mu" id="gatefoot" style="margin-top:6px;font-size:11.5px"></div></div>
-  <div class="sec"><h2>Drawdown &amp; SPY Regime <span class="mu">&middot; current / max drawdown and the SPY Stage 4 hedge</span></h2><div class="grid3 grid4" id="dd"></div><div class="panel" style="margin-top:10px"><div id="ddcurve"></div></div><div id="flags" style="margin-top:8px"></div></div>
+  <div class="sec" id="ddsec"><h2>Drawdown &amp; SPY Regime <span class="mu">&middot; current / max drawdown and the SPY Stage 4 hedge</span></h2><div class="grid3 grid4" id="dd"></div><div class="panel" style="margin-top:10px"><div id="ddcurve"></div></div><div id="flags" style="margin-top:8px"></div></div>
   <div class="sec"><h2 id="clsh">Closed Positions <span class="mu" id="clssub"></span></h2><div class="tw clscroll" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty">No closed positions yet &mdash; realized share rotations and call exits will appear here automatically.</div></div>
   <div class="sec" id="dlsec"><h2 id="dlh">Rebalance &amp; Call Log <span class="mu">&middot; mechanical weekly rebalances, call checks and call exits, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><div class="foot" style="margin-top:8px">Written automatically from Blend's runs. Every entry follows the rules; nothing here is discretionary.</div></div>
   <div class="foot" id="foot">Notes: Blend Variant D, FY26 year to date from Fri Jan 2, 2026 open ($10,000), continuing live. This replay uses the true point-in-time S&amp;P 500 + Nasdaq-100 pool, so each stock counts only while it was actually in one of those indexes, and the 7-day earnings filter: at each weekly rebalance, a stock with earnings 0 to 7 days away is not bought or kept, and the next eligible name in Blend rank order takes its slot. It also uses the <b>Equity-Curve Gate</b>: at each Monday open, using the prior close, if the shadow equity curve (the same strategy run fully invested) is 12% or more below its high, shares are cut to 50% across the 8 slots and about 50% is held in cash, until the shadow curve closes back above its 40-day average. In this replay the filter skipped 23 top-8 picks across 15 weekly rebalances. Rankings use the point-in-time quarterly S100 and Liquid Calls lists and the saved daily Blend scores (60% Strength + 40% Options). Share trades include 5 bps per side. In this replay the Equity-Curve Gate turned ON at the Jul 27 open, OFF at the Aug 17 open, and ON again at the Aug 24 open, and it is still ON at the Dec 17 close. Pre-market, intraday and closing marks update automatically from live market data.</div>
@@ -594,9 +603,9 @@ function renderTel(){
   var T=totals(),L=T.L,st=D.spyStage;
   var t="";
   t+=tel("BLEND \u00B7 60/40 Strength + Options \u00B7 <span class=\"lime\">LIVE</span>"+SEP+"Equity "+usd(T.eq)+SEP+'<span class="'+cls(T.ret)+'">'+pct(T.ret)+"</span> vs SPY "+'<span class="'+cls(T.spyRet)+'">'+pct(T.spyRet)+"</span> vs QQQ "+'<span class="'+cls(T.qqqRet)+'">'+pct(T.qqqRet)+"</span>",
-    '<span class="'+cls(T.ret-T.spyRet)+'">'+sg(100*(T.ret-T.spyRet),2," pts")+"</span> vs SPY \u00B7 <span class=\""+cls(T.ret-T.qqqRet)+"\">"+sg(100*(T.ret-T.qqqRet),2," pts")+"</span> vs QQQ since the Fri Jan 2 open"+SEP+"Since Wed close "+'<span class="'+cls(T.day)+'">'+sg(T.day,2)+"</span> ("+pct(T.dayPct)+")");
-  t+=tel("Allocation"+SEP+'<span class="lime">Shares '+(100*T.shares/T.eq).toFixed(1)+"%</span>"+SEP+'<span class="red">Calls 0.0%</span>'+SEP+'<span class="blue">Cash '+(100*T.cash/T.eq).toFixed(1)+"%</span>",
-    "Variant D: idle calls money stays in the top-8 shares"+SEP+(D.gate&&D.gate.on?"Equity-Curve Gate ON: about 50% cash":"0.5% cash buffer")+SEP+"8 shares, 0 calls");
+    '<span class="'+cls(T.ret-T.spyRet)+'">'+sg(100*(T.ret-T.spyRet),2," pts")+"</span> vs SPY \u00B7 <span class=\""+cls(T.ret-T.qqqRet)+"\">"+sg(100*(T.ret-T.qqqRet),2," pts")+"</span> vs QQQ since the Fri Jan 2 open"+SEP+"Since "+(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(T.P.d+"T12:00:00Z").getUTCDay()])+" close "+'<span class="'+cls(T.day)+'">'+sg(T.day,2)+"</span> ("+pct(T.dayPct)+")");
+  t+=tel("Allocation"+SEP+'<span class="lime">Shares '+(100*T.shares/T.eq).toFixed(1)+"%</span>"+SEP+'<span class="red">Calls '+(100*(T.calls||0)/T.eq).toFixed(1)+"%</span>"+SEP+'<span class="blue">Cash '+(100*T.cash/T.eq).toFixed(1)+"%</span>",
+    "Variant D: idle calls money stays in the top-8 shares"+SEP+(D.gate&&D.gate.on?"Equity-Curve Gate ON: about 50% cash":"0.5% cash buffer")+SEP+D.holdings.length+" share"+(D.holdings.length==1?"":"s")+", "+(D.openCalls||[]).length+" call"+((D.openCalls||[]).length==1?"":"s"));
   t+=tel("SPY Stage "+st.stage+SEP+"Hedge "+(D.hedge?'<span class="amber">ON</span>':'<span class="lime">OFF</span>')+SEP+"Drawdown "+pct(L.dd),
     "SPY "+st.close.toFixed(2)+" vs 150-day MA "+st.ma150.toFixed(2)+" (as of "+mon(st.asof)+" close)"+SEP+"150-day MA "+(st.ma150_flat_or_rising?"flat or rising":"falling")+SEP+"hedge turns ON only in Stage 4");
   var cb=D.holdings.map(function(h){return h.t+" "+h.shares.toFixed(2)+" sh "+usd(h.value)+" ("+(100*h.value/T.eq).toFixed(1)+"%)"}).join(SEP);
@@ -606,7 +615,7 @@ function renderTel(){
     var gt="Shadow equity "+usd(ok(G.shadow17R)?G.shadow17R:G.shadow17)+" vs its 40-day average "+usd(ok(G.sma40R)?G.sma40R:G.sma40)+" ("+'<span class="'+(G.vsSma>=0?"lime":"amber")+'">'+sg(100*G.vsSma,2,"%")+"</span> "+(G.vsSma>=0?"above":"below")+")"+SEP+(gon?"stays ON until the shadow curve closes back above its 40-day average":"turns ON if the shadow curve is \u221212% or worse from its high")+" at a Monday open"+SEP+"checked at the "+esc(mon(G.checked))+" open on the prior close; next check "+esc(G.nextCheck||"next Monday open");
     t+=tel(gh,gt);}
   t+=tel("Shares Sleeve \u00B7 S100 Blend top 8"+SEP+cb,"Held by weekly Blend rank; no stops or targets"+SEP+"ranks and scores from the "+esc(D.rankSource));
-  t+=tel("Calls Sleeve"+SEP+((D.openCalls||[]).length)+" open"+SEP+"P&L "+sg((D.openCalls||[]).reduce(function(a,c){return a+c.pnl},0),2),"4 calls traded in the FY26 replay: all 4 closed on the profit ladder"+SEP+"realized call P&L "+sg(D.closedStats.callPnl,2)+SEP+""+("new calls frozen since the "+mon(D.freezeSince)+" close (drawdown at or below \u221212%)")+"");
+  t+=tel("Calls Sleeve"+SEP+((D.openCalls||[]).length)+" open"+SEP+"P&L "+sg((D.openCalls||[]).reduce(function(a,c){return a+c.pnl},0),2),(function(){var n=D.closedStats.nCalls||0,lad=D.closed.filter(function(c){return c.kind==="call"&&/ladder/i.test(c.reason||"")}).length;return n+" call"+(n==1?"":"s")+" closed in FY26 YTD"+(n&&lad===n?(n==1?": closed on the profit ladder":": all "+n+" closed on the profit ladder"):(n?" ("+lad+" on the profit ladder)":""))})()+SEP+"realized call P&L "+sg(D.closedStats.callPnl,2)+SEP+""+(((D.callsFrozen!=null)?D.callsFrozen:!!D.freezeSince)?("new calls frozen since the "+mon(D.freezeSince)+" close (drawdown at or below \u221212%)"):"new calls not frozen")+"");
   $("tel").innerHTML=t;
   $("stamp").textContent="marks: "+D.generated;
   if($("pvnote"))$("pvnote").innerHTML='<b>Preview simulation.</b> Blend Variant D replayed from the <b>Fri Jan 2 open</b> with $10,000 through the <b>Thu Dec 17</b> official close, '+esc(D.generated.replace(' close',''))+', using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved Blend scores for each day, with the <b>7-day earnings filter</b> on (a stock with earnings within 7 days is not bought or kept at the weekly rebalance) and the <b>Equity-Curve Gate</b> (shares cut to 50% at a Monday open while the shadow equity curve, the same strategy run fully invested, is 12% or more below its high, until it closes back above its 40-day average). Initial allocation at the Jan 2 open, then weekly rebalances at the first session of each week (Mondays). Live Blend starts <b>Mon Dec 21</b>.';
@@ -999,7 +1008,7 @@ function bookBands(){
   return [
     {color:LIME,title:"Shares Sleeve",sub:"top-8 S100 shares \u00B7 deployed value over time \u00B7 "+TFLAB[BKTF],readout:usd(al.shares,0)+" deployed \u00B7 "+(100*al.shares/al.eq).toFixed(1)+"% of equity \u00B7 Variant D target 99.5% \u00B7 1 block = "+usd(u1,0),
      vals:dep,unit:u1,up:14,dn:0,xl:xl,xt:se.map(function(p){return p[0]}),vl:dep.map(function(v,i){return i===dep.length-1?usd(v,0):""})},
-    {color:RED,title:"Calls Sleeve",sub:"0 open calls \u00B7 weight of each share holding (% of equity)",readout:"0.0% in calls \u00B7 idle calls money stays in the top-8 shares \u00B7 1 block = "+u2+"%",
+    {color:RED,title:"Calls Sleeve",sub:(function(){var n=(D.openCalls||[]).length;return n+" open call"+(n==1?"":"s")})()+" \u00B7 weight of each share holding (% of equity)",readout:(100*(al.calls||0)/al.eq).toFixed(1)+"% in calls \u00B7 "+((D.openCalls||[]).length?"calls marked at mid":"idle calls money stays in the top-8 shares")+" \u00B7 1 block = "+u2+"%",
      vals:wts,unit:u2,up:12,dn:0,xl:hs.map(function(h){return [h.t,"#"+h.rank+" \u00B7 "+(100*h.value/al.eq).toFixed(1)+"%"]}),vl:wts.map(function(v){return v.toFixed(1)+"%"})},
     {color:BLUE,title:"Cash & Benchmark",sub:(D.gate&&D.gate.on?"about 50% cash while the Equity-Curve Gate is ON":"0.5% cash buffer")+" & spread vs SPY (light) and vs QQQ (dark)",readout:sg(sp,2," pts")+" vs SPY \u00B7 "+sg(qp,2," pts")+" vs QQQ \u00B7 cash "+usd(al.cash)+" ("+(100*al.cash/al.eq).toFixed(1)+"%) \u00B7 1 block = "+u3+" pt",
      vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,xt:se.map(function(p){return p[0]}),vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""}),ov:{color:QBLUE,vals:qspr}}
@@ -1229,7 +1238,7 @@ function renderTables(){
     +'<div><div class="mu">Stage 4 hedge</div><div class="big '+(D.hedge?"amber":"lime")+'">'+(D.hedge?"ON":"OFF")+'</div><div class="mu">turns ON only in Stage 4</div></div>';
   $("flags").innerHTML='<div class="flag mu"><span class="lime">\u25CF</span> SPY stage '+st.stage+' as of the '+mon(st.asof)+' close: below the 150-day average, but the average is flat or rising ('+st.ma150.toFixed(2)+' vs '+st.ma150_63ago.toFixed(2)+' 63 sessions earlier), so this is not Stage 4. Hedge OFF: full top-8 shares, calls allowed if one qualifies.</div>'
     +'<div class="flag mu">Stage 4 episodes during FY26 year to date (Jan 2 \u2013 Dec 17): none. SPY moved between Stage 2 and Stage 3, and has been Stage 3 since the Nov 5 close, so the hedge never turned ON.</div>'
-    +'<div class="flag mu"><span class="amber">\u25CF</span> Call freeze: new calls have been frozen since the '+mon(D.freezeSince)+' close, when the account drawdown was at or below \u221212% from its high-water mark (earlier FY26 freezes were temporary). The freeze is still on at the Dec 17 close (drawdown '+pct(cur)+'). The \u221220% level is a review flag only and does not change positions.</div>'
+    +'<div class="flag mu"><span class="amber">\u25CF</span> Call freeze: new calls have been frozen since the '+mon(D.freezeSince)+' close, when the account drawdown was at or below \u221212% from its high-water mark (earlier FY26 freezes were temporary). The freeze is still on at the "+mon(D.series[D.series.length-1].d)+" close (drawdown '+pct(cur)+'). The \u221220% level is a review flag only and does not change positions.</div>'
     +'<div class="flag mu">Hedge ON rule: SPY below a falling 150-day average that is under its 200-day average. While ON: no new calls, shares cut to the top 4 at their normal weight, the rest in cash.</div>';
     +'<div class="flag mu">Hedge ON rule: SPY below a falling 150-day average that is under its 200-day average. While ON: no new calls, shares cut to the top 4 at their normal weight, the rest in cash.</div>';
   drawDD();
@@ -1635,30 +1644,124 @@ modal("guide","guidebtn","guideclose");
 })();
 </script>
 <script>
-// Live labels (added 2026-12-21): dates in the Calls Gate Monitor, Core Book footnote and footer follow the latest data instead of fixed Dec 14 / Dec 17 text.
+// Live labels (added 2026-12-21, extended in the dynamic sweep): every date, count and status label follows the latest data.json
+// instead of fixed replay-snapshot text (Dec 14 / Dec 16 / Dec 17, fixed counts, fixed freeze / gate / stage text).
 (function(){
   function dlab(iso){if(!iso)return "";var d=new Date(iso+"T12:00:00Z");var wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()];var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];return wd+" "+mn+" "+d.getUTCDate()}
+  function mlab(iso){if(!iso)return "";var d=new Date(iso+"T12:00:00Z");var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];return mn+" "+d.getUTCDate()}
+  function pctS(x){return (x<0?"\u2212":"")+Math.abs(100*x).toFixed(2)+"%"}
+  function money(x){return "$"+Number(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function setText(el,t){if(el&&el.textContent!==t)el.textContent=t}
   function upd(){
     var D=window.__BL&&window.__BL.D; if(!D||!D.series||!D.series.length) return;
-    var last=D.series[D.series.length-1].d;
-    var EI=D.evalInfo, ev=EI?dlab(EI.d):"Mon Dec 14", rb=dlab(D.lastRebalance||"2026-12-14"), lc=dlab(last||"2026-12-17");
+    var S=D.series,last=S[S.length-1],prev=S.length>1?S[S.length-2]:null;
+    var lc=dlab(last.d), lcs=mlab(last.d), prevLab=prev?dlab(prev.d):"";
+    var EI=D.evalInfo, ev=dlab(EI?EI.d:(D.lastRebalance||""));
+    var rb=dlab(D.lastRebalance||(EI?EI.d:""));
+    var OC=D.openCalls||[], nOC=OC.length;
+    var frozen=(D.callsFrozen!=null)?!!D.callsFrozen:!!D.freezeSince;
+    var G=D.gate||{}, st=D.spyStage||{};
+    var dd=last.dd;
+
+    // Calls Gate Monitor heading
     var hs=document.querySelectorAll("h2");
-    for(var j=0;j<hs.length;j++){if(hs[j].textContent.indexOf("Calls Gate Monitor")===0){var m=hs[j].querySelector(".mu");if(m)m.textContent="\u00B7 Liquid Calls Blend top 8 \u00B7 last weekly call check, "+ev+" close"}}
+    for(var j=0;j<hs.length;j++){if(hs[j].textContent.indexOf("Calls Gate Monitor")===0){var m=hs[j].querySelector(".mu");if(m)setText(m,"\u00B7 Liquid Calls Blend top 8 \u00B7 last weekly call check, "+ev+" close")}}
+    // Core Book footnote
     var cf=$("corefoot");
     if(cf){var t=cf.textContent;
-      t=t.replace(/from the Mon Dec 14 weekly rebalance/,"from the "+rb+" weekly rebalance");
-      t=t.replace(/Mark = Thu Dec 17 close/,"Mark = "+lc+" close");
-      t=t.replace(/the Watchlist shows the Dec 16 close ranking/,"the Watchlist shows the "+(D.watchAsOf||"latest")+" ranking");
-      t=t.replace(/last weekly call check \(Mon Dec 14 close\)/,"last weekly call check ("+ev+" close)");
-      cf.textContent=t;}
+      t=t.replace(/from the [A-Z][a-z]{2} [A-Z][a-z]{2} \d+ weekly rebalance/,"from the "+rb+" weekly rebalance");
+      t=t.replace(/Mark = [A-Z][a-z]{2} [A-Z][a-z]{2} \d+ close/,"Mark = "+lc+" close");
+      t=t.replace(/the Watchlist shows the [^;]*? ranking,/,"the Watchlist shows the "+(D.watchAsOf||"latest")+" ranking,");
+      t=t.replace(/last weekly call check \([A-Z][a-z]{2} [A-Z][a-z]{2} \d+ close\)/,"last weekly call check ("+ev+" close)");
+      setText(cf,t);}
+    // Calls Gate Monitor footnote
     var gf=$("gatefoot");
-    if(gf){var g=gf.textContent;
-      if(EI){g=g.replace("From the last weekly call check in the replay (Mon Dec 14 close); new calls were frozen then, so nothing was bought.",
-        "From the last weekly call check ("+ev+" close)"+(EI.frozen?"; new calls were frozen, so nothing was bought.":(EI.opened&&EI.opened.length?"; opened: "+EI.opened.join(", ")+".":"; no call was bought.")))}
-      gf.textContent=g;}
+    if(gf&&EI){var g=gf.textContent;
+      var tail=EI.frozen?"; new calls were frozen, so nothing was bought.":(EI.opened&&EI.opened.length?"; opened: "+EI.opened.join(", ")+".":"; no call was bought.");
+      g=g.replace(/From the last weekly call check[^;]*?(; new calls were frozen[^.;]*\.|; opened: [^.;]*\.|; no call was bought\.)/,"From the last weekly call check ("+ev+" close)"+tail);
+      setText(gf,g);}
+    // Footer notes: gate state and earnings-filter counts
     var ft=$("foot");
-    if(ft){ft.textContent=ft.textContent.replace(/it is still ON at the Dec 17 close/,"it is "+(D.gate&&D.gate.on?"still ON":"OFF")+" at the "+lc+" close")}
+    if(ft){var f=ft.textContent;
+      f=f.replace(/and it is (still ON|OFF) at the (?:[A-Z][a-z]{2} )?[A-Z][a-z]{2} \d+ close/,"and it is "+(G.on?"still ON":"OFF")+" at the "+lc+" close");
+      if(D.earnSkips!=null&&D.earnSkipEvents!=null)f=f.replace(/the filter skipped \d+ top-8 picks across \d+ weekly rebalances/,"the filter skipped "+D.earnSkips+" top-8 picks across "+D.earnSkipEvents+" weekly rebalances");
+      setText(ft,f);}
+    // Equity curve footnote
+    var ef=$("eqfoot");
+    if(ef){var e=ef.textContent;
+      e=e.replace(/each daily close through [A-Z][a-z]{2} [A-Z][a-z]{2} \d+, and the [A-Z][a-z]{2} [A-Z][a-z]{2} \d+ close/,
+        (prev?"each daily close through "+prevLab+", and ":"")+"the "+lc+" close");
+      setText(ef,e);}
+    // Drawdown & SPY regime flags
+    var fl=$("flags");
+    if(fl){
+      var kids=fl.children;
+      for(var k=0;k<kids.length;k++){
+        var el=kids[k], tx=el.textContent;
+        if(tx.indexOf("SPY stage ")>=0&&st.stage!=null){
+          var pos=st.above_ma150?"above":"below", slope=st.ma150_flat_or_rising?"flat or rising":"falling";
+          var concl;
+          if(D.hedge) concl="the Stage 4 hedge is ON: no new calls, shares cut to the top 4 at their normal weight, the rest in cash.";
+          else if(st.stage==4) concl="Stage 4 conditions are met; the hedge turns ON at the next weekly rebalance.";
+          else concl="this is not Stage 4. Hedge OFF: full top-8 shares, calls allowed if one qualifies.";
+          var dot=el.querySelector("span");
+          el.innerHTML=(dot?dot.outerHTML:'')+" SPY stage "+st.stage+" as of the "+mlab(st.asof)+" close: "+pos+" the 150-day average, and the average is "+slope+" ("+Number(st.ma150).toFixed(2)+" vs "+Number(st.ma150_63ago).toFixed(2)+" 63 sessions earlier), so "+concl;
+          if(dot&&D.hedge)dot.className="amber";
+        } else if(tx.indexOf("Stage 4 episodes")===0){
+          setText(el,"Stage 4 episodes during FY26 year to date (Jan 2 \u2013 "+lcs+"): "+(D.hedge?"Stage 4 hedge is ON now.":"none. SPY is in Stage "+st.stage+" as of the "+mlab(st.asof)+" close, so the hedge is OFF."));
+        } else if(tx.indexOf("Call freeze:")>=0){
+          var dot2=el.querySelector("span");
+          var body;
+          if(frozen) body="Call freeze: new calls have been frozen since the "+mlab(D.freezeSince||"2026-08-17")+" close, when the account drawdown was at or below \u221212% from its high-water mark (earlier FY26 freezes were temporary). The freeze is still on at the "+lc+" close (drawdown "+pctS(dd)+").";
+          else body="Call freeze: new calls are not frozen at the "+lc+" close (drawdown "+pctS(dd)+", above the \u221212% freeze level).";
+          el.innerHTML=(dot2?dot2.outerHTML:'')+" "+body+" The \u221220% level is a review flag only and does not change positions.";
+          if(dot2)dot2.className=frozen?"amber":"lime";
+        }
+      }
+    }
+    // How to Read (static guide text)
+    var gd=$("guide");
+    if(gd){
+      var ps=gd.querySelectorAll("p, li");
+      for(var q=0;q<ps.length;q++){
+        var p=ps[q], h=p.innerHTML, o=h;
+        h=h.replace(/plus the change since the [A-Z][a-z]+day [A-Z][a-z]{2} \d+ close\./, prev?"plus the change since the "+prevLab+" close.":"plus the change since the prior close.");
+        h=h.replace(/and the call freeze in effect since [A-Z][a-z]{2} \d+\./, frozen?("and the call freeze in effect since "+mlab(D.freezeSince||"2026-08-17")+"."):"and whether new calls are frozen.");
+        h=h.replace(/including the [A-Z][a-z]{2} \d+ close\. Weekend/,"through the latest close, "+lc+". Weekend");
+        h=h.replace(/At the [A-Z][a-z]{2} \d+ mark it is (empty: <b>0 open calls<\/b>|empty: 0 open calls)\./, nOC?("At the "+lcs+" mark it holds <b>"+nOC+" open call"+(nOC==1?"":"s")+"</b>."):("At the "+lcs+" mark it is empty: <b>0 open calls</b>."));
+        h=h.replace(/Since [A-Z][a-z]{2} \d+ new calls have been frozen because the account drawdown is at or below (&minus;|\u2212)12%\./, frozen?("Since "+mlab(D.freezeSince||"2026-08-17")+" new calls have been frozen because the account drawdown is at or below \u221212%."):("New calls are not frozen at the "+lcs+" mark."));
+        h=h.replace(/at the last weekly call check in the replay, the [A-Z][a-z]{2} [A-Z][a-z]{2} \d+ close\./,"at the last weekly call check, the "+ev+" close.");
+        h=h.replace(/The replay's own weekly call checks are in/,"Every weekly call check is in");
+        h=h.replace(/On [A-Z][a-z]{2} \d+ the cap was about \$[\d,]+, and every name with a qualifying contract cost more than that\./,
+          (EI&&D.cap16!=null)?("At the "+mlab(EI.d)+" call check the cap was "+money(D.cap16)+", 12.5% of equity "+money(D.dryEquity16)+"."):"");
+        h=h.replace(/Entries come from the FY26 year-to-date replay:/,"Entries come from the FY26 year-to-date replay and the live runs since:");
+        h=h.replace(/lists every realized exit in the replay/,"lists every realized exit in FY26 year to date, replay and live runs,");
+        h=h.replace(/The next weekly rebalance is [A-Z][a-z]+day [A-Z][a-z]{2} \d+\./,"The next weekly rebalance is "+(G.nextCheck||"the next Monday open")+".");
+        if(h!==o)p.innerHTML=h;
+      }
+    }
+    // Top status pills (dynamic sweep): mark, shares, calls, freeze, gate, hedge, SPY stage, all from data.json
+    var hs=$("hstat");
+    if(hs){
+      var nH=(D.holdings||[]).length;
+      function pill(href,label,cls,tip){return '<a href="'+href+'" class="'+cls+'" title="'+String(tip).replace(/"/g,"&quot;")+'">'+label+'</a>'}
+      var h='';
+      h+=pill("#eqsec","Mark <b>"+lc+" close</b>","","Latest official mark used across the dashboard");
+      h+=pill("#cbpanel","Shares <b>"+nH+"</b>","","Active Core Book holdings");
+      h+=pill("#callssec","Calls <b>"+nOC+" open</b>",nOC?"on":"","Calls Sleeve at the "+lc+" close");
+      h+=pill("#ddsec","Freeze <b>"+(frozen?"ON":"OFF")+"</b>",frozen?"warn":"on",frozen?("New calls frozen since the "+mlab(D.freezeSince||"2026-08-17")+" close; drawdown "+pctS(dd)):"New calls are not frozen");
+      h+=pill("#eqsec","Gate <b>"+(G.on?"ON":"OFF")+"</b>",G.on?"warn":"",(G.on?"Equity-Curve Gate ON"+(G.since?" since "+mlab(G.since):"")+": about 50% cash":"Equity-Curve Gate OFF")+(G.nextCheck?"; next check "+G.nextCheck:""));
+      h+=pill("#ddsec","Hedge <b>"+(D.hedge?"ON":"OFF")+"</b>",D.hedge?"warn":"","SPY Stage 4 hedge "+(D.hedge?"ON":"OFF"));
+      h+=pill("#ddsec","SPY <b>Stage "+(st.stage!=null?st.stage:"n/a")+"</b>","","SPY Weinstein stage as of the "+mlab(st.asof)+" close");
+      if(hs.innerHTML!==h)hs.innerHTML=h;
+    }
+    // Top buttons: tooltips tied to the same live data
+    var nb=$("newsbtn"); if(nb) nb.title="News, filings and catalysts for the current holdings: "+(D.holdings||[]).map(function(x){return x.t}).join(", ");
+    var wb=$("watchbtn"); if(wb) wb.title="Watchlist: S100 On Deck and Liquid Calls #9\u201316 from the "+(D.watchAsOf||"latest")+" ranking";
+    var mb=$("mktbtn"); if(mb) mb.title="Market overview, breadth, sectors and sentiment (context only)";
+    var gb=$("guidebtn"); if(gb) gb.title="How to Read the Blend dashboard (marks through the "+lc+" close)";
   }
+  window.__blendDynLabels=upd;
   var n=0,iv=setInterval(function(){n++;try{upd()}catch(e){}if(n>40)clearInterval(iv)},250);
   window.addEventListener("load",function(){setTimeout(upd,300)});
   setInterval(function(){try{upd()}catch(e){}},5000);
