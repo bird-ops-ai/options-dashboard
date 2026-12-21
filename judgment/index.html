@@ -1195,7 +1195,7 @@ function renderTables(){
     if(e.status==="contract_ok"){
       m4='<span class="'+(e.fair_pass?"pos":"neg")+'">'+(e.fair_pass?"PASS":"FAIL")+'</span> fair M4 '+e.fair.toFixed(3)+' <span class="mu">(raw '+e.m4.toFixed(3)+', \u2264 1.03)</span>';
       ivd='<span class="pos">PASS</span> IV '+(100*e.civ).toFixed(1)+'% \u00B7 delta '+e.delta.toFixed(3)+' <span class="mu">(0.70\u20130.80)</span>';
-      cost=usd(e.cost1);vs='<span class="neg">'+usd(e.cost1-e.cap)+' over</span>';
+      cost=usd(e.cost1);vs=e.cost1>e.cap?'<span class="neg">'+usd(e.cost1-e.cap)+' over</span>':'<span class="pos">'+usd(e.cap-e.cost1)+' under</span>';
       verdict=e.fair_pass?"FAIL \u00B7 1 contract exceeds the 12.5% cap":"FAIL \u00B7 fair M4 above 1.03";
     } else {
       var tr=e.tried||[],why={no_contract_iv:"no contract IV",liquidity:"spread / OI",delta:"delta outside 0.70\u20130.80",inconsistent_quote:"inconsistent quote"};
@@ -1619,6 +1619,36 @@ modal("guide","guidebtn","guideclose");
   window.addEventListener("resize",function(){setTimeout(fitCallsMsg,60)});
   if(window.MutationObserver){var t=document.getElementById("calls"); if(t) new MutationObserver(function(){fitCallsMsg()}).observe(t,{childList:true});}
   fitCallsMsg();
+})();
+</script>
+<script>
+// Live labels (added 2026-12-21): dates in the Calls Gate Monitor, Core Book footnote and footer follow the latest data instead of fixed Dec 14 / Dec 17 text.
+(function(){
+  function dlab(iso){if(!iso)return "";var d=new Date(iso+"T12:00:00Z");var wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()];var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];return wd+" "+mn+" "+d.getUTCDate()}
+  function upd(){
+    var D=window.__BL&&window.__BL.D; if(!D||!D.series||!D.series.length) return;
+    var last=D.series[D.series.length-1].d;
+    var EI=D.evalInfo, ev=EI?dlab(EI.d):"Mon Dec 14", rb=dlab(D.lastRebalance||"2026-12-14"), lc=dlab(last||"2026-12-17");
+    var hs=document.querySelectorAll("h2");
+    for(var j=0;j<hs.length;j++){if(hs[j].textContent.indexOf("Calls Gate Monitor")===0){var m=hs[j].querySelector(".mu");if(m)m.textContent="\u00B7 Liquid Calls Blend top 8 \u00B7 last weekly call check, "+ev+" close"}}
+    var cf=$("corefoot");
+    if(cf){var t=cf.textContent;
+      t=t.replace(/from the Mon Dec 14 weekly rebalance/,"from the "+rb+" weekly rebalance");
+      t=t.replace(/Mark = Thu Dec 17 close/,"Mark = "+lc+" close");
+      t=t.replace(/the Watchlist shows the Dec 16 close ranking/,"the Watchlist shows the "+(D.watchAsOf||"latest")+" ranking");
+      t=t.replace(/last weekly call check \(Mon Dec 14 close\)/,"last weekly call check ("+ev+" close)");
+      cf.textContent=t;}
+    var gf=$("gatefoot");
+    if(gf){var g=gf.textContent;
+      if(EI){g=g.replace("From the last weekly call check in the replay (Mon Dec 14 close); new calls were frozen then, so nothing was bought.",
+        "From the last weekly call check ("+ev+" close)"+(EI.frozen?"; new calls were frozen, so nothing was bought.":(EI.opened&&EI.opened.length?"; opened: "+EI.opened.join(", ")+".":"; no call was bought.")))}
+      gf.textContent=g;}
+    var ft=$("foot");
+    if(ft){ft.textContent=ft.textContent.replace(/it is still ON at the Dec 17 close/,"it is "+(D.gate&&D.gate.on?"still ON":"OFF")+" at the "+lc+" close")}
+  }
+  var n=0,iv=setInterval(function(){n++;try{upd()}catch(e){}if(n>40)clearInterval(iv)},250);
+  window.addEventListener("load",function(){setTimeout(upd,300)});
+  setInterval(function(){try{upd()}catch(e){}},5000);
 })();
 </script>
 </body>
