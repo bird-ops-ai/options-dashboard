@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-21T08:10:10-06:00",
- "generated_ct": "Dec 21, 8:10 AM CT",
+ "generated_iso": "2026-12-21T11:36:21-06:00",
+ "generated_ct": "Dec 21, 11:36 AM CT",
  "tickers": [
   "IBM",
   "CSCO",
@@ -198,7 +198,7 @@
    "NDX lev funds net long, crowded long (97%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), widening \u00b7 real yields easing \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (97%ile) \u00b7 NDX lev funds net long, crowded long (97%ile)",
-  "snapshot_generated": "2026-12-21 08:10",
+  "snapshot_generated": "2026-12-21 11:36",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1307,6 +1307,13 @@
     "label": "IBM",
     "items": [
      {
+      "title": "IBM vs. Cisco: One Pays the Bigger Dividend, the Other Has Grown It 69% in 10 Years",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNUzM4b2VWdmY2NllFY0ItWmFmb2pacDB1bHJiTjU2TWNadXhPdXJGTkVITHRDTThkSG5BX2d6M1lXV21mZ08zNmo1c1pjVUNPaDNyejNBVmxuT3RRT0U2T3pDRm80dElIenZRSUEtMkJwc2gwMGhuX3JEVG52bWZ2eXdJRkd2eV9qWkt2TTlMZXZlYXBPYlZINlRHRmdMRDlIdkxGWGw3clgwQ3dKVjhwZ2V1ZF92NDdzdEtMSXJnNmwtc0JCU0djbHNuVGRQMG0xSVpDc0xWdjF3SXJTaWw2VVRPQ05vUk1fQ2VRbG5Nbw?oc=5",
+      "source": "24/7 Wall St.",
+      "published_ct": "Dec 20, 11:07 AM CT",
+      "published_iso": "2026-12-20T11:07:00-06:00"
+     },
+     {
       "title": "IBM\u2019s $30B Quantum Revenue Ambition Wins Wall Street Support, Citi Raises Price Target",
       "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQQkkxVktJU05ZUXVySEgxczFvVlBWbjVqQ0RUaTBzeHNGNW9SNHA5b1VHY0QzMFc0T0JRd1FTMEZtMWNtckdReFplYkZHdHQ5X1VBN1BoVmtWX1RYVGhlOXE1ZVhEX0JTOXkxU3NXcUJpcTQ4ZkgyNFY4c3RRLU14djdaWDJTRUpzLW5mZ21RbmZ5eU9VUnQ0eTF4YXg0UXVpSTBvTkFuazZDMG42eDNvNnFWcThOTEZNN3ZXeGZNVjhMNURLSXBGXzMxUFZrWTlnclFnQUUyd1VmR1RjRWpLTEE0ZzYtbnM1QUdJVWhIZFZtcElHalRaZ3cwcnF4SUhxRjFWeHlhaw?oc=5",
       "source": "Stocktwits",
@@ -1321,13 +1328,6 @@
       "published_iso": "2026-12-19T23:30:53-06:00"
      },
      {
-      "title": "International Business Machines Corporation (IBM) Stock Price and Data",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1sYXVqaUFtelZxSlBkbGRIcEswRUpHd2RtYUZ0eXRkS0xERGxOei1WblgxV3dzWEo0OVZpdXg5TlZnb1c3NVdXbVhRemk5WnBoelhTTmtQMWNZUGRycTZhSWFYN2hna3M?oc=5",
-      "source": "Business Insider",
-      "published_ct": "Dec 18, 7:14 PM CT",
-      "published_iso": "2026-12-18T19:14:58-06:00"
-     },
-     {
       "title": "International Business Machines Stock Price Forecast. Should You Buy IBM?",
       "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBsTFM1Y2U4bDRJdlQ5MlJDbk1WNE84SzBIYmVrNldfdTZrX0VvUm81anBxbzVwRkdNcERjQUgyMExXN3llVUJR?oc=5",
       "source": "StockInvest.us",
@@ -1340,6 +1340,13 @@
     "key": "CSCO",
     "label": "CSCO",
     "items": [
+     {
+      "title": "HPE vs. CSCO: Which AI Networking Stock Has an Edge Right Now?",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNNDBQVjdMekdHeERPYlk4c29ObjBNVTRxMVMtMHNoNXNfbnl6b0FudmxBSngtUnZ4S0tHNG81M19HTzRyd3YzSUYyeWZvY1g2SzdqdVc0Q0tMai1lNTdPYlZtVkRFMFNDWjNPOU5VX1JqZmlLRlhhTU9CNC1IYTgyUFJUVFgwTFNHNDFNQy1kWUY4NUVaV21rQzdpZGNJWEt2R0x0YjU2OFUtclRFQWVoSzRjZy1uR0FuOFJxN1I4Skhqa2RMWFV3SVRRaDV0NjFEai1qMW91QWZKckNX?oc=5",
+      "source": "The Globe and Mail",
+      "published_ct": "Dec 21, 10:38 AM CT",
+      "published_iso": "2026-12-21T10:38:26-06:00"
+     },
      {
       "title": "Cisco: All The Right Connections, But At The Wrong Price",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUFY0VDZsdVVJN1BNaHhTb2J2azhVWGNyV3IydWo5UGhaODQtZVd6R3R1QXBuVnFuU0txVkd1QnNxeHc5a1JncUctaC1rblFsX0VRUVpXTUEycHd5WmFiZTczeTMwSGZZU295RldNNDBXQ3FIQWlEekp0cW5OM2xIbzdCUlp4dmtHZF9Mb1hBSjZ0Sk9JUmdIaVdPYw?oc=5",
@@ -1360,13 +1367,6 @@
       "source": "GuruFocus",
       "published_ct": "Dec 18, 3:20 PM CT",
       "published_iso": "2026-12-18T15:20:47-06:00"
-     },
-     {
-      "title": "Cisco Systems, Inc. Common Stock (DE) (CSCO) Stock Price and Data",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBYWUM4U2hIelhrOG4xYWVQZ3JpZXVUazlieV9TODZDbmRhcWVzZmZaSm1NaFNaRUJPXzBsenhYWXlvdDRGQUJtcmo3WXNqRF9jZ3BFN1F1MGxMODFnN1lSc1haMmJxZXpk?oc=5",
-      "source": "Business Insider",
-      "published_ct": "Dec 18, 3:15 PM CT",
-      "published_iso": "2026-12-18T15:15:01-06:00"
      }
     ]
    },
@@ -1374,6 +1374,13 @@
     "key": "META",
     "label": "META",
     "items": [
+     {
+      "title": "Meta stock climbs on RBC pick and Muse AI India launch",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOC1qc2pKcEJzeW1PVkpDYXR4WldJdHBPa0l0cmdOSzdqdnVZRVZOQ0k0NlBzeDBvRGthbFFOZHFPOUE5TVk4cTN1Nlo4eGNDUFNibWRmMmRhZjg3RVN2VTRocjMzQ0YxRExtQk5sN29rNkZEYU54ZlV5RWpJanh3LWtYOTUtblVoMmk4LTJ6NnI3MXRzbXdsbWhFN0Z6Q1lxNnpDdkNCMDgzZzB0?oc=5",
+      "source": "StreetInsider",
+      "published_ct": "Dec 21, 9:02 AM CT",
+      "published_iso": "2026-12-21T09:02:41-06:00"
+     },
      {
       "title": "Meta Stock at $712: RBC Names It a Best Idea for 2027, a Week After JPMorgan",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZWZRc2VsNGNwOTZSbGNUbG9meHRWLVBOQkJUZmtSM3NMVUtFTU1Ga2tqLXNCRTFITnM3aS01RGxrR2dNa0xDVEFid0YzWkNnemEtcXBsWGJYSUlqODV4ZjJGQXp3VGVMREk5bEVkVFNiM0Nyb1VJU0lJSEtHT2dMODM5d2s1YWNsazN2MUY1dHRtLWVtR2ZZM0pZcmR1WU9Q?oc=5",
@@ -1387,13 +1394,6 @@
       "source": "Simply Wall St",
       "published_ct": "Dec 20, 4:42 PM CT",
       "published_iso": "2026-12-20T16:42:24-06:00"
-     },
-     {
-      "title": "META Breaks Above $711.44 Resistance",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTGc0a2NSb2Y1bEh1Y05UbmcyX19lX2Z6Unl5OTYtaFZJS0lBamdaaHpoNkh4MW5KR01aeEVRNUM1eVlXWElfckdTcEItT0hHMzNBdGtwVW1ZY09tdVpPcC1YcDNYMzBzNlVUd1RRX2Z0Rl9uTmc4WUdtWFBRUmowODZ5cEQ1Z0JYTWRLbEJKZTYtLWJhOXlLdm5tYTV2R3JIblBjZFZjRGN1elp2QjlCSHdTN09vUEFjTEE?oc=5",
-      "source": "Stock Traders Daily",
-      "published_ct": "Dec 20, 4:40 AM CT",
-      "published_iso": "2026-12-20T04:40:02-06:00"
      },
      {
       "title": "Meta's AI Business Is Taking Shape. I'm Still Waiting For A Better Price",
@@ -1443,6 +1443,13 @@
     "label": "SHOP",
     "items": [
      {
+      "title": "Lancashire ice cream shop sells out in just 20 minutes after heartwarming gesture",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUVowUXI0bmVGaGx1OUxIT3FxZTJwbVdXYjdRMUE5anNjNnFYMTZmN3Y2bnRBZmJaX2k4V2JRRW4wZ3h6cFQ1Y2QwT2UySm8zcElhYVI3OGlpdmp5dDNIT2NndC1uN1gtMXlJZ1JxNzFpSXlzRkxIbHBLd2RvMGM1UGdNdVJhVlZ1d2pFZkV5M28xa3NWZzA2N1UzclZEZTBpWUVDRjBYbGQtX1RzS19V?oc=5",
+      "source": "Lancashire Telegraph",
+      "published_ct": "Dec 21, 8:00 AM CT",
+      "published_iso": "2026-12-21T08:00:00-06:00"
+     },
+     {
       "title": "Shopify officer Harley Finkelstein files Form 144 to sell $62.6M in stock",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdWdiMjFRSHdRSF9mU2NOVGZNWXJEQ185elJBQzJHc0EzX3J3S3l6MkhtVWdOQ2YxNy0ySVZPS3dvOTI5R0xsS1UzUFFuSTRsdS03UndfQVRwYUo5TzU4Y3JtdHl6bENQQWlhYmFxYnYtbXJWb0dOTkRKRkVtcEdFTXJidXBaSG9mWU5qUl94OU1XaDFaX2Ew?oc=5",
       "source": "MLQ.ai",
@@ -1450,11 +1457,11 @@
       "published_iso": "2026-12-20T11:58:46-06:00"
      },
      {
-      "title": "SHOP Rejected at $170.43 Resistance, $143.23 Support Next",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQcm1TelQ1MU5WaW1XbEpJd3puZzJ1cENvTDNJUjJJdGZGV3Q3a0p0TFhtR1ZSbXBHcUh0RUtiV2s3WlBzZkpISFhVZ2RQcVlqTUhucFlzT3RRUUctYmt2VS03UGE3SjlMUjdSYlFpSzd4RkhvQms5ajV0dXpJcDJFdGozMkNXVjlIMFN0WHB0ak1lT19rVnVXd2VzdDRGcE0zdW1kdDB1VVhUMzAtTDExMncxR29YSGhha1htd2pRc1NLbnhHWTV3?oc=5",
-      "source": "Stock Traders Daily",
-      "published_ct": "Dec 20, 12:12 AM CT",
-      "published_iso": "2026-12-20T00:12:03-06:00"
+      "title": "SHOP Stock Price, Guru Trades & News | Shopify Inc",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4wbUxGaHVRYTlpSTd6bG5tTHc4SHVEVEEtRllOYk9DTFZnNk55b3pXTnl5RHp6d3FzOXBTQVpPMXNHMFZwNTdNcHB3a1o4ckx5dzVDcm53NA?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 18, 6:31 PM CT",
+      "published_iso": "2026-12-18T18:31:00-06:00"
      },
      {
       "title": "Shopify Inc. Cl A stock falls Friday, underperforms market",
@@ -1462,13 +1469,6 @@
       "source": "MarketWatch",
       "published_ct": "Dec 18, 3:34 PM CT",
       "published_iso": "2026-12-18T15:34:00-06:00"
-     },
-     {
-      "title": "Shopify Inc. Class a Subordinate Voting Shares (SHOP) Stock Price and Data",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBEQ0JoWldZLVd1cUVwaDFyNFBYSDZQNHFpNUpDUlNndmVHajN4ci1LLTdtbzRqUjY0YlY2QndYUlE1dG9lZUlOZlNXN21ybzlQTlJuV3VaYzcyZW9CRGZpZ1hPTXJ6Yjha?oc=5",
-      "source": "Business Insider",
-      "published_ct": "Dec 18, 3:15 PM CT",
-      "published_iso": "2026-12-18T15:15:01-06:00"
      }
     ]
    },
@@ -1476,6 +1476,13 @@
     "key": "PG",
     "label": "PG",
     "items": [
+     {
+      "title": "Procter & Gamble Tokenized Stock (Backpack Securities): Funding, Investors, Team and Key Events",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdFU2VFB2ZW1oaVluU1V0TktNSkt2MzdvdnAzTl9qVXNrcW1JWnhsbnVLSTJnOXg3aGZ6anpBbExlVFQwbnpITHBoMmNDSnVpOGNldEQ1dWFPMnpYNVB2cThkY3NLeGlDWWlnUm0wMm9KcEVXN2gtS0I5Rm5BdjNFYkQ5VWk?oc=5",
+      "source": "CryptoRank",
+      "published_ct": "Dec 21, 9:38 AM CT",
+      "published_iso": "2026-12-21T09:38:20-06:00"
+     },
      {
       "title": "PG DCF Analysis: Intrinsic Value $94 vs Price $174",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaXhPQUdraGJUZlBxUGN0ZHdtUXk1alBwTUFLWHF1Q1htSmZBNFJFNkV5VWlMZ3F4OU5tWWJOeDhfRVJKLWFYMTZFalc5N1RTZHA5Q2s5Q0QwQmlkNjBkakZ3QlRDX1hXNVZmQm1qV0JrNm1vZjFpcTd5MHk1N1BzdUcwMnhiblYyR21vaGYtZw?oc=5",
@@ -1496,13 +1503,6 @@
       "source": "GuruFocus",
       "published_ct": "Dec 19, 2:03 AM CT",
       "published_iso": "2026-12-19T02:03:24-06:00"
-     },
-     {
-      "title": "Procter & Gamble: Further Uptick Unlikely (NYSE:PG)",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNb2g5MDhhQXRUalpDTU4zZnBUZzlnU1VUa0ZWMklaLUxVV2EwLXdEY2Z6ckhlbFJRNmtqYWFmMEdwNkdTbnVVckRBeFQ5N0l3RUNIYmZnd1oyNHZRU0J2TW91cnk5M0Z5dklxeFhwRkFvalJkbWFhMTA1RmVnMlF1bVpLU0M5MkZNbWZr?oc=5",
-      "source": "Seeking Alpha",
-      "published_ct": "Dec 18, 4:41 PM CT",
-      "published_iso": "2026-12-18T16:41:57-06:00"
      }
     ]
    },
@@ -1538,13 +1538,6 @@
       "published_iso": "2026-12-21T02:00:16-06:00"
      },
      {
-      "title": "APP Stock Dips Below $300 For First Time In Over A Year \u2014 Analyst Cuts Target By $60, But Believes Business Remains High Quality",
-      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNSXlZV0hFZVF5R0l2UVllc3Bab1hocTgwRmtiWFFkWXR1cDVfZFpKWE84LUl4d200WlQxRTc3VGpyZnNBTUVOVFZva2VIekRQSjNDTFF0S3J4d1VVNFJHZ3Y2dXhRazBiMVhBc2Y3dEsyY0FraTdhbThMYzg4TnhyMTNEVDFqUkRYS0ZvbUJzRmVCcG5iSU1zdkFqWFJ0SFowWEZWVGV6cXZscTY1V3lVVndueXNYUjVjOEQwcEVNVzE5VkRqUjFNblkxTUVGemREQnpwSllVbVY2QVVuOVR1Q2tkUzBDaWJWVGJscVBpV3FzQXB1ODU5Qi1lQmI0Q3dtbzNGSUFoYThJUDNFalhyRlFCRWNLdw?oc=5",
-      "source": "Stocktwits",
-      "published_ct": "Dec 20, 8:39 AM CT",
-      "published_iso": "2026-12-20T08:39:45-06:00"
-     },
-     {
       "title": "Applovin Stock Price Forecast. Should You Buy APP?",
       "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5JT1lULXlfQjhHWTNTOVRFQVVnRXJJdFBTMGh1dWhOTFlkMERmUmpXci1BdG9GSkFvM2JVRlY5V1l5UndoMTNv?oc=5",
       "source": "StockInvest.us",
@@ -1557,6 +1550,13 @@
       "source": "GuruFocus",
       "published_ct": "Dec 18, 3:20 PM CT",
       "published_iso": "2026-12-18T15:20:47-06:00"
+     },
+     {
+      "title": "Why AppLovin (APP) Stock Is Up Today: $1.5 Billion Criteo Deal",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcTRDQm1uLXAydjYwdFVMVTctN0JpSGIzeDFlXzk4Ykc5aFJTaWlqQXlaMC1ubEZKT2ViUUhxbE93cElJaFpySDNrRDR5WkppZ2VzZHRPdVZzLXFhQ3JIUUtMczBudDhtX0xVekhBZG9pdm8tbERpSVlhTU5NTDJIR0Z3UUZEMjRXbmw5OWg0WnktWHYtSUFvaGMxU0M?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 18, 11:33 AM CT",
+      "published_iso": "2026-12-18T11:33:20-06:00"
      }
     ]
    },
@@ -1565,39 +1565,39 @@
     "label": "Market",
     "items": [
      {
-      "title": "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap",
+      "title": "Why Anthropic Stock Is Down Today",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTmNXRUZHQUNCMVlzMGpoakFJUFZuTnd4Z0RsYXByY1dGSTQ0WUcyUVZvdkt5bXpfVEJxbHJ6RTRPVHRmeDVaM3Iwd2hjMFdUVjZxRWF6eWl2Y0RKcFN2dm8zOWJZZTBuQUpkYUU1bms4MmJHMVVRaDRVV3ItUEFERW53?oc=5",
+      "source": "The Motley Fool",
+      "published_ct": "Dec 21, 11:30 AM CT",
+      "published_iso": "2026-12-21T11:30:02-06:00"
+     },
+     {
+      "title": "AST SpaceMobile Jumps On Wireless Joint Venture Partnership",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNY3haelVXbV83eHA2YzNpNWNSSTVkelMtNDFubWpFRkdYdUZvcnZtZHNNYnotSjRyazBNTFlzNEl1VmFOdHhKWnNqeDlsNlNwcjh4bjVUNGNaMFBva1B3OVNPZFFpdFptaXQ4b2o3Rl9wX0plc250OTVFWDZzVlVGdGIwRjMtQ3pJanVRTmh5alhtMjJFSm84Ykg5SUxqdk02b2ttWEczTQ?oc=5",
+      "source": "Investor's Business Daily",
+      "published_ct": "Dec 21, 10:53 AM CT",
+      "published_iso": "2026-12-21T10:53:00-06:00"
+     },
+     {
+      "title": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
       "source": "Bloomberg.com",
-      "published_ct": "Dec 21, 7:35 AM CT",
-      "published_iso": "2026-12-21T07:35:17-06:00"
+      "published_ct": "Dec 21, 10:41 AM CT",
+      "published_iso": "2026-12-21T10:41:11-06:00"
      },
      {
-      "title": "Why is Dollar General stock gaining today?",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdC1zX1RCUXJ4WExtSmxzQ2ZDZXZ3bVl2cDdmT0JBU1pLb3pqTldpSVJOdlR5cnVaZVdoQjBNTVVMOGpFRWdzVkhGa0l3OVVNWDBzeGJobnVFTERUeGUzT0xuQzdCY2EyNEpETkhROW5MQVdfUHdtSWdXcnlaWl8tZHMyU2d2TjZTMHlNWGxyTlo4ZHpUZHoyb0FmdmN0M2VJdVJ3Q3R3?oc=5",
-      "source": "Investing.com",
-      "published_ct": "Dec 21, 7:29 AM CT",
-      "published_iso": "2026-12-21T07:29:06-06:00"
-     },
-     {
-      "title": "Dow Jones Futures Rise, Add To Big Market Rally; CrowdStrike, Tesla, SpaceX Among 17 Buys",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaF9nRldGbHFMa0lpZldjUXRIeWhwNGViQnpUMG90UlU0cFJTWGFTOXBURXB5QXM2RS12WWhxVktKQTgtR1dXdDNvWnRyOTB1VFJxZXh5eklIWGJqaUkybTdxU251UTBfUmpCNU9GOFpubVdwNk9SUFhtRWlMc2RBcllrMzJhc3JjYU9yVVZGZEtYLTN2Qjl4eTFJeGVJUHpNTVowb0ppLUxkUldCM0VRMXV0ZzNsdw?oc=5",
+      "title": "How To Invest In 2027: 3 Rules To Stay Profitable And Protected In The Stock Market",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcUlUaTlzbkFkd1lWV3NvS0M0TFFZWm1vVVRjeUpwUEh1YVVrYUI0YjhQaEgyS2hYVnRnQVNkOGJERnBCZmVOTmx5QXVua3p1ZDhlMnNqQTdUdERBbHQycHdrTkQwT1BaMDBpUEFQTmlfTFZvRU5VdENQeXBkYlF0SEhHTjk4T3Jxd1h0bHlyVXBTU1Bz?oc=5",
       "source": "Investor's Business Daily",
-      "published_ct": "Dec 21, 7:08 AM CT",
-      "published_iso": "2026-12-21T07:08:00-06:00"
+      "published_ct": "Dec 21, 9:47 AM CT",
+      "published_iso": "2026-12-21T09:47:00-06:00"
      },
      {
-      "title": "Why Is Google Stock Rising in Premarket Trading Today, December 21?",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYUVmRnhCdEF0OUJVUG45UndUVUpyeWV2cnZnQ3BHYndJU1U4QjRJWHk0OHRSa25DX2pXdlBlTXVXYk53Z1BPU1ZrQy1tZnJJMW1kQlI3TGYwTmFsb052c09zMUFOZzNLSER3X2dVOVktNFkyYlFOYncyZEQtVkNlNWhWWWZzdVdZQkVySnpENmRyVmo2OHFmNWE2Yw?oc=5",
-      "source": "TipRanks",
-      "published_ct": "Dec 21, 7:00 AM CT",
-      "published_iso": "2026-12-21T07:00:56-06:00"
-     },
-     {
-      "title": "U.S. stock market today: Can Nvidia and Tesla fuel a Santa rally?",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNkdoZlVxUUtZQXU0MEtsa1FiLXlkQnRNQTlLX3laUXZsaThoa3ZEaUpqbWY1cGJHMkhlUU4wNzVzOFRkY1F1UVZTdzNkNnRLb0NXZ2Q0MGxGOEJxLTdfVDRpZkdKSHdkMDRXNjlCajVzdGpNRUg4VjdoRTYwR3lGdXhHM2JWNlpPekJ2Sw?oc=5",
-      "source": "Traders Union",
-      "published_ct": "Dec 21, 6:39 AM CT",
-      "published_iso": "2026-12-21T06:39:45-06:00"
+      "title": "Why is ASML stock sliding today?",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSGdOdkVmUkc0NUdCbE0wb3V4TEJoU2FjWlZKTEQ4MnhNRHBuUVFqNV80bUZDNGJEeDhWV19fOThEWnU0TXZ4RUV6dkRBeFlVbllUZlduZ0xnZERSd0lJLTFVbzBfSlU0UXlmRVJrQjBrekxRVDJ5Vnk0RW5UVFp5ZXJnTV9leF91TnpDRGU4eUtlOGw5WWxSdA?oc=5",
+      "source": "Investing.com",
+      "published_ct": "Dec 21, 9:34 AM CT",
+      "published_iso": "2026-12-21T09:34:15-06:00"
      }
     ]
    }
@@ -1702,6 +1702,6 @@
   "CPI schedule unavailable",
   "NFP schedule unavailable"
  ],
- "elapsed_s": 5.5,
- "content_hash": "cdaf01de76d22439"
+ "elapsed_s": 1.9,
+ "content_hash": "63e09ec2f262ad8d"
 }
