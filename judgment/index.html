@@ -1186,7 +1186,7 @@ function renderTables(){
     +card("vs QQQ",sg(qqPts,2," pts"),(qqPts>=0?"+":"\u2212")+usd(Math.abs(L.equity-L.qqq_eq))+" \u00B7 QQQ "+pct(T.qqqRet),cls(qqPts))
     +card("Win Rate",D.closedStats.winRate.toFixed(1)+"%",D.closedStats.wins+" of "+D.closedStats.n+" closed trades profitable","mu");
   $("score").classList.add("grid4");
-  $("since").textContent="FY26 YTD from the Fri Jan 2 open ("+D.generated+"). Closed trades: "+D.closedStats.nShares+" share rotations and "+D.closedStats.nCalls+" calls.";
+  $("since").textContent="FY26 YTD from the Fri Jan 2 open ("+D.generated+"). Closed trades: "+D.closedStats.n+" ("+D.closedStats.nShares+" share rotation"+(D.closedStats.nShares==1?"":"s")+" and "+D.closedStats.nCalls+" call"+(D.closedStats.nCalls==1?"":"s")+").";
   var h='<tr><th>Rank</th><th class="l">Ticker</th><th>Opened</th><th>Shares</th><th>Entry price</th><th>Mark</th><th>Value</th><th>Weight %</th><th>P&amp;L</th><th>P&amp;L %</th><th>Blend</th><th>Strength (60%)</th><th>Options (40%)</th></tr>';
   $("core").innerHTML=h+D.holdings.map(function(r){var pnl=r.value-r.cost;return '<tr><td>#'+r.rank+'</td><td class="l">'+esc(r.t)+'</td><td>'+mon(r.opened)+'</td><td>'+r.shares.toFixed(4)+'</td><td>'+r.entry.toFixed(2)+'</td><td>'+r.mark.toFixed(2)+'</td><td>'+usd(r.value)+'</td><td>'+(100*r.value/T.eq).toFixed(2)+'%</td><td class="'+cls(pnl)+'">'+sg(pnl,2)+'</td><td class="'+cls(pnl)+'">'+sg(100*pnl/r.cost,2,"%")+'</td><td>'+r.blend.toFixed(1)+'</td><td>'+r.strength.toFixed(1)+'</td><td>'+r.options.toFixed(1)+'</td></tr>'}).join("");
   (function(){var H=D.holdings,n=H.length,tv=H.reduce(function(a,h){return a+h.value},0),tc=H.reduce(function(a,h){return a+h.cost},0),tp=tv-tc;
