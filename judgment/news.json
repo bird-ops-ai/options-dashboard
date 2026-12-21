@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-21T11:36:21-06:00",
- "generated_ct": "Dec 21, 11:36 AM CT",
+ "generated_iso": "2026-12-21T14:43:35-06:00",
+ "generated_ct": "Dec 21, 2:43 PM CT",
  "tickers": [
   "IBM",
   "CSCO",
@@ -19,40 +19,40 @@
     "id": "BAMLH0A0HYM2",
     "label": "HY credit spread (OAS)",
     "unit": "pct",
-    "date": "2026-12-16",
-    "value": 3.89,
-    "chg_1m": 0.46,
-    "chg_3m": 1.21,
-    "pctile_1y": 99
+    "date": "2026-12-18",
+    "value": 3.65,
+    "chg_1m": 0.13,
+    "chg_3m": 0.97,
+    "pctile_1y": 95
    },
    {
     "id": "DFII10",
     "label": "10Y real yield (TIPS)",
     "unit": "pct",
-    "date": "2026-12-16",
-    "value": 2.81,
-    "chg_1m": -0.11,
-    "chg_3m": 0.19,
-    "pctile_1y": 89
+    "date": "2026-12-17",
+    "value": 2.86,
+    "chg_1m": -0.03,
+    "chg_3m": 0.18,
+    "pctile_1y": 91
    },
    {
     "id": "DGS10",
     "label": "10Y nominal yield",
     "unit": "pct",
-    "date": "2026-12-16",
-    "value": 4.9,
-    "chg_1m": -0.22,
-    "chg_3m": -0.1,
-    "pctile_1y": 76
+    "date": "2026-12-17",
+    "value": 4.99,
+    "chg_1m": -0.11,
+    "chg_3m": -0.02,
+    "pctile_1y": 84
    },
    {
     "id": "T10Y2Y",
     "label": "10Y-2Y curve",
     "unit": "pct",
-    "date": "2026-12-17",
-    "value": 0.18,
-    "chg_1m": -0.12,
-    "chg_3m": -0.09,
+    "date": "2026-12-18",
+    "value": 0.17,
+    "chg_1m": -0.1,
+    "chg_3m": -0.1,
     "pctile_1y": 2
    },
    {
@@ -189,21 +189,21 @@
    "extremes": 6
   },
   "regime": [
-   "credit moderate (near 1y wide), widening",
-   "real yields easing",
+   "credit moderate (near 1y wide), stable",
+   "real yields steady",
    "curve flat",
    "stress below-avg",
    "liquidity neutral (4w)",
    "S&P lev funds net short, near 52w high (least short) (97%ile)",
    "NDX lev funds net long, crowded long (97%ile)"
   ],
-  "regime_line": "credit moderate (near 1y wide), widening \u00b7 real yields easing \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (97%ile) \u00b7 NDX lev funds net long, crowded long (97%ile)",
-  "snapshot_generated": "2026-12-21 11:36",
+  "regime_line": "credit moderate (near 1y wide), stable \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (97%ile) \u00b7 NDX lev funds net long, crowded long (97%ile)",
+  "snapshot_generated": "2026-12-21 14:43",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
     "label": "BEARISH",
-    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.89% (+46bp over 1 month, 99th percentile of the past year) and widening, while the 10-year real yield is 2.81% (-11bp over 1 month) and falling. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
+    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.65% (+13bp over 1 month, 95th percentile of the past year) and widening, while the 10-year real yield is 2.86% (-3bp over 1 month) and little changed. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
    },
    "liquidity": {
     "stance": "bearish",
@@ -895,7 +895,7 @@
     "cik": "0000080424",
     "days": 90,
     "counts": {
-     "Form 4": 43,
+     "Form 4": 54,
      "144": 13,
      "8-K": 7,
      "424B5": 6,
@@ -905,58 +905,58 @@
     "filings": [
      {
       "form": "Form 4",
-      "date": "2026-12-10",
+      "date": "2026-12-21",
       "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000290/xslF345X06/form4.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000301/xslF345X06/form4.xml",
       "dilution": false
      },
      {
       "form": "Form 4",
-      "date": "2026-12-10",
+      "date": "2026-12-21",
       "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000289/xslF345X06/form4.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000300/xslF345X06/form4.xml",
       "dilution": false
      },
      {
       "form": "Form 4",
-      "date": "2026-12-10",
+      "date": "2026-12-21",
       "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000288/xslF345X06/form4.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000299/xslF345X06/form4.xml",
       "dilution": false
      },
      {
       "form": "Form 4",
-      "date": "2026-12-10",
+      "date": "2026-12-21",
       "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000287/xslF345X06/form4.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000298/xslF345X06/form4.xml",
       "dilution": false
      },
      {
       "form": "Form 4",
-      "date": "2026-12-10",
+      "date": "2026-12-21",
       "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000286/xslF345X06/form4.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000297/xslF345X06/form4.xml",
       "dilution": false
      },
      {
       "form": "Form 4",
-      "date": "2026-12-10",
+      "date": "2026-12-21",
       "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000285/xslF345X06/form4.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000296/xslF345X06/form4.xml",
       "dilution": false
      },
      {
       "form": "Form 4",
-      "date": "2026-11-12",
+      "date": "2026-12-21",
       "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000275/xslF345X06/form4.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000295/xslF345X06/form4.xml",
       "dilution": false
      },
      {
-      "form": "144",
-      "date": "2026-11-09",
-      "desc": "Planned insider sale notice",
-      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000274/xsl144X01/primary_doc.xml",
+      "form": "Form 4",
+      "date": "2026-12-21",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000294/xslF345X06/form4.xml",
       "dilution": false
      }
     ],
@@ -990,16 +990,16 @@
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 43,
+     "filings": 54,
      "buys": {
       "count": 0,
       "shares": 0,
       "value": 0
      },
      "sells_discretionary": {
-      "count": 4,
-      "shares": 71921.0,
-      "value": 12018960.5
+      "count": 0,
+      "shares": 0,
+      "value": 0
      },
      "sells_10b5_1": {
       "count": 0,
@@ -1007,11 +1007,7 @@
       "value": 0
      },
      "cluster_buy": false,
-     "sellers": [
-      "Abd El Hak Hesham",
-      "Santos de Azevedo Juliana Monteiro",
-      "Schulten Andre"
-     ]
+     "sellers": []
     },
     "financials": {
      "revenue": {
@@ -1178,11 +1174,19 @@
     "cik": "0001751008",
     "days": 90,
     "counts": {
+     "144": 1,
      "8-K": 3,
      "Form 4": 11,
      "10-Q": 1
     },
     "filings": [
+     {
+      "form": "144",
+      "date": "2026-12-21",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000195917326008939/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
      {
       "form": "8-K",
       "date": "2026-12-18",
@@ -1230,13 +1234,6 @@
       "date": "2026-11-24",
       "desc": "Insider transaction",
       "url": "https://www.sec.gov/Archives/edgar/data/1751008/000184839526000016/xslF345X06/primarydocument.xml",
-      "dilution": false
-     },
-     {
-      "form": "10-Q",
-      "date": "2026-11-04",
-      "desc": "Quarterly report",
-      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000069/app-20260930.htm",
       "dilution": false
      }
     ],
@@ -1604,7 +1601,10 @@
   ],
   "source": "Google News RSS (public)",
   "notes": [
-   "MARKET feed: HTTPError: HTTP Error 429: Too Many Requests"
+   "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "IBM feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "MARKET feed: HTTPError: HTTP Error 503: Service Unavailable"
   ]
  },
  "catalysts": {
@@ -1698,10 +1698,13 @@
   ]
  },
  "notes": [
-  "MARKET feed: HTTPError: HTTP Error 429: Too Many Requests",
+  "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "IBM feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "MARKET feed: HTTPError: HTTP Error 503: Service Unavailable",
   "CPI schedule unavailable",
   "NFP schedule unavailable"
  ],
- "elapsed_s": 1.9,
- "content_hash": "63e09ec2f262ad8d"
+ "elapsed_s": 29.8,
+ "content_hash": "ebdcbb46f677ab8c"
 }
