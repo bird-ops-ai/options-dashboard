@@ -6160,6 +6160,9 @@
   }
  ],
  "shadowCash": 79.80825258592176,
+ "openCalls": [],
+ "callsFrozen": true,
+ "callsMarkDate": "2026-12-21",
  "evals": [
   {
    "rank": 1,
