@@ -1,7 +1,7 @@
 {
  "preview": false,
- "generated": "Mon Dec 21, 3:00 PM CT close",
- "markShort": "Dec 21",
+ "generated": "Tue Dec 22, 8:07 AM CT pre-market",
+ "markShort": "Pre",
  "start": 10000.0,
  "simStart": "2026-01-02",
  "rankSource": "Mon Dec 21 weekly rebalance (point-in-time S100 Blend ranking, 7-day earnings filter, Equity-Curve Gate)",
@@ -4655,6 +4655,25 @@
    "spy_eq": 10667.48333843753,
    "qqq_eq": 10934.26442602329,
    "ts": "2026-12-21T15:00:00-06:00",
+   "hold_vals": {},
+   "dd": -0.17876330175156174,
+   "ret": 0.7529789056746172,
+   "spy_ret": 0.06674833384375312,
+   "qqq_ret": 0.09342644260232902
+  },
+  {
+   "label": "Pre-market 8:07 AM CT",
+   "d": "2026-12-22",
+   "kind": "live",
+   "equity": 17529.789056746173,
+   "shares_val": 8756.538279503948,
+   "calls_val": 0,
+   "cash": 8773.250777242227,
+   "spy": 731.48,
+   "qqq": 677.99,
+   "spy_eq": 10667.48333843753,
+   "qqq_eq": 10934.26442602329,
+   "ts": "2026-12-22T08:07:59.982669-06:00",
    "hold_vals": {},
    "dd": -0.17876330175156174,
    "ret": 0.7529789056746172,
@@ -10990,7 +11009,7 @@
    "dt": "Mon Aug 17 \u00b7 close",
    "tag": "FREEZE",
    "tk": "Calls sleeve",
-   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $18,760.53), so new calls are frozen. The freeze is still on at the Mon Dec 21 close.",
+   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $18,760.53), so new calls are frozen. The freeze is still on at the Tue Dec 22 close.",
    "ord": 3
   },
   {
@@ -12739,14 +12758,14 @@
   "since": "2026-08-24",
   "checked": "2026-12-21",
   "nextCheck": "Mon Dec 28",
-  "shadow17": 16118.156766498956,
-  "shadow17R": 16118.156766498956,
+  "shadow17": 16118.156766498954,
+  "shadow17R": 16118.156766498954,
   "shadowHwm": 20559.963258867087,
   "shadowHwmR": 20559.963258867087,
-  "shadowDD17": -0.2160415578783912,
-  "sma40": 15968.074978477965,
-  "sma40R": 15968.074978477965,
-  "vsSma": 0.00939886543764823,
+  "shadowDD17": -0.2160415578783913,
+  "sma40": 15955.012621555152,
+  "sma40R": 15955.012621555152,
+  "vsSma": 0.01022525953526321,
   "trigger": -0.12,
   "transitions": [
    {
@@ -13984,6 +14003,11 @@
     "d": "2026-12-21",
     "v": 16118.156766498956,
     "ma": 15968.074978477965
+   },
+   {
+    "d": "2026-12-22",
+    "v": 16118.156766498954,
+    "ma": 15955.012621555152
    }
   ]
  }
