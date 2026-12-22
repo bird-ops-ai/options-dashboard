@@ -14026,5 +14026,88 @@
     "ma": 15954.771348069433
    }
   ]
+ },
+ "drift": {
+  "available": true,
+  "reportOnly": true,
+  "snapshotFile": "drift_snapshot_2026-12-22.json",
+  "asOf": "2026-12-22",
+  "status": "green",
+  "parts": {
+   "ytd_2026_main": "green",
+   "scores": "green",
+   "drawdown": "green",
+   "forward_main": "insufficient"
+  },
+  "forward": {
+   "n": 3,
+   "min": 20,
+   "status": "insufficient",
+   "sessions": [
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22"
+   ],
+   "seededThrough": "2026-12-17"
+  },
+  "scores": {
+   "rebalance": "2026-12-21",
+   "rankingAsOf": "2026-12-18",
+   "nGreen": 6,
+   "n": 6,
+   "flag": "green",
+   "items": [
+    {
+     "k": "S100_strength_all",
+     "label": "Strength",
+     "flag": "green",
+     "liveMean": 50.00100000000001
+    },
+    {
+     "k": "S100_options_all",
+     "label": "Options",
+     "flag": "green",
+     "liveMean": 55.117000000000004
+    },
+    {
+     "k": "S100_blend_all",
+     "label": "Combined S100 (all names)",
+     "flag": "green",
+     "liveMean": 52.04740000000001
+    },
+    {
+     "k": "S100_blend_top8",
+     "label": "Combined S100 (top 8)",
+     "flag": "green",
+     "liveMean": 81.15
+    },
+    {
+     "k": "U3_blend_all",
+     "label": "Combined U3 (all names)",
+     "flag": "green",
+     "liveMean": 53.59513513513514
+    },
+    {
+     "k": "U3_blend_top8",
+     "label": "Combined U3 (top 8)",
+     "flag": "green",
+     "liveMean": 76.1225
+    }
+   ]
+  },
+  "drawdown": {
+   "main": -0.17901015264381148,
+   "shadow": -0.21651096238593348,
+   "baselineShareAtOrWorse": 0.05091649694501019,
+   "flag": "green"
+  },
+  "ytdDist": {
+   "ksD": 0.035645704310237336,
+   "ksP": 0.9838845869694695,
+   "psi": 0.024060718524317553,
+   "flag": "green",
+   "ytdReturn": 0.752451987664396,
+   "windowFlag": "green"
+  }
  }
 }
