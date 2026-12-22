@@ -1,7 +1,7 @@
 {
  "preview": false,
- "generated": "Tue Dec 22, 3:35 PM CT after-hours",
- "markShort": "Post",
+ "generated": "Tue Dec 22, 3:00 PM CT close",
+ "markShort": "Dec 22",
  "start": 10000.0,
  "simStart": "2026-01-02",
  "rankSource": "Mon Dec 21 weekly rebalance (point-in-time S100 Blend ranking, 7-day earnings filter, Equity-Curve Gate)",
@@ -4662,18 +4662,18 @@
    "qqq_ret": 0.09342644260232902
   },
   {
-   "label": "After-hours 3:35 PM CT",
+   "label": "Tue Dec 22 close",
    "d": "2026-12-22",
-   "kind": "live",
+   "kind": "c",
    "equity": 17524.51987664397,
    "shares_val": 8751.269099401747,
-   "calls_val": 0,
+   "calls_val": 0.0,
    "cash": 8773.250777242227,
    "spy": 728.7,
    "qqq": 669.19,
    "spy_eq": 10626.941418383863,
    "qqq_eq": 10792.342676515178,
-   "ts": "2026-12-22T15:35:05.410162-06:00",
+   "ts": "2026-12-22T15:00:00-06:00",
    "hold_vals": {},
    "dd": -0.17901015264381148,
    "ret": 0.7524519876643971,
@@ -6027,7 +6027,7 @@
    "value": 1070.832295552257,
    "cost": 1085.757802672543,
    "opened": "2026-12-21",
-   "close16": 493.26,
+   "close16": 492.88,
    "name": "PANW"
   },
   {
@@ -6042,7 +6042,7 @@
    "value": 1085.7964761472597,
    "cost": 1079.6070525848907,
    "opened": "2026-12-07",
-   "close16": 281.44,
+   "close16": 280.76,
    "name": "IBM"
   },
   {
@@ -6057,7 +6057,7 @@
    "value": 1087.3394478654266,
    "cost": 991.687910449687,
    "opened": "2026-12-14",
-   "close16": 131.5,
+   "close16": 130.62,
    "name": "Cisco Systems"
   },
   {
@@ -6072,7 +6072,7 @@
    "value": 1085.2997782484429,
    "cost": 986.4235193023118,
    "opened": "2026-12-14",
-   "close16": 496.16,
+   "close16": 497.6,
    "name": "AppLovin"
   },
   {
@@ -6087,7 +6087,7 @@
    "value": 1096.3062987436178,
    "cost": 1085.757802672543,
    "opened": "2026-12-21",
-   "close16": 50.18,
+   "close16": 50.41,
    "name": "VZ"
   },
   {
@@ -6102,7 +6102,7 @@
    "value": 1108.877694087721,
    "cost": 1085.757802672543,
    "opened": "2026-12-21",
-   "close16": 130.73,
+   "close16": 132.15,
    "name": "DIS"
   },
   {
@@ -6117,7 +6117,7 @@
    "value": 1071.7947549619694,
    "cost": 1085.757802672543,
    "opened": "2026-12-21",
-   "close16": 399.79,
+   "close16": 388.94,
    "name": "AVGO"
   },
   {
@@ -6132,7 +6132,7 @@
    "value": 1145.0223537950526,
    "cost": 1049.5268346033265,
    "opened": "2026-12-14",
-   "close16": 173.65,
+   "close16": 176.01,
    "name": "Shopify"
   }
  ],
@@ -6181,7 +6181,7 @@
  "shadowCash": 79.80825258592176,
  "openCalls": [],
  "callsFrozen": true,
- "callsMarkDate": "2026-12-21",
+ "callsMarkDate": "2026-12-22",
  "evals": [
   {
    "rank": 1,
@@ -6623,12 +6623,12 @@
  ],
  "spyStage": {
   "stage": 3,
-  "asof": "2026-12-18",
-  "close": 727.39,
-  "ma150": 747.41,
-  "ma150_63ago": 721.11,
-  "ma200": 731.55,
-  "ma50": 739.63,
+  "asof": "2026-12-21",
+  "close": 731.48,
+  "ma150": 747.4,
+  "ma150_63ago": 721.74,
+  "ma200": 731.88,
+  "ma50": 738.74,
   "above_ma150": false,
   "ma150_flat_or_rising": true
  },
@@ -10572,6 +10572,22 @@
   "winRate": 52.490421455938694
  },
  "log": [
+  {
+   "d": "2026-12-22",
+   "dt": "Tue Dec 22 \u00b7 close",
+   "tag": "MARK",
+   "tk": "8 shares",
+   "rs": "Official close: equity $17524.52. No rebalance today; the next weekly rebalance is Mon Dec 28.",
+   "ord": 5
+  },
+  {
+   "d": "2026-12-22",
+   "dt": "Tue Dec 22 \u00b7 close",
+   "tag": "REVIEW",
+   "tk": "Shadow book",
+   "rs": "Drawdown \u221221.7% at or below \u221220%: discretionary review needed (no automatic action).",
+   "ord": 4
+  },
   {
    "d": "2026-12-21",
    "dt": "Mon Dec 21 \u00b7 close",
