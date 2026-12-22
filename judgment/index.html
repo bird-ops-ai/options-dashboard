@@ -323,6 +323,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="sec" id="callssec"><h2>Calls Sleeve <span class="mu">&middot; medium-dated calls from the Liquid Calls Blend top 8</span></h2><div class="tw"><table id="calls"></table></div><div class="flag mu" id="callsnote" style="margin-top:8px"></div></div>
   <div class="sec"><h2>Calls Gate Monitor <span class="mu">&middot; Liquid Calls Blend top 8 &middot; last weekly call check, Mon Dec 14 close</span></h2><div class="tw"><table id="gates"></table></div><div class="mu" id="gatefoot" style="margin-top:6px;font-size:11.5px"></div></div>
   <div class="sec" id="ddsec"><h2>Drawdown &amp; SPY Regime <span class="mu">&middot; current / max drawdown and the SPY Stage 4 hedge</span></h2><div class="grid3 grid4" id="dd"></div><div class="panel" style="margin-top:10px"><div id="ddcurve"></div></div><div id="flags" style="margin-top:8px"></div></div>
+  <div class="sec" id="driftsec"><h2>Drift Monitor <span class="lvtag" id="driftbadge"></span> <span class="lvtag">REPORT-ONLY</span> <span class="mu" id="driftsub">&middot; compares live Blend with its backtest &middot; never changes trades</span></h2><div class="grid3 grid4" id="drift"></div><div id="driftflags" style="margin-top:8px"></div></div>
   <div class="sec"><h2 id="clsh">Closed Positions <span class="mu" id="clssub"></span></h2><div class="tw clscroll" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty">No closed positions yet &mdash; realized share rotations and call exits will appear here automatically.</div></div>
   <div class="sec" id="dlsec"><h2 id="dlh">Rebalance &amp; Call Log <span class="mu">&middot; mechanical weekly rebalances, call checks and call exits, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><div class="foot" style="margin-top:8px">Written automatically from Blend's runs. Every entry follows the rules; nothing here is discretionary.</div></div>
   <div class="foot" id="foot">Notes: Blend Variant D, FY26 year to date from Fri Jan 2, 2026 open ($10,000), continuing live. This replay uses the true point-in-time S&amp;P 500 + Nasdaq-100 pool, so each stock counts only while it was actually in one of those indexes, and the 7-day earnings filter: at each weekly rebalance, a stock with earnings 0 to 7 days away is not bought or kept, and the next eligible name in Blend rank order takes its slot. It also uses the <b>Equity-Curve Gate</b>: at each Monday open, using the prior close, if the shadow equity curve (the same strategy run fully invested) is 12% or more below its high, shares are cut to 50% across the 8 slots and about 50% is held in cash, until the shadow curve closes back above its 40-day average. In this replay the filter skipped 23 top-8 picks across 15 weekly rebalances. Rankings use the point-in-time quarterly S100 and Liquid Calls lists and the saved daily Blend scores (60% Strength + 40% Options). Share trades include 5 bps per side. In this replay the Equity-Curve Gate turned ON at the Jul 27 open, OFF at the Aug 17 open, and ON again at the Aug 24 open, and it is still ON at the Dec 17 close. Pre-market, intraday and closing marks update automatically from live market data.</div>
@@ -1765,6 +1766,62 @@ modal("guide","guidebtn","guideclose");
   var n=0,iv=setInterval(function(){n++;try{upd()}catch(e){}if(n>40)clearInterval(iv)},250);
   window.addEventListener("load",function(){setTimeout(upd,300)});
   setInterval(function(){try{upd()}catch(e){}},5000);
+})();
+</script>
+<style>
+/* Drift Monitor (added 2026-12-22): read-only report card fed by data.json drift */
+#driftbadge.dg{color:var(--lime);border-color:rgba(132,225,0,.45)}
+#driftbadge.dy{color:var(--amber);border-color:rgba(255,181,71,.45)}
+#driftbadge.dr{color:var(--red);border-color:rgba(230,69,93,.5)}
+#drift .dbig{font-size:20px;font-weight:700;margin:2px 0}
+#drift .dsub{font-size:11.5px;line-height:1.5}
+#drift .dchips{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11.5px;margin-top:2px}
+.dbar{height:4px;background:var(--line);margin-top:6px}
+.dbar i{display:block;height:100%;background:var(--lime)}
+</style>
+<script>
+// Drift Monitor (added 2026-12-22): renders D.drift from data.json; report-only, never affects trading.
+(function(){
+  function dcls(f){f=String(f||"").toLowerCase();return f==="green"?"lime":f==="yellow"?"amber":f==="red"?"red":"mu"}
+  function dname(f){f=String(f||"n/a");return f.toUpperCase()}
+  function ddot(f){return '<span class="'+dcls(f)+'">\u25CF</span> '}
+  function dpct(x,d,sign){if(x==null||!isFinite(x))return "n/a";d=d==null?1:d;return (x<0?"\u2212":(sign?"+":""))+Math.abs(100*x).toFixed(d)+"%"}
+  function dmon(iso){var a=String(iso||"").split("-");var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return a.length<3?"":mn[+a[1]-1]+" "+(+a[2])}
+  function cell(label,big,cls,sub){return '<div><div class="mu">'+label+'</div><div class="dbig '+(cls||"")+'">'+big+'</div><div class="mu dsub">'+sub+'</div></div>'}
+  var LAST=null;
+  function renderDrift(){
+    var sec=document.getElementById("driftsec");if(!sec)return;
+    var D=(window.__BL&&window.__BL.D0)||null;if(!D)return;
+    var X=D.drift||{available:false};
+    var key=JSON.stringify(X);if(key===LAST)return;LAST=key;
+    var badge=document.getElementById("driftbadge"),grid=document.getElementById("drift"),flags=document.getElementById("driftflags");
+    if(!X.available){
+      badge.textContent="NO SNAPSHOT";badge.className="lvtag";
+      grid.innerHTML=cell("Status","n/a","mu","Drift snapshot not available yet; the next daily check will fill this in.");
+      flags.innerHTML="";return;
+    }
+    var st=String(X.status||"n/a").toLowerCase();
+    badge.textContent=dname(st);badge.className="lvtag "+(st==="green"?"dg":st==="yellow"?"dy":st==="red"?"dr":"");
+    var F=X.forward||{},S=X.scores||{},W=X.drawdown||{},Y=X.ytdDist||{};
+    var n=F.n||0,mn=F.min||20,ready=n>=mn;
+    var h="";
+    h+=cell("Overall status",ddot(st)+dname(st),"", "as of the "+dmon(X.asOf)+" close &middot; report-only alarm");
+    h+=cell("Forward sample",n+" / "+mn+' <span class="mu" style="font-size:12px;font-weight:400">sessions</span>',ready?"lime":"",
+      '<div class="dbar"><i style="width:'+Math.min(100,Math.round(100*n/mn))+'%"></i></div>'+(ready?"forward return and win-rate checks active":"forward return and win-rate checks activate at "+mn+" sessions"));
+    var items=S.items||[],chips=items.map(function(i){return '<span>'+ddot(i.flag)+esc2(i.label)+'</span>'}).join("");
+    var ng=(S.nGreen!=null?S.nGreen:0),nt=(S.n!=null?S.n:items.length);
+    h+=cell("Weekly signal scores",ng+" / "+nt+' <span class="mu" style="font-size:12px;font-weight:400">green</span>',ng===nt&&nt>0?"lime":"",
+      (S.rebalance?dmon(S.rebalance)+" rebalance &middot; ":"")+'<div class="dchips">'+chips+'</div>');
+    h+=cell("Drawdown",dpct(W.main,1)+' <span class="mu" style="font-size:12px;font-weight:400">main</span>',"",ddot(W.flag)+"shadow "+dpct(W.shadow,1)+(W.baselineShareAtOrWorse!=null?"<br>"+(100*W.baselineShareAtOrWorse).toFixed(1)+"% of baseline days at or below the main drawdown":""));
+    grid.innerHTML=h;
+    var fl='<div class="flag mu">'+ddot(Y.flag)+'YTD daily-return distribution'+(Y.ytdReturn!=null?' (YTD '+dpct(Y.ytdReturn,1,true)+')':'')+': '+(Y.ksP!=null?'KS p = '+Number(Y.ksP).toFixed(2):'')+(Y.psi!=null?', PSI = '+Number(Y.psi).toFixed(3):'')+' &middot; <b class="'+dcls(Y.flag)+'">'+dname(Y.flag)+'</b></div>';
+    fl+='<div class="flag mu">Report-only: the Drift Monitor compares live Blend with its backtest and never changes, blocks or resizes trades.'+(ready?"":" Forward return and win-rate checks stay pending until "+mn+" forward sessions.")+'</div>';
+    flags.innerHTML=fl;
+  }
+  function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  window.__blendDriftRender=renderDrift;
+  var k=0,iv=setInterval(function(){k++;try{renderDrift()}catch(e){}if(k>60)clearInterval(iv)},250);
+  setInterval(function(){try{renderDrift()}catch(e){}},5000);
 })();
 </script>
 </body>
