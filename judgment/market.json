@@ -1,8 +1,8 @@
 {
  "ok": true,
- "generated_iso": "2026-12-21T15:45:23.837869-06:00",
- "generated_ct": "Mon Dec 21, 3:45 PM CT",
- "session": "closed (after the close)",
+ "generated_iso": "2026-12-22T08:08:31.900473-06:00",
+ "generated_ct": "Tue Dec 22, 8:08 AM CT",
+ "session": "closed (before the open)",
  "last_close": "2026-12-21",
  "strip": {
   "items": [
@@ -13,8 +13,8 @@
     "kind": "pct",
     "last": 731.48,
     "chg": 0.56,
-    "time": "2026-12-21T16:10:00.000-0500",
-    "status": "POST_MKT"
+    "time": "2026-12-21",
+    "status": "PRE_MKT"
    },
    {
     "key": "QQQ",
@@ -23,8 +23,8 @@
     "kind": "pct",
     "last": 677.99,
     "chg": 0.19,
-    "time": "2026-12-21T16:15:00.000-0500",
-    "status": "POST_MKT"
+    "time": "2026-12-21",
+    "status": "PRE_MKT"
    },
    {
     "key": "IWM",
@@ -33,17 +33,17 @@
     "kind": "pct",
     "last": 267.59,
     "chg": 0.29,
-    "time": "2026-12-21T16:10:00.000-0500",
-    "status": "POST_MKT"
+    "time": "2026-12-21",
+    "status": "PRE_MKT"
    },
    {
     "key": "VIX",
     "label": "VIX",
     "feed": ".VIX",
     "kind": "pct",
-    "last": 17.0,
-    "chg": -2.24,
-    "time": "2026-12-21T16:15:01.000-0500",
+    "last": 17.64,
+    "chg": 3.76,
+    "time": "2026-12-22T09:08:31.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -51,9 +51,9 @@
     "label": "10Y",
     "feed": "US10Y",
     "kind": "bp",
-    "last": 5.016,
-    "chg": 4,
-    "time": "2026-12-21T16:39:14.000-0500",
+    "last": 5.022,
+    "chg": 1,
+    "time": "2026-12-22T09:08:03.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -61,9 +61,9 @@
     "label": "DXY",
     "feed": ".DXY",
     "kind": "pct",
-    "last": 106.176,
-    "chg": -0.11,
-    "time": "2026-12-21T16:40:05.000-0500",
+    "last": 106.129,
+    "chg": -0.03,
+    "time": "2026-12-22T09:08:31.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -71,9 +71,9 @@
     "label": "OIL",
     "feed": "@CL.1",
     "kind": "pct",
-    "last": 82.02,
-    "chg": 0.95,
-    "time": "2026-12-21T14:30:38.000-0500",
+    "last": 84.95,
+    "chg": 4.02,
+    "time": "2026-12-22T08:58:31.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -81,14 +81,14 @@
     "label": "GOLD",
     "feed": "@GC.1",
     "kind": "pct",
-    "last": 3634.5,
-    "chg": -1.18,
-    "time": "2026-12-21T16:30:00.000-0500",
+    "last": 3600.7,
+    "chg": -0.97,
+    "time": "2026-12-22T08:58:27.000-0500",
     "status": "REG_MKT"
    }
   ],
-  "as_of": "2026-12-21T15:40:06.005542-06:00",
-  "as_of_ct": "Mon Dec 21, 3:40 PM CT",
+  "as_of": "2026-12-22T08:08:31.977478-06:00",
+  "as_of_ct": "Tue Dec 22, 8:08 AM CT",
   "stale": false
  },
  "regime": {
@@ -124,7 +124,7 @@
    {
     "key": "term",
     "label": "VIX / VIX3M",
-    "value": 0.855,
+    "value": 0.887,
     "score": 1
    },
    {
@@ -268,12 +268,12 @@
  },
  "sentiment": {
   "term": {
-   "vix": 17.0,
+   "vix": 17.64,
    "vix3m": 19.89,
-   "ratio": 0.855,
+   "ratio": 0.887,
    "shape": "contango",
-   "as_of": "2026-12-21T15:40:06.005542-06:00",
-   "as_of_ct": "Mon Dec 21, 3:40 PM CT",
+   "as_of": "2026-12-22T08:08:31.977478-06:00",
+   "as_of_ct": "Tue Dec 22, 8:08 AM CT",
    "stale": false,
    "read": "Near-term fear is priced below later months (contango), the normal calm-market shape."
   },
@@ -309,7 +309,7 @@
   "read": "Options positioning is calm and leans bullish."
  },
  "stale_parts": [],
- "elapsed_s": 0.0,
- "content_hash": "9292b60f3cd5fe83",
+ "elapsed_s": 0.1,
+ "content_hash": "8d4bac4007892465",
  "_errors": {}
 }
