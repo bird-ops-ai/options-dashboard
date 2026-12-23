@@ -1,7 +1,7 @@
 {
  "preview": false,
- "generated": "Tue Dec 22, 3:00 PM CT close",
- "markShort": "Dec 22",
+ "generated": "Wed Dec 23, 8:18 AM CT pre-market",
+ "markShort": "Pre",
  "start": 10000.0,
  "simStart": "2026-01-02",
  "rankSource": "Mon Dec 21 weekly rebalance (point-in-time S100 Blend ranking, 7-day earnings filter, Equity-Curve Gate)",
@@ -4674,6 +4674,25 @@
    "spy_eq": 10626.941418383863,
    "qqq_eq": 10792.342676515178,
    "ts": "2026-12-22T15:00:00-06:00",
+   "hold_vals": {},
+   "dd": -0.17901015264381148,
+   "ret": 0.7524519876643971,
+   "spy_ret": 0.0626941418383864,
+   "qqq_ret": 0.07923426765151786
+  },
+  {
+   "label": "Pre-market 8:18 AM CT",
+   "d": "2026-12-23",
+   "kind": "live",
+   "equity": 17524.51987664397,
+   "shares_val": 8751.269099401747,
+   "calls_val": 0,
+   "cash": 8773.250777242227,
+   "spy": 728.7,
+   "qqq": 669.19,
+   "spy_eq": 10626.941418383863,
+   "qqq_eq": 10792.342676515178,
+   "ts": "2026-12-23T08:18:50.594723-06:00",
    "hold_vals": {},
    "dd": -0.17901015264381148,
    "ret": 0.7524519876643971,
@@ -11025,7 +11044,7 @@
    "dt": "Mon Aug 17 \u00b7 close",
    "tag": "FREEZE",
    "tk": "Calls sleeve",
-   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $18,760.53), so new calls are frozen. The freeze is still on at the Tue Dec 22 close.",
+   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $18,760.53), so new calls are frozen. The freeze is still on at the Wed Dec 23 close.",
    "ord": 3
   },
   {
@@ -12779,9 +12798,9 @@
   "shadowHwm": 20559.963258867087,
   "shadowHwmR": 20559.963258867087,
   "shadowDD17": -0.21651096238593348,
-  "sma40": 15954.771348069433,
-  "sma40R": 15954.771348069433,
-  "vsSma": 0.009635642883688789,
+  "sma40": 15945.56361778956,
+  "sma40R": 15945.56361778956,
+  "vsSma": 0.010218654742250477,
   "trigger": -0.12,
   "transitions": [
    {
@@ -14024,6 +14043,11 @@
     "d": "2026-12-22",
     "v": 16108.505827070341,
     "ma": 15954.771348069433
+   },
+   {
+    "d": "2026-12-23",
+    "v": 16108.505827070341,
+    "ma": 15945.56361778956
    }
   ]
  },
