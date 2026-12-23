@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-23T15:39:30.658632-06:00",
- "generated_ct": "Wed Dec 23, 3:39 PM CT",
+ "generated_iso": "2026-12-23T15:44:07.551547-06:00",
+ "generated_ct": "Wed Dec 23, 3:44 PM CT",
  "session": "closed (after the close)",
  "last_close": "2026-12-23",
  "strip": {
@@ -309,7 +309,7 @@
   "read": "Options positioning is calm and leans bullish."
  },
  "stale_parts": [],
- "elapsed_s": 7.7,
+ "elapsed_s": 0.0,
  "content_hash": "b164de893086edc4",
  "_errors": {}
 }
