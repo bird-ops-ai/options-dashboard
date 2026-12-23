@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-23T11:38:08-06:00",
- "generated_ct": "Dec 23, 11:38 AM CT",
+ "generated_iso": "2026-12-23T15:04:48-06:00",
+ "generated_ct": "Dec 23, 3:04 PM CT",
  "tickers": [
   "PANW",
   "IBM",
@@ -198,7 +198,7 @@
    "NDX lev funds net long, crowded long (97%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, near 52w high (least short) (97%ile) \u00b7 NDX lev funds net long, crowded long (97%ile)",
-  "snapshot_generated": "2026-12-23 11:38",
+  "snapshot_generated": "2026-12-23 15:04",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1686,6 +1686,6 @@
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 30.3,
+ "elapsed_s": 2.9,
  "content_hash": "147af1e37326f19c"
 }
