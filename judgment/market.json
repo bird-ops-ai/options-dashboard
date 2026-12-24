@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-24T13:34:37.489726-06:00",
- "generated_ct": "Thu Dec 24, 1:34 PM CT",
+ "generated_iso": "2026-12-24T14:13:36.445310-06:00",
+ "generated_ct": "Thu Dec 24, 2:13 PM CT",
  "session": "closed (after the close)",
  "last_close": "2026-12-24",
  "strip": {
@@ -51,9 +51,9 @@
     "label": "10Y",
     "feed": "US10Y",
     "kind": "bp",
-    "last": 5.03,
+    "last": 5.028,
     "chg": 0,
-    "time": "2026-12-24T14:00:38.000-0500",
+    "time": "2026-12-24T14:30:00.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -61,9 +61,9 @@
     "label": "DXY",
     "feed": ".DXY",
     "kind": "pct",
-    "last": 106.076,
-    "chg": -0.27,
-    "time": "2026-12-24T14:13:04.000-0500",
+    "last": 106.112,
+    "chg": -0.24,
+    "time": "2026-12-24T15:13:33.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -87,8 +87,8 @@
     "status": "REG_MKT"
    }
   ],
-  "as_of": "2026-12-24T13:13:05.971848-06:00",
-  "as_of_ct": "Thu Dec 24, 1:13 PM CT",
+  "as_of": "2026-12-24T14:13:36.589598-06:00",
+  "as_of_ct": "Thu Dec 24, 2:13 PM CT",
   "stale": false
  },
  "regime": {
@@ -272,8 +272,8 @@
    "vix3m": 18.71,
    "ratio": 0.792,
    "shape": "contango",
-   "as_of": "2026-12-24T13:13:05.971848-06:00",
-   "as_of_ct": "Thu Dec 24, 1:13 PM CT",
+   "as_of": "2026-12-24T14:13:36.589598-06:00",
+   "as_of_ct": "Thu Dec 24, 2:13 PM CT",
    "stale": false,
    "read": "Near-term fear is priced below later months (contango), the normal calm-market shape."
   },
@@ -309,7 +309,7 @@
   "read": "Options positioning is calm and leans bullish."
  },
  "stale_parts": [],
- "elapsed_s": 0.0,
- "content_hash": "0c2bdcaaea645344",
+ "elapsed_s": 0.1,
+ "content_hash": "bebb29edb2da7387",
  "_errors": {}
 }
