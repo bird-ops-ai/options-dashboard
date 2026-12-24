@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-24T12:39:15.161065-06:00",
- "generated_ct": "Thu Dec 24, 12:39 PM CT",
+ "generated_iso": "2026-12-24T13:13:05.876170-06:00",
+ "generated_ct": "Thu Dec 24, 1:13 PM CT",
  "session": "closed (after the close)",
  "last_close": "2026-12-24",
  "strip": {
@@ -51,9 +51,9 @@
     "label": "10Y",
     "feed": "US10Y",
     "kind": "bp",
-    "last": 5.028,
+    "last": 5.03,
     "chg": 0,
-    "time": "2026-12-24T13:17:52.000-0500",
+    "time": "2026-12-24T14:00:38.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -61,9 +61,9 @@
     "label": "DXY",
     "feed": ".DXY",
     "kind": "pct",
-    "last": 106.066,
-    "chg": -0.28,
-    "time": "2026-12-24T13:39:14.000-0500",
+    "last": 106.076,
+    "chg": -0.27,
+    "time": "2026-12-24T14:13:04.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -71,9 +71,9 @@
     "label": "OIL",
     "feed": "@CL.1",
     "kind": "pct",
-    "last": 80.94,
-    "chg": -0.43,
-    "time": "2026-12-24T13:29:13.000-0500",
+    "last": 80.63,
+    "chg": -0.81,
+    "time": "2026-12-24T13:44:59.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -81,14 +81,14 @@
     "label": "GOLD",
     "feed": "@GC.1",
     "kind": "pct",
-    "last": 3653.6,
-    "chg": 0.97,
-    "time": "2026-12-24T13:29:10.000-0500",
+    "last": 3651.5,
+    "chg": 0.91,
+    "time": "2026-12-24T13:44:57.000-0500",
     "status": "REG_MKT"
    }
   ],
-  "as_of": "2026-12-24T12:39:15.282755-06:00",
-  "as_of_ct": "Thu Dec 24, 12:39 PM CT",
+  "as_of": "2026-12-24T13:13:05.971848-06:00",
+  "as_of_ct": "Thu Dec 24, 1:13 PM CT",
   "stale": false
  },
  "regime": {
@@ -272,8 +272,8 @@
    "vix3m": 18.71,
    "ratio": 0.792,
    "shape": "contango",
-   "as_of": "2026-12-24T12:39:15.282755-06:00",
-   "as_of_ct": "Thu Dec 24, 12:39 PM CT",
+   "as_of": "2026-12-24T13:13:05.971848-06:00",
+   "as_of_ct": "Thu Dec 24, 1:13 PM CT",
    "stale": false,
    "read": "Near-term fear is priced below later months (contango), the normal calm-market shape."
   },
@@ -309,7 +309,7 @@
   "read": "Options positioning is calm and leans bullish."
  },
  "stale_parts": [],
- "elapsed_s": 8.0,
- "content_hash": "8ec79e7557411fd2",
+ "elapsed_s": 0.1,
+ "content_hash": "0c2bdcaaea645344",
  "_errors": {}
 }
