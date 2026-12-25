@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-24T15:47:38-06:00",
- "generated_ct": "Dec 24, 3:47 PM CT",
+ "generated_iso": "2026-12-25T08:15:07-06:00",
+ "generated_ct": "Dec 25, 8:15 AM CT",
  "tickers": [
   "PANW",
   "IBM",
@@ -19,11 +19,11 @@
     "id": "BAMLH0A0HYM2",
     "label": "HY credit spread (OAS)",
     "unit": "pct",
-    "date": "2026-12-22",
-    "value": 3.58,
-    "chg_1m": -0.05,
-    "chg_3m": 0.78,
-    "pctile_1y": 93
+    "date": "2026-12-23",
+    "value": 3.55,
+    "chg_1m": -0.17,
+    "chg_3m": 0.62,
+    "pctile_1y": 92
    },
    {
     "id": "DFII10",
@@ -49,11 +49,11 @@
     "id": "T10Y2Y",
     "label": "10Y-2Y curve",
     "unit": "pct",
-    "date": "2026-12-23",
-    "value": 0.17,
-    "chg_1m": -0.12,
-    "chg_3m": -0.08,
-    "pctile_1y": 3
+    "date": "2026-12-24",
+    "value": 0.19,
+    "chg_1m": -0.09,
+    "chg_3m": -0.07,
+    "pctile_1y": 5
    },
    {
     "id": "ICSA",
@@ -189,7 +189,7 @@
    "extremes": 3
   },
   "regime": [
-   "credit moderate (near 1y wide), stable",
+   "credit moderate (near 1y wide), tightening",
    "real yields steady",
    "curve flat",
    "stress below-avg",
@@ -197,13 +197,13 @@
    "S&P lev funds net short, neutral (43%ile)",
    "NDX lev funds net short, neutral (78%ile)"
   ],
-  "regime_line": "credit moderate (near 1y wide), stable \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-24 15:47",
+  "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
+  "snapshot_generated": "2026-12-25 08:15",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
     "label": "BEARISH",
-    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.58% (-5bp over 1 month, 93rd percentile of the past year) and widening, while the 10-year real yield is 2.86% (+9bp over 1 month) and little changed. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
+    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.55% (-17bp over 1 month, 92nd percentile of the past year) and widening, while the 10-year real yield is 2.86% (+9bp over 1 month) and little changed. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
    },
    "liquidity": {
     "stance": "bearish",
@@ -886,7 +886,7 @@
     "cik": "0001744489",
     "days": 90,
     "counts": {
-     "Form 4": 39,
+     "Form 4": 38,
      "144": 6,
      "8-K/A": 1,
      "8-K": 4,
@@ -955,7 +955,7 @@
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 39,
+     "filings": 38,
      "buys": {
       "count": 0,
       "shares": 0,
@@ -1014,7 +1014,7 @@
     "cik": "0001730168",
     "days": 90,
     "counts": {
-     "Form 4": 9,
+     "Form 4": 8,
      "144": 8,
      "10-K": 1,
      "8-K": 2
@@ -1082,7 +1082,7 @@
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 9,
+     "filings": 8,
      "buys": {
       "count": 0,
       "shares": 0,
@@ -1094,9 +1094,9 @@
       "value": 25895545.56
      },
      "sells_10b5_1": {
-      "count": 50,
-      "shares": 1404783.0,
-      "value": 500322634.17
+      "count": 34,
+      "shares": 702593.0,
+      "value": 250316450.55
      },
      "cluster_buy": false,
      "sellers": [
@@ -1142,7 +1142,7 @@
     "cik": "0001594805",
     "days": 90,
     "counts": {
-     "144": 9,
+     "144": 8,
      "8-K": 2,
      "Form 4": 1,
      "S-3ASR": 1,
@@ -1590,7 +1590,12 @@
    }
   ],
   "source": "Google News RSS (public)",
-  "notes": []
+  "notes": [
+   "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "AVGO feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "DIS feed: HTTPError: HTTP Error 503: Service Unavailable"
+  ]
  },
  "catalysts": {
   "available": true,
@@ -1675,10 +1680,14 @@
   ]
  },
  "notes": [
+  "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "AVGO feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "DIS feed: HTTPError: HTTP Error 503: Service Unavailable",
   "CPI schedule unavailable",
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 2.5,
- "content_hash": "fb7f59ece3d6c15d"
+ "elapsed_s": 31.5,
+ "content_hash": "7cfcada4c394cd29"
 }
