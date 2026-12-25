@@ -1,7 +1,7 @@
 {
  "preview": false,
- "generated": "Fri Dec 25, 2:42 PM CT live",
- "markShort": "Live",
+ "generated": "Fri Dec 25, 3:07 PM CT after-hours",
+ "markShort": "Post",
  "start": 10000.0,
  "simStart": "2026-01-02",
  "rankSource": "Mon Dec 21 weekly rebalance (point-in-time S100 Blend ranking, 7-day earnings filter, Equity-Curve Gate)",
@@ -4719,7 +4719,7 @@
    "qqq_ret": 0.09802277198980769
   },
   {
-   "label": "Live 2:42 PM CT",
+   "label": "After-hours 3:07 PM CT",
    "d": "2026-12-25",
    "kind": "live",
    "equity": 17701.531571170897,
@@ -4730,7 +4730,7 @@
    "qqq": 680.84,
    "spy_eq": 10795.088302635226,
    "qqq_eq": 10980.227719898077,
-   "ts": "2026-12-25T14:42:57.195127-06:00",
+   "ts": "2026-12-25T15:07:42.418794-06:00",
    "hold_vals": {},
    "dd": -0.17071749726193108,
    "ret": 0.7701531571170896,
