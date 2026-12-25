@@ -1,8 +1,8 @@
 {
  "ok": true,
- "generated_iso": "2026-12-24T15:47:40.531653-06:00",
- "generated_ct": "Thu Dec 24, 3:47 PM CT",
- "session": "closed (after the close)",
+ "generated_iso": "2026-12-25T08:15:39.269149-06:00",
+ "generated_ct": "Fri Dec 25, 8:15 AM CT",
+ "session": "closed (holiday)",
  "last_close": "2026-12-24",
  "strip": {
   "items": [
@@ -13,7 +13,7 @@
     "kind": "pct",
     "last": 740.23,
     "chg": 0.79,
-    "time": "2026-12-24T13:10:00.000-0500",
+    "time": "2026-12-24",
     "status": "POST_MKT"
    },
    {
@@ -23,7 +23,7 @@
     "kind": "pct",
     "last": 680.84,
     "chg": 0.53,
-    "time": "2026-12-24T13:15:00.000-0500",
+    "time": "2026-12-24",
     "status": "POST_MKT"
    },
    {
@@ -33,7 +33,7 @@
     "kind": "pct",
     "last": 268.07,
     "chg": 0.49,
-    "time": "2026-12-24T13:10:00.000-0500",
+    "time": "2026-12-24",
     "status": "POST_MKT"
    },
    {
@@ -42,8 +42,8 @@
     "feed": ".VIX",
     "kind": "pct",
     "last": 14.82,
-    "chg": -5.48,
-    "time": "2026-12-24T13:15:00.000-0500",
+    "chg": 0.0,
+    "time": "2026-12-24",
     "status": "REG_MKT"
    },
    {
@@ -61,9 +61,9 @@
     "label": "DXY",
     "feed": ".DXY",
     "kind": "pct",
-    "last": 106.112,
-    "chg": -0.24,
-    "time": "2026-12-24T16:39:32.000-0500",
+    "last": 106.064,
+    "chg": 0.0,
+    "time": "2026-12-24",
     "status": "REG_MKT"
    },
    {
@@ -73,7 +73,7 @@
     "kind": "pct",
     "last": 80.63,
     "chg": -0.81,
-    "time": "2026-12-24T13:44:59.000-0500",
+    "time": "2026-12-24",
     "status": "REG_MKT"
    },
    {
@@ -83,12 +83,12 @@
     "kind": "pct",
     "last": 3651.5,
     "chg": 0.91,
-    "time": "2026-12-24T13:44:57.000-0500",
+    "time": "2026-12-24",
     "status": "REG_MKT"
    }
   ],
-  "as_of": "2026-12-24T15:39:33.019552-06:00",
-  "as_of_ct": "Thu Dec 24, 3:39 PM CT",
+  "as_of": "2026-12-25T08:15:39.434144-06:00",
+  "as_of_ct": "Fri Dec 25, 8:15 AM CT",
   "stale": false
  },
  "regime": {
@@ -272,8 +272,8 @@
    "vix3m": 18.71,
    "ratio": 0.792,
    "shape": "contango",
-   "as_of": "2026-12-24T15:39:33.019552-06:00",
-   "as_of_ct": "Thu Dec 24, 3:39 PM CT",
+   "as_of": "2026-12-25T08:15:39.434144-06:00",
+   "as_of_ct": "Fri Dec 25, 8:15 AM CT",
    "stale": false,
    "read": "Near-term fear is priced below later months (contango), the normal calm-market shape."
   },
@@ -309,7 +309,7 @@
   "read": "Options positioning is calm and leans bullish."
  },
  "stale_parts": [],
- "elapsed_s": 0.0,
- "content_hash": "dfc9920a17a58385",
+ "elapsed_s": 0.2,
+ "content_hash": "f0a591bd38ae708e",
  "_errors": {}
 }
