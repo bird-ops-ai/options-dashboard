@@ -1,16 +1,16 @@
 {
  "ok": true,
- "generated_iso": "2026-12-28T16:10:37-06:00",
- "generated_ct": "Dec 28, 4:10 PM CT",
+ "generated_iso": "2026-12-28T16:54:56-06:00",
+ "generated_ct": "Dec 28, 4:54 PM CT",
  "tickers": [
   "PANW",
+  "AVGO",
   "SHOP",
   "CSCO",
-  "AVGO",
+  "IBM",
   "APP",
-  "ANET",
   "DIS",
-  "IBM"
+  "MA"
  ],
  "macro": {
   "available": true,
@@ -198,7 +198,7 @@
    "NDX lev funds net short, neutral (78%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-28 16:10",
+  "snapshot_generated": "2026-12-28 16:54",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -351,6 +351,134 @@
       "fp": "Q1",
       "fy": 2027,
       "form": "10-Q"
+     }
+    }
+   },
+   {
+    "ticker": "AVGO",
+    "kind": "stock",
+    "company": "Broadcom Inc.",
+    "cik": "0001730168",
+    "days": 90,
+    "counts": {
+     "Form 4": 8,
+     "144": 8,
+     "10-K": 1,
+     "8-K": 2
+    },
+    "filings": [
+     {
+      "form": "Form 4",
+      "date": "2026-12-23",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000104/xslF345X06/wk-form4_1798070586.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-23",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000102/xslF345X06/wk-form4_1798068837.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-23",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000160842526000004/xslF345X06/wk-form4_1798068457.xml",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-23",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000100/xslF345X06/wk-form4_1798068148.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-23",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001368/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-23",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001367/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-21",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001356/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-12-21",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001355/xsl144X01/primary_doc.xml",
+      "dilution": false
+     }
+    ],
+    "dilution_flag": false,
+    "dilution": [],
+    "form4": {
+     "available": true,
+     "days": 90,
+     "filings": 8,
+     "buys": {
+      "count": 0,
+      "shares": 0,
+      "value": 0
+     },
+     "sells_discretionary": {
+      "count": 4,
+      "shares": 65683.0,
+      "value": 25895545.56
+     },
+     "sells_10b5_1": {
+      "count": 34,
+      "shares": 702593.0,
+      "value": 250316450.55
+     },
+     "cluster_buy": false,
+     "sellers": [
+      "Brazeal Mark David",
+      "Kawwas Charlie B",
+      "O'Toole Amie Thuener"
+     ]
+    },
+    "financials": {
+     "revenue": {
+      "label": "Revenue",
+      "value": 106531000000,
+      "yoy_pct": 66.7,
+      "period_end": "2026-11-01",
+      "fp": "FY",
+      "fy": 2026,
+      "form": "10-K"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 54742000000,
+      "yoy_pct": 114.8,
+      "period_end": "2026-11-01",
+      "fp": "FY",
+      "fy": 2026,
+      "form": "10-K"
+     },
+     "net_income": {
+      "label": "Net income",
+      "value": 45466000000,
+      "yoy_pct": 96.6,
+      "period_end": "2026-11-01",
+      "fp": "FY",
+      "fy": 2026,
+      "form": "10-K"
      }
     }
    },
@@ -612,130 +740,138 @@
     }
    },
    {
-    "ticker": "AVGO",
+    "ticker": "IBM",
     "kind": "stock",
-    "company": "Broadcom Inc.",
-    "cik": "0001730168",
+    "company": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "cik": "0000051143",
     "days": 90,
     "counts": {
-     "Form 4": 8,
-     "144": 8,
-     "10-K": 1,
-     "8-K": 2
+     "S-3ASR": 1,
+     "Form 4": 13,
+     "8-K": 3,
+     "424B5": 1,
+     "424B3": 1,
+     "10-Q": 1
     },
     "filings": [
      {
-      "form": "Form 4",
-      "date": "2026-12-23",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000104/xslF345X06/wk-form4_1798070586.xml",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-12-23",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000102/xslF345X06/wk-form4_1798068837.xml",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-12-23",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000160842526000004/xslF345X06/wk-form4_1798068457.xml",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-12-23",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000100/xslF345X06/wk-form4_1798068148.xml",
-      "dilution": false
-     },
-     {
-      "form": "144",
-      "date": "2026-12-23",
-      "desc": "Planned insider sale notice",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001368/xsl144X01/primary_doc.xml",
-      "dilution": false
-     },
-     {
-      "form": "144",
-      "date": "2026-12-23",
-      "desc": "Planned insider sale notice",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001367/xsl144X01/primary_doc.xml",
-      "dilution": false
-     },
-     {
-      "form": "144",
+      "form": "S-3ASR",
       "date": "2026-12-21",
-      "desc": "Planned insider sale notice",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001356/xsl144X01/primary_doc.xml",
+      "desc": "Automatic shelf registration",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926139670/tm2631636-1_s3asr.htm",
+      "dilution": true
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-12-11",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000187541526000006/xslF345X06/primarydocument.xml",
       "dilution": false
      },
      {
-      "form": "144",
-      "date": "2026-12-21",
-      "desc": "Planned insider sale notice",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000192109426001355/xsl144X01/primary_doc.xml",
+      "form": "8-K",
+      "date": "2026-11-19",
+      "desc": "Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926130189/tm2630132d1_8k.htm",
+      "dilution": false
+     },
+     {
+      "form": "424B5",
+      "date": "2026-11-16",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926128526/tm2628653-2_424b5.htm",
+      "dilution": true
+     },
+     {
+      "form": "424B3",
+      "date": "2026-11-09",
+      "desc": "Prospectus supplement",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926124179/tm2628653-1_424b3.htm",
+      "dilution": true
+     },
+     {
+      "form": "10-Q",
+      "date": "2026-10-22",
+      "desc": "Quarterly report",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+      "dilution": false
+     },
+     {
+      "form": "8-K",
+      "date": "2026-10-21",
+      "desc": "Results of operations and financial condition; Financial statements and exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021.htm",
+      "dilution": false
+     },
+     {
+      "form": "Form 4",
+      "date": "2026-10-01",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000163025326000005/xslF345X06/primarydocument.xml",
       "dilution": false
      }
     ],
-    "dilution_flag": false,
-    "dilution": [],
+    "dilution_flag": true,
+    "dilution": [
+     {
+      "form": "S-3ASR",
+      "date": "2026-12-21",
+      "desc": "Automatic shelf registration",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926139670/tm2631636-1_s3asr.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-11-16",
+      "desc": "Prospectus supplement (offering)",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926128526/tm2628653-2_424b5.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-11-09",
+      "desc": "Prospectus supplement",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926124179/tm2628653-1_424b3.htm"
+     }
+    ],
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 8,
+     "filings": 13,
      "buys": {
       "count": 0,
       "shares": 0,
       "value": 0
      },
      "sells_discretionary": {
-      "count": 4,
-      "shares": 65683.0,
-      "value": 25895545.56
+      "count": 0,
+      "shares": 0,
+      "value": 0
      },
      "sells_10b5_1": {
-      "count": 34,
-      "shares": 702593.0,
-      "value": 250316450.55
+      "count": 0,
+      "shares": 0,
+      "value": 0
      },
      "cluster_buy": false,
-     "sellers": [
-      "Brazeal Mark David",
-      "Kawwas Charlie B",
-      "O'Toole Amie Thuener"
-     ]
+     "sellers": []
     },
     "financials": {
      "revenue": {
       "label": "Revenue",
-      "value": 106531000000,
-      "yoy_pct": 66.7,
-      "period_end": "2026-11-01",
-      "fp": "FY",
+      "value": 17103000000,
+      "yoy_pct": 4.7,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
       "fy": 2026,
-      "form": "10-K"
-     },
-     "operating_income": {
-      "label": "Operating income",
-      "value": 54742000000,
-      "yoy_pct": 114.8,
-      "period_end": "2026-11-01",
-      "fp": "FY",
-      "fy": 2026,
-      "form": "10-K"
+      "form": "10-Q"
      },
      "net_income": {
       "label": "Net income",
-      "value": 45466000000,
-      "yoy_pct": 96.6,
-      "period_end": "2026-11-01",
-      "fp": "FY",
+      "value": 2190000000,
+      "yoy_pct": 25.6,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
       "fy": 2026,
-      "form": "10-K"
+      "form": "10-Q"
      }
     }
    },
@@ -858,134 +994,6 @@
       "label": "Net income",
       "value": 1438902000,
       "yoy_pct": 72.2,
-      "period_end": "2026-09-30",
-      "fp": "Q3",
-      "fy": 2026,
-      "form": "10-Q"
-     }
-    }
-   },
-   {
-    "ticker": "ANET",
-    "kind": "stock",
-    "company": "Arista Networks, Inc.",
-    "cik": "0001596532",
-    "days": 90,
-    "counts": {
-     "Form 4": 45,
-     "144": 26,
-     "10-Q": 1,
-     "8-K": 1
-    },
-    "filings": [
-     {
-      "form": "Form 4",
-      "date": "2026-12-23",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000342/xslF345X06/edgardoc.xml",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-12-23",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000341/xslF345X06/edgardoc.xml",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-12-21",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000338/xslF345X06/edgardoc.xml",
-      "dilution": false
-     },
-     {
-      "form": "144",
-      "date": "2026-12-21",
-      "desc": "Planned insider sale notice",
-      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000195004726012552/xsl144X01/primary_doc.xml",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-12-18",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000336/xslF345X06/edgardoc.xml",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-12-17",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000334/xslF345X06/edgardoc.xml",
-      "dilution": false
-     },
-     {
-      "form": "144",
-      "date": "2026-12-17",
-      "desc": "Planned insider sale notice",
-      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000195004726012440/xsl144X01/primary_doc.xml",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-12-16",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000332/xslF345X06/edgardoc.xml",
-      "dilution": false
-     }
-    ],
-    "dilution_flag": false,
-    "dilution": [],
-    "form4": {
-     "available": true,
-     "days": 90,
-     "filings": 45,
-     "buys": {
-      "count": 0,
-      "shares": 0,
-      "value": 0
-     },
-     "sells_discretionary": {
-      "count": 0,
-      "shares": 0,
-      "value": 0
-     },
-     "sells_10b5_1": {
-      "count": 39,
-      "shares": 353057.0,
-      "value": 69344213.26
-     },
-     "cluster_buy": false,
-     "sellers": [
-      "BECHTOLSHEIM ANDREAS",
-      "Breithaupt Chantelle Yvette",
-      "Duda Kenneth"
-     ]
-    },
-    "financials": {
-     "revenue": {
-      "label": "Revenue",
-      "value": 3657600000,
-      "yoy_pct": 58.5,
-      "period_end": "2026-09-30",
-      "fp": "Q3",
-      "fy": 2026,
-      "form": "10-Q"
-     },
-     "operating_income": {
-      "label": "Operating income",
-      "value": 1642400000,
-      "yoy_pct": 67.9,
-      "period_end": "2026-09-30",
-      "fp": "Q3",
-      "fy": 2026,
-      "form": "10-Q"
-     },
-     "net_income": {
-      "label": "Net income",
-      "value": 1560400000,
-      "yoy_pct": 82.9,
       "period_end": "2026-09-30",
       "fp": "Q3",
       "fy": 2026,
@@ -1122,102 +1130,81 @@
     }
    },
    {
-    "ticker": "IBM",
+    "ticker": "MA",
     "kind": "stock",
-    "company": "INTERNATIONAL BUSINESS MACHINES CORP",
-    "cik": "0000051143",
+    "company": "Mastercard Inc",
+    "cik": "0001141391",
     "days": 90,
     "counts": {
-     "S-3ASR": 1,
-     "Form 4": 13,
-     "8-K": 3,
-     "424B5": 1,
-     "424B3": 1,
-     "10-Q": 1
+     "Form 4": 10,
+     "144": 6,
+     "10-Q": 1,
+     "8-K": 1
     },
     "filings": [
      {
-      "form": "S-3ASR",
-      "date": "2026-12-21",
-      "desc": "Automatic shelf registration",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926139670/tm2631636-1_s3asr.htm",
-      "dilution": true
+      "form": "Form 4",
+      "date": "2026-12-04",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000130/xslF345X06/wk-form4_1796419142.xml",
+      "dilution": false
      },
      {
       "form": "Form 4",
-      "date": "2026-12-11",
+      "date": "2026-12-02",
       "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000187541526000006/xslF345X06/primarydocument.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000128/xslF345X06/wk-form4_1796246687.xml",
       "dilution": false
      },
      {
-      "form": "8-K",
-      "date": "2026-11-19",
-      "desc": "Financial statements and exhibits",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926130189/tm2630132d1_8k.htm",
+      "form": "Form 4",
+      "date": "2026-11-03",
+      "desc": "Insider transaction",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000126/xslF345X06/wk-form4_1793740575.xml",
       "dilution": false
      },
      {
-      "form": "424B5",
-      "date": "2026-11-16",
-      "desc": "Prospectus supplement (offering)",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926128526/tm2628653-2_424b5.htm",
-      "dilution": true
+      "form": "144",
+      "date": "2026-11-02",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000195004726010574/xsl144X01/primary_doc.xml",
+      "dilution": false
      },
      {
-      "form": "424B3",
-      "date": "2026-11-09",
-      "desc": "Prospectus supplement",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926124179/tm2628653-1_424b3.htm",
-      "dilution": true
+      "form": "144",
+      "date": "2026-10-30",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000195004726010506/xsl144X01/primary_doc.xml",
+      "dilution": false
+     },
+     {
+      "form": "144",
+      "date": "2026-10-30",
+      "desc": "Planned insider sale notice",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000195004726010502/xsl144X01/primary_doc.xml",
+      "dilution": false
      },
      {
       "form": "10-Q",
-      "date": "2026-10-22",
+      "date": "2026-10-29",
       "desc": "Quarterly report",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
       "dilution": false
      },
      {
       "form": "8-K",
-      "date": "2026-10-21",
+      "date": "2026-10-29",
       "desc": "Results of operations and financial condition; Financial statements and exhibits",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021.htm",
-      "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-10-01",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000163025326000005/xslF345X06/primarydocument.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000122/ma-20261029.htm",
       "dilution": false
      }
     ],
-    "dilution_flag": true,
-    "dilution": [
-     {
-      "form": "S-3ASR",
-      "date": "2026-12-21",
-      "desc": "Automatic shelf registration",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926139670/tm2631636-1_s3asr.htm"
-     },
-     {
-      "form": "424B5",
-      "date": "2026-11-16",
-      "desc": "Prospectus supplement (offering)",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926128526/tm2628653-2_424b5.htm"
-     },
-     {
-      "form": "424B3",
-      "date": "2026-11-09",
-      "desc": "Prospectus supplement",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926124179/tm2628653-1_424b3.htm"
-     }
-    ],
+    "dilution_flag": false,
+    "dilution": [],
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 13,
+     "filings": 10,
      "buys": {
       "count": 0,
       "shares": 0,
@@ -1229,18 +1216,30 @@
       "value": 0
      },
      "sells_10b5_1": {
-      "count": 0,
-      "shares": 0,
-      "value": 0
+      "count": 6,
+      "shares": 13693.0,
+      "value": 8653167.44
      },
      "cluster_buy": false,
-     "sellers": []
+     "sellers": [
+      "GENACHOWSKI JULIUS",
+      "Ling Hai"
+     ]
     },
     "financials": {
      "revenue": {
       "label": "Revenue",
-      "value": 17103000000,
-      "yoy_pct": 4.7,
+      "value": 9807000000,
+      "yoy_pct": 14.0,
+      "period_end": "2026-09-30",
+      "fp": "Q3",
+      "fy": 2026,
+      "form": "10-Q"
+     },
+     "operating_income": {
+      "label": "Operating income",
+      "value": 5862000000,
+      "yoy_pct": 15.8,
       "period_end": "2026-09-30",
       "fp": "Q3",
       "fy": 2026,
@@ -1248,8 +1247,8 @@
      },
      "net_income": {
       "label": "Net income",
-      "value": 2190000000,
-      "yoy_pct": 25.6,
+      "value": 4628000000,
+      "yoy_pct": 17.9,
       "period_end": "2026-09-30",
       "fp": "Q3",
       "fy": 2026,
@@ -1296,6 +1295,40 @@
       "source": "Barchart.com",
       "published_ct": "Dec 24, 6:00 AM CT",
       "published_iso": "2026-12-24T06:00:21-06:00"
+     }
+    ]
+   },
+   {
+    "key": "AVGO",
+    "label": "AVGO",
+    "items": [
+     {
+      "title": "Broadcom: The $50 Billion Red Flag Doesn't Scare Me (NASDAQ:AVGO)",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQLTlFOExmYlNaV1FPMFo0TTE4dFJ5SlFJWE9Bd0s5RDdaaTBvY2pqbUFqVEhncXdGRVlyN21pX215TDFTQ0lMRjcwN1pGbUNMamlCcDdHbUx5Q3hYWEdJdUJPT19ObzdDd2lzSXdHdXRaSWM3S3JkVVlTSy12R0lvVFFkUUxVUUZnWTAwNUQwbFQ3NDg?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 24, 9:16 AM CT",
+      "published_iso": "2026-12-24T09:16:33-06:00"
+     },
+     {
+      "title": "Broadcom CEO Hock Tan Sells $17 Million of AVGO Stock Near $400",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWHdwamxSUHJHMWVBSWFTWGtUeUFKREJSeWpMOTRxQlJsaTcwRVNfSjQ1LXFpajc1YldlcEdmZ3kwc0RvSUt4WXVJRExVVUl0YW9wVUFvYjYwVkRXclc5dk9menpDbDFBOTdBZmJwaGZabGF2RjlvVHZlMU5MRWRXQ1J5MEUxc1loNXFZZlRpM2tCTUV0ajNBOTJwSWJOUEQySjRJSEFoWFI?oc=5",
+      "source": "24/7 Wall St.",
+      "published_ct": "Dec 24, 8:37 AM CT",
+      "published_iso": "2026-12-24T08:37:00-06:00"
+     },
+     {
+      "title": "4 stocks to watch on Thursday: GOOG, NVDA, AVGO, and SKHY",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNX09na3d2bkRxWDQ4dGxBamhiVXd1OW5TRHRpTmtncV9PM3Q3aDFZaElEb3A3Z2xJVTZGYW9zczlpbHlnVHlLYzdoYW1UVzNXUl96Und4TzdCODhxX3MyMVV1UTVjTS1LeHluZy1mRWZLcXp1aFQ4RHB2UGd2SWMxZ25maWJCSUU5NXpxVExxQ2FqMmpENFE?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 24, 8:05 AM CT",
+      "published_iso": "2026-12-24T08:05:08-06:00"
+     },
+     {
+      "title": "What's Going On With Broadcom Stock Wednesday?",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeHBGeTdzaUVkZ2ZuaFNHcndQcG9XQmNCWnNxakVRUHBXakxSZmlCOFdOMGNhWnhVNl8yLVZmVkxNTjB0WHR2Sm5MdXlTbU94NjNjalZINmh5MzFvMEE1eWtMUVViTmVHd3lzYjJXeW9DQm1GSGF2cjlKRGJEQUxOemppcWdKUFpWSlludjVVdTN4cTVVNXVPdU93eWJiYlZR?oc=5",
+      "source": "Benzinga",
+      "published_ct": "Dec 23, 9:57 AM CT",
+      "published_iso": "2026-12-23T09:57:25-06:00"
      }
     ]
    },
@@ -1361,36 +1394,36 @@
     ]
    },
    {
-    "key": "AVGO",
-    "label": "AVGO",
+    "key": "IBM",
+    "label": "IBM",
     "items": [
      {
-      "title": "Broadcom: The $50 Billion Red Flag Doesn't Scare Me (NASDAQ:AVGO)",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQLTlFOExmYlNaV1FPMFo0TTE4dFJ5SlFJWE9Bd0s5RDdaaTBvY2pqbUFqVEhncXdGRVlyN21pX215TDFTQ0lMRjcwN1pGbUNMamlCcDdHbUx5Q3hYWEdJdUJPT19ObzdDd2lzSXdHdXRaSWM3S3JkVVlTSy12R0lvVFFkUUxVUUZnWTAwNUQwbFQ3NDg?oc=5",
-      "source": "Seeking Alpha",
-      "published_ct": "Dec 24, 9:16 AM CT",
-      "published_iso": "2026-12-24T09:16:33-06:00"
+      "title": "Cisco, IBM Share Gains Contribute To Dow's 417-Point Jump",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQjZtY2tfeDNjRkNwWXJWcFNxdnlrcHFpSjdXaGtrN21TZzJNSXFUSndGblBiNzBrcVF3X3E5c194ODhCUHVjMEJCdk9kdHpyVU1qNnlvM3NVMzlDR0ZzaGtiMEdkYm1fSWZBclRIem55YkUxOWduMWpuczlueER1aWhVVVU5VFc3a2lObXVBQS1CbTljSmlYUTN6TQ?oc=5",
+      "source": "Moomoo",
+      "published_ct": "Dec 24, 9:47 AM CT",
+      "published_iso": "2026-12-24T09:47:00-06:00"
      },
      {
-      "title": "Broadcom CEO Hock Tan Sells $17 Million of AVGO Stock Near $400",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWHdwamxSUHJHMWVBSWFTWGtUeUFKREJSeWpMOTRxQlJsaTcwRVNfSjQ1LXFpajc1YldlcEdmZ3kwc0RvSUt4WXVJRExVVUl0YW9wVUFvYjYwVkRXclc5dk9menpDbDFBOTdBZmJwaGZabGF2RjlvVHZlMU5MRWRXQ1J5MEUxc1loNXFZZlRpM2tCTUV0ajNBOTJwSWJOUEQySjRJSEFoWFI?oc=5",
-      "source": "24/7 Wall St.",
-      "published_ct": "Dec 24, 8:37 AM CT",
-      "published_iso": "2026-12-24T08:37:00-06:00"
+      "title": "Arista Networks vs. IBM: Which Stock Is a Better Buy for 2027?",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBiRlpZWUdDMmhxanM0NDR6ZFB4SGtHSFNHVVViLXZsVFN0M1B1UUtuVk5qLVA0ZzJSN1RPM1M0amdCTEFNZFdZSkxWX2ljZFdXbGZOanE1a3ZiY1Z2YjVTLVI4U3JRTWY3b2ZBc3M0bDhLS0JmZkpURm90V3A?oc=5",
+      "source": "AOL.com",
+      "published_ct": "Dec 23, 5:10 PM CT",
+      "published_iso": "2026-12-23T17:10:01-06:00"
      },
      {
-      "title": "4 stocks to watch on Thursday: GOOG, NVDA, AVGO, and SKHY",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNX09na3d2bkRxWDQ4dGxBamhiVXd1OW5TRHRpTmtncV9PM3Q3aDFZaElEb3A3Z2xJVTZGYW9zczlpbHlnVHlLYzdoYW1UVzNXUl96Und4TzdCODhxX3MyMVV1UTVjTS1LeHluZy1mRWZLcXp1aFQ4RHB2UGd2SWMxZ25maWJCSUU5NXpxVExxQ2FqMmpENFE?oc=5",
-      "source": "Seeking Alpha",
-      "published_ct": "Dec 24, 8:05 AM CT",
-      "published_iso": "2026-12-24T08:05:08-06:00"
+      "title": "Cramer's lightning round: Buy IBM",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8xSl9NblgxSWQxYXN1bXh5bVEzWlpKMDA5UklMVlBqY25sRm1Bc1E4aVlTMUxYYk1XYkhiVXptd1RMTUtzU0tqUS03MUk2MGVXdGJROTBQLXJmZWRiV1ZQbVh3MHQyTUN0MWMwdVRnVGFJYTI1Vzln0gF8QVVfeXFMTlJtYTBINzB2QUxrNFV4WmpmUXJWMlRzMkdTZllGc1ByTkNadDBXNjJOR0RqZ2I0WW1ja243OEF5dXpJWHRSMUVVcldrRTVjc0FPdHdKWjctZU0zOFlqblJ6Qk1Rb05RRkZ2YzBBZkozeFFldnFxeDRBUzZRMA?oc=5",
+      "source": "",
+      "published_ct": "Dec 22, 5:55 PM CT",
+      "published_iso": "2026-12-22T17:55:01-06:00"
      },
      {
-      "title": "What's Going On With Broadcom Stock Wednesday?",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeHBGeTdzaUVkZ2ZuaFNHcndQcG9XQmNCWnNxakVRUHBXakxSZmlCOFdOMGNhWnhVNl8yLVZmVkxNTjB0WHR2Sm5MdXlTbU94NjNjalZINmh5MzFvMEE1eWtMUVViTmVHd3lzYjJXeW9DQm1GSGF2cjlKRGJEQUxOemppcWdKUFpWSlludjVVdTN4cTVVNXVPdU93eWJiYlZR?oc=5",
-      "source": "Benzinga",
-      "published_ct": "Dec 23, 9:57 AM CT",
-      "published_iso": "2026-12-23T09:57:25-06:00"
+      "title": "26 Major US Companies Oppose Stock Tokenization, IBM and Intel Join in Throwing Cold Water on OKX and ICE Plan",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9QeVZvU2hORGdWUDA5bW9nZG5BVndXS3FGcTlTdGdXNFEzcFlyT3FkX25WQ2VRNWxiTkdVaExSSVFsTDhFOFNMa0RNcnhmQXlKSlZhcEVERHZaTW9DMW56UHk4aXNOeUZOeWJ1ZmlkY1kxbXdoc3c?oc=5",
+      "source": "BigGo Finance",
+      "published_ct": "Dec 22, 6:45 AM CT",
+      "published_iso": "2026-12-22T06:45:22-06:00"
      }
     ]
    },
@@ -1429,11 +1462,6 @@
     ]
    },
    {
-    "key": "ANET",
-    "label": "ANET",
-    "items": []
-   },
-   {
     "key": "DIS",
     "label": "DIS",
     "items": [
@@ -1468,38 +1496,9 @@
     ]
    },
    {
-    "key": "IBM",
-    "label": "IBM",
-    "items": [
-     {
-      "title": "Cisco, IBM Share Gains Contribute To Dow's 417-Point Jump",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQjZtY2tfeDNjRkNwWXJWcFNxdnlrcHFpSjdXaGtrN21TZzJNSXFUSndGblBiNzBrcVF3X3E5c194ODhCUHVjMEJCdk9kdHpyVU1qNnlvM3NVMzlDR0ZzaGtiMEdkYm1fSWZBclRIem55YkUxOWduMWpuczlueER1aWhVVVU5VFc3a2lObXVBQS1CbTljSmlYUTN6TQ?oc=5",
-      "source": "Moomoo",
-      "published_ct": "Dec 24, 9:47 AM CT",
-      "published_iso": "2026-12-24T09:47:00-06:00"
-     },
-     {
-      "title": "Arista Networks vs. IBM: Which Stock Is a Better Buy for 2027?",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBiRlpZWUdDMmhxanM0NDR6ZFB4SGtHSFNHVVViLXZsVFN0M1B1UUtuVk5qLVA0ZzJSN1RPM1M0amdCTEFNZFdZSkxWX2ljZFdXbGZOanE1a3ZiY1Z2YjVTLVI4U3JRTWY3b2ZBc3M0bDhLS0JmZkpURm90V3A?oc=5",
-      "source": "AOL.com",
-      "published_ct": "Dec 23, 5:10 PM CT",
-      "published_iso": "2026-12-23T17:10:01-06:00"
-     },
-     {
-      "title": "Cramer's lightning round: Buy IBM",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8xSl9NblgxSWQxYXN1bXh5bVEzWlpKMDA5UklMVlBqY25sRm1Bc1E4aVlTMUxYYk1XYkhiVXptd1RMTUtzU0tqUS03MUk2MGVXdGJROTBQLXJmZWRiV1ZQbVh3MHQyTUN0MWMwdVRnVGFJYTI1Vzln0gF8QVVfeXFMTlJtYTBINzB2QUxrNFV4WmpmUXJWMlRzMkdTZllGc1ByTkNadDBXNjJOR0RqZ2I0WW1ja243OEF5dXpJWHRSMUVVcldrRTVjc0FPdHdKWjctZU0zOFlqblJ6Qk1Rb05RRkZ2YzBBZkozeFFldnFxeDRBUzZRMA?oc=5",
-      "source": "",
-      "published_ct": "Dec 22, 5:55 PM CT",
-      "published_iso": "2026-12-22T17:55:01-06:00"
-     },
-     {
-      "title": "26 Major US Companies Oppose Stock Tokenization, IBM and Intel Join in Throwing Cold Water on OKX and ICE Plan",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9QeVZvU2hORGdWUDA5bW9nZG5BVndXS3FGcTlTdGdXNFEzcFlyT3FkX25WQ2VRNWxiTkdVaExSSVFsTDhFOFNMa0RNcnhmQXlKSlZhcEVERHZaTW9DMW56UHk4aXNOeUZOeWJ1ZmlkY1kxbXdoc3c?oc=5",
-      "source": "BigGo Finance",
-      "published_ct": "Dec 22, 6:45 AM CT",
-      "published_iso": "2026-12-22T06:45:22-06:00"
-     }
-    ]
+    "key": "MA",
+    "label": "MA",
+    "items": []
    },
    {
     "key": "MARKET",
@@ -1545,10 +1544,10 @@
   ],
   "source": "Google News RSS (public)",
   "notes": [
-   "ANET feed: HTTPError: HTTP Error 503: Service Unavailable",
    "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
    "AVGO feed: HTTPError: HTTP Error 503: Service Unavailable",
-   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable"
+   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "DIS feed: HTTPError: HTTP Error 503: Service Unavailable"
   ]
  },
  "catalysts": {
@@ -1582,6 +1581,15 @@
    },
    {
     "kind": "EARN",
+    "label": "MA earnings",
+    "ticker": "MA",
+    "date": "2027-02-04",
+    "detail": "expected",
+    "time": null,
+    "source": "nasdaq.com (consensus calendar)"
+   },
+   {
+    "kind": "EARN",
     "label": "SHOP earnings",
     "ticker": "SHOP",
     "date": "2027-02-10",
@@ -1609,15 +1617,6 @@
    },
    {
     "kind": "EARN",
-    "label": "ANET earnings",
-    "ticker": "ANET",
-    "date": "2027-02-11",
-    "detail": "expected",
-    "time": null,
-    "source": "nasdaq.com (consensus calendar)"
-   },
-   {
-    "kind": "EARN",
     "label": "PANW earnings",
     "ticker": "PANW",
     "date": "2027-02-16",
@@ -1634,14 +1633,14 @@
   ]
  },
  "notes": [
-  "ANET feed: HTTPError: HTTP Error 503: Service Unavailable",
   "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
   "AVGO feed: HTTPError: HTTP Error 503: Service Unavailable",
   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "DIS feed: HTTPError: HTTP Error 503: Service Unavailable",
   "CPI schedule unavailable",
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 10.1,
- "content_hash": "25eaf231b6b93ab7"
+ "elapsed_s": 10.0,
+ "content_hash": "0588abbda5e5f448"
 }
