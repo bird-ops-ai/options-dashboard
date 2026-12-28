@@ -4722,18 +4722,18 @@
    "label": "Mon Dec 28 close",
    "d": "2026-12-28",
    "kind": "c",
-   "equity": 17653.97167195881,
-   "shares_val": 8772.604780498841,
+   "equity": 17630.512457616154,
+   "shares_val": 17542.143491894443,
    "calls_val": 0.0,
-   "cash": 8881.366891459971,
+   "cash": 88.36896572171281,
    "spy": 738.58,
    "qqq": 678.67,
    "spy_eq": 10771.02565224366,
    "qqq_eq": 10945.231106667097,
    "ts": "2026-12-28T15:00:00-06:00",
    "hold_vals": {},
-   "dd": -0.17294558651454717,
-   "ret": 0.765397167195881,
+   "dd": -0.1740446053143685,
+   "ret": 0.7630512457616154,
    "spy_ret": 0.07710256522436598,
    "qqq_ret": 0.09452311066670971
   }
@@ -6079,10 +6079,10 @@
    "strength": 93.3,
    "options": 79.2,
    "entry": 499.5,
-   "shares": 2.197923582440467,
+   "shares": 4.394760863655938,
    "mark": 500.11,
-   "value": 1099.203562814302,
-   "cost": 1098.4260957053746,
+   "value": 2197.863855522971,
+   "cost": 2197.5151068691584,
    "opened": "2026-12-21",
    "close16": 500.11,
    "name": "PANW"
@@ -6094,10 +6094,10 @@
    "strength": 93.5,
    "options": 69.7,
    "entry": 161.25,
-   "shares": 6.153569291550216,
+   "shares": 12.304237733409458,
    "mark": 175.07,
-   "value": 1077.3053758716962,
-   "cost": 992.7594279764605,
+   "value": 2154.1028999879936,
+   "cost": 2085.7683612128426,
    "opened": "2026-12-14",
    "close16": 175.07,
    "name": "Shopify"
@@ -6109,10 +6109,10 @@
    "strength": 93.1,
    "options": 65.8,
    "entry": 119.06999969482422,
-   "shares": 8.24368281390425,
+   "shares": 16.483284169186398,
    "mark": 132.2,
-   "value": 1089.8148679981418,
-   "cost": 982.0663433074603,
+   "value": 2179.0901671664415,
+   "cost": 2080.008852034199,
    "opened": "2026-12-14",
    "close16": 132.2,
    "name": "Cisco Systems"
@@ -6124,10 +6124,10 @@
    "strength": 81.6,
    "options": 81.3,
    "entry": 393.81,
-   "shares": 2.7556814803362197,
+   "shares": 5.51170823128091,
    "mark": 404.12,
-   "value": 1113.625999833473,
-   "cost": 1085.757802672543,
+   "value": 2227.3915304252414,
+   "cost": 2185.1905051604535,
    "opened": "2026-12-21",
    "close16": 404.12,
    "name": "AVGO"
@@ -6139,10 +6139,10 @@
    "strength": 85.6,
    "options": 65.5,
    "entry": 452.0400085449219,
-   "shares": 2.1966764692237812,
+   "shares": 4.392262404104468,
    "mark": 499.06,
-   "value": 1096.2733587308203,
-   "cost": 994.236624017491,
+   "value": 2192.002475392376,
+   "cost": 2093.325635181275,
    "opened": "2026-12-14",
    "close16": 499.06,
    "name": "AppLovin"
@@ -6154,10 +6154,10 @@
    "strength": 88.1,
    "options": 58.4,
    "entry": 232.56,
-   "shares": 4.723681917174932,
+   "shares": 9.447363834349863,
    "mark": 234.69,
-   "value": 1108.6009091417848,
-   "cost": 1099.089011163784,
+   "value": 2217.2018182835695,
+   "cost": 2198.178022327568,
    "opened": "2026-12-28",
    "close16": 234.69,
    "name": "ANET"
@@ -6169,10 +6169,10 @@
    "strength": 85.5,
    "options": 59.5,
    "entry": 129.33,
-   "shares": 8.081536846792531,
+   "shares": 16.159187683390133,
    "mark": 135.3,
-   "value": 1093.4319353710296,
-   "cost": 1045.7080144028796,
+   "value": 2186.338093562685,
+   "cost": 2142.7525756930354,
    "opened": "2026-12-21",
    "close16": 135.3,
    "name": "DIS"
@@ -6184,10 +6184,10 @@
    "strength": 76.7,
    "options": 69.9,
    "entry": 279.0199890136719,
-   "shares": 3.883561413597334,
+   "shares": 7.765189153458831,
    "mark": 281.79,
-   "value": 1094.3487707375928,
-   "cost": 1084.198055790148,
+   "value": 2188.152651553164,
+   "cost": 2183.287066953932,
    "opened": "2026-12-07",
    "close16": 281.79,
    "name": "IBM"
@@ -6292,7 +6292,7 @@
    "fair_pass": false,
    "dm_src": "xs",
    "cost1": 11705.03,
-   "cap": 2206.7464589948513,
+   "cap": 2203.8140572020193,
    "opened": false
   },
   {
@@ -6335,7 +6335,7 @@
    "fair_pass": false,
    "dm_src": "xs",
    "cost1": 8095.03,
-   "cap": 2206.7464589948513,
+   "cap": 2203.8140572020193,
    "opened": false
   },
   {
@@ -6378,7 +6378,7 @@
    "fair_pass": true,
    "dm_src": "xs",
    "cost1": 5685.03,
-   "cap": 2206.7464589948513,
+   "cap": 2203.8140572020193,
    "opened": false
   },
   {
@@ -6450,7 +6450,7 @@
    "fair_pass": false,
    "dm_src": "ticker",
    "cost1": 2220.03,
-   "cap": 2206.7464589948513,
+   "cap": 2203.8140572020193,
    "opened": false
   },
   {
@@ -6520,7 +6520,7 @@
    "fair_pass": true,
    "dm_src": "ticker",
    "cost1": 4835.03,
-   "cap": 2206.7464589948513,
+   "cap": 2203.8140572020193,
    "opened": false
   },
   {
@@ -6563,7 +6563,7 @@
    "fair_pass": false,
    "dm_src": "ticker",
    "cost1": 5145.03,
-   "cap": 2206.7464589948513,
+   "cap": 2203.8140572020193,
    "opened": false
   },
   {
@@ -6654,7 +6654,7 @@
    "fair_pass": false,
    "dm_src": "xs",
    "cost1": 3305.0299999999997,
-   "cap": 2206.7464589948513,
+   "cap": 2203.8140572020193,
    "opened": false
   }
  ],
@@ -6670,8 +6670,8 @@
   "ma150_flat_or_rising": true
  },
  "hedge": false,
- "dryEquity16": 17653.97167195881,
- "cap16": 2206.7464589948513,
+ "dryEquity16": 17630.512457616154,
+ "cap16": 2203.8140572020193,
  "lists": {
   "S100": 100,
   "U3": 33
@@ -10627,9 +10627,17 @@
   {
    "d": "2026-12-28",
    "dt": "Mon Dec 28 \u00b7 close",
+   "tag": "GATE OFF",
+   "tk": "Blend",
+   "rs": "Equity-Curve Gate turned OFF at the 2026-12-28 open: shadow closed 2026-12-24 at 16,432.72 at or above 40d SMA 15,948.04; shares returned to 100%.",
+   "ord": 4
+  },
+  {
+   "d": "2026-12-28",
+   "dt": "Mon Dec 28 \u00b7 close",
    "tag": "FREEZE",
    "tk": "Main book",
-   "rs": "Drawdown \u221217.3% at or below \u221212% from the high-water mark: new calls frozen.",
+   "rs": "Drawdown \u221217.4% at or below \u221212% from the high-water mark: new calls frozen.",
    "ord": 4
   },
   {
@@ -10653,15 +10661,23 @@
    "dt": "Mon Dec 28 \u00b7 close",
    "tag": "CALL CHECK",
    "tk": "Liquid Calls top 8",
-   "rs": "New calls frozen: account drawdown from its high-water mark is at or below \u221212% (equity $17653.97). Liquid Calls top 8 checked in order (cap 12.5% of $17,653.97 = $2,206.75): #1 PANW PANW270617C00440000: fair M4 1.073 > 1.03, skipped; #2 AVGO AVGO270617C00360000: fair M4 1.093 > 1.03, skipped; #3 ANET ANET270617C00200000: fair M4 1.020 pass, 1 contract $5,685.03 > $2,206.75 cap, skipped (size); not bought (new calls frozen); #4 DIS DIS270617C00120000: fair M4 1.515 > 1.03, skipped; #5 IBM IBM270617C00250000: fair M4 0.938 pass, 1 contract $4,835.03 > $2,206.75 cap, skipped (size); not bought (new calls frozen); #6 V V270617C00420000: fair M4 1.104 > 1.03, skipped; #7 JBL: no qualifying contract (no contract IV quoted); #8 SPCX SPCX270617C00135000: fair M4 1.105 > 1.03, skipped.",
+   "rs": "New calls frozen: account drawdown from its high-water mark is at or below \u221212% (equity $17630.51). Liquid Calls top 8 checked in order (cap 12.5% of $17,630.51 = $2,203.81): #1 PANW PANW270617C00440000: fair M4 1.073 > 1.03, skipped; #2 AVGO AVGO270617C00360000: fair M4 1.093 > 1.03, skipped; #3 ANET ANET270617C00200000: fair M4 1.020 pass, 1 contract $5,685.03 > $2,203.81 cap, skipped (size); not bought (new calls frozen); #4 DIS DIS270617C00120000: fair M4 1.515 > 1.03, skipped; #5 IBM IBM270617C00250000: fair M4 0.938 pass, 1 contract $4,835.03 > $2,203.81 cap, skipped (size); not bought (new calls frozen); #6 V V270617C00420000: fair M4 1.104 > 1.03, skipped; #7 JBL: no qualifying contract (no contract IV quoted); #8 SPCX SPCX270617C00135000: fair M4 1.105 > 1.03, skipped.",
    "ord": 2
+  },
+  {
+   "d": "2026-12-28",
+   "dt": "Mon Dec 28 \u00b7 open",
+   "tag": "GATE OFF",
+   "tk": "Shares sleeve",
+   "rs": "Equity-Curve Gate turned OFF at the open: shares returned to 100%.",
+   "ord": 1
   },
   {
    "d": "2026-12-28",
    "dt": "Mon Dec 28 \u00b7 open",
    "tag": "REBALANCE",
    "tk": "S100 top 8",
-   "rs": "Sold VZ (21.75 sh @ 51.37, realized +$30.87). Bought #6 ANET ($1099 @ 232.56). Added to PANW, APP, IBM. Equity-Curve Gate ON: trimmed SHOP, CSCO, DIS down to the 50% share target (about half the book in cash). Book after rebalance: PANW, SHOP, CSCO, AVGO, APP, ANET, DIS, IBM. Cash $8881.37.",
+   "rs": "Sold VZ (21.75 sh @ 51.37, realized +$30.87). Bought #6 ANET ($2198 @ 232.56). Added to PANW, SHOP, CSCO, AVGO, APP, DIS, IBM. Book after rebalance: PANW, SHOP, CSCO, AVGO, APP, ANET, DIS, IBM. Cash $88.37.",
    "ord": 0
   },
   {
@@ -11918,8 +11934,8 @@
  "evalInfo": {
   "d": "2026-12-28",
   "label": "Mon Dec 28 close",
-  "equity": 17653.97167195881,
-  "cap": 2206.7464589948513,
+  "equity": 17630.512457616154,
+  "cap": 2203.8140572020193,
   "frozen": true,
   "opened": []
  },
@@ -12893,9 +12909,9 @@
  "earnSkips": 23,
  "earnSkipEvents": 15,
  "gate": {
-  "on": true,
-  "scale": 0.5,
-  "since": "2026-08-24",
+  "on": false,
+  "scale": 1.0,
+  "since": "2026-12-28",
   "checked": "2026-12-28",
   "nextCheck": "Mon Jan 4",
   "shadow17": 16345.160333768441,
@@ -12906,7 +12922,8 @@
   "sma40": 15942.133165598829,
   "sma40R": 15942.133165598829,
   "vsSma": 0.025280629887052708,
-  "trigger": -0.12,
+  "trigger": null,
+  "rule": "sma40",
   "transitions": [
    {
     "d": "2026-07-27",
@@ -12919,9 +12936,13 @@
    {
     "d": "2026-08-24",
     "on": true
+   },
+   {
+    "d": "2026-12-28",
+    "on": false
    }
   ],
-  "cashPct17": 0.5030803864700284,
+  "cashPct17": 0.005012274370024824,
   "shadowOpenR": 10000.0,
   "shadowSeriesR": [
    {
@@ -14169,8 +14190,8 @@
  "drift": {
   "available": true,
   "reportOnly": true,
-  "snapshotFile": "drift_snapshot_2026-12-24.json",
-  "asOf": "2026-12-24",
+  "snapshotFile": "drift_snapshot_2026-12-28.json",
+  "asOf": "2026-12-28",
   "status": "green",
   "parts": {
    "ytd_2026_main": "green",
@@ -14179,7 +14200,7 @@
    "forward_main": "insufficient"
   },
   "forward": {
-   "n": 5,
+   "n": 6,
    "min": 20,
    "status": "insufficient",
    "sessions": [
@@ -14187,13 +14208,14 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "seededThrough": "2026-12-17"
   },
   "scores": {
-   "rebalance": "2026-12-21",
-   "rankingAsOf": "2026-12-18",
+   "rebalance": "2026-12-28",
+   "rankingAsOf": "2026-12-24",
    "nGreen": 6,
    "n": 6,
    "flag": "green",
@@ -14202,52 +14224,52 @@
      "k": "S100_strength_all",
      "label": "Strength",
      "flag": "green",
-     "liveMean": 50.00100000000001
+     "liveMean": 50.003
     },
     {
      "k": "S100_options_all",
      "label": "Options",
      "flag": "green",
-     "liveMean": 55.117000000000004
+     "liveMean": 53.35500000000001
     },
     {
      "k": "S100_blend_all",
      "label": "Combined S100 (all names)",
      "flag": "green",
-     "liveMean": 52.04740000000001
+     "liveMean": 51.343799999999995
     },
     {
      "k": "S100_blend_top8",
      "label": "Combined S100 (top 8)",
      "flag": "green",
-     "liveMean": 81.15
+     "liveMean": 79.77
     },
     {
      "k": "U3_blend_all",
      "label": "Combined U3 (all names)",
      "flag": "green",
-     "liveMean": 53.59513513513514
+     "liveMean": 51.62216216216217
     },
     {
      "k": "U3_blend_top8",
      "label": "Combined U3 (top 8)",
      "flag": "green",
-     "liveMean": 76.1225
+     "liveMean": 73.79750000000001
     }
    ]
   },
   "drawdown": {
-   "main": -0.17071749726193108,
-   "shadow": -0.20074186287067164,
-   "baselineShareAtOrWorse": 0.06720977596741344,
+   "main": -0.1740446053143685,
+   "shadow": -0.20500050861136088,
+   "baselineShareAtOrWorse": 0.059063136456211814,
    "flag": "green"
   },
   "ytdDist": {
-   "ksD": 0.03235568162141211,
-   "ksP": 0.9947019267338194,
-   "psi": 0.022882780310726734,
+   "ksD": 0.0336048879837067,
+   "ksP": 0.9913433491494081,
+   "psi": 0.024456943921004847,
    "flag": "green",
-   "ytdReturn": 0.7701531571170883,
+   "ytdReturn": 0.7630512457616141,
    "windowFlag": "green"
   }
  }
