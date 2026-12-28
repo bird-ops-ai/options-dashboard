@@ -1,7 +1,7 @@
 {
  "preview": false,
- "generated": "Fri Dec 25, 3:43 PM CT after-hours",
- "markShort": "Post",
+ "generated": "Mon Dec 28, 8:16 AM CT pre-market",
+ "markShort": "Pre",
  "start": 10000.0,
  "simStart": "2026-01-02",
  "rankSource": "Mon Dec 21 weekly rebalance (point-in-time S100 Blend ranking, 7-day earnings filter, Equity-Curve Gate)",
@@ -4719,8 +4719,8 @@
    "qqq_ret": 0.09802277198980769
   },
   {
-   "label": "After-hours 3:43 PM CT",
-   "d": "2026-12-25",
+   "label": "Pre-market 8:16 AM CT",
+   "d": "2026-12-28",
    "kind": "live",
    "equity": 17701.531571170897,
    "shares_val": 8928.280793928672,
@@ -4730,7 +4730,7 @@
    "qqq": 680.84,
    "spy_eq": 10795.088302635226,
    "qqq_eq": 10980.227719898077,
-   "ts": "2026-12-25T15:43:13.963698-06:00",
+   "ts": "2026-12-28T08:16:36.424323-06:00",
    "hold_vals": {},
    "dd": -0.17071749726193108,
    "ret": 0.7701531571170896,
@@ -11114,7 +11114,7 @@
    "dt": "Mon Aug 17 \u00b7 close",
    "tag": "FREEZE",
    "tk": "Calls sleeve",
-   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $18,760.53), so new calls are frozen. The freeze is still on at the Fri Dec 25 close.",
+   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $18,760.53), so new calls are frozen. The freeze is still on at the Mon Dec 28 close.",
    "ord": 3
   },
   {
@@ -14125,7 +14125,7 @@
     "ma": 15948.044998689535
    },
    {
-    "d": "2026-12-25",
+    "d": "2026-12-28",
     "v": 16432.717933729542,
     "ma": 15944.322105597856
    }
