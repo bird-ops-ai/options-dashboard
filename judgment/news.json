@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-29T14:38:50-06:00",
- "generated_ct": "Dec 29, 2:38 PM CT",
+ "generated_iso": "2026-12-29T15:49:18-06:00",
+ "generated_ct": "Dec 29, 3:49 PM CT",
  "tickers": [
   "PANW",
   "AVGO",
@@ -198,7 +198,7 @@
    "NDX lev funds net short, neutral (78%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity tailwind (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-29 14:38",
+  "snapshot_generated": "2026-12-29 15:49",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1335,15 +1335,7 @@
    {
     "key": "SHOP",
     "label": "SHOP",
-    "items": [
-     {
-      "title": "Shopify Inc. Cl A stock rises Tuesday, outperforms market",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNX0ZMOVI4blA2NG9sUmZ3czA5bVdoU1EtUk5raWY1M0VDWUxKMjU2NkVGTE9Ybi1CSzZVUVZzdmlRQ2VkSG9GQzZicWNneTRIYVBGV09rYThpa1BuUVhwdUZHbFlDcW1rUEtQbTdNeWlROF9QdTVhS1FwOTJMRWFiOVNibzJMa0VlNnBWY3VDSlgta2xfLW1VU2FvQ1FuSHlybG8tLVhuR0s1Vi1veGhQakZWbXBueXhSbWR4VngyZ3dhci1vN3o3ZFNRUzkxdw?oc=5",
-      "source": "MarketWatch",
-      "published_ct": "Dec 22, 3:34 PM CT",
-      "published_iso": "2026-12-22T15:34:00-06:00"
-     }
-    ]
+    "items": []
    },
    {
     "key": "CSCO",
@@ -1620,6 +1612,6 @@
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 33.9,
- "content_hash": "24afb36007e59dd6"
+ "elapsed_s": 8.9,
+ "content_hash": "cf902cfa9442f1f8"
 }
