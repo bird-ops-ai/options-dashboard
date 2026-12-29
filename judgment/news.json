@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-29T11:13:33-06:00",
- "generated_ct": "Dec 29, 11:13 AM CT",
+ "generated_iso": "2026-12-29T14:38:50-06:00",
+ "generated_ct": "Dec 29, 2:38 PM CT",
  "tickers": [
   "PANW",
   "AVGO",
@@ -198,7 +198,7 @@
    "NDX lev funds net short, neutral (78%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity tailwind (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-29 11:13",
+  "snapshot_generated": "2026-12-29 14:38",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1523,7 +1523,7 @@
   ],
   "source": "Google News RSS (public)",
   "notes": [
-   "APP feed: HTTPError: HTTP Error 429: Too Many Requests",
+   "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
    "AVGO feed: HTTPError: HTTP Error 503: Service Unavailable",
    "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
    "DIS feed: HTTPError: HTTP Error 503: Service Unavailable"
@@ -1612,7 +1612,7 @@
   ]
  },
  "notes": [
-  "APP feed: HTTPError: HTTP Error 429: Too Many Requests",
+  "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
   "AVGO feed: HTTPError: HTTP Error 503: Service Unavailable",
   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
   "DIS feed: HTTPError: HTTP Error 503: Service Unavailable",
@@ -1620,6 +1620,6 @@
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 6.1,
+ "elapsed_s": 33.9,
  "content_hash": "24afb36007e59dd6"
 }
