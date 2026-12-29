@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-29T15:34:12.100788-06:00",
- "generated_ct": "Tue Dec 29, 3:34 PM CT",
+ "generated_iso": "2026-12-29T15:49:27.119860-06:00",
+ "generated_ct": "Tue Dec 29, 3:49 PM CT",
  "session": "closed (after the close)",
  "last_close": "2026-12-29",
  "strip": {
@@ -309,7 +309,7 @@
   "read": "Options positioning is mixed."
  },
  "stale_parts": [],
- "elapsed_s": 8.1,
+ "elapsed_s": 0.0,
  "content_hash": "3d7fae57401d795f",
  "_errors": {}
 }
