@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-28T16:54:56-06:00",
- "generated_ct": "Dec 28, 4:54 PM CT",
+ "generated_iso": "2026-12-29T08:11:17-06:00",
+ "generated_ct": "Dec 29, 8:11 AM CT",
  "tickers": [
   "PANW",
   "AVGO",
@@ -19,40 +19,40 @@
     "id": "BAMLH0A0HYM2",
     "label": "HY credit spread (OAS)",
     "unit": "pct",
-    "date": "2026-12-23",
-    "value": 3.55,
-    "chg_1m": -0.17,
-    "chg_3m": 0.62,
+    "date": "2026-12-24",
+    "value": 3.53,
+    "chg_1m": -0.24,
+    "chg_3m": 0.51,
     "pctile_1y": 92
    },
    {
     "id": "DFII10",
     "label": "10Y real yield (TIPS)",
     "unit": "pct",
-    "date": "2026-12-22",
-    "value": 2.86,
-    "chg_1m": 0.09,
-    "chg_3m": 0.24,
-    "pctile_1y": 90
+    "date": "2026-12-24",
+    "value": 2.87,
+    "chg_1m": 0.08,
+    "chg_3m": 0.11,
+    "pctile_1y": 91
    },
    {
     "id": "DGS10",
     "label": "10Y nominal yield",
     "unit": "pct",
-    "date": "2026-12-22",
-    "value": 5.02,
-    "chg_1m": 0.1,
-    "chg_3m": 0.06,
+    "date": "2026-12-24",
+    "value": 5.04,
+    "chg_1m": 0.13,
+    "chg_3m": -0.07,
     "pctile_1y": 88
    },
    {
     "id": "T10Y2Y",
     "label": "10Y-2Y curve",
     "unit": "pct",
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "value": 0.19,
-    "chg_1m": -0.09,
-    "chg_3m": -0.07,
+    "chg_1m": -0.05,
+    "chg_3m": -0.12,
     "pctile_1y": 5
    },
    {
@@ -78,15 +78,15 @@
   ],
   "liquidity": {
    "available": true,
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-23",
    "formula": "WALCL - TGA - ON RRP",
-   "net_busd": 5815.409,
-   "net_tusd": 5.815,
-   "chg_4w_busd": -33.402,
-   "chg_13w_busd": 65.944,
-   "walcl_busd": 6749.679,
-   "tga_busd": 924.399,
-   "rrp_busd": 9.871
+   "net_busd": 5884.123,
+   "net_tusd": 5.884,
+   "chg_4w_busd": 75.942,
+   "chg_13w_busd": 84.197,
+   "walcl_busd": 6758.063,
+   "tga_busd": 872.525,
+   "rrp_busd": 1.415
   },
   "positioning": {
    "report_date": "2026-12-21",
@@ -193,22 +193,22 @@
    "real yields steady",
    "curve flat",
    "stress below-avg",
-   "liquidity neutral (4w)",
+   "liquidity tailwind (4w)",
    "S&P lev funds net short, neutral (43%ile)",
    "NDX lev funds net short, neutral (78%ile)"
   ],
-  "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-28 16:54",
+  "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity tailwind (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
+  "snapshot_generated": "2026-12-29 08:11",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
     "label": "BEARISH",
-    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.55% (-17bp over 1 month, 92nd percentile of the past year) and widening, while the 10-year real yield is 2.86% (+9bp over 1 month) and little changed. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
+    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.53% (-24bp over 1 month, 92nd percentile of the past year) and widening, while the 10-year real yield is 2.87% (+8bp over 1 month) and little changed. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
    },
    "liquidity": {
-    "stance": "bearish",
-    "label": "BEARISH",
-    "text": "Net Fed Liquidity is the Fed's balance sheet minus the Treasury's cash account and reverse-repo balances, a rough gauge of how much cash is available in the financial system. It stands at $5.82T, -$33B over 4 weeks and +$66B over 13 weeks. Falling liquidity means cash is draining out of the system, which is a headwind for risk assets like stocks."
+    "stance": "bullish",
+    "label": "BULLISH",
+    "text": "Net Fed Liquidity is the Fed's balance sheet minus the Treasury's cash account and reverse-repo balances, a rough gauge of how much cash is available in the financial system. It stands at $5.88T, +$76B over 4 weeks and +$84B over 13 weeks. Rising liquidity means more cash is entering the system, which has historically been supportive for stocks."
    },
    "positioning": {
     "stance": "mixed",
@@ -1349,13 +1349,6 @@
       "source": "BBC",
       "published_ct": "Dec 22, 8:11 AM CT",
       "published_iso": "2026-12-22T08:11:55-06:00"
-     },
-     {
-      "title": "Shopify Inc Stock (SHOP) Closed Up by 4.79% on Dec 21: A Full Analysis",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOUEhUUVQwVzNZZmNIeXFFN2JDdnl5aFBabzZMQU1MS3NGWjhNTE8yWnNqRFMwRFJUakl6WDdsWTRqUHFHOFVhaldRZk16WGkwUDdKeVQtTTBwdFBGeEFqZ1I4dTZsTnlTeVUtaGZGZ2FrQW5SdTliSXpYT2R2Nk5fcGcwbTVSRVdHOEYw?oc=5",
-      "source": "TradingKey",
-      "published_ct": "Dec 21, 10:36 PM CT",
-      "published_iso": "2026-12-21T22:36:38-06:00"
      }
     ]
    },
@@ -1417,13 +1410,6 @@
       "source": "",
       "published_ct": "Dec 22, 5:55 PM CT",
       "published_iso": "2026-12-22T17:55:01-06:00"
-     },
-     {
-      "title": "26 Major US Companies Oppose Stock Tokenization, IBM and Intel Join in Throwing Cold Water on OKX and ICE Plan",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9QeVZvU2hORGdWUDA5bW9nZG5BVndXS3FGcTlTdGdXNFEzcFlyT3FkX25WQ2VRNWxiTkdVaExSSVFsTDhFOFNMa0RNcnhmQXlKSlZhcEVERHZaTW9DMW56UHk4aXNOeUZOeWJ1ZmlkY1kxbXdoc3c?oc=5",
-      "source": "BigGo Finance",
-      "published_ct": "Dec 22, 6:45 AM CT",
-      "published_iso": "2026-12-22T06:45:22-06:00"
      }
     ]
    },
@@ -1544,7 +1530,7 @@
   ],
   "source": "Google News RSS (public)",
   "notes": [
-   "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
+   "APP feed: HTTPError: HTTP Error 429: Too Many Requests",
    "AVGO feed: HTTPError: HTTP Error 503: Service Unavailable",
    "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
    "DIS feed: HTTPError: HTTP Error 503: Service Unavailable"
@@ -1633,7 +1619,7 @@
   ]
  },
  "notes": [
-  "APP feed: HTTPError: HTTP Error 503: Service Unavailable",
+  "APP feed: HTTPError: HTTP Error 429: Too Many Requests",
   "AVGO feed: HTTPError: HTTP Error 503: Service Unavailable",
   "CSCO feed: HTTPError: HTTP Error 503: Service Unavailable",
   "DIS feed: HTTPError: HTTP Error 503: Service Unavailable",
@@ -1641,6 +1627,6 @@
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 10.0,
- "content_hash": "0588abbda5e5f448"
+ "elapsed_s": 27.3,
+ "content_hash": "9dc8afc263304259"
 }
