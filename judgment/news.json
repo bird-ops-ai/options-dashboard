@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-29T08:11:17-06:00",
- "generated_ct": "Dec 29, 8:11 AM CT",
+ "generated_iso": "2026-12-29T11:13:33-06:00",
+ "generated_ct": "Dec 29, 11:13 AM CT",
  "tickers": [
   "PANW",
   "AVGO",
@@ -198,7 +198,7 @@
    "NDX lev funds net short, neutral (78%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields steady \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity tailwind (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-29 08:11",
+  "snapshot_generated": "2026-12-29 11:13",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1342,13 +1342,6 @@
       "source": "MarketWatch",
       "published_ct": "Dec 22, 3:34 PM CT",
       "published_iso": "2026-12-22T15:34:00-06:00"
-     },
-     {
-      "title": "Shop damaged in ATM raid gives stock to food bank",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBSbS1BMmdGcjZ5QS1ZSjJXSkY3bktkWmZhSTBkeE1jZ3VpXy0xTzhZQzFMQ3gzMDdqT1BQc0kyaHdEeXQxSGxQX2hDT2VsOHpOeUFiV1JyMzhURm8?oc=5",
-      "source": "BBC",
-      "published_ct": "Dec 22, 8:11 AM CT",
-      "published_iso": "2026-12-22T08:11:55-06:00"
      }
     ]
    },
@@ -1627,6 +1620,6 @@
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 27.3,
- "content_hash": "9dc8afc263304259"
+ "elapsed_s": 6.1,
+ "content_hash": "24afb36007e59dd6"
 }
