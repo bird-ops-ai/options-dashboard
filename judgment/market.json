@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-29T08:40:28.454848-06:00",
- "generated_ct": "Tue Dec 29, 8:40 AM CT",
+ "generated_iso": "2026-12-29T09:07:12.977273-06:00",
+ "generated_ct": "Tue Dec 29, 9:07 AM CT",
  "session": "open",
  "last_close": "2026-12-28",
  "strip": {
@@ -11,9 +11,9 @@
     "label": "SPY",
     "feed": "SPY",
     "kind": "pct",
-    "last": 738.5,
-    "chg": -0.01,
-    "time": "2026-12-29T09:40:28.591-0500",
+    "last": 738.12,
+    "chg": -0.06,
+    "time": "2026-12-29T10:07:12.496-0500",
     "status": "REG_MKT"
    },
    {
@@ -21,9 +21,9 @@
     "label": "QQQ",
     "feed": "QQQ",
     "kind": "pct",
-    "last": 679.22,
-    "chg": 0.08,
-    "time": "2026-12-29T09:40:28.482-0500",
+    "last": 678.13,
+    "chg": -0.08,
+    "time": "2026-12-29T10:07:12.433-0500",
     "status": "REG_MKT"
    },
    {
@@ -31,9 +31,9 @@
     "label": "IWM",
     "feed": "IWM",
     "kind": "pct",
-    "last": 267.01,
-    "chg": -0.07,
-    "time": "2026-12-29T09:40:27.513-0500",
+    "last": 267.37,
+    "chg": 0.06,
+    "time": "2026-12-29T10:07:12.453-0500",
     "status": "REG_MKT"
    },
    {
@@ -41,9 +41,9 @@
     "label": "VIX",
     "feed": ".VIX",
     "kind": "pct",
-    "last": 15.44,
-    "chg": 0.06,
-    "time": "2026-12-29T09:40:16.000-0500",
+    "last": 15.54,
+    "chg": 0.71,
+    "time": "2026-12-29T10:07:01.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -51,9 +51,9 @@
     "label": "10Y",
     "feed": "US10Y",
     "kind": "bp",
-    "last": 5.056,
-    "chg": 2,
-    "time": "2026-12-29T09:40:28.000-0500",
+    "last": 5.064,
+    "chg": 3,
+    "time": "2026-12-29T10:07:05.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -61,9 +61,9 @@
     "label": "DXY",
     "feed": ".DXY",
     "kind": "pct",
-    "last": 106.371,
-    "chg": -0.03,
-    "time": "2026-12-29T09:40:28.000-0500",
+    "last": 106.453,
+    "chg": 0.05,
+    "time": "2026-12-29T10:07:12.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -71,9 +71,9 @@
     "label": "OIL",
     "feed": "@CL.1",
     "kind": "pct",
-    "last": 80.03,
-    "chg": 0.18,
-    "time": "2026-12-29T09:30:26.000-0500",
+    "last": 80.01,
+    "chg": 0.15,
+    "time": "2026-12-29T09:57:09.000-0500",
     "status": "REG_MKT"
    },
    {
@@ -81,14 +81,14 @@
     "label": "GOLD",
     "feed": "@GC.1",
     "kind": "pct",
-    "last": 3602.4,
-    "chg": -0.02,
-    "time": "2026-12-29T09:30:26.000-0500",
+    "last": 3589.3,
+    "chg": -0.38,
+    "time": "2026-12-29T09:57:11.000-0500",
     "status": "REG_MKT"
    }
   ],
-  "as_of": "2026-12-29T08:40:28.848775-06:00",
-  "as_of_ct": "Tue Dec 29, 8:40 AM CT",
+  "as_of": "2026-12-29T09:07:13.090996-06:00",
+  "as_of_ct": "Tue Dec 29, 9:07 AM CT",
   "stale": false
  },
  "regime": {
@@ -100,13 +100,13 @@
    {
     "key": "breadth50",
     "label": "% above 50-day",
-    "value": 48.6,
+    "value": 49.6,
     "score": 0
    },
    {
     "key": "breadth200",
     "label": "% above 200-day",
-    "value": 56.5,
+    "value": 56.3,
     "score": 0
    },
    {
@@ -118,13 +118,13 @@
    {
     "key": "rotation",
     "label": "Offense vs defense (1M)",
-    "value": 6.1,
+    "value": 5.94,
     "score": 1
    },
    {
     "key": "term",
     "label": "VIX / VIX3M",
-    "value": 0.846,
+    "value": 0.848,
     "score": 1
    },
    {
@@ -136,7 +136,7 @@
    {
     "key": "flow",
     "label": "Net options premium",
-    "value": 5738469,
+    "value": -30131454,
     "score": 0
    },
    {
@@ -153,163 +153,163 @@
   "n": 502,
   "n50": 502,
   "n200": 499,
-  "pct50": 48.6,
-  "above50": 244,
-  "pct200": 56.5,
-  "above200": 282,
+  "pct50": 49.6,
+  "above50": 249,
+  "pct200": 56.3,
+  "above200": 281,
   "highs": 10,
   "lows": 0,
   "available": true,
-  "as_of": "2026-12-29T08:40:36.407713-06:00",
-  "as_of_ct": "Tue Dec 29, 8:40 AM CT",
+  "as_of": "2026-12-29T09:07:20.707398-06:00",
+  "as_of_ct": "Tue Dec 29, 9:07 AM CT",
   "bar_date": "2026-12-29",
   "stale": false,
   "read": "Participation is mixed: about half of stocks are above their trend lines and new highs outnumber new lows."
  },
  "sectors": {
-  "spy1w": 0.95,
-  "spy1m": 1.39,
+  "spy1w": 0.9,
+  "spy1m": 1.34,
   "rows": [
    {
     "sym": "XLC",
     "name": "Communication",
-    "ret1w": 1.07,
-    "ret1m": 8.36,
-    "rel1w": 0.12,
-    "rel1m": 6.97
+    "ret1w": 1.16,
+    "ret1m": 8.46,
+    "rel1w": 0.26,
+    "rel1m": 7.12
    },
    {
     "sym": "XLK",
     "name": "Technology",
-    "ret1w": -0.58,
-    "ret1m": 4.66,
-    "rel1w": -1.53,
-    "rel1m": 3.27
+    "ret1w": -0.91,
+    "ret1m": 4.31,
+    "rel1w": -1.81,
+    "rel1m": 2.97
    },
    {
     "sym": "XLI",
     "name": "Industrials",
-    "ret1w": 1.49,
-    "ret1m": 2.22,
-    "rel1w": 0.54,
-    "rel1m": 0.83
+    "ret1w": 2.22,
+    "ret1m": 4.12,
+    "rel1w": 1.32,
+    "rel1m": 2.78
    },
    {
     "sym": "XLRE",
     "name": "Real Estate",
-    "ret1w": 2.51,
-    "ret1m": 2.05,
-    "rel1w": 1.56,
-    "rel1m": 0.66
+    "ret1w": 2.5,
+    "ret1m": 2.04,
+    "rel1w": 1.6,
+    "rel1m": 0.7
    },
    {
     "sym": "XLE",
     "name": "Energy",
-    "ret1w": 3.22,
-    "ret1m": 1.35,
-    "rel1w": 2.27,
-    "rel1m": -0.04
+    "ret1w": 3.91,
+    "ret1m": 2.02,
+    "rel1w": 3.01,
+    "rel1m": 0.68
    },
    {
     "sym": "XLU",
     "name": "Utilities",
-    "ret1w": 1.26,
-    "ret1m": -0.8,
-    "rel1w": 0.31,
-    "rel1m": -2.19
+    "ret1w": 1.52,
+    "ret1m": -0.55,
+    "rel1w": 0.62,
+    "rel1m": -1.89
    },
    {
     "sym": "XLY",
     "name": "Consumer Disc.",
-    "ret1w": 0.86,
-    "ret1m": -1.18,
-    "rel1w": -0.09,
-    "rel1m": -2.57
+    "ret1w": 0.89,
+    "ret1m": -1.15,
+    "rel1w": -0.01,
+    "rel1m": -2.49
    },
    {
     "sym": "XLV",
     "name": "Health Care",
-    "ret1w": 1.82,
-    "ret1m": -1.57,
-    "rel1w": 0.87,
-    "rel1m": -2.96
+    "ret1w": 1.8,
+    "ret1m": -1.6,
+    "rel1w": 0.9,
+    "rel1m": -2.94
    },
    {
     "sym": "XLF",
     "name": "Financials",
-    "ret1w": 1.9,
-    "ret1m": -2.04,
-    "rel1w": 0.95,
-    "rel1m": -3.43
+    "ret1w": 2.03,
+    "ret1m": -1.92,
+    "rel1w": 1.13,
+    "rel1m": -3.26
    },
    {
     "sym": "XLB",
     "name": "Materials",
-    "ret1w": 2.15,
-    "ret1m": -2.56,
-    "rel1w": 1.2,
-    "rel1m": -3.95
+    "ret1w": 2.47,
+    "ret1m": -2.26,
+    "rel1w": 1.57,
+    "rel1m": -3.6
    },
    {
     "sym": "XLP",
     "name": "Consumer Staples",
-    "ret1w": 1.86,
-    "ret1m": -4.1,
-    "rel1w": 0.91,
-    "rel1m": -5.49
+    "ret1w": 1.9,
+    "ret1m": -4.06,
+    "rel1w": 1.0,
+    "rel1m": -5.4
    }
   ],
   "available": true,
-  "as_of": "2026-12-29T08:40:36.407713-06:00",
-  "as_of_ct": "Tue Dec 29, 8:40 AM CT",
+  "as_of": "2026-12-29T09:07:20.707398-06:00",
+  "as_of_ct": "Tue Dec 29, 9:07 AM CT",
   "stale": false,
-  "rotation": 6.1,
+  "rotation": 5.94,
   "read": "Over the past month Communication leads and Consumer Staples lags SPY; growth and cyclical sectors are leading, a risk-on rotation."
  },
  "sentiment": {
   "term": {
-   "vix": 15.44,
-   "vix3m": 18.25,
-   "ratio": 0.846,
+   "vix": 15.54,
+   "vix3m": 18.33,
+   "ratio": 0.848,
    "shape": "contango",
-   "as_of": "2026-12-29T08:40:28.848775-06:00",
-   "as_of_ct": "Tue Dec 29, 8:40 AM CT",
+   "as_of": "2026-12-29T09:07:13.090996-06:00",
+   "as_of_ct": "Tue Dec 29, 9:07 AM CT",
    "stale": false,
    "read": "Near-term fear is priced below later months (contango), the normal calm-market shape."
   },
   "putcall": {
    "value": 0.62,
    "date": "2026-12-28",
-   "as_of": "2026-12-29T08:40:36.496704-06:00",
+   "as_of": "2026-12-29T09:07:20.865893-06:00",
    "stale": false,
    "read": "Puts and calls are in a normal balance, with no strong lean either way."
   },
   "flow": {
-   "net": 5738469,
-   "call": -5247951,
-   "put": -10986420,
-   "ts": "2026-12-29T09:40:00-05:00",
+   "net": -30131454,
+   "call": -54658971,
+   "put": -24527517,
+   "ts": "2026-12-29T10:05:00-05:00",
    "date": "2026-12-29",
-   "as_of": "2026-12-29T08:40:36.614432-06:00",
-   "as_of_ct": "Tue Dec 29, 8:40 AM CT",
+   "as_of": "2026-12-29T09:07:20.978026-06:00",
+   "as_of_ct": "Tue Dec 29, 9:07 AM CT",
    "stale": false,
    "read": "Options money was roughly balanced today."
   },
   "gamma": {
-   "net": 10456492080.43,
+   "net": 10140611879.94,
    "sign": "positive",
    "flip": 745.0,
-   "spot": 738.4001,
-   "ts": "2026-12-29T14:40:20.748000Z",
-   "as_of": "2026-12-29T08:40:36.778533-06:00",
-   "as_of_ct": "Tue Dec 29, 8:40 AM CT",
+   "spot": 738.11,
+   "ts": "2026-12-29T15:06:47.944000Z",
+   "as_of": "2026-12-29T09:07:21.159707-06:00",
+   "as_of_ct": "Tue Dec 29, 9:07 AM CT",
    "stale": false,
    "read": "Dealers tend to sell rallies and buy dips here, which usually keeps swings smaller."
   },
   "read": "Options positioning is calm and leans bullish."
  },
  "stale_parts": [],
- "elapsed_s": 8.3,
- "content_hash": "31f9b2bcfb5d2b40",
+ "elapsed_s": 8.2,
+ "content_hash": "1b9c05c892379eff",
  "_errors": {}
 }
