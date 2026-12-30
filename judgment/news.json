@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-30T15:10:37-06:00",
- "generated_ct": "Dec 30, 3:10 PM CT",
+ "generated_iso": "2026-12-30T15:42:26-06:00",
+ "generated_ct": "Dec 30, 3:42 PM CT",
  "tickers": [
   "PANW",
   "AVGO",
@@ -198,7 +198,7 @@
    "NDX lev funds net short, neutral (78%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields rising \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity tailwind (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-30 15:10",
+  "snapshot_generated": "2026-12-30 15:42",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1270,13 +1270,6 @@
     "label": "PANW",
     "items": [
      {
-      "title": "Palo Alto, Okta, Oracle, IonQ, NRG, and More Stocks That Explain Today\u2019s Market",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1RYUVjQzhFa25iQXdYbC1XSHk2Z21tbWd3ZVAtY1RhdVFuMUt4dDVRUVRQZ1c4NzBqTGFIQncyNW1IUU9zR2lrRzVhTzcwVG9IaE84NGRJdFZ2ZkpmMUNIQlY4dFo?oc=5",
-      "source": "Barron's",
-      "published_ct": "Dec 30, 1:05 PM CT",
-      "published_iso": "2026-12-30T13:05:32-06:00"
-     },
-     {
       "title": "Palo Alto Stock Jumps Despite Downgrade. Why Investors Are Ignoring Cyber Warning Signs.",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcmxlMDJmMUlyMXF4OGpKTVU5c1RCQlE0V3NQelNPUV83dTJUVV93eUlhOW9uN0RodUtVVXU2WHB1aWdRZGRRT1otd09HMk5SUlI1MTZJN2l1eWQ5WENiMHdTNU5hUGhhTTZITEhOdEwxVlBXbXZEYTBHS2tSOHBRYUozbFNxaEhsb3ozVA?oc=5",
       "source": "Barron's",
@@ -1291,11 +1284,18 @@
       "published_iso": "2026-12-30T12:25:00-06:00"
      },
      {
+      "title": "Palo Alto, Okta, Oracle, IonQ, NRG, and More Stocks That Explain Today\u2019s Market",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1RYUVjQzhFa25iQXdYbC1XSHk2Z21tbWd3ZVAtY1RhdVFuMUt4dDVRUVRQZ1c4NzBqTGFIQncyNW1IUU9zR2lrRzVhTzcwVG9IaE84NGRJdFZ2ZkpmMUNIQlY4dFo?oc=5",
+      "source": "Barron's",
+      "published_ct": "Dec 30, 11:53 AM CT",
+      "published_iso": "2026-12-30T11:53:00-06:00"
+     },
+     {
       "title": "Crowdstrike, Palo Alto among market cap stock movers on Wednesday",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNFNfelphWENZbWVWYlpPMlJRUTc1OXpGU2pOUlBrcnpxZ3hoQ3kyX0dPZ0lrN3phZmZEQlFwdl9VSFBRTUNwdFo4clZWNC02dnhhU2FJSjlHeFpENHphZ0kyZFhWaHlzWHdvdzdFMWpkeWl4V0hNZ190b0lIZGdhZi1kM0pWTVEzNW5PczBUajV2ZkNTeDRtWjJGWnVtUkQwWG5NYjQ3WFR2elZYUkhmdU9xZU1Ra19GSFR5QVNIWW9uT1Zw?oc=5",
       "source": "Investing.com",
-      "published_ct": "Dec 30, 9:40 AM CT",
-      "published_iso": "2026-12-30T09:40:08-06:00"
+      "published_ct": "Dec 30, 9:44 AM CT",
+      "published_iso": "2026-12-30T09:44:07-06:00"
      }
     ]
    },
@@ -1338,6 +1338,20 @@
     "label": "SHOP",
     "items": [
      {
+      "title": "(SHOP) Equity Market Report (SHOP:CA)",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNamNtS1R0REhGMkxCSlVZa1lMa3hFbkdwZVgyLURmWE42UXg4NDdaV1FTalpzcTRweVVZZ1pCeUl4SmVJUDlWLWFYTl9XX1laUVQ1ZmtzZ1J1cENFdHJlRGZfOC00SmhWS3NCZGNfazBsMU9FbDRwZEhxTFgzYWUzMzlrQUxnYkZDb1RB?oc=5",
+      "source": "Stock Traders Daily",
+      "published_ct": "Dec 30, 3:10 PM CT",
+      "published_iso": "2026-12-30T15:10:24-06:00"
+     },
+     {
+      "title": "Shopify Inc. tokenized stock (xStock) Price in Japanese Yen (SHOPx/JPY): Live Chart & Market Cap",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBvczlhajBwN3N4akN6amRjc3RodThBV0drZ2ZwN2NmZko1ZkFTM3dCbC0xSElwVWRudk9XVEpJQ1l3T2ZkaW5oYnBTQVdoUTZuOWRoT1dJM1FubDJxZ2JNNzhQMXQtSEtlZ3pHMllia0wtb2Nn?oc=5",
+      "source": "CryptoRank",
+      "published_ct": "Dec 30, 1:09 PM CT",
+      "published_iso": "2026-12-30T13:09:12-06:00"
+     },
+     {
       "title": "Shopify: A Great Business I Refuse To Chase (Rating Downgrade) (NASDAQ:SHOP)",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUkxuU2RYVHFPaER6NkN2cWFzVkhULU5pM09qbGg2MS1DN2F0OUMzMnNUNWtwVlNad0E5NGw3OURPaFV4UHZZLXRCWTJnUThVV2dJSkt6NnRwOGw5VDc1QllLeXFlUzNJUkE3V2xRZVFyZjVZUUtaaHFVX3M4QUpGUTFaNnM2UmQ5NzFJOXlGek9MdGlrNlJ0dlVKSjAzX2c0S2c?oc=5",
       "source": "Seeking Alpha",
@@ -1350,20 +1364,6 @@
       "source": "Hoodline",
       "published_ct": "Dec 30, 5:38 AM CT",
       "published_iso": "2026-12-30T05:38:51-06:00"
-     },
-     {
-      "title": "SHOP Breaks Above $177.01 Resistance",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZDlOMlpuLTRIVXdValI2VzJhNGhKZ2Vra0RwT0tnX0ZteHdiTXRIZ0c3OVJfSTlZQ2FPdUhoY3Q4Nkp6dktreld4RGY4eXQ5N0s0d1hJREhuVVFKTjhqakxwbGtlYk5sY1Q2M1I1MUZLLVF1dW9NTDIxSllBWlVyUGRSbFdzQUxfc0dPWGZjX1FmV3dsR3kzR1pkcmRpZ0R3RldkOW5jNE1MZ0dEZTVtckJCS2tGakpyZEthMWNWNk1xZTJkVVpuOFI3eFA5ems?oc=5",
-      "source": "Stock Traders Daily",
-      "published_ct": "Dec 30, 4:28 AM CT",
-      "published_iso": "2026-12-30T04:28:03-06:00"
-     },
-     {
-      "title": "Is Shopify (SHOP) Overvalued After 1.3% Rally?",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPb3poTXJ6QVFHb2hFa1pxaUNPZmlVbkwxemNGVkVwZ0Vjc3c2aTlsU2R6dlVnbnpWakRhOUtXMkhIaVd4TGNvNmkyMnZKalo0bGFvUk1nOEdCUkNEWGRYUTJXN1c5RWRXOF9PS2xjaHpzbElaRDZMNVhOTGtIbjJnS0VRZGJFM2s?oc=5",
-      "source": "GuruFocus",
-      "published_ct": "Dec 29, 8:02 PM CT",
-      "published_iso": "2026-12-29T20:02:03-06:00"
      }
     ]
    },
@@ -1440,13 +1440,6 @@
     "label": "APP",
     "items": [
      {
-      "title": "(APP) Price Dynamics and Execution-Aware Positioning",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQQ1lmWjNiUklXVWJHQjZtVTAtc3h4QW8zcnNJZHVRTzhMamZKYlNEUkxtUmlXYVdGTTQ3TFh3RmNXaUR3V1BzT3FOMy1IZW82aU9OQmZIcVF3MWV6UXROZV9XYjhCSG42aUFRdU9mTHd4aWpoQURvQVJmMXJEU09nNVcyRUtFNkpsX2lVanc0aUl5NUpfWXQ4NDRKaDB4NGVJYXJLcHJ3eGszTnkzWUV5WHpZTDVsWHdYNHQ5eElvMjZ6REdZbDRTdjB3?oc=5",
-      "source": "Stock Traders Daily",
-      "published_ct": "Dec 30, 1:48 PM CT",
-      "published_iso": "2026-12-30T13:48:03-06:00"
-     },
-     {
       "title": "ThinkAhead Corporation Launches ViatMi, a Private App for the Moments People Share",
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNY0pDYzlaUUVzMnNuZVJFOGtQcFFNcUJDOHhsTXFCVW9ERjkzYXJIUmx5djVvdHBWeVkxYk5wMHkzamFBb2pmZkJva2VRWXBwclMzMGVDNk1tQXlMZUZJbUk0Si1STWdOMmV0U1VrSTdDTkJxdDhkbV9MdVVxV2ZpMjRxYXQ3YkZFdXg3T2VFQzVJWUM1cnVrODFiaVpkVF9lekk1X1U2akVULU9LOUJnNkZ3THl2LU9naDdRZndDMmVRNmdkcEFvWHFXV0ZnYWFPSGxIQ0N3VQ?oc=5",
       "source": "The Tuscaloosa News",
@@ -1466,6 +1459,13 @@
       "source": "SC Media",
       "published_ct": "Dec 28, 4:50 PM CT",
       "published_iso": "2026-12-28T16:50:42-06:00"
+     },
+     {
+      "title": "AppLovin (APP) Stock Forecast & Analyst Price Targets",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9pNjJNNjJLWVBsRERvWUJ4dUVtVER4dmczTFQ4U2YtM3QwaUJKN1dZMFNoczRqTTRmdFV5YkxVZTE5S0R0WlRHLVBiTmNnZXk3aG9lSjNsNA?oc=5",
+      "source": "TipRanks",
+      "published_ct": "Dec 28, 1:43 PM CT",
+      "published_iso": "2026-12-28T13:43:38-06:00"
      }
     ]
    },
@@ -1513,6 +1513,27 @@
     "label": "Market",
     "items": [
      {
+      "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMWFFb3J4UEs3VDRjVGxzVXJyWmR3czJxWVo1NlFKamhkSVRSbmptREhVV2Nka2ktdlEtUG5HMjFLcnc4dXR4bV9McmJWY3dFTW53SzdsNkV4Y3VtemYzTERmVDhBcU12UEhuRmV6Tkt2eFhRektheVA1S1QyZ0NFVUZuOGU5TlprNWxSUmRMVVlyOGthQ2Mw?oc=5",
+      "source": "The Guardian",
+      "published_ct": "Dec 30, 3:20 PM CT",
+      "published_iso": "2026-12-30T15:20:00-06:00"
+     },
+     {
+      "title": "Santa Claus Rally at Risk After Stocks' Latest Slide: Stock Market Today",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ2MzQVlRb01PWF9oRHFpOWN4TWFHUUdKWWFLN1hFRTRfVHBpM25aYmxlYW9pNEZZdUhfaDBUckVRVThYQkxrUUZEQTA0djEzMWJyOWg2YnVoV0V6SEE0NWhVR0t2alNGcDVlUVVKQjZxV1ZqUjQ4bDExMkY0U3BGRjdnMThoTi1aajQ5RTJUNFEtUGEzc1drNktvX1lFQzV5T0tSVWM3S3BLMy1UQ3o2OWlqbw?oc=5",
+      "source": "Kiplinger",
+      "published_ct": "Dec 30, 3:10 PM CT",
+      "published_iso": "2026-12-30T15:10:39-06:00"
+     },
+     {
+      "title": "New York Stocks Fall for Third Straight Session on Fed Rate-Hike Fears; Nasdaq Loses 0.83%",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9MdkxacW5VNGFOeExVdmFpclV0dnVtWHpBU2dDNTQtRzZZVWhpTUNheGtqRFR1LXRrZlpIYzYtLVVrSEdWbTJzR2VnOE9NY1FKbTRIcg?oc=5",
+      "source": "bloomingbit",
+      "published_ct": "Dec 30, 3:05 PM CT",
+      "published_iso": "2026-12-30T15:05:54-06:00"
+     },
+     {
       "title": "SpaceX Skids After Report That Staff Cut Off From Anthropic Models",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYzZ4MWVHbDZPUTdqRUxWVVR4Q2xPWFFUUmZPRnJoRWJfQVU3bjQ2RDVmcXNtem93SFdMZ1I1eUM3emQ3Z2w4RnZOaHc0TGxGZEg3aUZhSnBSVHEtbUtxOUREZ1lTWGVYSGQxRGkwUk14UldFcU1McTRDT2hMSlY5RW9WTU9qZHRN?oc=5",
       "source": "Investor's Business Daily",
@@ -1525,27 +1546,6 @@
       "source": "Nacionale",
       "published_ct": "Dec 30, 2:27 PM CT",
       "published_iso": "2026-12-30T14:27:30-06:00"
-     },
-     {
-      "title": "Hawkish Fed minutes reinforce case for more rate hikes (US10Y)",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaXFSSUFXOFM5bnVrOFZTWFV2dFRBZWpzTk1fc194R3NkUzhhdi02OXFmazZSNk1tVnR1TXRVVU10Q0lCcmltTmxWZzUxVW94bGQxVlpOb1F6SVhLb0wyLTdMQVBxbndVUjBnM09UcDhGN0ZERnNFNzF0Um1xcUtmTFFtVTZ5dUE2clhtUUVLbUVlal8zVFVB?oc=5",
-      "source": "Seeking Alpha",
-      "published_ct": "Dec 30, 2:19 PM CT",
-      "published_iso": "2026-12-30T14:19:59-06:00"
-     },
-     {
-      "title": "Gold News: Gold Price Struggles with Firm Yields and Dollar as Traders Await Fed Minutes",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNcFlrS0FXaDJFUkw0ay1MQ3VvMWN3cVQtVzRzRmZvWVppc3hIdHhPSDNYaXZhMTRJWmNMOE5VQVFVRVI1RWZVdGQ5cFE5RkViZXFCNTV4dHFaa0wybFItd3BrYXJ3NktzSDZ0a3FEWHJpQmxJeXFaNWUtN2U2aV9TZ0VkM0lrR183TnNLU1RZcE1SWmE4Y2UxVERzcjhuMDRGYTlvMnZLeHFWNUd3ODZHdnZ0RTgyYjJEenNVYkhCSVYzUHBrTHdpY1BycjA0eDVsR3VEaQ?oc=5",
-      "source": "FXEmpire",
-      "published_ct": "Dec 30, 2:17 PM CT",
-      "published_iso": "2026-12-30T14:17:21-06:00"
-     },
-     {
-      "title": "Dollar holds gains after Fed meeting minutes",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
-      "source": "Reuters",
-      "published_ct": "Dec 30, 2:02 PM CT",
-      "published_iso": "2026-12-30T14:02:24-06:00"
      }
     ]
    }
@@ -1643,6 +1643,6 @@
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 12.3,
- "content_hash": "622aa13ebc63c2e5"
+ "elapsed_s": 1.9,
+ "content_hash": "492c64482e597515"
 }
