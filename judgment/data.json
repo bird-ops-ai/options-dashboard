@@ -1,7 +1,7 @@
 {
  "preview": false,
- "generated": "Wed Dec 30, 3:34 PM CT after-hours",
- "markShort": "Post",
+ "generated": "Wed Dec 30, 3:00 PM CT close",
+ "markShort": "Dec 30",
  "start": 10000.0,
  "simStart": "2026-01-02",
  "rankSource": "Mon Dec 28 weekly rebalance (point-in-time S100 Blend ranking, 30-session down-day strength, 7-day earnings filter, 40-day average Equity-Curve Gate)",
@@ -4757,18 +4757,18 @@
    "qqq_ret": 0.0881527594103797
   },
   {
-   "label": "After-hours 3:34 PM CT",
+   "label": "Wed Dec 30 close",
    "d": "2026-12-30",
-   "kind": "live",
+   "kind": "c",
    "equity": 17342.40825468107,
    "shares_val": 17255.96630768848,
-   "calls_val": 0,
+   "calls_val": 0.0,
    "cash": 86.44194699259151,
    "spy": 729.61,
    "qqq": 669.63,
    "spy_eq": 10640.212334660424,
    "qqq_eq": 10799.438763990584,
-   "ts": "2026-12-30T15:34:38.477559-06:00",
+   "ts": "2026-12-30T15:00:00-06:00",
    "hold_vals": {},
    "dd": -0.20805027615137095,
    "ret": 0.7342408254681072,
@@ -6122,7 +6122,7 @@
    "value": 2247.9970595745713,
    "cost": 2149.5921344697313,
    "opened": "2026-12-21",
-   "close16": 507.71,
+   "close16": 522.92,
    "name": "PANW"
   },
   {
@@ -6137,7 +6137,7 @@
    "value": 2122.055758064883,
    "cost": 2150.2434314407074,
    "opened": "2026-12-28",
-   "close16": 397.98,
+   "close16": 393.69,
    "name": "AVGO"
   },
   {
@@ -6152,7 +6152,7 @@
    "value": 2118.484813897213,
    "cost": 2150.2434314407074,
    "opened": "2026-12-28",
-   "close16": 177.28,
+   "close16": 176.06,
    "name": "Shopify"
   },
   {
@@ -6167,7 +6167,7 @@
    "value": 2215.095760980526,
    "cost": 2034.1453352227104,
    "opened": "2026-12-14",
-   "close16": 134.95,
+   "close16": 137.38,
    "name": "Cisco Systems"
   },
   {
@@ -6182,7 +6182,7 @@
    "value": 2169.3033011012185,
    "cost": 2135.613460142319,
    "opened": "2026-12-07",
-   "close16": 284.51,
+   "close16": 285.59,
    "name": "IBM"
   },
   {
@@ -6197,7 +6197,7 @@
    "value": 2127.3626514155835,
    "cost": 2047.2287237857774,
    "opened": "2026-12-14",
-   "close16": 493.94,
+   "close16": 495.14,
    "name": "AppLovin"
   },
   {
@@ -6212,7 +6212,7 @@
    "value": 2131.709114586194,
    "cost": 2095.7893905066267,
    "opened": "2026-12-21",
-   "close16": 135.5,
+   "close16": 134.86,
    "name": "DIS"
   },
   {
@@ -6227,7 +6227,7 @@
    "value": 2123.9578480682903,
    "cost": 2150.2434314407074,
    "opened": "2026-12-28",
-   "close16": 683.18,
+   "close16": 676.52,
    "name": "MA"
   }
  ],
@@ -6276,7 +6276,7 @@
  "shadowCash": 90.94923887162167,
  "openCalls": [],
  "callsFrozen": true,
- "callsMarkDate": "2026-12-29",
+ "callsMarkDate": "2026-12-30",
  "evals": [
   {
    "rank": 1,
@@ -6713,12 +6713,12 @@
  ],
  "spyStage": {
   "stage": 3,
-  "asof": "2026-12-28",
-  "close": 738.58,
-  "ma150": 747.42,
-  "ma150_63ago": 724.07,
-  "ma200": 733.25,
-  "ma50": 735.83,
+  "asof": "2026-12-29",
+  "close": 736.27,
+  "ma150": 747.37,
+  "ma150_63ago": 724.62,
+  "ma200": 733.66,
+  "ma50": 735.34,
   "above_ma150": false,
   "ma150_flat_or_rising": true
  },
@@ -10423,6 +10423,30 @@
  },
  "log": [
   {
+   "d": "2026-12-30",
+   "dt": "Wed Dec 30 \u00b7 close",
+   "tag": "MARK",
+   "tk": "8 shares",
+   "rs": "Official close: equity $17342.41. No rebalance today; the next weekly rebalance is Mon Jan 4.",
+   "ord": 5
+  },
+  {
+   "d": "2026-12-30",
+   "dt": "Wed Dec 30 \u00b7 close",
+   "tag": "REVIEW",
+   "tk": "Main book",
+   "rs": "Drawdown \u221220.8% at or below \u221220%: discretionary review needed (no automatic action).",
+   "ord": 4
+  },
+  {
+   "d": "2026-12-30",
+   "dt": "Wed Dec 30 \u00b7 close",
+   "tag": "REVIEW",
+   "tk": "Shadow book",
+   "rs": "Drawdown \u221222.0% at or below \u221220%: discretionary review needed (no automatic action).",
+   "ord": 4
+  },
+  {
    "d": "2026-12-29",
    "dt": "Tue Dec 29 \u00b7 close",
    "tag": "MARK",
@@ -12848,14 +12872,14 @@
   "since": "2026-12-28",
   "checked": "2026-12-28",
   "nextCheck": "Mon Jan 4",
-  "shadow17": 18258.775052657704,
-  "shadow17R": 18258.775052657704,
+  "shadow17": 18258.7750526577,
+  "shadow17R": 18258.7750526577,
   "shadowHwm": 23409.642892781103,
   "shadowHwmR": 23409.642892781103,
-  "shadowDD17": -0.22003188445526378,
+  "shadowDD17": -0.220031884455264,
   "sma40": 17822.841221385723,
   "sma40R": 17822.841221385723,
-  "vsSma": 0.024459278173274646,
+  "vsSma": 0.024459278173274424,
   "trigger": null,
   "rule": "sma40",
   "transitions": [
@@ -14150,7 +14174,7 @@
    },
    {
     "d": "2026-12-30",
-    "v": 18258.775052657704,
+    "v": 18258.7750526577,
     "ma": 17822.841221385723
    }
   ]
