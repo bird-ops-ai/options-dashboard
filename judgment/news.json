@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-30T08:13:09-06:00",
- "generated_ct": "Dec 30, 8:13 AM CT",
+ "generated_iso": "2026-12-30T11:42:12-06:00",
+ "generated_ct": "Dec 30, 11:42 AM CT",
  "tickers": [
   "PANW",
   "AVGO",
@@ -198,7 +198,7 @@
    "NDX lev funds net short, neutral (78%ile)"
   ],
   "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields rising \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity tailwind (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-30 08:13",
+  "snapshot_generated": "2026-12-30 11:42",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
@@ -1323,13 +1323,6 @@
       "source": "Seeking Alpha",
       "published_ct": "Dec 24, 8:05 AM CT",
       "published_iso": "2026-12-24T08:05:08-06:00"
-     },
-     {
-      "title": "What's Going On With Broadcom Stock Wednesday?",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeHBGeTdzaUVkZ2ZuaFNHcndQcG9XQmNCWnNxakVRUHBXakxSZmlCOFdOMGNhWnhVNl8yLVZmVkxNTjB0WHR2Sm5MdXlTbU94NjNjalZINmh5MzFvMEE1eWtMUVViTmVHd3lzYjJXeW9DQm1GSGF2cjlKRGJEQUxOemppcWdKUFpWSlludjVVdTN4cTVVNXVPdU93eWJiYlZR?oc=5",
-      "source": "Benzinga",
-      "published_ct": "Dec 23, 9:57 AM CT",
-      "published_iso": "2026-12-23T09:57:25-06:00"
      }
     ]
    },
@@ -1402,20 +1395,6 @@
       "source": "Moomoo",
       "published_ct": "Dec 23, 3:00 PM CT",
       "published_iso": "2026-12-23T15:00:00-06:00"
-     },
-     {
-      "title": "Trump Accounts top Apple's App Store as SpaceX shares are dispersed",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3X09malB0VXJQRzN2c0htTzBDMVpZZWNSLVZWUHpDQjVXRHJJRHNqODVuNmpMVVJ2OTljb05XT240aWhyaGRBNzc1SnB4dms5UjJQWk5lb2VYVlE3bkR6QjBWbEZKdE83VURicXBreWR0SzI5VTVnM1p1Qlh6b2s?oc=5",
-      "source": "Business Insider",
-      "published_ct": "Dec 23, 11:24 AM CT",
-      "published_iso": "2026-12-23T11:24:00-06:00"
-     },
-     {
-      "title": "APP 261224 455.00C (APP261224C455000) Stock Options Chain | Quotes & News",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPRDA1aGxCSldrVzl3S09vYUJ6SWgxOXRpMGF5MFBPcngwYlhza1hrOV9zenNISk95V0hNTGlmTlhkNUJGUFdjazZRVmVISkV6U3piMXRKM2hmNllYWDdTU3p1RGhieHBNcmJndGI5OWtpaS1yT0k2cmRkYmhJYUNCTnNQOURyaVI1bzVyOF81UTVNc3FrbDFKMUR4TEZHMzN0c19LWERuRmFQMDlEaUFDRVRLTGtyVkVIWFRxYU45b3FRdTdyUmQ0ZnBEQ0I3b2lEZ1FJd2c1SHNGYkE0UzFJMF9Ka0JHRUdvVnRYVWpSU1hmWDIyWmJJeDFXU0FUTGc?oc=5",
-      "source": "Moomoo",
-      "published_ct": "Dec 23, 8:30 AM CT",
-      "published_iso": "2026-12-23T08:30:00-06:00"
      }
     ]
    },
@@ -1427,7 +1406,36 @@
    {
     "key": "MA",
     "label": "MA",
-    "items": []
+    "items": [
+     {
+      "title": "SPY is up 0.8% today, on MA stock price movement",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNeG40WjRRa25NU1dxYWVLZGRESGJYWlozeURoYk9ZdFBYQXNCSXcydXpoeVdZR1RjTldvMnJ3OXF5eVZzd1lkZW9YRzV1NWxXZk5aN2lWYUczN0Y1bHZpSlItNHNiSjZjZW1hRXM4el83ZFJua1kzQXMxbUJfWnpnZzAyTFVMbElhdFVkR3d3?oc=5",
+      "source": "Quiver Quantitative",
+      "published_ct": "Dec 25, 10:15 AM CT",
+      "published_iso": "2026-12-25T10:15:00-06:00"
+     },
+     {
+      "title": "Mastercard Inc. stock outperforms competitors on strong trading day",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQX3p2UVp6SDJFeVh1YU14R0JXWkN6d2Z5OENncEV4LVBaM0ROZ0dOSVNQcFdSbnZoM3NXYVNnS2JDWk9KaDFkSFFuenZyM0poNGFCQ1FiV1Z0WXgwT2JremdSNW9PQTA1YmNfblU4aC1BTjlYVXA1Rk96YnBERkxrYTNYNkstTUxoenpWTUtTZ1NRV3NKVWxqbEItUDVqalp3UzVkdmJBZTFoU1BMRzFYU3RFWXNiQUMyaEQyak1ELTlqYTRjeGNEZXkydV83Qm1Ea2J0ak5ZOVhuNFVD?oc=5",
+      "source": "MarketWatch",
+      "published_ct": "Dec 24, 3:31 PM CT",
+      "published_iso": "2026-12-24T15:31:00-06:00"
+     },
+     {
+      "title": "Mastercard (MA) Earnings Dates, Call Summary & Reports",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5EMUJvMks0X3F2TlN3QzNDY2QtZ2t5cjd6Qm5vWnFSX2V3eHU1WEVabWNTSkpzbnNoNC1DRHc0T09DVHpGaEJoMHQwekw4cjdmZVVZU3pB?oc=5",
+      "source": "TipRanks",
+      "published_ct": "Dec 24, 12:00 PM CT",
+      "published_iso": "2026-12-24T12:00:02-06:00"
+     },
+     {
+      "title": "Credit Card Giant Mastercard Stock Bolts Toward Add-On Entry",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9xVDNrRmxyS0Y1RmF6MV9OZU5YY0NycnFZcWdTblgydHBXTTNuYThqTFJUdkYxNUZRNmtWSXFoMlRxdUhnOVJnQ25fNnJlNjR6bVF6WmhpT1ptLVd0ZEdEY1ZkNmlqcHpPSVNWbnZlam5ocENZNzJPY2hZb250dw?oc=5",
+      "source": "Investor's Business Daily",
+      "published_ct": "Dec 24, 11:33 AM CT",
+      "published_iso": "2026-12-24T11:33:00-06:00"
+     }
+    ]
    },
    {
     "key": "MARKET",
@@ -1570,6 +1578,6 @@
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 23.5,
- "content_hash": "c29876b994f7fbfd"
+ "elapsed_s": 2.2,
+ "content_hash": "f2b9399b2deaa407"
 }
