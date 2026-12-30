@@ -1,7 +1,7 @@
 {
  "preview": false,
- "generated": "Tue Dec 29, 3:00 PM CT close",
- "markShort": "Dec 29",
+ "generated": "Wed Dec 30, 8:13 AM CT pre-market",
+ "markShort": "Pre",
  "start": 10000.0,
  "simStart": "2026-01-02",
  "rankSource": "Mon Dec 28 weekly rebalance (point-in-time S100 Blend ranking, 30-session down-day strength, 7-day earnings filter, 40-day average Equity-Curve Gate)",
@@ -4750,6 +4750,25 @@
    "spy_eq": 10737.337941695469,
    "qqq_eq": 10881.527594103796,
    "ts": "2026-12-29T15:00:00-06:00",
+   "hold_vals": {},
+   "dd": -0.2102923423330305,
+   "ret": 0.7293310659359749,
+   "spy_ret": 0.07373379416954684,
+   "qqq_ret": 0.0881527594103797
+  },
+  {
+   "label": "Pre-market 8:13 AM CT",
+   "d": "2026-12-30",
+   "kind": "live",
+   "equity": 17293.310659359748,
+   "shares_val": 17206.868712367155,
+   "calls_val": 0,
+   "cash": 86.44194699259151,
+   "spy": 736.27,
+   "qqq": 674.72,
+   "spy_eq": 10737.337941695469,
+   "qqq_eq": 10881.527594103796,
+   "ts": "2026-12-30T08:13:09.709373-06:00",
    "hold_vals": {},
    "dd": -0.2102923423330305,
    "ret": 0.7293310659359749,
@@ -10872,7 +10891,7 @@
    "dt": "Wed Oct 7 \u00b7 close",
    "tag": "FREEZE",
    "tk": "Calls sleeve",
-   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $19,048.29), so new calls are frozen. The freeze is still on at the Tue Dec 29 close.",
+   "rs": "Account drawdown reached \u221212% or worse from the high-water mark (equity $19,048.29), so new calls are frozen. The freeze is still on at the Wed Dec 30 close.",
    "ord": 3
   },
   {
@@ -12829,14 +12848,14 @@
   "since": "2026-12-28",
   "checked": "2026-12-28",
   "nextCheck": "Mon Jan 4",
-  "shadow17": 18207.06305898694,
-  "shadow17R": 18207.06305898694,
+  "shadow17": 18207.063058986943,
+  "shadow17R": 18207.063058986943,
   "shadowHwm": 23409.642892781103,
   "shadowHwmR": 23409.642892781103,
-  "shadowDD17": -0.22224088840750733,
-  "sma40": 17834.676253081132,
-  "sma40R": 17834.676253081132,
-  "vsSma": 0.02087993079445294,
+  "shadowDD17": -0.22224088840750722,
+  "sma40": 17821.548421543954,
+  "sma40R": 17821.548421543954,
+  "vsSma": 0.02163193838852706,
   "trigger": null,
   "rule": "sma40",
   "transitions": [
@@ -14128,6 +14147,11 @@
     "d": "2026-12-29",
     "v": 18207.06305898694,
     "ma": 17834.676253081132
+   },
+   {
+    "d": "2026-12-30",
+    "v": 18207.063058986943,
+    "ma": 17821.548421543954
    }
   ]
  },
@@ -14135,8 +14159,8 @@
  "drift": {
   "available": true,
   "reportOnly": true,
-  "snapshotFile": "drift_snapshot_2026-12-28.json",
-  "asOf": "2026-12-28",
+  "snapshotFile": "drift_snapshot_2026-12-29.json",
+  "asOf": "2026-12-29",
   "status": "red",
   "parts": {
    "ytd_2026_main": "green",
@@ -14145,7 +14169,7 @@
    "forward_main": "insufficient"
   },
   "forward": {
-   "n": 6,
+   "n": 7,
    "min": 20,
    "status": "insufficient",
    "sessions": [
@@ -14154,7 +14178,8 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29"
    ],
    "seededThrough": "2026-12-17"
   },
@@ -14204,17 +14229,17 @@
    ]
   },
   "drawdown": {
-   "main": -0.21376322046570495,
-   "shadow": -0.22565960933716045,
+   "main": -0.2102923423330305,
+   "shadow": -0.22224088840750733,
    "baselineShareAtOrWorse": 0.0,
    "flag": "red"
   },
   "ytdDist": {
-   "ksD": 0.058028381840877774,
-   "ksP": 0.6232322194142431,
-   "psi": 0.03277096808465286,
+   "ksD": 0.05922672359499093,
+   "ksP": 0.5954804742548172,
+   "psi": 0.034044849716147144,
    "flag": "green",
-   "ytdReturn": 0.7217304084994696,
+   "ytdReturn": 0.7293310659359753,
    "windowFlag": "green"
   }
  }
