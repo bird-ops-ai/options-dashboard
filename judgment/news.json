@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generated_iso": "2026-12-30T15:42:26-06:00",
- "generated_ct": "Dec 30, 3:42 PM CT",
+ "generated_iso": "2027-01-01T17:41:59-06:00",
+ "generated_ct": "Jan 1, 5:41 PM CT",
  "tickers": [
   "PANW",
   "AVGO",
@@ -19,77 +19,77 @@
     "id": "BAMLH0A0HYM2",
     "label": "HY credit spread (OAS)",
     "unit": "pct",
-    "date": "2026-12-28",
-    "value": 3.52,
-    "chg_1m": -0.25,
-    "chg_3m": 0.44,
-    "pctile_1y": 91
+    "date": "2026-12-30",
+    "value": 3.56,
+    "chg_1m": -0.04,
+    "chg_3m": 0.32,
+    "pctile_1y": 93
    },
    {
     "id": "DFII10",
     "label": "10Y real yield (TIPS)",
     "unit": "pct",
-    "date": "2026-12-28",
-    "value": 2.87,
-    "chg_1m": 0.14,
-    "chg_3m": 0.02,
-    "pctile_1y": 91
+    "date": "2026-12-30",
+    "value": 2.9,
+    "chg_1m": 0.12,
+    "chg_3m": 0.0,
+    "pctile_1y": 95
    },
    {
     "id": "DGS10",
     "label": "10Y nominal yield",
     "unit": "pct",
-    "date": "2026-12-28",
-    "value": 5.04,
-    "chg_1m": 0.19,
-    "chg_3m": -0.14,
+    "date": "2026-12-30",
+    "value": 5.06,
+    "chg_1m": 0.13,
+    "chg_3m": -0.18,
     "pctile_1y": 88
    },
    {
     "id": "T10Y2Y",
     "label": "10Y-2Y curve",
     "unit": "pct",
-    "date": "2026-12-29",
-    "value": 0.22,
-    "chg_1m": -0.03,
+    "date": "2026-12-31",
+    "value": 0.23,
+    "chg_1m": 0.01,
     "chg_3m": -0.14,
-    "pctile_1y": 8
+    "pctile_1y": 9
    },
    {
     "id": "ICSA",
     "label": "Initial jobless claims",
     "unit": "count",
-    "date": "2026-12-19",
-    "value": 181000.0,
-    "chg_1m": -10000.0,
-    "chg_3m": -17000.0,
-    "pctile_1y": 3
+    "date": "2026-12-26",
+    "value": 188000.0,
+    "chg_1m": 7000.0,
+    "chg_3m": -11000.0,
+    "pctile_1y": 7
    },
    {
     "id": "STLFSI4",
     "label": "St. Louis Fed stress idx",
     "unit": "index",
-    "date": "2026-12-18",
-    "value": -0.2358,
-    "chg_1m": -0.1666,
-    "chg_3m": 0.4652,
-    "pctile_1y": 90
+    "date": "2026-12-25",
+    "value": -0.7245,
+    "chg_1m": -0.5838,
+    "chg_3m": 0.0825,
+    "pctile_1y": 33
    }
   ],
   "liquidity": {
    "available": true,
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-30",
    "formula": "WALCL - TGA - ON RRP",
-   "net_busd": 5884.123,
-   "net_tusd": 5.884,
-   "chg_4w_busd": 75.942,
-   "chg_13w_busd": 84.197,
-   "walcl_busd": 6758.063,
-   "tga_busd": 872.525,
-   "rrp_busd": 1.415
+   "net_busd": 5824.848,
+   "net_tusd": 5.825,
+   "chg_4w_busd": 32.616,
+   "chg_13w_busd": 77.402,
+   "walcl_busd": 6750.637,
+   "tga_busd": 925.189,
+   "rrp_busd": 0.6
   },
   "positioning": {
-   "report_date": "2026-12-21",
+   "report_date": "2026-12-28",
    "markets": [
     {
      "key": "sp500",
@@ -97,18 +97,18 @@
      "groups": [
       {
        "label": "Lev funds",
-       "report_date": "2026-12-21",
-       "net": -376183.0,
-       "wow_change": -199899.0,
-       "pctile_52w": 43,
+       "report_date": "2026-12-28",
+       "net": -435924.0,
+       "wow_change": -59741.0,
+       "pctile_52w": 16,
        "extreme": false
       },
       {
        "label": "Asset mgrs",
-       "report_date": "2026-12-21",
-       "net": 899685.0,
-       "wow_change": 8808.0,
-       "pctile_52w": 12,
+       "report_date": "2026-12-28",
+       "net": 939191.0,
+       "wow_change": 39506.0,
+       "pctile_52w": 57,
        "extreme": false
       }
      ]
@@ -119,18 +119,18 @@
      "groups": [
       {
        "label": "Lev funds",
-       "report_date": "2026-12-21",
-       "net": -13777.0,
-       "wow_change": -21779.0,
-       "pctile_52w": 78,
+       "report_date": "2026-12-28",
+       "net": -14115.0,
+       "wow_change": -338.0,
+       "pctile_52w": 76,
        "extreme": false
       },
       {
        "label": "Asset mgrs",
-       "report_date": "2026-12-21",
-       "net": 74413.0,
-       "wow_change": 1034.0,
-       "pctile_52w": 51,
+       "report_date": "2026-12-28",
+       "net": 75383.0,
+       "wow_change": 970.0,
+       "pctile_52w": 57,
        "extreme": false
       }
      ]
@@ -141,18 +141,18 @@
      "groups": [
       {
        "label": "Lev funds",
-       "report_date": "2026-12-21",
-       "net": -2607232.0,
-       "wow_change": -68010.0,
-       "pctile_52w": 3,
+       "report_date": "2026-12-28",
+       "net": -2696935.0,
+       "wow_change": -89703.0,
+       "pctile_52w": 1,
        "extreme": true
       },
       {
        "label": "Asset mgrs",
-       "report_date": "2026-12-21",
-       "net": 3242774.0,
-       "wow_change": 48120.0,
-       "pctile_52w": 93,
+       "report_date": "2026-12-28",
+       "net": 3256758.0,
+       "wow_change": 13984.0,
+       "pctile_52w": 95,
        "extreme": true
       }
      ]
@@ -163,10 +163,10 @@
      "groups": [
       {
        "label": "Managed money",
-       "report_date": "2026-12-21",
-       "net": 105651.0,
-       "wow_change": -1259.0,
-       "pctile_52w": 47,
+       "report_date": "2026-12-28",
+       "net": 104473.0,
+       "wow_change": -1178.0,
+       "pctile_52w": 45,
        "extreme": false
       }
      ]
@@ -177,10 +177,10 @@
      "groups": [
       {
        "label": "Managed money",
-       "report_date": "2026-12-21",
-       "net": 9680.0,
-       "wow_change": 10325.0,
-       "pctile_52w": 7,
+       "report_date": "2026-12-28",
+       "net": -853.0,
+       "wow_change": -10533.0,
+       "pctile_52w": 5,
        "extreme": true
       }
      ]
@@ -189,31 +189,31 @@
    "extremes": 3
   },
   "regime": [
-   "credit moderate (near 1y wide), tightening",
+   "credit moderate (near 1y wide), stable",
    "real yields rising",
    "curve flat",
    "stress below-avg",
-   "liquidity tailwind (4w)",
-   "S&P lev funds net short, neutral (43%ile)",
-   "NDX lev funds net short, neutral (78%ile)"
+   "liquidity neutral (4w)",
+   "S&P lev funds net short, neutral (16%ile)",
+   "NDX lev funds net short, neutral (76%ile)"
   ],
-  "regime_line": "credit moderate (near 1y wide), tightening \u00b7 real yields rising \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity tailwind (4w) \u00b7 S&P lev funds net short, neutral (43%ile) \u00b7 NDX lev funds net short, neutral (78%ile)",
-  "snapshot_generated": "2026-12-30 15:42",
+  "regime_line": "credit moderate (near 1y wide), stable \u00b7 real yields rising \u00b7 curve flat \u00b7 stress below-avg \u00b7 liquidity neutral (4w) \u00b7 S&P lev funds net short, neutral (16%ile) \u00b7 NDX lev funds net short, neutral (76%ile)",
+  "snapshot_generated": "2027-01-01 17:42",
   "takeaways": {
    "rates_credit": {
     "stance": "bearish",
     "label": "BEARISH",
-    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.52% (-25bp over 1 month, 91st percentile of the past year) and widening, while the 10-year real yield is 2.87% (+14bp over 1 month) and rising. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
+    "text": "Credit spreads show how much extra interest risky companies pay to borrow, and real yields are interest rates after inflation; when both rise, borrowing gets harder and stock valuations, especially growth and tech, come under pressure. Right now the high-yield spread is 3.56% (-4bp over 1 month, 93rd percentile of the past year) and widening, while the 10-year real yield is 2.90% (+12bp over 1 month) and rising. That combination points to tighter financial conditions, a headwind for stocks, especially higher-valuation growth and tech names. Also, the 10Y-2Y curve is nearly flat and financial stress is below its long-run average."
    },
    "liquidity": {
     "stance": "bullish",
     "label": "BULLISH",
-    "text": "Net Fed Liquidity is the Fed's balance sheet minus the Treasury's cash account and reverse-repo balances, a rough gauge of how much cash is available in the financial system. It stands at $5.88T, +$76B over 4 weeks and +$84B over 13 weeks. Rising liquidity means more cash is entering the system, which has historically been supportive for stocks."
+    "text": "Net Fed Liquidity is the Fed's balance sheet minus the Treasury's cash account and reverse-repo balances, a rough gauge of how much cash is available in the financial system. It stands at $5.83T, +$33B over 4 weeks and +$77B over 13 weeks. Rising liquidity means more cash is entering the system, which has historically been supportive for stocks."
    },
    "positioning": {
     "stance": "mixed",
     "label": "MIXED",
-    "text": "The CFTC Commitments of Traders report shows how large speculators, mainly leveraged funds and managed money, are betting in futures; readings at or above the 90th or at or below the 10th percentile of the past year are extremes that often act as a contrarian or squeeze warning rather than a simple trend signal. S&P 500 leveraged funds are net short 376,183 contracts at the 43rd percentile, not an extreme; Nasdaq-100 leveraged funds are net short 13,777 contracts at the 78th percentile, not an extreme. Elsewhere, 10Y Treasury leveraged funds are net short at the 3rd percentile; WTI crude managed money is net long at the 7th percentile. Overall this reads as mixed and calls for caution rather than a clear bullish or bearish signal."
+    "text": "The CFTC Commitments of Traders report shows how large speculators, mainly leveraged funds and managed money, are betting in futures; readings at or above the 90th or at or below the 10th percentile of the past year are extremes that often act as a contrarian or squeeze warning rather than a simple trend signal. S&P 500 leveraged funds are net short 435,924 contracts at the 16th percentile, not an extreme; Nasdaq-100 leveraged funds are net short 14,115 contracts at the 76th percentile, not an extreme. Elsewhere, 10Y Treasury leveraged funds are net short at the 1st percentile; WTI crude managed money is net short at the 5th percentile. Overall this reads as mixed and calls for caution rather than a clear bullish or bearish signal."
    }
   }
  },
@@ -227,7 +227,7 @@
     "cik": "0001327567",
     "days": 90,
     "counts": {
-     "Form 4": 28,
+     "Form 4": 27,
      "144": 12,
      "8-K": 2,
      "10-Q": 1
@@ -302,7 +302,7 @@
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 28,
+     "filings": 27,
      "buys": {
       "count": 0,
       "shares": 0,
@@ -748,8 +748,8 @@
     "days": 90,
     "counts": {
      "S-3ASR": 1,
-     "Form 4": 13,
-     "8-K": 3,
+     "Form 4": 1,
+     "8-K": 2,
      "424B5": 1,
      "424B3": 1,
      "10-Q": 1
@@ -803,13 +803,6 @@
       "desc": "Results of operations and financial condition; Financial statements and exhibits",
       "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021.htm",
       "dilution": false
-     },
-     {
-      "form": "Form 4",
-      "date": "2026-10-01",
-      "desc": "Insider transaction",
-      "url": "https://www.sec.gov/Archives/edgar/data/51143/000163025326000005/xslF345X06/primarydocument.xml",
-      "dilution": false
      }
     ],
     "dilution_flag": true,
@@ -836,7 +829,7 @@
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 13,
+     "filings": 1,
      "buys": {
       "count": 0,
       "shares": 0,
@@ -1009,7 +1002,7 @@
     "cik": "0001744489",
     "days": 90,
     "counts": {
-     "Form 4": 38,
+     "Form 4": 28,
      "144": 6,
      "8-K/A": 1,
      "8-K": 4,
@@ -1078,7 +1071,7 @@
     "form4": {
      "available": true,
      "days": 90,
-     "filings": 38,
+     "filings": 28,
      "buys": {
       "count": 0,
       "shares": 0,
@@ -1270,32 +1263,32 @@
     "label": "PANW",
     "items": [
      {
-      "title": "Palo Alto Stock Jumps Despite Downgrade. Why Investors Are Ignoring Cyber Warning Signs.",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcmxlMDJmMUlyMXF4OGpKTVU5c1RCQlE0V3NQelNPUV83dTJUVV93eUlhOW9uN0RodUtVVXU2WHB1aWdRZGRRT1otd09HMk5SUlI1MTZJN2l1eWQ5WENiMHdTNU5hUGhhTTZITEhOdEwxVlBXbXZEYTBHS2tSOHBRYUozbFNxaEhsb3ozVA?oc=5",
-      "source": "Barron's",
-      "published_ct": "Dec 30, 12:39 PM CT",
-      "published_iso": "2026-12-30T12:39:00-06:00"
+      "title": "\u2018Never Seen A Threat Environment Like This Before\u2019: Palo Alto CEO Warns As Cybersecurity Stocks Rally On Rising Attacks, AI Fears",
+      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPbFhDQUloSV8taXdNbmZUQjAyVHN4Q050RjVPbDIzREl5VlBMR2pabFpMOHBlb1g4bkRaZnhDM1hGVllSdVJoV2ZtbUhhN3J3cVE4N1p0UnhsalNoZUppaDRCNjZubDBvaUVHU2ZWZUFFTkVUMUtlNFJUbG5wZUU3Q3lBaWdxZm00QXpLMTRHbUJSWEM3aWFZS3BhQjRpQWdSZlNidDE0aC0yUHhZVWZ1amNEZTM3cHhmTXBLeDhaNHA4eTFWZDNmODBuY1gwUzBPeDluNW9ZRDdpY0F6RlViSnVrQnd4N00wTFZuc3dBc01FdGlyazA1azRXb01ZVnZUNHVaQ0MzTTcySEJPaUNnMG5ZdGVXX3Ez?oc=5",
+      "source": "Stocktwits",
+      "published_ct": "Jan 1, 11:33 AM CT",
+      "published_iso": "2027-01-01T11:33:01-06:00"
      },
      {
-      "title": "Palo Alto Networks Stock Soars 187% in 2026 as $4.5B AI Deal Tests Rally",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAyMHVIWHF1SXpka0ZkMURsNFhLOHRxUzJOUFRNSUktY3Q5eGN1SWhaUDhNMGlzZXJSSWRJY0RtSFE1czJ2V0lYZVpSbzFBRmlMRzBxc3R5dC1raFVUalBjdkFvRC1ocmFkMm5wSm95OHdkVkcybEE?oc=5",
-      "source": "BigGo Finance",
-      "published_ct": "Dec 30, 12:25 PM CT",
-      "published_iso": "2026-12-30T12:25:00-06:00"
+      "title": "'The Oxygen Though Is Getting Thin,' Michael Burry Wrote After Shorting Palo Alto Networks. The Stock Just Closed at a Record, Up 32% Since He Said He'd Short It",
+      "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPUDJJZEVqTjhPYlBuV3ZKdXJQRktfMWpTZ1JCN1Z4cTZpUUczREgteHp2SDdfVHEzSEw3TEVkUHdqUXZjZ1h6Q0NLS0NydnBVRGZFVE9PcjRONGk3NUxSZGl5YXJVMFA5UUQwM1pqVHAwZTBjVkxralZfVmpZZTdZY0dhVFdvWkp0ZHZZb3FpYi1VdUVKem9wd1RJUDl2Nl9NejRuemN5cDVmQlZXNTlQdmxESHF4cmcybC1IVEMyS2ZtczA5NVREdl9keDQ0X3VZdmJOTGtVaUcwdFYtWmp4d0lnRlpMTnlMTXU1R0UtS29Jc01HYTNnNXhSZGpHT0RTTjh2VG9xWmtZbGdhYmx2Ml9kNmdGSzJRbTRLRFIwVk9ScHFM?oc=5",
+      "source": "24/7 Wall St.",
+      "published_ct": "Dec 31, 4:43 AM CT",
+      "published_iso": "2026-12-31T04:43:00-06:00"
      },
      {
-      "title": "Palo Alto, Okta, Oracle, IonQ, NRG, and More Stocks That Explain Today\u2019s Market",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1RYUVjQzhFa25iQXdYbC1XSHk2Z21tbWd3ZVAtY1RhdVFuMUt4dDVRUVRQZ1c4NzBqTGFIQncyNW1IUU9zR2lrRzVhTzcwVG9IaE84NGRJdFZ2ZkpmMUNIQlY4dFo?oc=5",
-      "source": "Barron's",
-      "published_ct": "Dec 30, 11:53 AM CT",
-      "published_iso": "2026-12-30T11:53:00-06:00"
+      "title": "PANW Stock Price Today Hits All-Time High as Alphabet's AI Breach Fuels Cybersecurity Focus; Shares Climb 187% in 2026",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPS1ZNdTRwQV9FYzhFbFBtYUlaUzZXWVZYYlR0OC01Q2hDOFRGTUltV0E4dk44M191am5FUHdud3IwY1JvbDVpWmF4WVYteERrYnM2cnZRdkhONFI4empQSlg5N3A1TGxndVZ1TnN4UEtJbGlQT1JwSktWSGp1RGNQTmdKWkl4Z1JPbFZGbnBSVXpKQno1a011T0NteW9Kc1NIaVNRN3Qtd0k4eXhjTU82UjNEeXFwcUNHSkc1aklEbGxYZldBS3lMYW5UY1U3S0Q1X3JhT1RxTWFRRVZZYy1MbWVtUzJYc01QVV92c25ERlU2YUtXY01TaW5oNFQ?oc=5",
+      "source": "Kotak Neo",
+      "published_ct": "Dec 31, 4:36 AM CT",
+      "published_iso": "2026-12-31T04:36:37-06:00"
      },
      {
-      "title": "Crowdstrike, Palo Alto among market cap stock movers on Wednesday",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNFNfelphWENZbWVWYlpPMlJRUTc1OXpGU2pOUlBrcnpxZ3hoQ3kyX0dPZ0lrN3phZmZEQlFwdl9VSFBRTUNwdFo4clZWNC02dnhhU2FJSjlHeFpENHphZ0kyZFhWaHlzWHdvdzdFMWpkeWl4V0hNZ190b0lIZGdhZi1kM0pWTVEzNW5PczBUajV2ZkNTeDRtWjJGWnVtUkQwWG5NYjQ3WFR2elZYUkhmdU9xZU1Ra19GSFR5QVNIWW9uT1Zw?oc=5",
-      "source": "Investing.com",
-      "published_ct": "Dec 30, 9:44 AM CT",
-      "published_iso": "2026-12-30T09:44:07-06:00"
+      "title": "Nasdaq, S&P 500 Break Key Support; Palantir, Palo Alto Networks Hit New Highs",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOc3BsUEF6UFRYdTJGTXpBR0JyTFA4R29BWldVMGIzSGdnRnRpZXRHb1NlQ1dBeEJSY2drN25rYUpkRHVTUUo1aEF6RkJKSjdaSkZMcDJnOW0tSWxYRGJwaFpNVzI2dHNycXpoT0xhZUM0UGZSTXZfaFJ1elhjMGh5eGFubEZuNVlkdlNNQm5ob292aEwxaDQ5U0NLaC1KQ3gtaTZaUlF6eWppZE5nc0lJ?oc=5",
+      "source": "Investor's Business Daily",
+      "published_ct": "Dec 30, 5:19 PM CT",
+      "published_iso": "2026-12-30T17:19:00-06:00"
      }
     ]
    },
@@ -1304,32 +1297,32 @@
     "label": "AVGO",
     "items": [
      {
-      "title": "Broadcom Stock Price Forecast \u2014 AVGO ($401.12) $448 Upside Target on $26B AI Chip Guide and $125B 2027 Goal",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNHNvX19pLVcxVlRydlZ2WVMtZTFDZWhtM1dwbW9JXzdwZTcwZTIwbWU1U2FJNHoxeU9XWEJoZVlpeEY4VnNsXzZJSHJIR3ZUQWUxUzhyV2ctUHZYTnJlLWVfRVFRY28zdzdBT3lJdGF6US1VV2Izc0FoX0h5YkE5ay1hSDlObWZzS2JOdjdnck5sRGF2YjN6bDBsWkRER3VwY3kyRFdCSTNybVU3N3haTTJJZm96SXRDYTZlOXpXYno0V0FhRHpucw?oc=5",
-      "source": "TradingNEWS",
-      "published_ct": "Dec 29, 11:53 AM CT",
-      "published_iso": "2026-12-29T11:53:36-06:00"
+      "title": "Morningstar Sees Value In AVGO, MRVL, AMAT Stocks: \u2018Communication-Services And Technology Most Undervalued\u2019",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQMWxYMnR3d0dYYlBiWlpKU3lBRGwtV0w0M0hIRHY3NzBhRmFlSWJ5M0xzZklwZi1hNGd6aXBiMGlvTlIySXNQeWZjdlNlM0FwZ2pWNWpvdnVYa2NYTlhoZmdaRGVFeDBTRWVCTENKamRpdkdvb3FyYWFnYlRNLXktOFo5RE5mX2tKSDhMNWlqNHpya0ZCSENXX0dUa3JKdDQ5NXV0cmEtRW1Vb25VeVhOenU1RE5Tc21HS1NwaUFCbG94ei13cTJxdHphcklCX25BOUZoNDJZXy1ZN3pVV280V0w2b1hKdDBCZHkxbHNDaEtjcmVhLUVON21n?oc=5",
+      "source": "Stocktwits",
+      "published_ct": "Jan 1, 7:56 AM CT",
+      "published_iso": "2027-01-01T07:56:19-06:00"
      },
      {
-      "title": "Broadcom CEO Hock Tan Sold $17 Million of Stock Last Week. The Shares Have Surged 29% in a Month. Should Investors Worry?",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPQm14blVfRjNMMGxwRnBMSjQ2dFd5V3h3cEhuRERsU0NQc0RmbFloMkZCbWZqNkRRZHQtRWc1MG4wX2h0eDd6T3lMalVwaHVvSnlQNHVqREktaGJNcVh4LUtEVmtxV1lqRDNERUJZZjcyRDVJUDkybjRwZWZrN0p5VGRqTWpxQ3pGUXEtaENMYnN0WExDWDlRMVpDSm8xeVl5S1lGaC1xZHByRVhPc19nOWtOUnF6Q3B0TGhSYVJ5MGwxMmIxTDRyM3NfNDZaaXNlWFRGRUQtMnY3MkRSU0J2OTgxRXRDRnRoMVVHN2w0UTY4dw?oc=5",
-      "source": "24/7 Wall St.",
-      "published_ct": "Dec 29, 11:02 AM CT",
-      "published_iso": "2026-12-29T11:02:00-06:00"
+      "title": "AVGO Stock Quote Price and Forecast",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1LY3VvVktnejctYWhud1RicWtyOTFwZVZoZC1pTktnSURqYWhQdlZ6X2ZaY05hN19kckJGWk5pQUFGdHJVaFF6SkV0TmNGMzkw?oc=5",
+      "source": "CNN",
+      "published_ct": "Dec 31, 3:17 PM CT",
+      "published_iso": "2026-12-31T15:17:27-06:00"
      },
      {
-      "title": "Broadcom: The Footnote Answered For The CEO (AVGO)",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQX2R0Vm1qMlRHbWk3LXhwVjJkcENDOUd4UDZPNGlDNzdQRS11OGYzdktnam5POENQTGZGWmp6MGE0TVdJcFRJWFgtNThWSDh5N3NZTm5Rd0dkS1NiSUtWYUxNdVBCd0xHeDlPeXhKZGxmRVBiWWdwV3JHSHg3QVcyVHFjVnZfZWRpZmU4?oc=5",
-      "source": "Seeking Alpha",
-      "published_ct": "Dec 29, 5:13 AM CT",
-      "published_iso": "2026-12-29T05:13:56-06:00"
+      "title": "Broadcom(AVGO) Stock Price Today | Quotes & News",
+      "url": "https://news.google.com/rss/articles/CBMi8wJBVV95cUxNXzJmWkJBNDVJZXZ5LW9LX0Y2LUZERnp1Y3U5bjBhMno5czA4ZTMwQk5uOVNDY3hMWDdRaUI3TTVMQnZsb0ZVMzl4TXAwd1pEakt5SFBiN0tsdy1oRDE0QTZlcWFGZVRBajBuS09yUXVvVndpYkQ1SmI2NVU3cDhoaVlZZ194ek02ZkJDdXllVm0xa1VRT3Bkb0FYNy1YSFk2c2dmcHlzYURpZDZjNVhlRzdReUozYy1SOVg0VVdaWDJTaVQ3Si1uV0QtVE9TeTBLYXA5aWpJZWlhaHd6bFhienNHX25UYnpkUTlKMzBSVlRueEZoVjFuU19jNlFzSXVpY1BWUTE5NmR6N09xbHVlbmVXczBuaTUtT0F2bVlBdzMyNUQzQTNvLUxfcnZMLXpLVGVZeWE5VlYtRHpwX3MzaTQxWDRlU2VaYkNMcWQ3RXYzX1JhVjl1STFrUkN5b2NiRUtnVVo5X1llV09mZGVqZDVRTQ?oc=5",
+      "source": "Moomoo",
+      "published_ct": "Dec 31, 3:00 PM CT",
+      "published_iso": "2026-12-31T15:00:00-06:00"
      },
      {
-      "title": "What's Going On With Broadcom Stock Tuesday? - Broadcom (NASDAQ:AVGO)",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMHhSRTR6VThid280Vk9rVFl6b2dLS3h5ZXBFc3VTSmN1cjBQZl9HY0tIcUpUcE9NSjRuc3VtUHJtTGFXZWIwZ3lUSVo0dmJHcTNvdTNINWRYbWdOUGtwb29iWTR0YS1OZFlYVlF6VWJOUUdUd3VJUkJYWEh6RjhmdHkwNzEwWjFIN0pBalo1dnd6eThKbml6ZTdWd0ZFTVk?oc=5",
-      "source": "Benzinga",
-      "published_ct": "Dec 29, 4:00 AM CT",
-      "published_iso": "2026-12-29T04:00:15-06:00"
+      "title": "Michael Burry Declares Broadcom a \u2018Natural Winner\u2019 Amid Nvidia Woes. What This Means for AVGO Stock.",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSm4zMUxUMzgzVV9xaWxEWGRLaGF3MU91Y2ZxNXlTVnp2emtwdHUxeWk5OWJDVVNnUGpYNm9kZHpSNVlyM1V2WURYV04ySy1QMnl0OWJDNm9sY1JpM2V4THJqZ1FRZ1MzOUVGVjY5VmhpNjE5WUhlcWRhT1NfVGdZdGxPT0V3aE9zenQ1M2VHbkxnSUFoeGlqX0otcEpjVENVS0hqSUltX3JUaF8ySWEwemhoMTBvOTJSd3FZbUhJWHFWSkZWbXdIelVBWF9SSHp0cnZpRldEUQ?oc=5",
+      "source": "Barchart.com",
+      "published_ct": "Dec 31, 8:30 AM CT",
+      "published_iso": "2026-12-31T08:30:03-06:00"
      }
     ]
    },
@@ -1338,18 +1331,18 @@
     "label": "SHOP",
     "items": [
      {
+      "title": "Shopify Inc. Cl A stock falls Wednesday, underperforms market",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNclp1dVdwVE5UOVBFV19YZ3BFQzlMaFZYTHcxWDhxY0F5eUMyRG9oeXRfMHRuUXJFYTIxT1AxMnhwTVNOVXhFdTgxcTFvQWgybjRnLXRuQk9hV0NxMG40NFBodmNLMGNjeUdtNVpHZEJVRk9Nb0ZpbEUzemdhRUdUMV8tRmVwU0NpV3RUbmhPMGxaMHNfclRXUVNoRTlXTFk5T09Sa3VXYlk4dkZnQlFPOFBPQ0hIMUEtZFdRYkpQMlVFeHNqWjBraUV1ZTVaNnI2ZEJj?oc=5",
+      "source": "MarketWatch",
+      "published_ct": "Dec 30, 3:35 PM CT",
+      "published_iso": "2026-12-30T15:35:00-06:00"
+     },
+     {
       "title": "(SHOP) Equity Market Report (SHOP:CA)",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNamNtS1R0REhGMkxCSlVZa1lMa3hFbkdwZVgyLURmWE42UXg4NDdaV1FTalpzcTRweVVZZ1pCeUl4SmVJUDlWLWFYTl9XX1laUVQ1ZmtzZ1J1cENFdHJlRGZfOC00SmhWS3NCZGNfazBsMU9FbDRwZEhxTFgzYWUzMzlrQUxnYkZDb1RB?oc=5",
       "source": "Stock Traders Daily",
       "published_ct": "Dec 30, 3:10 PM CT",
       "published_iso": "2026-12-30T15:10:24-06:00"
-     },
-     {
-      "title": "Shopify Inc. tokenized stock (xStock) Price in Japanese Yen (SHOPx/JPY): Live Chart & Market Cap",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBvczlhajBwN3N4akN6amRjc3RodThBV0drZ2ZwN2NmZko1ZkFTM3dCbC0xSElwVWRudk9XVEpJQ1l3T2ZkaW5oYnBTQVdoUTZuOWRoT1dJM1FubDJxZ2JNNzhQMXQtSEtlZ3pHMllia0wtb2Nn?oc=5",
-      "source": "CryptoRank",
-      "published_ct": "Dec 30, 1:09 PM CT",
-      "published_iso": "2026-12-30T13:09:12-06:00"
      },
      {
       "title": "Shopify: A Great Business I Refuse To Chase (Rating Downgrade) (NASDAQ:SHOP)",
@@ -1372,6 +1365,20 @@
     "label": "CSCO",
     "items": [
      {
+      "title": "Why Cisco Stock Bumped Higher Today",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZ2RzbzVQckM4SWNrR3JsUGZsMG9iNmY0OE53c2dkZHNkZUlyd1JlRUU1VWxSQlFqYmdtVENlT01NMVBadXVmcHZ1VndGZ1RsYjI5Y1R4MFFqcnExRFR5T2paRmlBSzhfc05FY2NkYVZGM2RmUHRkTEpleHdrNVhUaUZlRE8?oc=5",
+      "source": "The Motley Fool",
+      "published_ct": "Dec 30, 5:46 PM CT",
+      "published_iso": "2026-12-30T17:46:30-06:00"
+     },
+     {
+      "title": "You Haven\u2019t Missed Cisco, But The Bar Is High",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdkwyT1BHMW1fNkI4QXNyajczOWljcXFZb0NLSUFLbWpEUXh1N3VxMzYyM1RpeHJaVGl0bDhvcC1NMFU4TGVxMTB4NjlCdk9ENHlpWlNSLWF3SlhoTE15dHpidTV2Qm45bFFSMVZzeHk1djRtbVRNZVhUSHlrOEVLMGdDNDJmRDl0U2pLaHp2MXFzQ0tkaFB4b1d6b2E2c1hqZ2EtUmNOSzE?oc=5",
+      "source": "Trefis",
+      "published_ct": "Dec 30, 3:55 PM CT",
+      "published_iso": "2026-12-30T15:55:08-06:00"
+     },
+     {
       "title": "Cisco Systems Just Hit a New All-Time High. Is the Stock a Buy for 2027?",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNTBIOFkzaWJ1WmZPUHhGZWdBNWNwMmxoX3JyUTdydWM4SHJuZUsxWUtOdXBwcVF6WURxcVRhVGllWUQxRXZrUVVVeHVnR3VBaDRJVVdKWmdvLWkxUG8wTGNXNnhXeHRWOF9rLU5DMDFfZ1dOVTlNMHJSV3pNalBhd0dWTWdMZFhnVWlBZ19QVmhFTFZVZE5hTHRxdTlERUFabXcxNXRrNGNzVnNWUDMwTHF5cw?oc=5",
       "source": "The Motley Fool",
@@ -1384,20 +1391,6 @@
       "source": "24/7 Wall St.",
       "published_ct": "Dec 30, 9:08 AM CT",
       "published_iso": "2026-12-30T09:08:00-06:00"
-     },
-     {
-      "title": "ETFs Are Net Sellers of Cisco (CSCO) on Dec. 28",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTjNqU3VteDZFTjhlZWtsV2tBa1ZseTdfMTAyeDQtQmtJNW55eGdjN0N0LUVGV21iRUkwaDVuVDhyWFhLdHpLRnVDbW1qMzdjQ3VFTVRBYWtBbHRNT1RuQjNPUVFzdTRhZ2kwaFV4S3QwYjhwQmR4MjhhYzBDUTE5YnJZalBJYVpZTUtZ?oc=5",
-      "source": "GuruFocus",
-      "published_ct": "Dec 30, 5:27 AM CT",
-      "published_iso": "2026-12-30T05:27:53-06:00"
-     },
-     {
-      "title": "Cisco Earns Top Dow Stock of 2026 Status, By Far",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQOXdiNWhjaUFSUnZyU3pMa1ZSLXR0Q1R2MDh6WjR1OGZYMTJHbjVIcjRIVFFfallGZmQwVFFEbW9DbTFENzc1aDNDbWN0ckNsYzdYMnA1akoyRTVkSk1UMlQ0NVZpa2dsZ0tyV1JlemE5UHZMdUh0dDlMeThCeEliZEpkNUEzTXR4TnhoMTdfVndTeGxOb3dLcmRfcnBiQ3FFZndsVjRXc1oxS2VmRlJj?oc=5",
-      "source": "Schaeffer's Investment Research",
-      "published_ct": "Dec 30, 12:07 AM CT",
-      "published_iso": "2026-12-30T00:07:32-06:00"
      }
     ]
    },
@@ -1406,32 +1399,32 @@
     "label": "IBM",
     "items": [
      {
-      "title": "IBM Shares Edge Higher Overnight - IBM (NYSE:IBM)",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSFFITzBSSVVaWF9IemdqWTdaOTZSR0h1T3l5NW8xdGhyWF9QRTcxUi1IUE93SkxFR2JrT3o1NTM1V05fRm1RNndaLWRHcnpPdVJLSnpOZjhCaU43Qm5YU2FET0RJMjVER1J6ZFlPbUkteFZMLWg5TE1ISnFrcFB3VnFqTjFFNmpIcW5nMnlNSUpwampMT2o3dTU3T3ppb1RpcFR4VjNVRWRKeURoSGV1RjhZaEtrUQ?oc=5",
-      "source": "Benzinga",
-      "published_ct": "Dec 30, 12:03 AM CT",
-      "published_iso": "2026-12-30T00:03:06-06:00"
+      "title": "IBM Stock Rises After-Hours, Tops Q3 Revenue Estimates On Software Strength And Recovery In Delayed Contracts",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcjlqUmpYMjlsNV9DZmNCZktvQU9MeG9URjh0YV94UnY1WDdKaGtZbGpnSjNnVS11WUZNbTk0eDV2MjlSaEhjcmlDTy1ZV2Z3VWhoU2Ric1ljUmFqNUg5NjN5MWVjdVhTTTZjRU5ETTlyWm95aHBLOE1FVXBLd1hzTE1fb3BuVEpzT0kxT0xkdkpKN1lGdXVfWDVLNnJGNkNpNEtzcHVRUVB2U2taM0lIU3J3MmV6dGU5ZTFRMTI1dXQycXhQek12bTAxaWNnYl9xQlRFNGVERHlVWXo2b0Y4cTdTb0hGMmN2TElGNkdFMEZ3Y0RrTW1zTFRxYXJsQnlTRkE?oc=5",
+      "source": "Stocktwits",
+      "published_ct": "Jan 1, 10:43 AM CT",
+      "published_iso": "2027-01-01T10:43:05-06:00"
      },
      {
-      "title": "IBM To Collaborate With California To Advance Quantum Computing Development",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVDZoc0NfMnFMX2VtaDE1aTEzRUhWY1NvUlFoX2ExMjZkMHlQY0ZNeFRDcTM1eDh2SC1qLU1FTjA5ZlJpZXpteTBiZF8wTUpLZDQycUpuZk5OQWZOb1I0NjlRZ2VZZE52bXo4SlN1ZmZYRHp2V1NibmJDWU1semIxVHl2ckdMQnBoMEJIQkx1dnBFaUFTdWFkV1I2UkQ?oc=5",
+      "title": "IBM CEO Says Companies Have 2 Years To Upgrade To Post-Quantum Cryptography",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNVWtPMnBVMDlhWHZDRGlmUFJuTkhIT1lsQm5lRE1WQXh2NWc3VThRQXRCYWk5RmNkaE5Vbkt4TmJ6R1pORy1Od2doSXBacmU4Mm9yd0JCRkNVS1lUZV9UNUt6d2V4SzVMdGtic0p4VkpzN2QtRzNZVUxTSlduNnRvRzVNYlJjUDlseWdqeENxaTVRVHdVUzZqWWhNaTZSNENmWW1MUmlXRGswNDExUmJsVDdaMEExMHNYVnpzQy1ZN2FTc2t2N01qT3E2eDNoTmJfS251cE9B?oc=5",
+      "source": "Stocktwits",
+      "published_ct": "Dec 31, 5:21 PM CT",
+      "published_iso": "2026-12-31T17:21:56-06:00"
+     },
+     {
+      "title": "IBM (IBM) Declines More Than Market: Some Information for Investors",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObmIyTFNBOTd0QjZUeGF5UDZjRldLdm9uT1M3Y3Z5YzZWM2pTSi1IWDhDS2l1TWI3RV9wa1NQbkVEVVBuMmJtaGhGMENVc0hMR2FLWXNLUk1JbFB2ck5lSmJ2b1NIU01CMWZVUnNrY05uSkU4dWVuTnN2YUhFN0RuTkZLOEdOV2h3VkpkZmpscFk?oc=5",
       "source": "Nasdaq",
-      "published_ct": "Dec 29, 11:41 PM CT",
-      "published_iso": "2026-12-29T23:41:00-06:00"
+      "published_ct": "Dec 31, 3:45 PM CT",
+      "published_iso": "2026-12-31T15:45:00-06:00"
      },
      {
-      "title": "What's Going On With IBM Stock Tuesday?",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQREVwZzhhUHhiRnJSaURtQUExT2dVb0ZBa3ZiX3hQM2s5XzhyamhCeVlPeTltTTFBb3ZCOUMzSTlVdVJEd1F4eVdSb0pzNG5Cc0dIZzZfX1ZEOGNsYktWejdyZDN4T0doUVYxREV6VDVlcGQ0VkVRazUzQl85Vm5oV01yQWFuN0t2MXdka1Fjdzh1MHZvYXNYNWh4T0J4dFB2ZGc?oc=5",
-      "source": "Benzinga",
-      "published_ct": "Dec 29, 6:49 AM CT",
-      "published_iso": "2026-12-29T06:49:21-06:00"
-     },
-     {
-      "title": "International Business Machines Insider Lowered Holding By 28% During Last Year",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRXI2U3dPTzh0TWt1bUdhd25fWmlURzRGZk1MNTNNQndYWlJhaVh1ajFvR2tSbFA4ZWJ1M1hGZURXaUtWNnVZMnNqWHE4ZUFHT3laczFlRUhsQTdQNzhQNlJNNmRmMWFHRHFGYklBVVhXMzNsVnI3U2NoNUlVbjRFMExldDhxWFBfOWdVZm9qYW43RUloN25HMW15TXFaTDVHX3RDLXliWWxvcW1rdkJJMFlab0Q0cFZj?oc=5",
+      "title": "Honeywell, IBM Share Losses Lead Dow's 450-Point Drop",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNkRzbGFuLTJtNGNxay11ZFhpM3YwQVFTcDJpa25XWU1Qa0lmZXozRG9tYTJEd201YVJwN3gxVGpfZUZJVWVHcjU3d24zYUNVSElZcnE1cFFhZkFWZTZVQU11RzFhdy04cnh4Q1hlN2dFSFAyalhYMVI3Ukt4a213NmlZREpaa2ZzZXlCU01JSDFsdktYd0VwbV9LbGI?oc=5",
       "source": "Moomoo",
-      "published_ct": "Dec 28, 7:49 AM CT",
-      "published_iso": "2026-12-28T07:49:53-06:00"
+      "published_ct": "Dec 31, 2:18 PM CT",
+      "published_iso": "2026-12-31T14:18:00-06:00"
      }
     ]
    },
@@ -1440,18 +1433,11 @@
     "label": "APP",
     "items": [
      {
-      "title": "ThinkAhead Corporation Launches ViatMi, a Private App for the Moments People Share",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNY0pDYzlaUUVzMnNuZVJFOGtQcFFNcUJDOHhsTXFCVW9ERjkzYXJIUmx5djVvdHBWeVkxYk5wMHkzamFBb2pmZkJva2VRWXBwclMzMGVDNk1tQXlMZUZJbUk0Si1STWdOMmV0U1VrSTdDTkJxdDhkbV9MdVVxV2ZpMjRxYXQ3YkZFdXg3T2VFQzVJWUM1cnVrODFiaVpkVF9lekk1X1U2akVULU9LOUJnNkZ3THl2LU9naDdRZndDMmVRNmdkcEFvWHFXV0ZnYWFPSGxIQ0N3VQ?oc=5",
-      "source": "The Tuscaloosa News",
-      "published_ct": "Dec 30, 8:57 AM CT",
-      "published_iso": "2026-12-30T08:57:05-06:00"
-     },
-     {
-      "title": "US dollar strengthens, Cupid shares crash, Aadhaar App crosses 10 crore downloads and much more",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxON3BRSFBKTWRuVlBTb2xrb016X0l4eC0xYks0aDk5UVVpVUFISW9CMDFmTVl1eHBWSFMzckpzQlo3Z2pibzJrRzR6TXRpY29BOW1UNEJzbFJCMUtYbTZROUZJa1A0QWp0OGt5N2NuYS11OWtFSURreml2dlFuam1Uc09pTzE2TDdtbmN0OUZnRmE0cFlEcTVuMFBaaDRiZw?oc=5",
-      "source": "LinkedIn",
-      "published_ct": "Dec 29, 11:29 PM CT",
-      "published_iso": "2026-12-29T23:29:15-06:00"
+      "title": "Applovin Stock Price Forecast. Should You Buy APP?",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5JT1lULXlfQjhHWTNTOVRFQVVnRXJJdFBTMGh1dWhOTFlkMERmUmpXci1BdG9GSkFvM2JVRlY5V1l5UndoMTNv?oc=5",
+      "source": "StockInvest.us",
+      "published_ct": "Dec 30, 2:00 AM CT",
+      "published_iso": "2026-12-30T02:00:00-06:00"
      },
      {
       "title": "Anthropic removes hidden scanner from Claude Desktop app",
@@ -1461,50 +1447,58 @@
       "published_iso": "2026-12-28T16:50:42-06:00"
      },
      {
-      "title": "AppLovin (APP) Stock Forecast & Analyst Price Targets",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9pNjJNNjJLWVBsRERvWUJ4dUVtVER4dmczTFQ4U2YtM3QwaUJKN1dZMFNoczRqTTRmdFV5YkxVZTE5S0R0WlRHLVBiTmNnZXk3aG9lSjNsNA?oc=5",
-      "source": "TipRanks",
-      "published_ct": "Dec 28, 1:43 PM CT",
-      "published_iso": "2026-12-28T13:43:38-06:00"
+      "title": "Telda Unlocks Egyptian Stock Market for Everyday Investors with New App Feature",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSGFNY243QWdheGRUdUNObTVtVXdwbkhfOWN2enJ5LVZzLVcxSjlBRzVKankwRnV3dEtxYjVPd3hhakZsbDNVQTFaM01pbnZUeWFhTzdNQWlDalBuS2xUOFhGSzNnRWpZYnlnRUI3ems2MEMzTnFXQ1ZBRklUMXh0UHZlNkpFN3BwLTdOMHJ3QTBDci1BWHpBdXVuVnZITG9KdF9BVkdYMl9pZw?oc=5",
+      "source": "Arageek",
+      "published_ct": "Dec 28, 2:00 AM CT",
+      "published_iso": "2026-12-28T02:00:00-06:00"
      }
     ]
    },
    {
     "key": "DIS",
     "label": "DIS",
-    "items": []
+    "items": [
+     {
+      "title": "Disney Outperformed The S&P 500: Why I Am Downgrading (NYSE:DIS)",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaUVRV25HYWxYblVRXzBESzEtUGplRGlGMEE2X01jLVo1TXM3U2twQ25OYlI0NUx1UEZ6d3VOb196NllQek5tRi02TWRNVF9sNkxNZFhFRkdqd2lUV0R5dGx5UEhLM0gwYWVPVnZnMjd5dGV4UUpodWE4c1pYUXBOUjRGNF9VQ3JWMmltMGxXa3JmZDBmdUY0?oc=5",
+      "source": "Seeking Alpha",
+      "published_ct": "Dec 31, 8:00 AM CT",
+      "published_iso": "2026-12-31T08:00:58-06:00"
+     },
+     {
+      "title": "The Walt Disney (DIS) Up 0.1%, GF Value Says Overvalued",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYkpJejBLZ1pJLTVwYUtCRlhPQzRkRFdIaktYbzYwNWp0VnZGRHF3WWFfeFhEaFBnZFJsdXExM3FZWHpIVUVheGtDZFRwYkxrbUxvTnE3YkYtY1d0ckpWTmdyamYtS0g2STc5ZDYzTzVJbHRhWVpnRlpRa1EzakpHRG5KUktjekpDaWtPV1F1Y2pEc0U?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 29, 7:33 PM CT",
+      "published_iso": "2026-12-29T19:33:02-06:00"
+     },
+     {
+      "title": "Walt Disney (DIS) Stock Forecast & Analyst Price Targets",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MNG5kTUkyMlJTbHNpXzNWQ1JkUzYzc2k4TUItSXdjLUYyQ0hWdjdSLWZiQ0x2TmNFSXY0RldBY3kzeUNieF82NExwUE42Q2pqVWxLSTJQcw?oc=5",
+      "source": "TipRanks",
+      "published_ct": "Dec 29, 3:02 PM CT",
+      "published_iso": "2026-12-29T15:02:31-06:00"
+     },
+     {
+      "title": "Walt Disney Stock Is Priced Ahead Of Its Profits",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZDVmUmREaDFKeTNrTFNBcUN4TW1sX1RIZmlyMmhYYmpGTk54YXJDRURHSWg4RW1CYzJrX2Mtbk04N1BhU1l4S3BJMTNHN3NPU2FKRmV3NVA4VUU5TTFHbV9sclhhTTZEM0dWT3VNeTJBYVZyY253ektMcFdZRU9HYzc3d3lCejB6TWI2ejluRFVhdW0zQmgtd2w3ZnFpWlA2Um5qN0paeUNHRW5Q?oc=5",
+      "source": "Trefis",
+      "published_ct": "Dec 29, 4:18 AM CT",
+      "published_iso": "2026-12-29T04:18:36-06:00"
+     }
+    ]
    },
    {
     "key": "MA",
     "label": "MA",
     "items": [
      {
-      "title": "WEX vs. MA: Which Stock Is the Better Value Option?",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5COGlkWmgtUndLSERmZjgwNFB1WkMxZUV0LVFpSlpabDEzcTktd0d6QTBoUnhXemlDNmdzaFBINHpqWElEemtfbGx5TTNYYW5xbnZqU0tJdy1jRW9ycUpMNHBNNlp2RDhVRXV4ZGtCLW9vSWlEcnphU0NtV3hjdw?oc=5",
-      "source": "Nasdaq",
-      "published_ct": "Dec 30, 9:40 AM CT",
-      "published_iso": "2026-12-30T09:40:00-06:00"
-     },
-     {
-      "title": "SPY is up 0.8% today, on MA stock price movement",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNeG40WjRRa25NU1dxYWVLZGRESGJYWlozeURoYk9ZdFBYQXNCSXcydXpoeVdZR1RjTldvMnJ3OXF5eVZzd1lkZW9YRzV1NWxXZk5aN2lWYUczN0Y1bHZpSlItNHNiSjZjZW1hRXM4el83ZFJua1kzQXMxbUJfWnpnZzAyTFVMbElhdFVkR3d3?oc=5",
-      "source": "Quiver Quantitative",
-      "published_ct": "Dec 25, 10:15 AM CT",
-      "published_iso": "2026-12-25T10:15:00-06:00"
-     },
-     {
-      "title": "Mastercard (MA) Earnings Dates, Call Summary & Reports",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5EMUJvMks0X3F2TlN3QzNDY2QtZ2t5cjd6Qm5vWnFSX2V3eHU1WEVabWNTSkpzbnNoNC1DRHc0T09DVHpGaEJoMHQwekw4cjdmZVVZU3pB?oc=5",
-      "source": "TipRanks",
-      "published_ct": "Dec 24, 12:00 PM CT",
-      "published_iso": "2026-12-24T12:00:02-06:00"
-     },
-     {
-      "title": "Credit Card Giant Mastercard Stock Bolts Toward Add-On Entry",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9xVDNrRmxyS0Y1RmF6MV9OZU5YY0NycnFZcWdTblgydHBXTTNuYThqTFJUdkYxNUZRNmtWSXFoMlRxdUhnOVJnQ25fNnJlNjR6bVF6WmhpT1ptLVd0ZEdEY1ZkNmlqcHpPSVNWbnZlam5ocENZNzJPY2hZb250dw?oc=5",
-      "source": "Investor's Business Daily",
-      "published_ct": "Dec 24, 11:33 AM CT",
-      "published_iso": "2026-12-24T11:33:00-06:00"
+      "title": "Mastercard (MA) Up 0.2% and Still Undervalued",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZ1M0X1Nuc1ZJT0xjSEdWNHhuaUdmSlVpZ2hGU2NIdUtTSUJKNm5SVkh0NnhvalhyRWxWblhSdVBPYS1nbUYzckFkanhubVVkQzcwd3RzWmNpQXFxMzU3WW1rTFh0RHN6eTU2dmM4SjJ5UnphSGVOWXVVLXpEZWhLWTFHeFhnSG8?oc=5",
+      "source": "GuruFocus",
+      "published_ct": "Dec 29, 6:51 PM CT",
+      "published_iso": "2026-12-29T18:51:46-06:00"
      }
     ]
    },
@@ -1513,47 +1507,45 @@
     "label": "Market",
     "items": [
      {
-      "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMWFFb3J4UEs3VDRjVGxzVXJyWmR3czJxWVo1NlFKamhkSVRSbmptREhVV2Nka2ktdlEtUG5HMjFLcnc4dXR4bV9McmJWY3dFTW53SzdsNkV4Y3VtemYzTERmVDhBcU12UEhuRmV6Tkt2eFhRektheVA1S1QyZ0NFVUZuOGU5TlprNWxSUmRMVVlyOGthQ2Mw?oc=5",
-      "source": "The Guardian",
-      "published_ct": "Dec 30, 3:20 PM CT",
-      "published_iso": "2026-12-30T15:20:00-06:00"
+      "title": "The 10-Year Treasury Just Had Its Worst New Year\u2019s Eve Since Records Began in 1962",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdXFhdlVkN3p3RmR6WFF0ZzRVdVZHdVJMNUprakUtVkdRbm5FdGJXbGZUR1lvR0swRzk1UHdfYWZteHlSOF9ObFdOQUZMZXE5VjkwWW9SWkxVNGE2NjRWZTVMWk5aNUcycDl0dHpBMkp1SHBJYlhiM01FUXFJRzM3d0h3VmE4Tk1jN3QwTFNBNDNjNTNOQ0FVbEdCWV9UQlJad19BQ2F2QkQ4V21QUktNSUY5UEhfa1BlLU5EVnRYSENKems?oc=5",
+      "source": "24/7 Wall St.",
+      "published_ct": "Jan 1, 12:32 PM CT",
+      "published_iso": "2027-01-01T12:32:00-06:00"
      },
      {
-      "title": "Santa Claus Rally at Risk After Stocks' Latest Slide: Stock Market Today",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ2MzQVlRb01PWF9oRHFpOWN4TWFHUUdKWWFLN1hFRTRfVHBpM25aYmxlYW9pNEZZdUhfaDBUckVRVThYQkxrUUZEQTA0djEzMWJyOWg2YnVoV0V6SEE0NWhVR0t2alNGcDVlUVVKQjZxV1ZqUjQ4bDExMkY0U3BGRjdnMThoTi1aajQ5RTJUNFEtUGEzc1drNktvX1lFQzV5T0tSVWM3S3BLMy1UQ3o2OWlqbw?oc=5",
-      "source": "Kiplinger",
-      "published_ct": "Dec 30, 3:10 PM CT",
-      "published_iso": "2026-12-30T15:10:39-06:00"
-     },
-     {
-      "title": "New York Stocks Fall for Third Straight Session on Fed Rate-Hike Fears; Nasdaq Loses 0.83%",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9MdkxacW5VNGFOeExVdmFpclV0dnVtWHpBU2dDNTQtRzZZVWhpTUNheGtqRFR1LXRrZlpIYzYtLVVrSEdWbTJzR2VnOE9NY1FKbTRIcg?oc=5",
-      "source": "bloomingbit",
-      "published_ct": "Dec 30, 3:05 PM CT",
-      "published_iso": "2026-12-30T15:05:54-06:00"
-     },
-     {
-      "title": "SpaceX Skids After Report That Staff Cut Off From Anthropic Models",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYzZ4MWVHbDZPUTdqRUxWVVR4Q2xPWFFUUmZPRnJoRWJfQVU3bjQ2RDVmcXNtem93SFdMZ1I1eUM3emQ3Z2w4RnZOaHc0TGxGZEg3aUZhSnBSVHEtbUtxOUREZ1lTWGVYSGQxRGkwUk14UldFcU1McTRDT2hMSlY5RW9WTU9qZHRN?oc=5",
+      "title": "Stock Market Week Ahead: Putting Some Early Spin On 2027",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNXzFfdmkwXy1yWWl5VjhaSy1iWTE5SWk3cDRUUy1rUVRrRnJmaUptYjNFeEhOTmgtd2t5ZDFJa19BbS03Rjc1cXZtbm9tNVhDWW9QbUNacThhOGljUnZLTG50amlGUUszWllSaEgxM1JjZmZGZk81T2VyTUN2TUZrV0JDOVRHMHlhZXRDNVRWaW80Z21ZVTBncGMta3hvTm5FMXd4MDdHNUtONE9fM0RQTmRIZw?oc=5",
       "source": "Investor's Business Daily",
-      "published_ct": "Dec 30, 2:34 PM CT",
-      "published_iso": "2026-12-30T14:34:00-06:00"
+      "published_ct": "Jan 1, 12:12 PM CT",
+      "published_iso": "2027-01-01T12:12:00-06:00"
      },
      {
-      "title": "What did the Fed minutes say today? Almost all officials expect more rate hikes",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNE5JQnhuV3U3Mmc1RXNlWVQtYjBIUDBZYVBhWXpYbTM0TmVDbTJOUkNpN083UjVXcVh2UFhJenBLMWoweDh0ZEdINDRMalIzd0NFYlIyRXNPTjRNR1dWVlVtZ19wZUl2Yk0wZlhFYjIyNWtBMUxLR2tmd29kdTZ4Z19vZXd4b0o5c0NqZzdESnRrTGYyUFVCY0lmS25oVm1qNy1TcUhqUk44Rm1BTW9KdzJNYw?oc=5",
-      "source": "Nacionale",
-      "published_ct": "Dec 30, 2:27 PM CT",
-      "published_iso": "2026-12-30T14:27:30-06:00"
+      "title": "EUR/USD Price Forecast \u2014 Euro Ends 2026 at 1.0540, 1.0759 Target Needs a Close Above 1.0660",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObWp4UndmbXZjVmoyQ050WVlDQjM2OW5pblhhX0EteXdTcGpPMnFNRGQtRE1pMnpOcklmcGFjcF9LcjJqQmgwM2Y3TzB3YmRXVmd1ZHNIMkhsMTFGMFlxVFdqdlVRa1djVk4tLTdiRUphYjRuZUV5YkRVSGdxRnZweUpMVTR6cnNhaXBDNjVObTdpN1R2VEhya1VLcVFDVm1OVGtfaXh2SVAzcE5LRVBpQjhWeU1veE8zV3VwWGZoSktob2Rrdmc?oc=5",
+      "source": "TradingNEWS",
+      "published_ct": "Jan 1, 11:48 AM CT",
+      "published_iso": "2027-01-01T11:48:59-06:00"
+     },
+     {
+      "title": "Inflation fears push up Treasury yields",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1FdmJJbmFFb2FUeUtWZHN6V2lqSW1oYTM3RENidk0ybjd5SHpadG9ib01aWXNlcVQ4MGVFa1JFaWVYam1xV0NxV1MtcWdlZ3h2REhyZzRidFRZX21ZZTRIMWxQb3JKY3NsUGlNdkRWY2FsNl9ZM3c?oc=5",
+      "source": "Taipei Times",
+      "published_ct": "Jan 1, 10:00 AM CT",
+      "published_iso": "2027-01-01T10:00:00-06:00"
+     },
+     {
+      "title": "If the Fed Hikes Again in January, Here's What History Says Is Coming for the Stock Market",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5Vc3VOeEZMYUVrQUljbTRZdE9qQUxLbUxaNHcxT0ZxYmlYeWJQMWI4NEdYUUxrbnZsckFpdGVQQUZVaE54ZnkwOGxyS3BqV0hIc0F0TnljbGt0QkdUNndPMVV1anpLcWxFQVBUbE5vN2ZQLU9IZ0ViSW5UNXFPZw?oc=5",
+      "source": "AOL.com",
+      "published_ct": "Jan 1, 9:35 AM CT",
+      "published_iso": "2027-01-01T09:35:02-06:00"
      }
     ]
    }
   ],
   "source": "Google News RSS (public)",
-  "notes": [
-   "DIS feed: HTTPError: HTTP Error 503: Service Unavailable"
-  ]
+  "notes": []
  },
  "catalysts": {
   "available": true,
@@ -1638,11 +1630,10 @@
   ]
  },
  "notes": [
-  "DIS feed: HTTPError: HTTP Error 503: Service Unavailable",
   "CPI schedule unavailable",
   "NFP schedule unavailable",
   "AVGO: next earnings date unavailable"
  ],
- "elapsed_s": 1.9,
- "content_hash": "492c64482e597515"
+ "elapsed_s": 5.6,
+ "content_hash": "c3dd12f15152d50d"
 }
