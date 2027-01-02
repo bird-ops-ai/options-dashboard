@@ -315,6 +315,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="mbar" id="mbar"><div class="mreg" id="mreg" role="button" tabindex="0" title="Market regime (context only)"><i class="sq"></i><b id="mreglab">MARKET</b><span class="adv">context</span><span class="lv" id="mlive"></span></div><div class="mtk" id="mtk"><span class="q mu">loading market data...</span></div></div>
   <div id="tel"></div>
   <div class="sec" style="margin-top:18px" id="eqsec"><div class="sech"><h2>Account Value vs SPY &amp; QQQ <span class="lvtag" data-live="1">LIVE</span> <span class="mu" id="eqsub">&middot; FY26 YTD</span></h2><div class="tf" id="eqtf"><button data-tf="wtd">WTD</button><button data-tf="mtd">MTD</button><button data-tf="ytd">YTD</button><button data-tf="all" class="on">All</button></div></div><div class="eqhead" id="eqhead"></div><div class="panel" style="position:relative"><div id="eqchart"></div></div><div class="mu" id="eqfoot" style="margin-top:6px;font-size:11.5px"></div></div>
+  <div class="sec" id="brakesec"><h2>Drawdown Brake <span class="lvtag" id="brakebadge"></span> <span class="mu">&middot; main book vs its high &middot; checked at each weekly rebalance open on the prior close</span></h2><div id="brakepanel" class="mu" style="font-size:12px">loading...</div></div>
   <div class="bar"><h2 style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Current Book</h2><span class="mu" style="font-size:11.5px">&middot; monthly returns vs SPY / QQQ &middot; current holdings P&amp;L and Blend scores</span></div>
   <div class="panel" id="cbpanel"><div id="cbmonthly"></div><div class="cbgrid"><div id="cbpnl"></div><div id="cbscore"></div></div></div>
 
@@ -326,7 +327,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="sec" id="driftsec"><h2>Drift Monitor <span class="lvtag" id="driftbadge"></span> <span class="lvtag">REPORT-ONLY</span> <span class="mu" id="driftsub">&middot; compares live Blend with its backtest &middot; never changes trades</span></h2><div class="grid3 grid4" id="drift"></div><div id="driftflags" style="margin-top:8px"></div></div>
   <div class="sec"><h2 id="clsh">Closed Positions <span class="mu" id="clssub"></span></h2><div class="tw clscroll" id="clswrap"><table id="cls"></table></div><div class="flag mu" id="clsempty">No closed positions yet &mdash; realized share rotations and call exits will appear here automatically.</div></div>
   <div class="sec" id="dlsec"><h2 id="dlh">Rebalance &amp; Call Log <span class="mu">&middot; mechanical weekly rebalances, call checks and call exits, newest first</span></h2><div class="dlbox" id="dlbox"><div class="dl" id="dllist"></div></div><div class="foot" style="margin-top:8px">Written automatically from Blend's runs. Every entry follows the rules; nothing here is discretionary.</div></div>
-  <div class="foot" id="foot">Notes: Blend Variant D, FY26 year to date from Fri Jan 2, 2026 open ($10,000), continuing live. This replay uses the true point-in-time S&amp;P 500 + Nasdaq-100 pool, so each stock counts only while it was actually in one of those indexes, and the 7-day earnings filter: at each weekly rebalance, a stock with earnings 0 to 7 days away is not bought or kept, and the next eligible name in Blend rank order takes its slot. It also uses the <b>Equity-Curve Gate</b>: at each Monday open, using the prior close, if the shadow equity curve (the same strategy run fully invested) is below its 40-day average, shares are cut to 50% across the 8 slots and about 50% is held in cash; if it is at or above its 40-day average, shares are 100%. This 40-day-only rule and the 30-session down-day strength component apply to the full FY26 history from the Jan 2 open. In the replay through Dec 17, the filter skipped 26 top-8 picks across 12 weekly rebalances. Rankings use the point-in-time quarterly S100 and Liquid Calls lists and the saved daily Blend scores (60% Strength + 40% Options). Share trades include 5 bps per side. In this replay the Equity-Curve Gate last turned ON at the Oct 19 open, and it is still ON at the Dec 17 close. Pre-market, intraday and closing marks update automatically from live market data.</div>
+  <div class="foot" id="foot">Notes: Blend Variant D, FY26 year to date from Fri Jan 2, 2026 open ($10,000), continuing live. This replay uses the true point-in-time S&amp;P 500 + Nasdaq-100 pool, so each stock counts only while it was actually in one of those indexes, and the 7-day earnings filter: at each weekly rebalance, a stock with earnings 0 to 7 days away is not bought or kept, and the next eligible name in Blend rank order takes its slot. From the Mon Jan 4, 2027 rebalance it uses the <b>Drawdown Brake</b>: at each weekly rebalance open, using the prior close, if the main book is 12% or more below its high-water mark, shares are cut to 50% across the 8 slots and about 50% is held in cash; once ON, the brake stays ON until the main book closes at or above its own 40-day average, then shares return to 100%. Earlier FY26 history used the previous Equity-Curve Gate (40-day average of a fully invested reference curve). The 30-session down-day strength component applies to the full FY26 history from the Jan 2 open. In the replay through Dec 17, the filter skipped 26 top-8 picks across 12 weekly rebalances. Rankings use the point-in-time quarterly S100 and Liquid Calls lists and the saved daily Blend scores (60% Strength + 40% Options). Share trades include 5 bps per side. In this replay the previous Equity-Curve Gate last turned ON at the Oct 19 open, and it is still ON at the Dec 17 close. Pre-market, intraday and closing marks update automatically from live market data.</div>
 </div>
 <div class="modal-bg nbg" id="news" role="dialog" aria-modal="true" aria-labelledby="newsttl">
   <div class="modal nmodal">
@@ -367,14 +368,14 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="modal-b">
       <div class="gsec">
         <h3>Strategy</h3>
-        <p>Blend Variant D running live for FY26 year to date (continuation from the <b>Friday Jan 2 open</b> with $10,000), using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved daily Blend scores, with the 7-day earnings filter on, and the Equity-Curve Gate that, throughout FY26, cuts shares to 50% when the shadow equity curve is below its 40-day average and restores 100% when it is at or above that average. The first allocation happens at the Jan 2 open; after that the book rebalances at the first session of each week, which is normally Monday. Updates live on 60-second browser quotes, 30-minute intraday refreshes, and official market closes.</p>
+        <p>Blend Variant D running live for FY26 year to date (continuation from the <b>Friday Jan 2 open</b> with $10,000), using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved daily Blend scores, with the 7-day earnings filter on, and, from the Mon Jan 4, 2027 rebalance, the Drawdown Brake that cuts shares to 50% when the main book is 12% or more below its high-water mark and restores 100% once the main book closes at or above its own 40-day average (FY26 before that used the previous Equity-Curve Gate based on the 40-day average of a fully invested reference curve). The first allocation happens at the Jan 2 open; after that the book rebalances at the first session of each week, which is normally Monday. Updates live on 60-second browser quotes, 30-minute intraday refreshes, and official market closes.</p>
       </div>
       <div class="gsec">
         <h3>1. Top Telemetry Strip</h3>
         <p>A quick read of the whole book, one line per topic. Each line has a headline and a detail line underneath.</p>
         <ul>
           <li><b>Status and return:</b> strategy name (<b>60/40 Strength + Options</b>) and <b class="lime">LIVE</b> status, total equity, and the return since the Fri Jan 2 open next to SPY's and QQQ's return over the same span. The detail line gives the lead or lag versus SPY and versus QQQ in <b>percentage points</b>, plus the change since the Wednesday Dec 16 close.</li>
-          <li><b>Allocation:</b> the share of equity in <span class="lime">shares</span>, <span class="red">calls</span> and <span class="blue">cash</span>. Under <b>Variant D</b> the target with no calls open is 99.5% shares and a 0.5% cash buffer, because money meant for calls stays invested in the top-8 shares. While the <b>Equity-Curve Gate</b> is ON, the target is instead about 50% shares and 50% cash.</li>
+          <li><b>Allocation:</b> the share of equity in <span class="lime">shares</span>, <span class="red">calls</span> and <span class="blue">cash</span>. Under <b>Variant D</b> the target with no calls open is 99.5% shares and a 0.5% cash buffer, because money meant for calls stays invested in the top-8 shares. While the <b>Drawdown Brake</b> is ON, the target is instead about 50% shares and 50% cash.</li>
           <li><b>SPY regime:</b> SPY's Weinstein stage, whether the Stage 4 hedge is ON or OFF, and the current drawdown. The detail line compares SPY's close with its 150-day average and says whether that average is flat or rising, or falling.</li>
           <li><b>Shares sleeve:</b> each holding with its share count, dollar value and weight.</li>
           <li><b>Calls sleeve:</b> how many calls are open and their P&amp;L, plus the calls opened and closed during the FY26 replay, and the call freeze in effect since Aug 17.</li>
@@ -396,7 +397,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <li><b>Monthly Returns</b>: grouped bars for each month of FY26, Blend (<span class="lime">lime</span> when positive, <span class="red">red</span> when negative) next to the selected benchmark, SPY or QQQ (<span class="blue">light blue</span>). The <b>SPY | QQQ</b> toggle at the right of the chart header switches the benchmark bars, legend, title and pill. Each Blend bar and each benchmark bar is labeled with its monthly return (benchmark labels in muted blue). The pill shows the FY26 return for Blend and for the selected benchmark, and how many months Blend finished positive. A month marked with * is partial (the current month, through the latest close).</li>
           <li><b>Unrealized P&amp;L</b>: each current share holding's gain or loss versus its remaining cost, sorted best to worst, with its Blend rank beside the ticker.</li>
           <li><b>Blend Score Breakdown</b>: each current holding in Blend rank order, split into its <span class="lime">Strength &times; 60%</span> and <span class="blue">Options &times; 40%</span> contributions, with the total Blend score at the end of the bar. A lower score means the holding is closer to rotating out at the next weekly rebalance.</li>
-          <li><b>Variant D allocation:</b> Blend keeps only about <b>0.5%</b> of equity in cash, except while the Equity-Curve Gate is ON, when about half the book is held in cash. Any money set aside for calls that is not in a call is invested in the top-8 shares, split evenly. When a call qualifies at a weekly rebalance close and there is not enough cash, the shares are <b>trimmed pro rata</b> (each holding reduced by the same percentage) to pay for the call. When a call closes, the proceeds flow back into the shares at the next Monday rebalance.</li>
+          <li><b>Variant D allocation:</b> Blend keeps only about <b>0.5%</b> of equity in cash, except while the Drawdown Brake is ON, when about half the book is held in cash. Any money set aside for calls that is not in a call is invested in the top-8 shares, split evenly. When a call qualifies at a weekly rebalance close and there is not enough cash, the shares are <b>trimmed pro rata</b> (each holding reduced by the same percentage) to pay for the call. When a call closes, the proceeds flow back into the shares at the next Monday rebalance.</li>
         </ul>
       </div>
       <div class="gsec">
@@ -606,20 +607,27 @@ function renderTel(){
   t+=tel("BLEND \u00B7 60/40 Strength + Options \u00B7 <span class=\"lime\">LIVE</span>"+SEP+"Equity "+usd(T.eq)+SEP+'<span class="'+cls(T.ret)+'">'+pct(T.ret)+"</span> vs SPY "+'<span class="'+cls(T.spyRet)+'">'+pct(T.spyRet)+"</span> vs QQQ "+'<span class="'+cls(T.qqqRet)+'">'+pct(T.qqqRet)+"</span>",
     '<span class="'+cls(T.ret-T.spyRet)+'">'+sg(100*(T.ret-T.spyRet),2," pts")+"</span> vs SPY \u00B7 <span class=\""+cls(T.ret-T.qqqRet)+"\">"+sg(100*(T.ret-T.qqqRet),2," pts")+"</span> vs QQQ since the Fri Jan 2 open"+SEP+"Since "+(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(T.P.d+"T12:00:00Z").getUTCDay()])+" close "+'<span class="'+cls(T.day)+'">'+sg(T.day,2)+"</span> ("+pct(T.dayPct)+")");
   t+=tel("Allocation"+SEP+'<span class="lime">Shares '+(100*T.shares/T.eq).toFixed(1)+"%</span>"+SEP+'<span class="red">Calls '+(100*(T.calls||0)/T.eq).toFixed(1)+"%</span>"+SEP+'<span class="blue">Cash '+(100*T.cash/T.eq).toFixed(1)+"%</span>",
-    "Variant D: idle calls money stays in the top-8 shares"+SEP+(D.gate&&D.gate.on?"Equity-Curve Gate ON: about 50% cash":"0.5% cash buffer")+SEP+D.holdings.length+" share"+(D.holdings.length==1?"":"s")+", "+(D.openCalls||[]).length+" call"+((D.openCalls||[]).length==1?"":"s"));
+    "Variant D: idle calls money stays in the top-8 shares"+SEP+(D.gate&&D.gate.on?(D.gate.brake&&D.gate.brake.mode==="dd_brk12"?"Drawdown Brake ON: about 50% cash":"Equity-Curve Gate ON: about 50% cash"):"0.5% cash buffer")+SEP+D.holdings.length+" share"+(D.holdings.length==1?"":"s")+", "+(D.openCalls||[]).length+" call"+((D.openCalls||[]).length==1?"":"s"));
   t+=tel("SPY Stage "+st.stage+SEP+"Hedge "+(D.hedge?'<span class="amber">ON</span>':'<span class="lime">OFF</span>')+SEP+"Drawdown "+pct(L.dd),
     "SPY "+st.close.toFixed(2)+" vs 150-day MA "+st.ma150.toFixed(2)+" (as of "+mon(st.asof)+" close)"+SEP+"150-day MA "+(st.ma150_flat_or_rising?"flat or rising":"falling")+SEP+"hedge turns ON only in Stage 4");
   var cb=D.holdings.map(function(h){return h.t+" "+h.shares.toFixed(2)+" sh "+usd(h.value)+" ("+(100*h.value/T.eq).toFixed(1)+"%)"}).join(SEP);
-  if(D.gate){var G=D.gate,gon=!!G.on;
-    var gp='<span class="gpill '+(gon?"amber":"lime")+'">Equity-Curve Gate: '+(gon?"ON \u00B7 50% Shares":"OFF \u00B7 100% Shares")+'</span>';
-    var gh=gp+SEP+"since "+esc(mon(G.since))+" open"+SEP+"Shadow drawdown "+pct(G.shadowDD17)+' (shown for reference only)';
-    var gt="Shadow equity "+usd(ok(G.shadow17R)?G.shadow17R:G.shadow17)+" vs its 40-day average "+usd(ok(G.sma40R)?G.sma40R:G.sma40)+" ("+'<span class="'+(G.vsSma>=0?"lime":"amber")+'">'+sg(100*G.vsSma,2,"%")+"</span> "+(G.vsSma>=0?"above":"below")+")"+SEP+(gon?"turns OFF when the shadow curve is at or above its 40-day average":"turns ON if the shadow curve is below its 40-day average")+" at a Monday open"+SEP+"checked at the "+esc(mon(G.checked))+" open on the prior close; next check "+esc(G.nextCheck||"next Monday open");
+  if(D.gate){var G=D.gate,B=G.brake||null,gon=!!G.on;
+    var isB=!!(B&&B.mode==="dd_brk12");
+    var nm=isB?"Drawdown Brake":"Equity-Curve Gate";
+    var gp='<span class="gpill '+(gon?"amber":"lime")+'">'+nm+': '+(gon?"ON \u00B7 50% Shares":"OFF \u00B7 100% Shares")+'</span>';
+    if(isB){
+      var gh=gp+SEP+"main book "+pct(B.mainDD)+" from its high "+usd(B.mainHwm)+SEP+"trigger \u221212% ("+usd(B.triggerLevel)+")";
+      var gt="Main book "+usd(B.mainEquity)+" vs its own 40-day average "+usd(B.sma40)+" ("+'<span class="'+(B.vsSma>=0?"lime":"amber")+'">'+sg(100*B.vsSma,2,"%")+"</span> "+(B.vsSma>=0?"above":"below")+")"+SEP+(B.nextOn?"next rebalance: brake ON, 50% shares":"next rebalance: brake OFF, 100% shares")+" at the "+esc(G.nextCheck||"next weekly")+" open"+SEP+"turns ON at or below \u221212% from the high; once ON, turns OFF when the main book closes at or above its 40-day average";
+    } else {
+      var gh=gp+SEP+"since "+esc(mon(G.since))+" open";
+      var gt="checked at the "+esc(mon(G.checked))+" open on the prior close; next check "+esc(G.nextCheck||"next Monday open");
+    }
     t+=tel(gh,gt);}
   t+=tel("Shares Sleeve \u00B7 S100 Blend top 8"+SEP+cb,"Held by weekly Blend rank; no stops or targets"+SEP+"ranks and scores from the "+esc(D.rankSource));
   t+=tel("Calls Sleeve"+SEP+((D.openCalls||[]).length)+" open"+SEP+"P&L "+sg((D.openCalls||[]).reduce(function(a,c){return a+c.pnl},0),2),(function(){var n=D.closedStats.nCalls||0,lad=D.closed.filter(function(c){return c.kind==="call"&&/ladder/i.test(c.reason||"")}).length;return n+" call"+(n==1?"":"s")+" closed in FY26 YTD"+(n&&lad===n?(n==1?": closed on the profit ladder":": all "+n+" closed on the profit ladder"):(n?" ("+lad+" on the profit ladder)":""))})()+SEP+"realized call P&L "+sg(D.closedStats.callPnl,2)+SEP+""+(((D.callsFrozen!=null)?D.callsFrozen:!!D.freezeSince)?("new calls frozen since the "+mon(D.freezeSince)+" close (drawdown at or below \u221212%)"):"new calls not frozen")+"");
   $("tel").innerHTML=t;
   $("stamp").textContent="marks: "+D.generated;
-  if($("pvnote"))$("pvnote").innerHTML='<b>Preview simulation.</b> Blend Variant D replayed from the <b>Fri Jan 2 open</b> with $10,000 through the <b>Thu Dec 17</b> official close, '+esc(D.generated.replace(' close',''))+', using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved Blend scores for each day, with the <b>7-day earnings filter</b> on (a stock with earnings within 7 days is not bought or kept at the weekly rebalance) and the <b>Equity-Curve Gate</b> (shares cut to 50% at a Monday open while the shadow equity curve, the same strategy run fully invested, is below its 40-day average, and 100% when it is at or above that average; this rule applies throughout FY26). Initial allocation at the Jan 2 open, then weekly rebalances at the first session of each week (Mondays). Live Blend starts <b>Mon Dec 21</b>.';
+  if($("pvnote"))$("pvnote").innerHTML='<b>Preview simulation.</b> Blend Variant D replayed from the <b>Fri Jan 2 open</b> with $10,000 through the <b>Thu Dec 17</b> official close, '+esc(D.generated.replace(' close',''))+', using actual daily prices, the true point-in-time S&amp;P 500 + Nasdaq-100 pool, the point-in-time quarterly S100 and Liquid Calls lists, and the saved Blend scores for each day, with the <b>7-day earnings filter</b> on (a stock with earnings within 7 days is not bought or kept at the weekly rebalance) and the <b>Drawdown Brake</b> (from the Mon Jan 4, 2027 rebalance: shares cut to 50% at a weekly rebalance open when the main book is 12% or more below its high-water mark; once ON, shares return to 100% only when the main book closes at or above its own 40-day average). Initial allocation at the Jan 2 open, then weekly rebalances at the first session of each week (Mondays). Live Blend starts <b>Mon Dec 21</b>.';
 }
 
 function tfCutoffKey(lastTs,tf){
@@ -942,8 +950,6 @@ function drawEquity(){
   function path(k){var d="",on=false;P.forEach(function(p,i){if(!ok(p[k])){on=false;return}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1)+" ";on=true});return d}
   o.push('<path d="'+path("spy")+'" fill="none" stroke="'+BLUE+'" stroke-width="1.8"/>');
   o.push('<path class="qqqline" d="'+path("qqq")+'" fill="none" stroke="'+QBLUE+'" stroke-width="1.8"/>');
-  o.push('<path class="shadowline" d="'+path("sh")+'" fill="none" stroke="#8FD3C8" stroke-width="1.4" opacity="0.5"/>');
-  o.push('<path class="ma40line" d="'+path("ma")+'" fill="none" stroke="'+AMBER+'" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round" opacity="0.95"/>');
   o.push('<path d="'+path("eq")+'" fill="none" stroke="'+LIME+'" stroke-width="2.2"/>');
   var L=P[P.length-1];
   o.push('<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(L.eq).toFixed(1)+'" r="3" fill="'+LIME+'"/>');
@@ -962,8 +968,7 @@ function drawEquity(){
     tip.innerHTML=esc(lab(p))+'<br><span class="lime">Blend '+usd(p.eq)+' ('+pct(p.eq/start-1)+')</span>'
       +(ok(p.spy)?'<br><span class="blue">SPY Equiv '+usd(p.spy)+' ('+pct(p.spy/start-1)+')</span>':'')
       +(ok(p.qqq)?'<br><span style="color:'+QBLUE+'">QQQ Equiv '+usd(p.qqq)+' ('+pct(p.qqq/start-1)+')</span>':'')
-      +(ok(p.sh)?'<br><span style="color:'+SHC+'">Shadow equity '+usd(p.sh)+(ok(p.ma)?' ('+pct(p.sh/p.ma-1)+' vs Gate 40d MA)':'')+'</span>':'')
-      +(ok(p.ma)?'<br><span style="color:'+AMBER+'">Gate 40d MA '+usd(p.ma)+'</span>':'');
+      ;
     tip.style.display="block";
     var bw=box.getBoundingClientRect().width,px=X(best)*r.width/W,tw=tip.offsetWidth;
     tip.style.left=Math.max(0,Math.min(bw-tw,(px+14+tw>bw?px-tw-14:px+14)))+"px";
@@ -975,12 +980,10 @@ function drawEquity(){
   var spd=ok(L.spy)?L.eq-L.spy:null,qspd=ok(L.qqq)?L.eq-L.qqq:null;
   var eqPct=100*(L.eq/start-1),spyPct=ok(L.spy)?100*(L.spy/start-1):null,qqqPct=ok(L.qqq)?100*(L.qqq/start-1):null;
   $("eqhead").innerHTML='<span class="lime"><i class="sw" style="background:'+LIME+'"></i>Blend '+usd(L.eq)+' ('+sg(eqPct,2,"%")+')</span>'
-    +(ok(L.sh)?SEP+'<span style="color:'+SHC+'"><i class="sw" style="background:'+SHC+';opacity:.6"></i>Shadow '+usd(L.sh)+'</span>':'')
-    +(ok(L.ma)?SEP+'<span style="color:'+AMBER+'"><i class="sw swd"></i>Gate 40d MA '+usd(L.ma)+'</span>':'')
     +SEP+'<span class="blue"><i class="sw" style="background:'+BLUE+'"></i>SPY Equiv '+usd(L.spy)+' ('+sg(spyPct,2,"%")+')</span>'
     +(ok(L.qqq)?SEP+'<span style="color:'+QBLUE+'"><i class="sw" style="background:'+QBLUE+'"></i>QQQ Equiv '+usd(L.qqq)+' ('+sg(qqqPct,2,"%")+')</span>':'')
     +(EQTF!=="all"?SEP+'<span class="mu">'+esc(TFLAB[EQTF])+', rebased to '+esc(rawP[0].lab)+'</span>':'');
-  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. The dotted amber line is the Gate 40d MA: the 40-day moving average of the shadow equity curve (the same strategy run fully invested) that the Equity-Curve Gate checks at each Monday open. The faint teal line is the shadow equity curve itself. The shadow curve is shown on the same $10,000 Fri Jan 2 open start as the account, so its percentages, drawdown and gate signals are unchanged. Hover or tap for each mark.";
+  $("eqfoot").textContent="Replay curve from actual daily prices: the Fri Jan 2 open, each daily close through Wed Dec 16, and the Thu Dec 17 close ("+D.generated+"). SPY and QQQ equivalents start from $10,000 at the Jan 2 open. WTD, MTD and YTD rebase all three lines to the last mark before the period begins. Hover or tap for each mark.";
 }
 
 /* ---- Current Book block bands (same bandsSVG renderer as the reference terminal) ---- */
@@ -1011,7 +1014,7 @@ function bookBands(){
      vals:dep,unit:u1,up:14,dn:0,xl:xl,xt:se.map(function(p){return p[0]}),vl:dep.map(function(v,i){return i===dep.length-1?usd(v,0):""})},
     {color:RED,title:"Calls Sleeve",sub:(function(){var n=(D.openCalls||[]).length;return n+" open call"+(n==1?"":"s")})()+" \u00B7 weight of each share holding (% of equity)",readout:(100*(al.calls||0)/al.eq).toFixed(1)+"% in calls \u00B7 "+((D.openCalls||[]).length?"calls marked at mid":"idle calls money stays in the top-8 shares")+" \u00B7 1 block = "+u2+"%",
      vals:wts,unit:u2,up:12,dn:0,xl:hs.map(function(h){return [h.t,"#"+h.rank+" \u00B7 "+(100*h.value/al.eq).toFixed(1)+"%"]}),vl:wts.map(function(v){return v.toFixed(1)+"%"})},
-    {color:BLUE,title:"Cash & Benchmark",sub:(D.gate&&D.gate.on?"about 50% cash while the Equity-Curve Gate is ON":"0.5% cash buffer")+" & spread vs SPY (light) and vs QQQ (dark)",readout:sg(sp,2," pts")+" vs SPY \u00B7 "+sg(qp,2," pts")+" vs QQQ \u00B7 cash "+usd(al.cash)+" ("+(100*al.cash/al.eq).toFixed(1)+"%) \u00B7 1 block = "+u3+" pt",
+    {color:BLUE,title:"Cash & Benchmark",sub:(D.gate&&D.gate.on?(D.gate.brake&&D.gate.brake.mode==="dd_brk12"?"about 50% cash while the Drawdown Brake is ON":"about 50% cash while the Equity-Curve Gate is ON"):"0.5% cash buffer")+" & spread vs SPY (light) and vs QQQ (dark)",readout:sg(sp,2," pts")+" vs SPY \u00B7 "+sg(qp,2," pts")+" vs QQQ \u00B7 cash "+usd(al.cash)+" ("+(100*al.cash/al.eq).toFixed(1)+"%) \u00B7 1 block = "+u3+" pt",
      vals:spr,unit:u3,up:11,dn:Math.max(2,Math.ceil(Math.max.apply(null,spr.filter(ok).map(function(v){return -v}).concat([0]))/u3)),xl:xl,xt:se.map(function(p){return p[0]}),vl:spr.map(function(v,i){return i===spr.length-1?sg(v,2):""}),ov:{color:QBLUE,vals:qspr}}
   ];
 }
@@ -1751,7 +1754,7 @@ modal("guide","guidebtn","guideclose");
       h+=pill("#cbpanel","Shares <b>"+nH+"</b>","","Active Core Book holdings");
       h+=pill("#callssec","Calls <b>"+nOC+" open</b>",nOC?"on":"","Calls Sleeve at the "+lc+" close");
       h+=pill("#ddsec","Freeze <b>"+(frozen?"ON":"OFF")+"</b>",frozen?"warn":"on",frozen?("New calls frozen since the "+mlab(D.freezeSince||"2026-08-17")+" close; drawdown "+pctS(dd)):"New calls are not frozen");
-      h+=pill("#eqsec","Gate <b>"+(G.on?"ON":"OFF")+"</b>",G.on?"warn":"",(G.on?"Equity-Curve Gate ON"+(G.since?" since "+mlab(G.since):"")+": about 50% cash":"Equity-Curve Gate OFF")+(G.nextCheck?"; next check "+G.nextCheck:""));
+      h+=pill("#eqsec","Gate <b>"+(G.on?"ON":"OFF")+"</b>",G.on?"warn":"",(G.on?(G.brake&&G.brake.mode==="dd_brk12"?"Drawdown Brake":"Equity-Curve Gate")+" ON"+(G.since?" since "+mlab(G.since):"")+": about 50% cash":(G.brake&&G.brake.mode==="dd_brk12"?"Drawdown Brake":"Equity-Curve Gate")+" OFF")+(G.nextCheck?"; next check "+G.nextCheck:""));
       h+=pill("#ddsec","Hedge <b>"+(D.hedge?"ON":"OFF")+"</b>",D.hedge?"warn":"","SPY Stage 4 hedge "+(D.hedge?"ON":"OFF"));
       h+=pill("#ddsec","SPY <b>Stage "+(st.stage!=null?st.stage:"n/a")+"</b>","","SPY Weinstein stage as of the "+mlab(st.asof)+" close");
       if(hs.innerHTML!==h)hs.innerHTML=h;
@@ -1822,6 +1825,43 @@ modal("guide","guidebtn","guideclose");
   window.__blendDriftRender=renderDrift;
   var k=0,iv=setInterval(function(){k++;try{renderDrift()}catch(e){}if(k>60)clearInterval(iv)},250);
   setInterval(function(){try{renderDrift()}catch(e){}},5000);
+})();
+</script>
+<script>
+/* Drawdown Brake panel (added 2027-01-01): main-book drawdown from its high vs the -12% trigger, brake ON/OFF,
+   and the 40-day average of main-book equity needed to re-risk. Reads data.json gate.brake. */
+(function(){
+  function f2(x){return (x==null||!isFinite(x))?"n/a":Number(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function pc(x){return (x==null||!isFinite(x))?"n/a":(x>0?"+":x<0?"\u2212":"")+(Math.abs(x)*100).toFixed(2)+"%"}
+  function render(D){
+    var el=document.getElementById("brakepanel"); if(!el||!D||!D.gate) return;
+    var B=D.gate.brake; if(!B||B.error){el.textContent="Brake status unavailable.";return}
+    var on=!!D.gate.on, isB=(B.mode==="dd_brk12");
+    var badge=document.getElementById("brakebadge");
+    if(badge){badge.textContent=isB?(on?"ON \u00B7 50% SHARES":"OFF \u00B7 100% SHARES"):"NOT ACTIVE";badge.style.color=(on&&isB)?"#ffb020":"#84e100"}
+    var lo=-0.30, hi=0.0, span=hi-lo;
+    function X(v){return Math.max(0,Math.min(100,(v-lo)/span*100))}
+    var dd=B.mainDD, trig=B.trigger;
+    function cell(k,v,c,sub){return '<div style="border:1px solid #222;padding:8px 10px"><div class="mu" style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase">'+k+'</div><div style="font-size:17px;font-weight:700'+(c?';color:'+c:'')+'">'+v+'</div>'+(sub?'<div class="mu" style="font-size:11px">'+sub+'</div>':'')+'</div>'}
+    var h='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 10px">';
+    h+=cell("Brake now",isB?(on?"ON \u00B7 50% shares":"OFF \u00B7 100% shares"):"Old gate in use",(isB&&on)?"#ffb020":"#84e100","applied at the last weekly rebalance");
+    h+=cell("Main book drawdown",pc(dd),dd<=trig?"#ffb020":"#84e100","from high "+f2(B.mainHwm)+" \u00B7 equity "+f2(B.mainEquity));
+    h+=cell("Trigger line","\u221212.00%","#ff4d5a","equity at or below "+f2(B.triggerLevel)+" turns the brake ON");
+    h+=cell("Re-risk level (40-day avg)",f2(B.sma40),B.vsSma>=0?"#84e100":"#ffb020","main book is "+pc(B.vsSma)+" vs its 40-day average");
+    h+=cell("Next rebalance "+(B.nextCheck||""),B.nextOn?"Brake ON \u00B7 50% shares":"Brake OFF \u00B7 100% shares",B.nextOn?"#ffb020":"#84e100","based on the "+B.asOf+" close");
+    h+='</div>';
+    h+='<div style="position:relative;height:26px;background:#111;border:1px solid #222;margin:4px 0 2px">';
+    h+='<div style="position:absolute;left:0;top:0;bottom:0;width:'+X(trig).toFixed(2)+'%;background:rgba(255,77,90,.13)"></div>';
+    h+='<div style="position:absolute;left:'+X(trig).toFixed(2)+'%;top:0;bottom:0;border-left:2px dashed #ff4d5a" title="\u221212% trigger"></div>';
+    h+='<div style="position:absolute;left:calc('+X(dd).toFixed(2)+'% - 5px);top:7px;width:10px;height:10px;border-radius:50%;background:'+(dd<=trig?"#ffb020":"#84e100")+'" title="main book drawdown"></div>';
+    h+='</div>';
+    h+='<div class="mu" style="display:flex;justify-content:space-between;font-size:10.5px"><span>\u221230%</span><span style="color:#ff4d5a">\u221212% trigger</span><span>0% (at high)</span></div>';
+    h+='<div class="mu" style="margin-top:6px;font-size:11.5px">Rule: at each weekly rebalance open, using the prior close, shares go to 50% when the main book is 12% or more below its high-water mark. Once ON, the brake stays ON until the main book closes at or above its own 40-day average, then shares return to 100%. The \u221212% call freeze, the SPY Stage 4 hedge and all other rules are unchanged.</div>';
+    el.innerHTML=h; el.className="";
+  }
+  function load(){fetch("data.json?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(render).catch(function(){})}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load); else load();
+  setInterval(load,300000);
 })();
 </script>
 </body>
